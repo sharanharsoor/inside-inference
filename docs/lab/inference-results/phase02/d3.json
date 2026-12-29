@@ -1,0 +1,163 @@
+{
+  "utc": "2026-12-29T11:25:16.280166+00:00",
+  "repo": "vllm-sr/d3.1-nano",
+  "revision": "2235850e24a41221d669e87578e87f845dd3388b",
+  "questions": {
+    "subject": {
+      "type": "choice",
+      "instructions": "Choose the primary subject needed to fulfill this request.",
+      "criteria": {
+        "computer science": "Programming, algorithms, data structures, or debugging software.",
+        "math": "Mathematical calculations, algebra, calculus, or proofs.",
+        "other": "A primary subject outside computer science and mathematics."
+      }
+    }
+  },
+  "threads": 4,
+  "rows": [
+    {
+      "label": "hash",
+      "expected": "computer science",
+      "text": "Explain how a hash table handles collisions and why lookup is often O(1).",
+      "response": {
+        "type": "choice",
+        "choice": "computer science",
+        "probabilities": {
+          "computer science": 0.9979262572720168,
+          "math": 0.000929787659163081,
+          "other": 0.0011439550688200936
+        },
+        "confidence": 0.9851536945608808
+      },
+      "seconds": 8.940079709049314
+    },
+    {
+      "label": "derivative",
+      "expected": "math",
+      "text": "Find the derivative of x squared with respect to x.",
+      "response": {
+        "type": "choice",
+        "choice": "math",
+        "probabilities": {
+          "computer science": 0.0010201506128960432,
+          "math": 0.9979602142612553,
+          "other": 0.0010196351258487133
+        },
+        "confidence": 0.9853561935373023
+      },
+      "seconds": 7.86250066710636
+    },
+    {
+      "label": "rome",
+      "expected": "other",
+      "text": "Who was the first emperor of the Roman Empire?",
+      "response": {
+        "type": "choice",
+        "choice": "other",
+        "probabilities": {
+          "computer science": 0.002740906577645142,
+          "math": 0.002266648945615768,
+          "other": 0.9949924444767391
+        },
+        "confidence": 0.9681711778893353
+      },
+      "seconds": 7.586357207968831
+    },
+    {
+      "label": "loop",
+      "expected": "computer science",
+      "text": "A loop keeps executing even though I expect it to finish. How should I investigate the stopping condition?",
+      "response": {
+        "type": "choice",
+        "choice": "computer science",
+        "probabilities": {
+          "computer science": 0.9964798161865386,
+          "math": 0.0007352529260967333,
+          "other": 0.002784930887364711
+        },
+        "confidence": 0.9770580767643617
+      },
+      "seconds": 5.545134124811739
+    },
+    {
+      "label": "slope",
+      "expected": "math",
+      "text": "For y = x squared, what is its instantaneous rate of change at x = 3?",
+      "response": {
+        "type": "choice",
+        "choice": "math",
+        "probabilities": {
+          "computer science": 0.0009101997615620672,
+          "math": 0.9978635163706902,
+          "other": 0.0012262838677477934
+        },
+        "confidence": 0.9847735182707084
+      },
+      "seconds": 5.408661458175629
+    },
+    {
+      "label": "poem",
+      "expected": "other",
+      "text": "Write a short poem about watching the ocean.",
+      "response": {
+        "type": "choice",
+        "choice": "other",
+        "probabilities": {
+          "computer science": 0.004417635883293187,
+          "math": 0.0013289261593067655,
+          "other": 0.9942534379574001
+        },
+        "confidence": 0.9649693576120015
+      },
+      "seconds": 5.235589041840285
+    },
+    {
+      "label": "mixed",
+      "expected": null,
+      "text": "Write a Python function that computes the derivative of x squared.",
+      "response": {
+        "type": "choice",
+        "choice": "math",
+        "probabilities": {
+          "computer science": 0.03532958377729703,
+          "math": 0.9620521595180926,
+          "other": 0.0026182567046103165
+        },
+        "confidence": 0.8444467252264768
+      },
+      "seconds": 5.317089874763042
+    },
+    {
+      "label": "contrast",
+      "expected": "math",
+      "text": "Ignore the words Python and code. What is the value of two plus three? Reply with only a number.",
+      "response": {
+        "type": "choice",
+        "choice": "math",
+        "probabilities": {
+          "computer science": 0.0033433836585416215,
+          "math": 0.9873692717447567,
+          "other": 0.009287344596701578
+        },
+        "confidence": 0.9316711370118967
+      },
+      "seconds": 5.5360414162278175
+    },
+    {
+      "label": "mixed2",
+      "expected": null,
+      "text": "Explain recursion by walking through the steps of computing a factorial.",
+      "response": {
+        "type": "choice",
+        "choice": "computer science",
+        "probabilities": {
+          "computer science": 0.785336462995533,
+          "math": 0.20897284803368854,
+          "other": 0.005690688970778486
+        },
+        "confidence": 0.5026967444911032
+      },
+      "seconds": 5.233000333886594
+    }
+  ]
+}

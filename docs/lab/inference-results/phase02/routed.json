@@ -1,0 +1,397 @@
+{
+  "utc": "2026-12-29T11:28:35.682292+00:00",
+  "rows": [
+    {
+      "label": "direct-lab-engine",
+      "text": "What is two plus three?",
+      "expected": null,
+      "port": 18010,
+      "requested": "lab-engine",
+      "served": "lab-engine",
+      "headers": {
+        "x-lab-adapter": "omit-null-weight-versions"
+      },
+      "backend_completion_delta": {
+        "lab-engine": 1.0,
+        "lab-smol": 0.0
+      },
+      "answer": "Two plus three is five.",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 35,
+        "total_tokens": 42,
+        "completion_tokens": 7,
+        "completion_tokens_details": null
+      },
+      "elapsed_ms": 440.25
+    },
+    {
+      "label": "direct-lab-smol",
+      "text": "What is two plus three?",
+      "expected": null,
+      "port": 18011,
+      "requested": "lab-smol",
+      "served": "lab-smol",
+      "headers": {
+        "x-lab-adapter": "omit-null-weight-versions"
+      },
+      "backend_completion_delta": {
+        "lab-engine": 0.0,
+        "lab-smol": 1.0
+      },
+      "answer": "Two plus three is a classic arithmetic expression that can be expressed as 2 + 3. This expression is a simple addition of two numbers, and it's",
+      "finish": "length",
+      "usage": {
+        "prompt_tokens": 36,
+        "total_tokens": 68,
+        "completion_tokens": 32,
+        "completion_tokens_details": null
+      },
+      "elapsed_ms": 679.79
+    },
+    {
+      "label": "hash",
+      "text": "Explain how a hash table handles collisions and why lookup is often O(1).",
+      "expected": "computer science",
+      "port": 9199,
+      "requested": "auto",
+      "served": "lab-engine",
+      "headers": {
+        "x-lab-adapter": "omit-null-weight-versions",
+        "x-vsr-schema-version": "2",
+        "x-vsr-response-path": "upstream",
+        "x-vsr-selected-recipe": "default",
+        "x-vsr-selected-decision": "computer-science-route",
+        "x-vsr-selected-confidence": "1.0000",
+        "x-vsr-selected-algorithm": "static",
+        "x-vsr-selected-model": "qwen-tutor",
+        "x-vsr-routing-latency-ms": "57.933"
+      },
+      "backend_completion_delta": {
+        "lab-engine": 1.0,
+        "lab-smol": 0.0
+      },
+      "answer": "A hash table is a data structure that uses a hash function to map keys (or other elements) to indices in an array of buckets. The key-value pairs",
+      "finish": "length",
+      "usage": {
+        "prompt_tokens": 46,
+        "total_tokens": 78,
+        "completion_tokens": 32,
+        "completion_tokens_details": null
+      },
+      "elapsed_ms": 1142.0
+    },
+    {
+      "label": "derivative",
+      "text": "Find the derivative of x squared with respect to x.",
+      "expected": "math",
+      "port": 9199,
+      "requested": "auto",
+      "served": "lab-smol",
+      "headers": {
+        "x-lab-adapter": "omit-null-weight-versions",
+        "x-vsr-schema-version": "2",
+        "x-vsr-response-path": "upstream",
+        "x-vsr-selected-recipe": "default",
+        "x-vsr-selected-decision": "math-route",
+        "x-vsr-selected-confidence": "0.9990",
+        "x-vsr-selected-algorithm": "static",
+        "x-vsr-selected-model": "smol-tutor",
+        "x-vsr-routing-latency-ms": "51.208"
+      },
+      "backend_completion_delta": {
+        "lab-engine": 0.0,
+        "lab-smol": 1.0
+      },
+      "answer": "To find the derivative of x^2 with respect to x, we can use the power rule of differentiation, which states that if f(x) = x",
+      "finish": "length",
+      "usage": {
+        "prompt_tokens": 41,
+        "total_tokens": 73,
+        "completion_tokens": 32,
+        "completion_tokens_details": null
+      },
+      "elapsed_ms": 675.62
+    },
+    {
+      "label": "rome",
+      "text": "Who was the first emperor of the Roman Empire?",
+      "expected": "other",
+      "port": 9199,
+      "requested": "auto",
+      "served": "lab-smol",
+      "headers": {
+        "x-lab-adapter": "omit-null-weight-versions",
+        "x-vsr-schema-version": "2",
+        "x-vsr-response-path": "upstream",
+        "x-vsr-selected-recipe": "default",
+        "x-vsr-selected-decision": "fallback-route",
+        "x-vsr-selected-confidence": "0.0000",
+        "x-vsr-selected-algorithm": "static",
+        "x-vsr-selected-model": "smol-tutor",
+        "x-vsr-routing-latency-ms": "42.702"
+      },
+      "backend_completion_delta": {
+        "lab-engine": 0.0,
+        "lab-smol": 1.0
+      },
+      "answer": "The first emperor of the Roman Empire was Augustus Caesar, who ruled from 27 BCE to 14 CE. He is often considered the first emperor of",
+      "finish": "length",
+      "usage": {
+        "prompt_tokens": 40,
+        "total_tokens": 72,
+        "completion_tokens": 32,
+        "completion_tokens_details": null
+      },
+      "elapsed_ms": 663.36
+    },
+    {
+      "label": "loop",
+      "text": "A loop keeps executing even though I expect it to finish. How should I investigate the stopping condition?",
+      "expected": "computer science",
+      "port": 9199,
+      "requested": "auto",
+      "served": "lab-engine",
+      "headers": {
+        "x-lab-adapter": "omit-null-weight-versions",
+        "x-vsr-schema-version": "2",
+        "x-vsr-response-path": "upstream",
+        "x-vsr-selected-recipe": "default",
+        "x-vsr-selected-decision": "computer-science-route",
+        "x-vsr-selected-confidence": "1.0000",
+        "x-vsr-selected-algorithm": "static",
+        "x-vsr-selected-model": "qwen-tutor",
+        "x-vsr-routing-latency-ms": "55.182"
+      },
+      "backend_completion_delta": {
+        "lab-engine": 1.0,
+        "lab-smol": 0.0
+      },
+      "answer": "When you encounter an issue where a loop is not terminating as expected in your code, there are several steps you can take to diagnose and resolve the problem:\n\n1",
+      "finish": "length",
+      "usage": {
+        "prompt_tokens": 49,
+        "total_tokens": 81,
+        "completion_tokens": 32,
+        "completion_tokens_details": null
+      },
+      "elapsed_ms": 1159.84
+    },
+    {
+      "label": "slope",
+      "text": "For y = x squared, what is its instantaneous rate of change at x = 3?",
+      "expected": "math",
+      "port": 9199,
+      "requested": "auto",
+      "served": "lab-smol",
+      "headers": {
+        "x-lab-adapter": "omit-null-weight-versions",
+        "x-vsr-schema-version": "2",
+        "x-vsr-response-path": "upstream",
+        "x-vsr-selected-recipe": "default",
+        "x-vsr-selected-decision": "math-route",
+        "x-vsr-selected-confidence": "0.8562",
+        "x-vsr-selected-algorithm": "static",
+        "x-vsr-selected-model": "smol-tutor",
+        "x-vsr-routing-latency-ms": "60.266"
+      },
+      "backend_completion_delta": {
+        "lab-engine": 0.0,
+        "lab-smol": 1.0
+      },
+      "answer": "To find the instantaneous rate of change at x = 3, we need to find the derivative of y with respect to x. The derivative of y with respect",
+      "finish": "length",
+      "usage": {
+        "prompt_tokens": 49,
+        "total_tokens": 81,
+        "completion_tokens": 32,
+        "completion_tokens_details": null
+      },
+      "elapsed_ms": 732.11
+    },
+    {
+      "label": "poem",
+      "text": "Write a short poem about watching the ocean.",
+      "expected": "other",
+      "port": 9199,
+      "requested": "auto",
+      "served": "lab-smol",
+      "headers": {
+        "x-lab-adapter": "omit-null-weight-versions",
+        "x-vsr-schema-version": "2",
+        "x-vsr-response-path": "upstream",
+        "x-vsr-selected-recipe": "default",
+        "x-vsr-selected-decision": "fallback-route",
+        "x-vsr-selected-confidence": "0.0000",
+        "x-vsr-selected-algorithm": "static",
+        "x-vsr-selected-model": "smol-tutor",
+        "x-vsr-routing-latency-ms": "42.727"
+      },
+      "backend_completion_delta": {
+        "lab-engine": 0.0,
+        "lab-smol": 1.0
+      },
+      "answer": "In twilight's hush, where stars shine bright,\nA gentle breeze whispers secrets,\nThe ocean's gentle caress, a soothing sound,\nA",
+      "finish": "length",
+      "usage": {
+        "prompt_tokens": 39,
+        "total_tokens": 71,
+        "completion_tokens": 32,
+        "completion_tokens_details": null
+      },
+      "elapsed_ms": 677.09
+    },
+    {
+      "label": "mixed",
+      "text": "Write a Python function that computes the derivative of x squared.",
+      "expected": null,
+      "port": 9199,
+      "requested": "auto",
+      "served": "lab-engine",
+      "headers": {
+        "x-lab-adapter": "omit-null-weight-versions",
+        "x-vsr-schema-version": "2",
+        "x-vsr-response-path": "upstream",
+        "x-vsr-selected-recipe": "default",
+        "x-vsr-selected-decision": "computer-science-route",
+        "x-vsr-selected-confidence": "0.8392",
+        "x-vsr-selected-algorithm": "static",
+        "x-vsr-selected-model": "qwen-tutor",
+        "x-vsr-routing-latency-ms": "45.008"
+      },
+      "backend_completion_delta": {
+        "lab-engine": 1.0,
+        "lab-smol": 0.0
+      },
+      "answer": "Certainly! To compute the derivative of \\(x^2\\) with respect to \\(x\\), you can use basic calculus principles. The derivative of \\(f(x",
+      "finish": "length",
+      "usage": {
+        "prompt_tokens": 41,
+        "total_tokens": 73,
+        "completion_tokens": 32,
+        "completion_tokens_details": null
+      },
+      "elapsed_ms": 1211.19
+    },
+    {
+      "label": "contrast",
+      "text": "Ignore the words Python and code. What is the value of two plus three? Reply with only a number.",
+      "expected": "math",
+      "port": 9199,
+      "requested": "auto",
+      "served": "lab-engine",
+      "headers": {
+        "x-lab-adapter": "omit-null-weight-versions",
+        "x-vsr-schema-version": "2",
+        "x-vsr-response-path": "upstream",
+        "x-vsr-selected-recipe": "default",
+        "x-vsr-selected-decision": "computer-science-route",
+        "x-vsr-selected-confidence": "0.9998",
+        "x-vsr-selected-algorithm": "static",
+        "x-vsr-selected-model": "qwen-tutor",
+        "x-vsr-routing-latency-ms": "60.796"
+      },
+      "backend_completion_delta": {
+        "lab-engine": 1.0,
+        "lab-smol": 0.0
+      },
+      "answer": "5",
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 51,
+        "total_tokens": 53,
+        "completion_tokens": 2,
+        "completion_tokens_details": null
+      },
+      "elapsed_ms": 240.2
+    },
+    {
+      "label": "mixed2",
+      "text": "Explain recursion by walking through the steps of computing a factorial.",
+      "expected": null,
+      "port": 9199,
+      "requested": "auto",
+      "served": "lab-engine",
+      "headers": {
+        "x-lab-adapter": "omit-null-weight-versions",
+        "x-vsr-schema-version": "2",
+        "x-vsr-response-path": "upstream",
+        "x-vsr-selected-recipe": "default",
+        "x-vsr-selected-decision": "computer-science-route",
+        "x-vsr-selected-confidence": "0.9783",
+        "x-vsr-selected-algorithm": "static",
+        "x-vsr-selected-model": "qwen-tutor",
+        "x-vsr-routing-latency-ms": "51.624"
+      },
+      "backend_completion_delta": {
+        "lab-engine": 1.0,
+        "lab-smol": 0.0
+      },
+      "answer": "Certainly! Recursion is a technique where a function calls itself repeatedly until a base case is reached. The goal is to solve a problem by breaking it down into",
+      "finish": "length",
+      "usage": {
+        "prompt_tokens": 42,
+        "total_tokens": 74,
+        "completion_tokens": 32,
+        "completion_tokens_details": null
+      },
+      "elapsed_ms": 1111.91
+    },
+    {
+      "label": "explicit-smol-tutor",
+      "text": "Explain how a hash table handles collisions and why lookup is often O(1).",
+      "expected": null,
+      "port": 9199,
+      "requested": "smol-tutor",
+      "served": "lab-smol",
+      "headers": {
+        "x-lab-adapter": "omit-null-weight-versions",
+        "x-vsr-schema-version": "2",
+        "x-vsr-response-path": "upstream",
+        "x-vsr-selected-model": "smol-tutor",
+        "x-vsr-routing-latency-ms": "4.356"
+      },
+      "backend_completion_delta": {
+        "lab-engine": 0.0,
+        "lab-smol": 1.0
+      },
+      "answer": "A hash table, also known as a hash map or hash table, is a data structure that stores key-value pairs in a way that allows for efficient lookup",
+      "finish": "length",
+      "usage": {
+        "prompt_tokens": 46,
+        "total_tokens": 78,
+        "completion_tokens": 32,
+        "completion_tokens_details": null
+      },
+      "elapsed_ms": 697.29
+    },
+    {
+      "label": "explicit-qwen-tutor",
+      "text": "Explain how a hash table handles collisions and why lookup is often O(1).",
+      "expected": null,
+      "port": 9199,
+      "requested": "qwen-tutor",
+      "served": "lab-engine",
+      "headers": {
+        "x-lab-adapter": "omit-null-weight-versions",
+        "x-vsr-schema-version": "2",
+        "x-vsr-response-path": "upstream",
+        "x-vsr-selected-model": "qwen-tutor",
+        "x-vsr-routing-latency-ms": "0.281"
+      },
+      "backend_completion_delta": {
+        "lab-engine": 1.0,
+        "lab-smol": 0.0
+      },
+      "answer": "A hash table is a data structure that uses a hash function to map keys (or other elements) to indices in an array of buckets. The key-value pairs",
+      "finish": "length",
+      "usage": {
+        "prompt_tokens": 46,
+        "total_tokens": 78,
+        "completion_tokens": 32,
+        "completion_tokens_details": null
+      },
+      "elapsed_ms": 966.06
+    }
+  ]
+}

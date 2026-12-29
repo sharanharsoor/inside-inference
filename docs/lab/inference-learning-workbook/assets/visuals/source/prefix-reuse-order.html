@@ -1,0 +1,165 @@
+<style>
+.ii-figure {
+  --background:#faf9f4; --foreground:#20231f; --muted-foreground:#5c6059;
+  --line:#cfcec5; --accent:#b33719; --viz-series-1:#b33719;
+  --viz-series-2:#14635e; --viz-series-3:#56488a; --viz-series-4:#956118;
+  color:var(--foreground); background:var(--background);
+  margin:0 auto; width:100%; max-width:58rem;
+  font:400 1rem/1.55 system-ui,-apple-system,sans-serif;
+  text-wrap:pretty; overflow-wrap:break-word; font-variant-numeric:tabular-nums;
+}
+.ii-figure *, .ii-figure *::before, .ii-figure *::after {box-sizing:border-box}
+.ii-figure .ii-tag {
+  border-top:2px solid var(--accent); padding:1rem 0 .35rem;
+  color:var(--accent); font-size:.76rem; font-weight:700; text-transform:uppercase;
+  letter-spacing:.115em;
+}
+.ii-figure h1, .ii-figure h2 {font-family:Georgia,serif; font-weight:400; line-height:1.1; margin:0}
+.ii-figure h1 {font-size:clamp(1.88rem,4vw,2.8rem); letter-spacing:-.025em; margin:.175rem 0 .55rem}
+.ii-figure h2 {font-size:clamp(1.4rem,3vw,1.8rem); margin:0 0 .3rem}
+.ii-figure .text-small {font-size:.905rem}
+.ii-figure .text-muted {color:var(--muted-foreground)}
+.ii-figure .text-end {text-align:end}
+.ii-figure p {margin:0}
+.ii-figure .viz-controls, .ii-figure .viz-row {
+  display:flex; flex-wrap:wrap; align-items:center; gap:.52rem 1rem
+}
+.ii-figure .viz-controls, .ii-figure [role=group] {gap:.45rem; margin:.25rem 0 .5rem}
+.ii-figure .btn {
+  color:var(--foreground); font:600 .9rem/1.25 system-ui,sans-serif;
+  background:transparent; border:1px solid #999b92; border-radius:6px;
+  min-height:44px; padding:.65rem .86rem; cursor:pointer;
+}
+.ii-figure .btn:disabled {color:#747970; border-color:var(--line); cursor:default}
+.ii-figure .btn:hover:enabled {border-color:var(--accent); color:var(--accent)}
+.ii-figure .btn[aria-pressed=true], .ii-figure .btn[aria-pressed=true]:hover {
+  color:var(--background); border-color:var(--accent); background:var(--accent);
+}
+.ii-figure :focus-visible {outline:3px solid var(--viz-series-2); outline-offset:3px}
+.ii-figure hr {border:0;border-top:1px solid var(--line);width:100%;margin:.25rem 0}
+.ii-figure .ii-caption {
+  margin:1.2rem 0 .25rem; padding-top:.9rem; color:var(--muted-foreground);
+  border-top:1px solid var(--line); font-size:.9rem; max-width:86ch;
+}
+.ii-figure [aria-live] {font-variant-numeric:tabular-nums}
+.ii-figure [data-forecast], .ii-figure [data-step] {color:var(--accent);font-weight:650}
+.ii-figure .kv51-stat span {font-weight:600}
+@media(max-width:440px){
+  .ii-figure .btn {font-size:.87rem; padding:.55rem .64rem}
+  .ii-figure .text-small {font-size:.85rem}
+}
+@media print {
+  .ii-figure * {print-color-adjust:exact; -webkit-print-color-adjust:exact}
+}
+</style>
+<section class="ii-figure" aria-label="Eight cache slots across nine requests">
+<div class="ii-tag">04 / Simulated reuse</div>
+<div id="prefix52-lru">
+  <style>
+    #prefix52-lru { display:grid;gap:13px;--ink-a:var(--viz-series-1);--ink-x:var(--viz-series-2);--ink-b:var(--viz-series-3);--ink-p:var(--viz-series-4) }
+    #prefix52-lru .p52-title {padding-right:0}
+    #prefix52-lru .p52-nav,#prefix52-lru .p52-labels {display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+    #prefix52-lru .p52-order {display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:clamp(2px,1vw,7px);margin-top:6px}
+    #prefix52-lru .p52-slot {display:grid;place-items:center;height:48px;border-radius:5px;font-size:clamp(12px,2.8vw,15px);font-weight:500;background:color-mix(in srgb,var(--tint) 23%,var(--background))}
+    #prefix52-lru .p52-empty {background:color-mix(in srgb,var(--foreground) 6%,var(--background));color:var(--muted-foreground)}
+    #prefix52-lru .p52-key {display:flex;align-items:center;gap:5px}
+    #prefix52-lru .p52-key i {width:9px;height:9px;border-radius:2px;background:var(--tint)}
+    #prefix52-lru .p52-a {--tint:var(--ink-a)}
+    #prefix52-lru .p52-x {--tint:var(--ink-x)}
+    #prefix52-lru .p52-b {--tint:var(--ink-b)}
+    #prefix52-lru .p52-p {--tint:var(--ink-p)}
+    #prefix52-lru .p52-view {display:grid;gap:11px}
+    #prefix52-lru .p52-delta {display:grid;grid-template-columns:auto 1fr;gap:4px 15px;align-items:baseline}
+  </style>
+  <div class="p52-title">
+    <h1>Eight cache slots across nine requests</h1>
+    <div class="text-small text-muted">Follow the blocks from least to most recently used. Each block holds four words in this simulation.</div>
+  </div>
+  <div class="p52-nav">
+    <button class="btn" type="button" data-back>Previous</button>
+    <span class="text-small tabular-nums" data-step></span>
+    <button class="btn" type="button" data-next>Next</button>
+  </div>
+  <div class="p52-view" aria-live="polite">
+    <div>
+      <h2 data-name></h2>
+      <div class="text-small text-muted" data-meta></div>
+    </div>
+    <div>
+      <div class="p52-labels text-small"><span>Oldest</span><span data-count></span><span>Newest</span></div>
+      <div class="p52-order tabular-nums" role="list" aria-label="Cache order" data-slots></div>
+    </div>
+    <div class="p52-delta tabular-nums">
+      <span class="text-muted text-small">Reused</span><span data-hit></span>
+      <span class="text-muted text-small">Inserted</span><span data-in></span>
+      <span class="text-muted text-small">Evicted</span><span data-out></span>
+    </div>
+  </div>
+  <hr>
+  <div class="viz-row text-small">
+    <span class="p52-key p52-a"><i></i>A · Original</span>
+    <span class="p52-key p52-x"><i></i>X · Edited</span>
+    <span class="p52-key p52-b"><i></i>B · Bob</span>
+    <span class="p52-key p52-p"><i></i>P · Unrelated</span>
+  </div>
+</div>
+<script>
+(() => {
+  const keyName = "inside-inference.prefix-reuse-order";
+  function remember(value) {
+    try { sessionStorage.setItem(keyName, value); } catch {}
+  }
+  function recall() {
+    try { return sessionStorage.getItem(keyName) ?? undefined; } catch { return undefined; }
+  }
+  const root = document.getElementById("prefix52-lru");
+  const get = key => root.querySelector("[data-" + key + "]");
+  const rows = [
+    ["1. Cold start","Alice · question-A","A1 A2 A3","","A1 A2 A3",""],
+    ["2. Same prefix, new suffix","Alice · question-B","A1 A2 A3","A1 A2 A3","",""],
+    ["3. First word changed","Alice · question-C","A1 A2 A3 X1 X2 X3","","X1 X2 X3",""],
+    ["4. Different tenant","Bob · question-D","A2 A3 X1 X2 X3 B1 B2 B3","","B1 B2 B3","A1"],
+    ["Unrelated request 1 of 4","Unprinted · between rows 4 and 5","X2 X3 B1 B2 B3 P1 P2 P3","","P1 P2 P3","A2 A3 X1"],
+    ["Unrelated request 2 of 4","Unprinted · between rows 4 and 5","B2 B3 P1 P2 P3 P4 P5 P6","","P4 P5 P6","X2 X3 B1"],
+    ["Unrelated request 3 of 4","Unprinted · between rows 4 and 5","P2 P3 P4 P5 P6 P7 P8 P9","","P7 P8 P9","B2 B3 P1"],
+    ["Unrelated request 4 of 4","Unprinted · between rows 4 and 5","P5 P6 P7 P8 P9 P10 P11 P12","","P10 P11 P12","P2 P3 P4"],
+    ["5. Original prefix returns","Alice · question-E","P8 P9 P10 P11 P12 A1 A2 A3","","A1 A2 A3","P5 P6 P7"]
+  ];
+  let index = 0;
+  const format = s => s ? s.split(" ").length + "  ·  " + s.split(" ").join(", ") : "0";
+  function show(n) {
+    index = Number.isInteger(n) && n >= 0 && n < rows.length ? n : 0;
+    const [name,meta,cache,hit,added,removed] = rows[index];
+    const ids = cache.split(" ");
+    get("back").disabled = index === 0;
+    get("next").disabled = index === rows.length-1;
+    get("step").textContent = "Request " + (index+1) + " of 9";
+    get("name").textContent = name;
+    get("meta").textContent = meta;
+    get("count").textContent = ids.length + " / 8 resident";
+    const slots = get("slots");
+    slots.replaceChildren();
+    for(let i=0; i<8; i++) {
+      const el=document.createElement("span");
+      const id=ids[i];
+      el.className="p52-slot p52-" + (id ? id[0].toLowerCase() : "empty");
+      el.textContent=id || "·";
+      el.setAttribute("role","listitem");
+      el.setAttribute("aria-label",id ? "Block " + id : "Free slot");
+      slots.append(el);
+    }
+    get("hit").textContent = format(hit);
+    get("in").textContent = format(added);
+    get("out").textContent = format(removed);
+  }
+  function move(step) {
+    show(index+step);
+    remember(index);
+  }
+  get("back").addEventListener("click",()=>move(-1));
+  get("next").addEventListener("click",()=>move(1));
+  show(Number(recall()));
+})();
+</script>
+<p class="ii-caption">Look for A1 after the fourth request. Even when A2 and A3 remain resident, the original chain cannot be reused from the start. The four unrelated requests reconstruct the work between rows 4 and 5 of the original example.</p>
+</section>

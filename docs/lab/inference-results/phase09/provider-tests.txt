@@ -1,0 +1,50 @@
+=== RUN   TestVLLMRepliesDecode
+=== RUN   TestVLLMRepliesDecode/vllm-0.33-chat-text-out.json
+=== RUN   TestVLLMRepliesDecode/vllm-0.33-chat-reasoning-out.json
+=== RUN   TestVLLMRepliesDecode/vllm-0.33-chat-tool-call-out.json
+=== RUN   TestVLLMRepliesDecode/vllm-0.33-chat-logprobs-out.json
+=== RUN   TestVLLMRepliesDecode/vllm-0.33-chat-stop-string-out.json
+=== RUN   TestVLLMRepliesDecode/vllm-0.33-chat-length-out.json
+=== RUN   TestVLLMRepliesDecode/vllm-0.33-chat-return-extensions-out.json
+=== RUN   TestVLLMRepliesDecode/vllm-0.33-chat-request-metrics-out.json
+=== RUN   TestVLLMRepliesDecode/vllm-0.33-omni-thinker-chat-text-out.json
+=== RUN   TestVLLMRepliesDecode/vllm-0.33-omni-thinker-chat-audio-out.json
+=== RUN   TestVLLMRepliesDecode/vllm-omni-0.31-chat-text-out.json
+--- PASS: TestVLLMRepliesDecode (0.00s)
+    --- PASS: TestVLLMRepliesDecode/vllm-0.33-chat-text-out.json (0.00s)
+    --- PASS: TestVLLMRepliesDecode/vllm-0.33-chat-reasoning-out.json (0.00s)
+    --- PASS: TestVLLMRepliesDecode/vllm-0.33-chat-tool-call-out.json (0.00s)
+    --- PASS: TestVLLMRepliesDecode/vllm-0.33-chat-logprobs-out.json (0.00s)
+    --- PASS: TestVLLMRepliesDecode/vllm-0.33-chat-stop-string-out.json (0.00s)
+    --- PASS: TestVLLMRepliesDecode/vllm-0.33-chat-length-out.json (0.00s)
+    --- PASS: TestVLLMRepliesDecode/vllm-0.33-chat-return-extensions-out.json (0.00s)
+    --- PASS: TestVLLMRepliesDecode/vllm-0.33-chat-request-metrics-out.json (0.00s)
+    --- PASS: TestVLLMRepliesDecode/vllm-0.33-omni-thinker-chat-text-out.json (0.00s)
+    --- PASS: TestVLLMRepliesDecode/vllm-0.33-omni-thinker-chat-audio-out.json (0.00s)
+    --- PASS: TestVLLMRepliesDecode/vllm-omni-0.31-chat-text-out.json (0.00s)
+=== RUN   TestVLLMStreamsTranslateToEveryClient
+=== RUN   TestVLLMStreamsTranslateToEveryClient/vllm-0.33-chat-text-stream.sse
+=== RUN   TestVLLMStreamsTranslateToEveryClient/vllm-0.33-chat-text-no-usage-stream.sse
+=== RUN   TestVLLMStreamsTranslateToEveryClient/vllm-0.33-chat-reasoning-stream.sse
+=== RUN   TestVLLMStreamsTranslateToEveryClient/vllm-0.33-chat-tool-call-stream.sse
+=== RUN   TestVLLMStreamsTranslateToEveryClient/vllm-0.33-chat-stop-string-stream.sse
+=== RUN   TestVLLMStreamsTranslateToEveryClient/vllm-0.33-chat-length-stream.sse
+=== RUN   TestVLLMStreamsTranslateToEveryClient/vllm-0.33-chat-return-extensions-stream.sse
+=== RUN   TestVLLMStreamsTranslateToEveryClient/vllm-0.33-chat-request-metrics-stream.sse
+=== RUN   TestVLLMStreamsTranslateToEveryClient/vllm-0.33-omni-thinker-chat-text-stream.sse
+=== RUN   TestVLLMStreamsTranslateToEveryClient/vllm-0.33-omni-thinker-chat-audio-stream.sse
+=== RUN   TestVLLMStreamsTranslateToEveryClient/vllm-omni-0.31-chat-text-stream.sse
+--- PASS: TestVLLMStreamsTranslateToEveryClient (0.02s)
+    --- PASS: TestVLLMStreamsTranslateToEveryClient/vllm-0.33-chat-text-stream.sse (0.00s)
+    --- PASS: TestVLLMStreamsTranslateToEveryClient/vllm-0.33-chat-text-no-usage-stream.sse (0.00s)
+    --- PASS: TestVLLMStreamsTranslateToEveryClient/vllm-0.33-chat-reasoning-stream.sse (0.00s)
+    --- PASS: TestVLLMStreamsTranslateToEveryClient/vllm-0.33-chat-tool-call-stream.sse (0.00s)
+    --- PASS: TestVLLMStreamsTranslateToEveryClient/vllm-0.33-chat-stop-string-stream.sse (0.00s)
+    --- PASS: TestVLLMStreamsTranslateToEveryClient/vllm-0.33-chat-length-stream.sse (0.00s)
+    --- PASS: TestVLLMStreamsTranslateToEveryClient/vllm-0.33-chat-return-extensions-stream.sse (0.00s)
+    --- PASS: TestVLLMStreamsTranslateToEveryClient/vllm-0.33-chat-request-metrics-stream.sse (0.00s)
+    --- PASS: TestVLLMStreamsTranslateToEveryClient/vllm-0.33-omni-thinker-chat-text-stream.sse (0.00s)
+    --- PASS: TestVLLMStreamsTranslateToEveryClient/vllm-0.33-omni-thinker-chat-audio-stream.sse (0.00s)
+    --- PASS: TestVLLMStreamsTranslateToEveryClient/vllm-omni-0.31-chat-text-stream.sse (0.00s)
+PASS
+ok  	github.com/vllm-project/semantic-router/src/semantic-router/pkg/protocolcodec	1.137s

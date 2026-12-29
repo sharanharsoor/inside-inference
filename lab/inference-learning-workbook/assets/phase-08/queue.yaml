@@ -1,0 +1,63 @@
+# This headless Service is used only to discover metrics sources.
+apiVersion: v1
+kind: Service
+metadata:
+  name: queue-source
+  namespace: inference-bridge
+spec:
+  clusterIP: None
+  selector:
+    app: replica
+  ports:
+    - port: 8000
+      targetPort: 8000
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: queue-adapter
+  namespace: inference-bridge
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: queue-adapter
+  template:
+    metadata:
+      labels:
+        app: queue-adapter
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: adapter
+          image: LOCAL_SIM_IMAGE
+          imagePullPolicy: Never
+          command: ["/queue-adapter-linux"]
+          readinessProbe:
+            httpGet:
+              path: /cert
+              port: 9091
+            periodSeconds: 2
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 10001
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: queue-adapter
+  namespace: inference-bridge
+spec:
+  selector:
+    app: queue-adapter
+  ports:
+    - name: https
+      port: 443
+      targetPort: 9443
+    - name: public-cert
+      port: 9091
+      targetPort: 9091

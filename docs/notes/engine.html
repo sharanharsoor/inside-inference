@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Follow a chat call through vLLM · Inside Inference</title><meta name="description" content="A Python program asked for a two-sentence explanation of a queue. The model loader reported 0.08 seconds. The application waited more than a minute before it could ask the question. What occupied the "><meta name="author" content="Sharan Harsoor">
+<link rel="canonical" href="https://sharanharsoor.github.io/inside-inference/notes/engine.html"><meta property="og:title" content="Follow a chat call through vLLM · Inside Inference"><meta property="og:type" content="article"><meta property="og:description" content="A Python program asked for a two-sentence explanation of a queue. The model loader reported 0.08 seconds. The application waited more than a minute before it could ask the question. What occupied the ">
+<link rel="icon" href="../theme/mark.svg"><link rel="preload" href="../theme/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../theme/reader.css"><link rel="stylesheet" href="../theme/code.css">
+<script defer src="../theme/read.js"></script></head><body data-root="../">
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast wide"><a class="brand" href="../index.html"><img width="32" height="32" alt="" src="../theme/mark.svg">Inside Inference</a><nav aria-label="Main"><a  href="../index.html#chapters">Chapters</a><a aria-current="page" href="../field-notes.html">Field notes</a><a  href="../laboratory.html">Labs</a><a  href="../about.html">About</a></nav>
+<div class="actions"><button data-search title="Search (⌘ K or Ctrl K)" aria-label="Search articles and labs" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg></button><a href="https://github.com/sharanharsoor/inside-inference" aria-label="GitHub repository" title="GitHub"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.45 11.45 0 0 0-3.62 22.31c.57.1.78-.25.78-.55v-2.12c-3.19.69-3.86-1.34-3.86-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.25.73-1.54-2.54-.28-5.22-1.27-5.22-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.15 1.17a11.2 11.2 0 0 1 5.73 0c2.18-1.48 3.14-1.17 3.14-1.17.63 1.58.24 2.74.12 3.03.73.8 1.18 1.82 1.18 3.07 0 4.4-2.68 5.37-5.23 5.65.41.35.78 1.06.78 2.14v3.11c0 .3.2.66.79.55A11.45 11.45 0 0 0 12 .8Z"/></svg></a></div></header>
+<main id="main"><article class="reading">
+    <header class="intro"><div class="eyebrow">Field note</div><h1>Follow a chat call through vLLM</h1><div class="lede"><p>A Python program asked for a two-sentence explanation of a queue. The model loader reported 0.08 seconds. The application waited more than a minute before it could ask the question. What occupied the other seventy-one seconds?</p></div>
+    <div class="by">Sharan Harsoor &nbsp; · &nbsp; 7 min read</div><details class="toc"><summary>In this article</summary><a href="#start-with-two-stopwatches">Start with two stopwatches</a><a href="#two-front-doors">Two front doors</a><a href="#choose-the-client-before-following-the-message">Choose the client before following the message</a><a href="#a-source-walk-with-one-question-in-hand">A source walk with one question in hand</a><a href="#is-the-scheduler-just-a-long-set-of-rules">Is the scheduler just a long set of rules?</a><a href="#the-missing-kernel-that-did-not-stop-the-server">The missing kernel that did not stop the server</a></details></header>
+    <div class="prose">
+<h2 id="start-with-two-stopwatches">Start with two stopwatches<a aria-label="Link to Start with two stopwatches" class="anchor" href="#start-with-two-stopwatches">#</a></h2>
+<p>Our <a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/assets/engine-labs/offline_chat.py">offline program</a> creates an <code>LLM</code> object and later calls <code>chat</code> on it. Construction took 71.2188 seconds. The chat call took 0.2848 seconds. A tiny checkpoint can make application startup look surprisingly expensive because the weight loader times only its own part of the operation.</p>
+<p>Read <a href="../lab/inference-learning-workbook/assets/phase-04/first-startup.txt">the separate server startup</a> from the top. Mark when the process selects a device, establishes its rank, loads the model, sizes the cache, warms up the kernels and finally begins serving. Those events sit inside a much larger window than the reported model load. In both tests there was a conspicuous pause after a hostname warning. An adjacent warning is a lead. Establishing causation would require a controlled change and a new timing trace.</p>
+<p>For an application evaluating a thousand questions in a batch, the design consequence is immediate. Construct the engine once. Give it a collection of requests. Preserve the startup measurement separately. Then ask how much work the running engine can accept.</p>
+<h2 id="two-front-doors">Two front doors<a aria-label="Link to Two front doors" class="anchor" href="#two-front-doors">#</a></h2>
+<p>An application written in Go can submit JSON to a vLLM server. It needs an HTTP client, a reachable address, the right model name and compatible request fields. It can leave tokenization and the engine's Python object model to the server. In our local test the API server listened at <code>127.0.0.1:8010</code>. A different machine would resolve that address to itself.</p>
+<p>The Python program can instead invoke the offline API directly. Both entry points use vLLM. There is one important twist. <strong>Offline describes the application interface. It says very little about the number of processes.</strong></p>
+<figure><a href="../figures/dcd19b41d3d736.svg"><img alt="Two front doors. The text version is under Diagram source." loading="lazy" src="../figures/dcd19b41d3d736.svg"/></a><figcaption><a href="../figures/dcd19b41d3d736.svg">Open full size ↗</a><details><summary>Diagram source</summary><pre>flowchart TD
+  A["Online client · any language"] --&gt;|HTTP| B["API process · FastAPI and AsyncLLM"]
+  C["Offline Python program"] --&gt;|method call| D["LLM and LLMEngine"]
+  B --&gt; E["Async engine client"]
+  D --&gt; F["SyncMPClient in the lab"]
+  E --&gt;|local IPC| G["EngineCore in each launch"]
+  F --&gt;|local IPC| G
+  G --&gt; H["Scheduler and KV manager"]
+  H --&gt; I["Executor, Metal worker, model runner"]
+  I --&gt; J["MLX and native operations"]</pre></details></figcaption></figure><p>Read the two branches as alternative launches. We stopped the server before the offline run. The picture shares the bottom half to show the common mechanism. The two programs did not join the same live engine.</p>
+<h2 id="choose-the-client-before-following-the-message">Choose the client before following the message<a aria-label="Link to Choose the client before following the message" class="anchor" href="#choose-the-client-before-following-the-message">#</a></h2>
+<p>Open <a href="https://github.com/vllm-project/vllm/blob/v0.35.0/vllm/v1/engine/llm_engine.py#L110-L132">LLMEngine in version 0.35.0</a>. Its <code>engine_core</code> field can hold a client representing a core in a separate process. Follow the <a href="https://github.com/vllm-project/vllm/blob/v0.35.0/vllm/v1/engine/core_client.py#L112-L151">client factory</a>.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Multiprocessing</th>
+<th>Async frontend</th>
+<th>Branch at that factory</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Off</td>
+<td>Off</td>
+<td>In-process call</td>
+</tr>
+<tr>
+<td>On</td>
+<td>Off</td>
+<td>Synchronous multiprocessing client</td>
+</tr>
+<tr>
+<td>On</td>
+<td>On</td>
+<td>Async multiprocessing client factory</td>
+</tr>
+<tr>
+<td>Off</td>
+<td>On</td>
+<td>Unsupported combination at this revision</td>
+</tr>
+</tbody>
+</table></div>
+<p>The offline lab used the second row. <strong>Synchronous</strong> means the caller has a blocking way to wait for the result. It can still have a background thread receiving messages while the other process computes.</p>
+<p>In the online run, an <a href="../lab/inference-learning-workbook/assets/phase-04/first-chat-and-ipc.html">inspection of file descriptors</a> showed the public-facing listener in one process and two pairs of local sockets between the two processes. The socket numbers differed on each side. That is natural because a descriptor is an index in one process's own table. <a href="https://libzmq.readthedocs.io/en/latest/zmq_ipc.html">ZeroMQ’s IPC transport</a> supplies a message interface over local operating-system sockets. There is no separate message broker to provision here. The listing establishes connected endpoints. The source tells us what the endpoints are for.</p>
+<h2 id="a-source-walk-with-one-question-in-hand">A source walk with one question in hand<a aria-label="Link to A source walk with one question in hand" class="anchor" href="#a-source-walk-with-one-question-in-hand">#</a></h2>
+<p>Open these links side by side with the <a href="../labs/vllm.html#46-trace-the-exact-runtime-python-package">full source tracing exercise</a>. Use a single ordinary completion. Multiple candidates, multimodal inputs and distributed execution add branches.</p>
+<ol>
+<li><strong>Who converts the conversation?</strong> <a href="https://github.com/vllm-project/vllm/blob/v0.35.0/vllm/entrypoints/llm.py#L712-L741"><code>LLM.chat</code></a> checks the runner and supplies default sampling parameters if needed. The inherited <a href="https://github.com/vllm-project/vllm/blob/v0.35.0/vllm/entrypoints/common/offline.py#L365-L410">offline helper</a> handles the collection of conversations. Follow the <a href="https://github.com/vllm-project/vllm/blob/v0.35.0/vllm/entrypoints/common/offline.py#L208-L232">render call</a> to see where the input acquires the model's chat format.</li>
+<li><strong>Where does control leave the frontend?</strong> <a href="https://github.com/vllm-project/vllm/blob/v0.35.0/vllm/v1/engine/llm_engine.py#L300-L333">Adding a request</a> leads to <a href="https://github.com/vllm-project/vllm/blob/v0.35.0/vllm/v1/engine/core_client.py#L1082-L1110">the message sender</a>. It packages a request with an operation such as <code>ADD</code>. The receiver needs token IDs and generation settings. It has no use for HTTP headers from a web server that never ran.</li>
+<li><strong>Who decides when it runs?</strong> The core <a href="https://github.com/vllm-project/vllm/blob/v0.35.0/vllm/v1/engine/core.py#L1886-L1938">drains its input queue</a>. <a href="https://github.com/vllm-project/vllm/blob/v0.35.0/vllm/v1/core/sched/scheduler.py#L3203-L3239">Admission into the scheduler</a> makes the request a candidate for a future step. Just being in the queue consumes no forward pass.</li>
+<li><strong>Which work is already available?</strong> The <a href="https://github.com/vllm-project/vllm/blob/v0.35.0/vllm/v1/core/kv_cache_manager.py#L315-L361">KV manager</a> checks for a usable prefix. Even a fully repeated input normally needs scores at the last position. Notice the limit on a usable hit, and the discussion of losing a block to alignment. The scheduler then asks for <a href="https://github.com/vllm-project/vllm/blob/v0.35.0/vllm/v1/core/kv_cache_manager.py#L428-L484">space for the new positions</a>.</li>
+<li><strong>Who does the arithmetic?</strong> The <a href="https://github.com/vllm-project/vllm/blob/v0.35.0/vllm/v1/engine/core.py#L710-L756">step function</a> passes a scheduling result to an executor. In this setup, the <a href="https://github.com/vllm-project/vllm-metal/blob/v0.35.0/vllm_metal/v1/worker.py#L346-L360">Metal worker</a> calls <a href="https://github.com/vllm-project/vllm-metal/blob/v0.35.0/vllm_metal/v1/model_runner.py#L3141-L3190">the model runner</a>. The worker and runner are separate pieces of code. This particular method call needs no socket.</li>
+<li><strong>Who decides to stop?</strong> A scheduling step comes back through <a href="https://github.com/vllm-project/vllm/blob/v0.35.0/vllm/v1/core/sched/scheduler.py#L2397-L2460"><code>update_from_output</code></a>. On the frontend, <a href="https://github.com/vllm-project/vllm/blob/v0.35.0/vllm/v1/engine/llm_engine.py#L337-L378"><code>LLMEngine.step</code></a> gets output, processes it and can request cancellation. Trace the <a href="https://github.com/vllm-project/vllm/blob/v0.35.0/vllm/entrypoints/common/offline.py#L603-L628">offline loop</a> until nothing remains unfinished.</li>
+</ol>
+<p>One chat call can keep that loop busy for many iterations. In the recorded offline call it produced 57 tokens from a 37-token prompt. A batch can also return work for several conversations at once. You cannot derive the count of IPC messages from the number of generated tokens.</p>
+<h2 id="is-the-scheduler-just-a-long-set-of-rules">Is the scheduler just a long set of rules?<a aria-label="Link to Is the scheduler just a long set of rules?" class="anchor" href="#is-the-scheduler-just-a-long-set-of-rules">#</a></h2>
+<p>In the <a href="https://github.com/vllm-project/vllm/blob/v0.35.0/vllm/v1/core/sched/scheduler.py#L735-L826">scheduling code</a>, find the available token budget and follow one subtraction. A decision depends on changing state. How many positions does this request still need? How much capacity is left for this iteration? Are the required blocks available? A configuration sets the limits. Every iteration has to apply them to the requests that actually exist.</p>
+<p>There is no need for a second language model to vote on which prompt gets the next 512 positions. The difficult work is keeping the bookkeeping cheap and correct as arrivals, interruptions, cache hits and completions alter the answer. That is why <a href="../chapters/vllm.html">one mixed step in a trace</a> teaches more about continuous batching than an attractive average throughput number.</p>
+<h2 id="the-missing-kernel-that-did-not-stop-the-server">The missing kernel that did not stop the server<a aria-label="Link to The missing kernel that did not stop the server" class="anchor" href="#the-missing-kernel-that-did-not-stop-the-server">#</a></h2>
+<p>On this Mac the <a href="../lab/inference-learning-workbook/assets/phase-04/installed-runtime.json">installed distributions</a> included a core wheel marked <code>+cpu</code>, the Metal plugin and MLX. <a href="https://developer.apple.com/videos/play/wwdc2025/298/">Apple develops MLX</a>. The <a href="https://github.com/vllm-project/vllm-metal">vLLM Metal project</a> integrates this hardware path. The core scheduler can manage the logical blocks while the platform supplies <a href="https://github.com/vllm-project/vllm-metal/blob/v0.35.0/vllm_metal/v1/cache_policy.py#L488-L527">cache specifications</a> and a physical layout.</p>
+<p>Read three observations separately.</p>
+<ul>
+<li>A <a href="../lab/inference-learning-workbook/assets/phase-04/dependency-check.txt">dependency check</a> saw a Darwin constraint of Torch 2.14.0 alongside a nightly build selected by the plugin. That finding belongs to the recorded package set.</li>
+<li>A <a href="../lab/inference-learning-workbook/assets/phase-04/metal-device-check.json">device check</a> selected Metal and completed a tiny matrix product. That exercise did not load the model.</li>
+<li>The later launch logged a missing Triton implementation, loaded native Metal kernels, warmed up and returned an actual response. The particular tested request succeeded. Other operations might use different kernels.</li>
+</ul>
+<p>It is tempting to read a stack of Python frames as an instruction to rewrite everything in another language. Measure first. Python orchestration can dispatch whole operations into native code. It also has real costs if the frontend, message handling or scheduling can't feed a fast accelerator. A device timeline showing idle periods and a CPU profile showing where those periods originate would make a stronger case for a rewrite than the filename extension.</p>
+<p>For the next question, put the frontend and engine on different hosts, or keep a whole copy of the engine on each machine. <a href="../lab/inference-learning-workbook/assets/phase-04/distributed-request.html">One URL, many machines</a> draws both deployments and explains why the distinction matters.</p>
+</div><section class="related"><h2>Keep exploring</h2><p><a href="../chapters/vllm.html">The moment vLLM lets someone else in</a> <span class="arrow" aria-hidden="true">→</span></p><p><a href="reading.html">Where to look when the diagram ends</a> <span class="arrow" aria-hidden="true">→</span></p></section>
+    <div class="feedback"><a href="https://github.com/sharanharsoor/inside-inference/blob/main/notes/engine.md">Read the Markdown ↗</a><a href="https://github.com/sharanharsoor/inside-inference/edit/main/notes/engine.md">Suggest an edit ↗</a></div>
+    <nav class="pagepair" aria-label="Continue reading"><a href="kernels.html"><small>← Previous</small>The two warnings before a correct answer</a><a href="benchmarks.html"><small>Next →</small>One benchmark, three winners</a></nav></article></main>
+<footer class="wide"><a class="brand" href="../index.html"><img width="32" height="32" alt="" src="../theme/mark.svg">Inside Inference</a><span>Written by <a href="https://github.com/sharanharsoor">Sharan Harsoor</a></span><a href="https://github.com/sharanharsoor/inside-inference/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="#main">Back to top ↑</a></footer>
+<dialog aria-label="Search"><form method="dialog"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg><input type="search" placeholder="Search chapters, notes and labs" aria-label="Search chapters, notes and labs" autocomplete="off"><button aria-label="Close search">Esc</button></form><div id="matches" aria-live="polite"></div></dialog>
+</body></html>

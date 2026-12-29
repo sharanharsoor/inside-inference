@@ -1,0 +1,10 @@
+{
+  "chip": "Apple M4 Pro",
+  "memory-bytes": "51539607552",
+  "macos": "ProductName:\t\tmacOS\nProductVersion:\t\t26.7.1\nBuildVersion:\t\t25G241",
+  "host-architecture": "arm64",
+  "docker-version": "Client=29.8.2 darwin/arm64 Server=29.8.2 linux/arm64",
+  "isolated-cli-version": "vllm-sr version: 0.4.0",
+  "python-version": "Python 3.12.15",
+  "image-provenance": "Tags=[\"ghcr.io/vllm-project/semantic-router/vllm-sr:v0.4.0\"] ID=sha256:f6037c06796d6b6f678b2289b4fd618c6fa22b1487b276241f9382f9557ac690 Digests=[\"ghcr.io/vllm-project/semantic-router/vllm-sr@sha256:f6037c06796d6b6f678b2289b4fd618c6fa22b1487b276241f9382f9557ac690\"] Platform=linux/arm64 Exposed={\"50051/tcp\":{},\"8080/tcp\":{},\"9190/tcp\":{}} Revision=not-recorded\nTags=[\"envoyproxy/envoy:v1.35.3\"] ID=sha256:4d496918618a7ebd6c71ae8285e31ebff092f3a0a5ad642d50decf4a54eb2456 Digests=[\"envoyproxy/envoy@sha256:4d496918618a7ebd6c71ae8285e31ebff092f3a0a5ad642d50decf4a54eb2456\"] Platform=linux/arm64 Exposed={\"10000/tcp\":{}} Revision=not-recorded"
+}

@@ -1,0 +1,13 @@
+flowchart TB
+    subgraph MODEL[1. Ask the model]
+        A[Support app] -->|HTTP 8899| E[Envoy]
+        E <-->|ExtProc 50051: policy| R[Semantic Router]
+        E <-->|HTTPS 443: generation| G[Gemini]
+    end
+    subgraph START[2. Start the system]
+        S[You use CLI serve] --> D[Docker engine]
+        D --> C[Start Router, Envoy and required storage containers]
+    end
+    subgraph MANAGE[3. Manage an already-running Router]
+        O[You use CLI or HTTP client] -->|Management HTTP 8080| M[Router management API]
+    end

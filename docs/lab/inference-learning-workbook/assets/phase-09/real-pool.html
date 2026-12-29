@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One model, two replicas and two routing decisions · Inside Inference</title><meta name="description" content="Suppose the app always asks for auto . It receives exactly the same answer six times. Did the same server generate every answer? The response body alone cannot tell us. To make this measurable, we del"><meta name="author" content="Sharan Harsoor">
+<link rel="canonical" href="https://sharanharsoor.github.io/inside-inference/lab/inference-learning-workbook/assets/phase-09/real-pool.html"><meta property="og:title" content="One model, two replicas and two routing decisions · Inside Inference"><meta property="og:type" content="article"><meta property="og:description" content="Suppose the app always asks for auto . It receives exactly the same answer six times. Did the same server generate every answer? The response body alone cannot tell us. To make this measurable, we del">
+<link rel="icon" href="../../../../theme/mark.svg"><link rel="preload" href="../../../../theme/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../theme/reader.css"><link rel="stylesheet" href="../../../../theme/code.css">
+<script defer src="../../../../theme/read.js"></script></head><body data-root="../../../../">
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast wide"><a class="brand" href="../../../../index.html"><img width="32" height="32" alt="" src="../../../../theme/mark.svg">Inside Inference</a><nav aria-label="Main"><a  href="../../../../index.html#chapters">Chapters</a><a  href="../../../../field-notes.html">Field notes</a><a aria-current="page" href="../../../../laboratory.html">Labs</a><a  href="../../../../about.html">About</a></nav>
+<div class="actions"><button data-search title="Search (⌘ K or Ctrl K)" aria-label="Search articles and labs" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg></button><a href="https://github.com/sharanharsoor/inside-inference" aria-label="GitHub repository" title="GitHub"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.45 11.45 0 0 0-3.62 22.31c.57.1.78-.25.78-.55v-2.12c-3.19.69-3.86-1.34-3.86-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.25.73-1.54-2.54-.28-5.22-1.27-5.22-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.15 1.17a11.2 11.2 0 0 1 5.73 0c2.18-1.48 3.14-1.17 3.14-1.17.63 1.58.24 2.74.12 3.03.73.8 1.18 1.82 1.18 3.07 0 4.4-2.68 5.37-5.23 5.65.41.35.78 1.06.78 2.14v3.11c0 .3.2.66.79.55A11.45 11.45 0 0 0 12 .8Z"/></svg></a></div></header>
+<main id="main"><article class="reading">
+    <header class="intro"><div class="eyebrow">Lab notebook</div><h1>One model, two replicas and two routing decisions</h1><div class="lede"></div>
+    <div class="by">Sharan Harsoor &nbsp; · &nbsp; 6 min read</div></header>
+    <div class="prose"><p>Suppose the app always asks for <code>auto</code>. It receives exactly the same answer six times. Did the same server generate every answer? The response body alone cannot tell us. To make this measurable, we deliberately put work on alternating replicas, then followed a request across both gateways.</p>
+<h3 id="trace-a-single-live-request">Trace a single live request<a aria-label="Link to Trace a single live request" class="anchor" href="#trace-a-single-live-request">#</a></h3>
+<figure><a href="../../../../figures/b209f35a60ded6.svg"><img alt="Trace a single live request. The text version is under Diagram source." loading="lazy" src="../../../../figures/b209f35a60ded6.svg"/></a><figcaption><a href="../../../../figures/b209f35a60ded6.svg">Open full size ↗</a><details><summary>Diagram source</summary><pre>flowchart TD
+    User[Client] --&gt;|9199 on the host| Front[First Envoy]
+    Front &lt;--&gt;|ext_proc to 50051| Policy[Semantic Router]
+    Front --&gt;|host 18010 to 18899| Second[Pool Envoy]
+    Second &lt;--&gt;|ext_proc to 9002| EPP[llm-d Endpoint Picker]
+    EPP -. reads queue metrics .-&gt; A[Qwen A on 18001]
+    EPP -. reads queue metrics .-&gt; B[Qwen B on 18002]
+    Second --&gt;|selected destination| B
+    Load[Two direct requests] --&gt; A</pre></details></figcaption></figure><p>Here is the first loaded row in <a href="../../../inference-results/phase09/pool-real.json">the measured trace</a>, using the same request ID across the logs.</p>
+<ol>
+<li>The application asks for <code>auto</code> and requests a single word. The first proxy passes the request to Semantic Router's external processor. The policy chooses <code>local-default</code> and the logical model <code>local-engine-lab</code>. The router uses one static model decision for this experiment.</li>
+<li>The provider maps that logical name to <code>lab-engine</code>. The first proxy's upstream is <code>host.docker.internal:18010</code>. That address now reaches a second Envoy. Both model processes serve the same checkpoint and ID.</li>
+<li>The pool proxy consults llm-d EPP v1.0.0. The independent client snapshot shows one running and one queued request on A. No requests are running or waiting on B. We allow only one sequence per engine, so two background calls are sufficient.</li>
+<li>Read the picker metadata. A scored 0 and B scored 1. The target and actual upstream both read <code>127.0.0.3:18002</code>. B completed the foreground call while A still had work. A then finished the two direct requests, each generating 96 tokens.</li>
+<li>Both engines used real CPU inference. The narrow compatibility adapter described earlier removed one null response extension. The returned chat contained 36 prompt tokens and three generated tokens. The client saw <code>Blue.</code> Every timed request reached a real engine.</li>
+</ol>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align:right">Trial</th>
+<th>Artificial load</th>
+<th>Scores A / B</th>
+<th>Served by</th>
+<th style="text-align:right">Client elapsed ms</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>none</td>
+<td>1 / 1</td>
+<td>A</td>
+<td style="text-align:right">291.631</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td>A</td>
+<td>0 / 1</td>
+<td>B</td>
+<td style="text-align:right">250.201</td>
+</tr>
+<tr>
+<td style="text-align:right">3</td>
+<td>B</td>
+<td>1 / 0</td>
+<td>A</td>
+<td style="text-align:right">128.701</td>
+</tr>
+<tr>
+<td style="text-align:right">4</td>
+<td>A</td>
+<td>0 / 1</td>
+<td>B</td>
+<td style="text-align:right">131.091</td>
+</tr>
+<tr>
+<td style="text-align:right">5</td>
+<td>B</td>
+<td>1 / 0</td>
+<td>A</td>
+<td style="text-align:right">163.178</td>
+</tr>
+<tr>
+<td style="text-align:right">6</td>
+<td>none</td>
+<td>1 / 1</td>
+<td>A</td>
+<td style="text-align:right">129.427</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Check the arithmetic.</strong> Six pool requests plus eight deliberate background completions give 14 successful requests in the measured window. The first four loaded conditions all sent the query to the idle replica. The two ties tell us which server happened to answer those calls. They are too few to infer a tie-breaking rule. Prefix warmup, shared compute and sampling order make these isolated elapsed times unsuitable for measuring a performance benefit.</p>
+<h3 id="repeat-from-a-clean-start">Repeat from a clean start<a aria-label="Link to Repeat from a clean start" class="anchor" href="#repeat-from-a-clean-start">#</a></h3>
+<p>We removed the services and ran the <a href="../../../inference-results/phase09/pool-repeat.json">same six requests</a> on freshly launched processes. Serving replicas in order were A, B, A, B, A, B. The last tie changed from A to B. All eight loaded probes across both runs reached the idle replica. Each run counted 14 completions including the eight background requests. The first and <a href="../../../inference-results/phase09/picker-repeat.json">repeat interruption and recovery traces</a> also agreed on HTTP 200, 500, 200 with one, zero and one model completions. Compare the two request IDs for each call across the gateway and pool logs. They must agree within a call and will differ across runs.</p>
+<h3 id="take-away-the-picker">Take away the picker<a aria-label="Link to Take away the picker" class="anchor" href="#take-away-the-picker">#</a></h3>
+<p>We interrupted only the picker with <code>failure_mode_allow: false</code> in the pool proxy. Both model processes and their metrics remained available. Compare <a href="../../../inference-results/phase09/picker-fault.json">the outage trace</a> with the 502 and 503 incidents earlier in this phase.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>State</th>
+<th style="text-align:right">Management health</th>
+<th>Policy choice</th>
+<th>Actual upstream</th>
+<th style="text-align:right">Engine completions</th>
+<th>Client</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ready</td>
+<td style="text-align:right">200</td>
+<td>local-default</td>
+<td>A</td>
+<td style="text-align:right">1</td>
+<td>200, Blue.</td>
+</tr>
+<tr>
+<td>Picker stopped</td>
+<td style="text-align:right">200</td>
+<td>local-default</td>
+<td>absent</td>
+<td style="text-align:right">0</td>
+<td>500</td>
+</tr>
+<tr>
+<td>Picker restarted</td>
+<td style="text-align:right">200</td>
+<td>local-default</td>
+<td>A</td>
+<td style="text-align:right">1</td>
+<td>200, Blue.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The unsuccessful request had a policy choice and no endpoint. Restarting model servers would have targeted the wrong layer. A useful operational probe checks generation and traces the last successful hop. A generic HTTP status alone cannot assign blame.</p>
+<p><strong>A measurement mistake worth keeping.</strong> An initial check slept 1.5 seconds then read the last log line. Envoy had buffered the new event. The request ID disagreed and the checker failed. The revised experiment waited for a fresh matching ID and verified the picker, the two proxy records and the engine counters before interpreting the run.</p>
+<h3 id="replay-on-a-dedicated-cpu-lab">Replay on a dedicated CPU lab<a aria-label="Link to Replay on a dedicated CPU lab" class="anchor" href="#replay-on-a-dedicated-cpu-lab">#</a></h3>
+<p>Use a Mac with Docker, native Linux ARM64 support, the <a href="../../../../labs/experiments.html#isolated-router-replay">shared setup</a>, at least 8 CPU IDs accessible to Docker, and room for two Qwen replicas. The measured Docker VM had 14 CPU cores visible and approximately 15.66 GiB RAM. These helpers assume the same loopback mapping and <code>host.docker.internal</code> access. Start from a new folder and make sure <code>pool9-*</code> and <code>deep-lab-*</code> are unused. This phase reuses the Phase 5 full Qwen checkpoint, the cached Phase 8 EPP image and Phase 9 adapter. No credentials or hosted LLM calls are needed.</p>
+<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="nb">export</span><span class="w"> </span><span class="nv">P9</span><span class="o">=</span><span class="s2">"</span><span class="nv">$BOOK</span><span class="s2">/assets/phase-09"</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">CPU_MODEL</span><span class="o">=</span><span class="s2">"</span><span class="nv">$QWEN_HF</span><span class="s2">"</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">POOL_STATE</span><span class="o">=</span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">/pool-state"</span>
+docker<span class="w"> </span>pull<span class="w"> </span>python:3.11-slim
+docker<span class="w"> </span>pull<span class="w"> </span>envoyproxy/envoy:v1.35.3
+docker<span class="w"> </span>pull<span class="w"> </span>ghcr.io/llm-d/llm-d-router-endpoint-picker:v1.0.0
+docker<span class="w"> </span>pull<span class="w"> </span>vllm/vllm-openai-cpu:v0.35.0
+bash<span class="w"> </span><span class="s2">"</span><span class="nv">$P9</span><span class="s2">/replica_pool.sh"</span>
+cp<span class="w"> </span><span class="s2">"</span><span class="nv">$P9</span><span class="s2">/pool-route.yaml"</span><span class="w"> </span>.
+lab_router_start<span class="w"> </span>pool-route.yaml
+python3<span class="w"> </span>-B<span class="w"> </span><span class="s2">"</span><span class="nv">$P9</span><span class="s2">/pool_trial.py"</span><span class="w"> </span>pool-real.json
+</code></pre></div>
+<p><a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/assets/phase-09/replica_pool.sh">The launcher</a> gives the pool services a common Docker network namespace. Only the pool proxy publishes a loopback port. The engine listeners use separate internal loopback addresses. The host container is a temporary namespace holder with a 30-minute lifetime. Each service still needs explicit cleanup. The <a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/assets/phase-09/pool_trial.py">load probe</a> sends requests directly only to create the backlog. The application calls enter at the first proxy. Look at <code>queued</code>, <code>trace</code>, <code>after_answer</code> and <code>completed</code> in that order.</p>
+<p>On this dedicated disposable setup only, the <a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/assets/phase-09/picker_fault.py">fault probe</a> verifies the created service ID, stops the picker and attempts restart in a cleanup block. It requires the entire setup to be healthy at the start. Recovery output and trace assertions must both succeed.</p>
+<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>python3<span class="w"> </span>-B<span class="w"> </span><span class="s2">"</span><span class="nv">$P9</span><span class="s2">/picker_fault.py"</span><span class="w"> </span>picker-fault.json
+docker<span class="w"> </span>logs<span class="w"> </span>deep-lab-vllm-sr-router-container<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span><span class="s1">'"msg":"routing_decision"'</span>
+<span class="s2">"</span><span class="nv">$SR_CLI</span><span class="s2">"</span><span class="w"> </span>stop
+bash<span class="w"> </span><span class="s2">"</span><span class="nv">$P9</span><span class="s2">/pool_stop.sh"</span>
+</code></pre></div>
+<p>Use the last two cleanup commands even after an experiment failure. The cleanup helper checks the container IDs recorded in the state directory. Preserve the evidence outside any container.</p>
+<p><strong>Scope.</strong> This is a functioning composition of Semantic Router, two proxies, a stock llm-d Endpoint Picker using file discovery and two real vLLM servers on one CPU host. Phase 8 separately measured Kubernetes with simulated model servers. The combined experiment did not use Kubernetes InferencePool discovery, a GPU cluster, prefill/decode disaggregation or KV transfer between replicas. Each replica owns its own cache.</p>
+</div>
+    <div class="feedback"><a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/assets/phase-09/real-pool.md">Read the Markdown ↗</a><a href="https://github.com/sharanharsoor/inside-inference/edit/main/lab/inference-learning-workbook/assets/phase-09/real-pool.md">Suggest an edit ↗</a></div>
+    <nav class="pagepair" aria-label="Continue reading"></nav></article></main>
+<footer class="wide"><a class="brand" href="../../../../index.html"><img width="32" height="32" alt="" src="../../../../theme/mark.svg">Inside Inference</a><span>Written by <a href="https://github.com/sharanharsoor">Sharan Harsoor</a></span><a href="https://github.com/sharanharsoor/inside-inference/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="#main">Back to top ↑</a></footer>
+<dialog aria-label="Search"><form method="dialog"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg><input type="search" placeholder="Search chapters, notes and labs" aria-label="Search chapters, notes and labs" autocomplete="off"><button aria-label="Close search">Esc</button></form><div id="matches" aria-live="polite"></div></dialog>
+</body></html>

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When is a saved change actually live? · Inside Inference</title><meta name="description" content="A support operator updates a router and reads “unchanged” on the second attempt. Can they switch the health monitor to the new port yet? Test three different things. The saved document tells us what w"><meta name="author" content="Sharan Harsoor">
+<link rel="canonical" href="https://sharanharsoor.github.io/inside-inference/lab/inference-learning-workbook/assets/phase-01/staging.html"><meta property="og:title" content="When is a saved change actually live? · Inside Inference"><meta property="og:type" content="article"><meta property="og:description" content="A support operator updates a router and reads “unchanged” on the second attempt. Can they switch the health monitor to the new port yet? Test three different things. The saved document tells us what w">
+<link rel="icon" href="../../../../theme/mark.svg"><link rel="preload" href="../../../../theme/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../theme/reader.css"><link rel="stylesheet" href="../../../../theme/code.css">
+<script defer src="../../../../theme/read.js"></script></head><body data-root="../../../../">
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast wide"><a class="brand" href="../../../../index.html"><img width="32" height="32" alt="" src="../../../../theme/mark.svg">Inside Inference</a><nav aria-label="Main"><a  href="../../../../index.html#chapters">Chapters</a><a  href="../../../../field-notes.html">Field notes</a><a aria-current="page" href="../../../../laboratory.html">Labs</a><a  href="../../../../about.html">About</a></nav>
+<div class="actions"><button data-search title="Search (⌘ K or Ctrl K)" aria-label="Search articles and labs" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg></button><a href="https://github.com/sharanharsoor/inside-inference" aria-label="GitHub repository" title="GitHub"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.45 11.45 0 0 0-3.62 22.31c.57.1.78-.25.78-.55v-2.12c-3.19.69-3.86-1.34-3.86-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.25.73-1.54-2.54-.28-5.22-1.27-5.22-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.15 1.17a11.2 11.2 0 0 1 5.73 0c2.18-1.48 3.14-1.17 3.14-1.17.63 1.58.24 2.74.12 3.03.73.8 1.18 1.82 1.18 3.07 0 4.4-2.68 5.37-5.23 5.65.41.35.78 1.06.78 2.14v3.11c0 .3.2.66.79.55A11.45 11.45 0 0 0 12 .8Z"/></svg></a></div></header>
+<main id="main"><article class="reading">
+    <header class="intro"><div class="eyebrow">Lab notebook</div><h1>When is a saved change actually live?</h1><div class="lede"></div>
+    <div class="by">Sharan Harsoor &nbsp; · &nbsp; 3 min read</div></header>
+    <div class="prose"><p>A support operator updates a router and reads “unchanged” on the second attempt. Can they switch the health monitor to the new port yet? Test three different things. The saved document tells us what would start next. The pending record tells us whether activation is outstanding. The listener tells us where an operator can reach the running process.</p>
+<h3 id="an-actual-configuration-change">An actual configuration change<a aria-label="Link to An actual configuration change" class="anchor" href="#an-actual-configuration-change">#</a></h3>
+<p>We ran the <a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/assets/phase-01/live_staging.py">paired experiment</a> on an isolated Docker stack. Two source exports shared one running router, one endpoint and the same candidate. The image ID begins <code>f6037c06796d</code>, matching the original v0.4.0 router. The CLI came from two later source revisions. The port offset of 390 publishes internal 8081 on host 8471, and internal 8080 on 8470. These numbers avoid the original stack.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Action</th>
+<th>CLI result</th>
+<th style="text-align:right">Saved internal port</th>
+<th>Pending next start</th>
+<th>Host answering health</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Start using the newer CLI</td>
+<td>Running</td>
+<td style="text-align:right">8081</td>
+<td>No</td>
+<td>8471</td>
+</tr>
+<tr>
+<td>Apply with parent <code>04befaf8</code></td>
+<td>Exit 1, remote deployment guidance</td>
+<td style="text-align:right">8081</td>
+<td>No</td>
+<td>8471</td>
+</tr>
+<tr>
+<td>Apply with fix <code>b7f9e358</code></td>
+<td>Exit 0, restart required</td>
+<td style="text-align:right">8080</td>
+<td>Yes, origin CLI</td>
+<td>8471</td>
+</tr>
+<tr>
+<td>Repeat identical fixed apply</td>
+<td>Exit 0, unchanged</td>
+<td style="text-align:right">8080</td>
+<td>Yes</td>
+<td>8471</td>
+</tr>
+<tr>
+<td>Serve the saved candidate without forcing replacement</td>
+<td>Running</td>
+<td style="text-align:right">8080</td>
+<td>No</td>
+<td>8470</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="../../../inference-results/phase01/live-staging.json">Inspect all five snapshots</a>. Compare the Docker bindings with the two health probes. At each step only one port returned 200. The other connection was refused. The status command from the newer CLI followed the running listener.</p>
+<p><strong>Why the repeat matters.</strong> The first checker expected the second apply to return the same restart message. The live reply instead said <code>unchanged</code>. We preserved the check on the pending receipt and repeated the test from the initial state with separate assertions about the stored and active ports. A repeated plan can see a matching document while the running listener still needs a restart.</p>
+<p><strong>What triggered the restart?</strong> Both CLI revisions encountered a tracing configuration change reported by this router. The configuration files differ in the management port, but the newer CLI and the older router also handled generated configuration. The trace demonstrates local targeting and staging during a real restart requirement. It cannot attribute that requirement solely to a port change. The <a href="receipts.html#two-fixes-two-different-questions">isolated tests</a> separately control the error and exercise multiple port offsets. The live control checks management behavior. The <a href="receipts.html">seven-call experiment</a> tests actual user traffic.</p>
+<h3 id="replay-in-a-new-directory">Replay in a new directory<a aria-label="Link to Replay in a new directory" class="anchor" href="#replay-in-a-new-directory">#</a></h3>
+<p>Use a source clone with both revisions, a Python with the CLI dependencies, and the two cached Docker images from Phase 1. Set <code>BOOK</code> to this workbook. Set <code>APPLY_REPOSITORY</code> to the clone and <code>STAGE_PY</code> to the Python executable using absolute paths. The runtime in this experiment was Python 3.12. The helper expects the stack name below. Reserve it only for this experiment. Check for port conflicts and existing names before proceeding. Keep the generated private directory outside the workbook.</p>
+<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>docker<span class="w"> </span>ps<span class="w"> </span>-a<span class="w"> </span>--filter<span class="w"> </span><span class="nv">name</span><span class="o">=</span>staging-lab-<span class="w"> </span>--format<span class="w"> </span><span class="s1">'{{.Names}}'</span>
+<span class="k">for</span><span class="w"> </span>port<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="m">8470</span><span class="w"> </span><span class="m">8471</span><span class="w"> </span><span class="m">9289</span><span class="w"> </span><span class="m">9580</span><span class="w"> </span><span class="m">50441</span><span class="w"> </span><span class="m">6769</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="w">  </span>lsof<span class="w"> </span>-nP<span class="w"> </span>-iTCP:<span class="s2">"</span><span class="nv">$port</span><span class="s2">"</span><span class="w"> </span>-sTCP:LISTEN<span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">true</span>
+<span class="k">done</span>
+</code></pre></div>
+<p>If the names and ports are unused, run the following in a new terminal with the three variables defined. Use <code>bash</code> or <code>zsh</code>. This procedure exports two trees without switching your checkout.</p>
+<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="nb">umask</span><span class="w"> </span><span class="m">077</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">LATEST</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>mktemp<span class="w"> </span>-d<span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/staging-check.XXXXXXXX"</span><span class="k">)</span><span class="s2">"</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">XDG_STATE_HOME</span><span class="o">=</span><span class="s2">"</span><span class="nv">$LATEST</span><span class="s2">/state"</span><span class="w"> </span><span class="nv">XDG_CACHE_HOME</span><span class="o">=</span><span class="s2">"</span><span class="nv">$LATEST</span><span class="s2">/cache"</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">VLLM_SR_STACK_NAME</span><span class="o">=</span>staging-lab<span class="w"> </span><span class="nv">VLLM_SR_PORT_OFFSET</span><span class="o">=</span><span class="m">390</span>
+mkdir<span class="w"> </span>-p<span class="w"> </span><span class="s2">"</span><span class="nv">$LATEST</span><span class="s2">/router"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$LATEST</span><span class="s2">/parent"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$LATEST</span><span class="s2">/fixed"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$XDG_STATE_HOME</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$XDG_CACHE_HOME</span><span class="s2">"</span>
+<span class="k">for</span><span class="w"> </span>side<span class="w"> </span><span class="k">in</span><span class="w"> </span>parent<span class="w"> </span>fixed<span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="w">  </span><span class="nv">rev</span><span class="o">=</span>04befaf86c4954c98b43ef9ef0408cce857d6b78
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span><span class="s2">"</span><span class="nv">$side</span><span class="s2">"</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>fixed<span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span><span class="w"> </span><span class="nv">rev</span><span class="o">=</span>b7f9e3584b4852011d3fabfcf0c895ec302d1919<span class="p">;</span><span class="w"> </span><span class="k">fi</span>
+<span class="w">  </span>git<span class="w"> </span>-C<span class="w"> </span><span class="s2">"</span><span class="nv">$APPLY_REPOSITORY</span><span class="s2">"</span><span class="w"> </span>archive<span class="w"> </span><span class="s2">"</span><span class="nv">$rev</span><span class="s2">"</span><span class="w"> </span>config<span class="w"> </span>src/vllm-sr<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>src/semantic-router/pkg/configschema/router-config-v0.3.schema.json<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>src/model-runtime/vllm_srun/registry<span class="w"> </span><span class="p">|</span><span class="w"> </span>tar<span class="w"> </span>xf<span class="w"> </span>-<span class="w"> </span>-C<span class="w"> </span><span class="s2">"</span><span class="nv">$LATEST</span><span class="s2">/</span><span class="nv">$side</span><span class="s2">"</span>
+<span class="k">done</span>
+<span class="nb">cd</span><span class="w"> </span><span class="s2">"</span><span class="nv">$LATEST</span><span class="s2">/router"</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span>
+cp<span class="w"> </span><span class="s2">"</span><span class="nv">$BOOK</span><span class="s2">/assets/phase-01"</span>/retention-808?.yaml<span class="w"> </span>.
+staging_cli<span class="o">()</span><span class="w"> </span><span class="o">{</span>
+<span class="w">  </span><span class="nv">PYTHONPATH</span><span class="o">=</span><span class="s2">"</span><span class="nv">$LATEST</span><span class="s2">/fixed/src/vllm-sr"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$STAGE_PY</span><span class="s2">"</span><span class="w"> </span>-Bc<span class="w"> </span><span class="s1">'from cli.main import main; main()'</span><span class="w"> </span><span class="s2">"</span><span class="nv">$@</span><span class="s2">"</span>
+<span class="o">}</span>
+staging_cli<span class="w"> </span>serve<span class="w"> </span>--config<span class="w"> </span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">/retention-8081.yaml"</span><span class="w"> </span>--replace-active-config<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--target<span class="w"> </span>docker<span class="w"> </span>--container-runtime<span class="w"> </span>docker<span class="w"> </span>--gateway<span class="w"> </span>extproc<span class="w"> </span>--minimal<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--router-image<span class="w"> </span>ghcr.io/vllm-project/semantic-router/vllm-sr:v0.4.0<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--envoy-image<span class="w"> </span>envoyproxy/envoy:v1.35.3<span class="w"> </span>--image-pull-policy<span class="w"> </span>never
+</code></pre></div>
+<p>Once the isolated stack answers on port 8471, run the test once. It submits real changes and restarts the disposable stack. Stop only that named lab when finished, including after a failed assertion. Read <code>$LATEST/live-staging.json</code> for the snapshots collected before any failure.</p>
+<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="s2">"</span><span class="nv">$STAGE_PY</span><span class="s2">"</span><span class="w"> </span>-B<span class="w"> </span><span class="s2">"</span><span class="nv">$BOOK</span><span class="s2">/assets/phase-01/live_staging.py"</span>
+staging_cli<span class="w"> </span>stop
+</code></pre></div>
+</div>
+    <div class="feedback"><a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/assets/phase-01/staging.md">Read the Markdown ↗</a><a href="https://github.com/sharanharsoor/inside-inference/edit/main/lab/inference-learning-workbook/assets/phase-01/staging.md">Suggest an edit ↗</a></div>
+    <nav class="pagepair" aria-label="Continue reading"></nav></article></main>
+<footer class="wide"><a class="brand" href="../../../../index.html"><img width="32" height="32" alt="" src="../../../../theme/mark.svg">Inside Inference</a><span>Written by <a href="https://github.com/sharanharsoor">Sharan Harsoor</a></span><a href="https://github.com/sharanharsoor/inside-inference/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="#main">Back to top ↑</a></footer>
+<dialog aria-label="Search"><form method="dialog"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg><input type="search" placeholder="Search chapters, notes and labs" aria-label="Search chapters, notes and labs" autocomplete="off"><button aria-label="Close search">Esc</button></form><div id="matches" aria-live="polite"></div></dialog>
+</body></html>

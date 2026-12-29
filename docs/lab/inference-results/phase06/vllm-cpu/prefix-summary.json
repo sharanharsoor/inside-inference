@@ -1,0 +1,26 @@
+{
+  "cold": {
+    "prompt": 1033,
+    "cached": 0,
+    "first_ms": 2608.962,
+    "total_ms": 3279.97
+  },
+  "warm": {
+    "prompt": 1032,
+    "cached": 1024,
+    "first_ms": 44.84,
+    "total_ms": 597.025
+  },
+  "early-change": {
+    "prompt": 1033,
+    "cached": 0,
+    "first_ms": 2821.917,
+    "total_ms": 3392.976
+  },
+  "unrelated": {
+    "prompt": 1032,
+    "cached": 0,
+    "first_ms": 2668.64,
+    "total_ms": 3383.052
+  }
+}

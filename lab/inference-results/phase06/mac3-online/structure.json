@@ -1,0 +1,56 @@
+[
+  {
+    "schema": false,
+    "trial": 1,
+    "text": "```json\n{\n  \"city\": \"Paris\",\n  \"country\": \"France\"\n}\n```",
+    "valid": false,
+    "structured_counter_delta": 0,
+    "correct": false,
+    "finish": "stop"
+  },
+  {
+    "schema": false,
+    "trial": 2,
+    "text": "```json\n{\n  \"city\": \"Paris\",\n  \"country\": \"France\"\n}\n```",
+    "valid": false,
+    "structured_counter_delta": 0,
+    "correct": false,
+    "finish": "stop"
+  },
+  {
+    "schema": false,
+    "trial": 3,
+    "text": "```json\n{\n  \"city\": \"Paris\",\n  \"country\": \"France\"\n}\n```",
+    "valid": false,
+    "structured_counter_delta": 0,
+    "correct": false,
+    "finish": "stop"
+  },
+  {
+    "schema": true,
+    "trial": 1,
+    "text": "{\n  \"city\": \"Paris\",\n  \"country\": \"France\"\n}",
+    "valid": true,
+    "structured_counter_delta": 1.0,
+    "correct": true,
+    "finish": "stop"
+  },
+  {
+    "schema": true,
+    "trial": 2,
+    "text": "{\n  \"city\": \"Paris\",\n  \"country\": \"France\"\n}",
+    "valid": true,
+    "structured_counter_delta": 1.0,
+    "correct": true,
+    "finish": "stop"
+  },
+  {
+    "schema": true,
+    "trial": 3,
+    "text": "{\n  \"city\": \"Paris\",\n  \"country\": \"France\"\n}",
+    "valid": true,
+    "structured_counter_delta": 1.0,
+    "correct": true,
+    "finish": "stop"
+  }
+]

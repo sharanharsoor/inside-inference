@@ -1,0 +1,576 @@
+{
+  "upstream": "llm-d-router v1.0.0 queue and prefix scorers, llm-d-inference-sim v0.8.2",
+  "workbook": "history-based prefix estimate, weighted sum, maximum picker and dispatch",
+  "scope": "Two independent HTTP simulator processes. No live gateway, EPP service or GPU.",
+  "delay_ms_per_simulator_request": 400,
+  "median_dispatch_through_echo_ms": {
+    "queue": 402.38,
+    "prefix": 1184.07
+  },
+  "trials": [
+    {
+      "condition": "queue1",
+      "warm_hit_deltas": [
+        0,
+        16
+      ],
+      "load_at_scoring": {
+        "A": {
+          "running": 1,
+          "waiting": 1,
+          "hits": 32,
+          "queries": 51
+        },
+        "B": {
+          "running": 0,
+          "waiting": 0,
+          "hits": 0,
+          "queries": 0
+        }
+      },
+      "A_before_dispatch": {
+        "running": 1,
+        "waiting": 1,
+        "hits": 32,
+        "queries": 51
+      },
+      "plugin_scores": [
+        {
+          "Replica": "A",
+          "Waiting": 1,
+          "Matched": 2,
+          "QueueScore": 0,
+          "PrefixScore": 1
+        },
+        {
+          "Replica": "B",
+          "Waiting": 0,
+          "Matched": 0,
+          "QueueScore": 1,
+          "PrefixScore": 0
+        }
+      ],
+      "weights": {
+        "queue": 2,
+        "prefix": 1
+      },
+      "lab_scores": {
+        "A": 1,
+        "B": 2
+      },
+      "selected": "B",
+      "response": {
+        "id": "queue1",
+        "group": "X",
+        "pod_header": "B",
+        "http": 200,
+        "echo_matches": true,
+        "prompt_tokens": 17
+      },
+      "background_responses": [
+        {
+          "id": "active",
+          "group": "X",
+          "pod_header": "A",
+          "http": 200,
+          "echo_matches": true,
+          "prompt_tokens": 17
+        },
+        {
+          "id": "waiting",
+          "group": "X",
+          "pod_header": "A",
+          "http": 200,
+          "echo_matches": true,
+          "prompt_tokens": 17
+        }
+      ],
+      "final_metrics": {
+        "A": {
+          "running": 0,
+          "waiting": 0,
+          "hits": 48,
+          "queries": 68
+        },
+        "B": {
+          "running": 0,
+          "waiting": 0,
+          "hits": 0,
+          "queries": 17
+        }
+      },
+      "score_through_echo_ms": 426.56,
+      "dispatch_through_echo_ms": 402.38
+    },
+    {
+      "condition": "prefix1",
+      "warm_hit_deltas": [
+        0,
+        16
+      ],
+      "load_at_scoring": {
+        "A": {
+          "running": 1,
+          "waiting": 1,
+          "hits": 32,
+          "queries": 51
+        },
+        "B": {
+          "running": 0,
+          "waiting": 0,
+          "hits": 0,
+          "queries": 0
+        }
+      },
+      "A_before_dispatch": {
+        "running": 1,
+        "waiting": 1,
+        "hits": 32,
+        "queries": 51
+      },
+      "plugin_scores": [
+        {
+          "Replica": "A",
+          "Waiting": 1,
+          "Matched": 2,
+          "QueueScore": 0,
+          "PrefixScore": 1
+        },
+        {
+          "Replica": "B",
+          "Waiting": 0,
+          "Matched": 0,
+          "QueueScore": 1,
+          "PrefixScore": 0
+        }
+      ],
+      "weights": {
+        "queue": 1,
+        "prefix": 2
+      },
+      "lab_scores": {
+        "A": 2,
+        "B": 1
+      },
+      "selected": "A",
+      "response": {
+        "id": "prefix1",
+        "group": "X",
+        "pod_header": "A",
+        "http": 200,
+        "echo_matches": true,
+        "prompt_tokens": 17
+      },
+      "background_responses": [
+        {
+          "id": "active",
+          "group": "X",
+          "pod_header": "A",
+          "http": 200,
+          "echo_matches": true,
+          "prompt_tokens": 17
+        },
+        {
+          "id": "waiting",
+          "group": "X",
+          "pod_header": "A",
+          "http": 200,
+          "echo_matches": true,
+          "prompt_tokens": 17
+        }
+      ],
+      "final_metrics": {
+        "A": {
+          "running": 0,
+          "waiting": 0,
+          "hits": 64,
+          "queries": 85
+        },
+        "B": {
+          "running": 0,
+          "waiting": 0,
+          "hits": 0,
+          "queries": 0
+        }
+      },
+      "score_through_echo_ms": 1205.17,
+      "dispatch_through_echo_ms": 1184.07
+    },
+    {
+      "condition": "prefix2",
+      "warm_hit_deltas": [
+        0,
+        16
+      ],
+      "load_at_scoring": {
+        "A": {
+          "running": 1,
+          "waiting": 1,
+          "hits": 32,
+          "queries": 51
+        },
+        "B": {
+          "running": 0,
+          "waiting": 0,
+          "hits": 0,
+          "queries": 0
+        }
+      },
+      "A_before_dispatch": {
+        "running": 1,
+        "waiting": 1,
+        "hits": 32,
+        "queries": 51
+      },
+      "plugin_scores": [
+        {
+          "Replica": "A",
+          "Waiting": 1,
+          "Matched": 2,
+          "QueueScore": 0,
+          "PrefixScore": 1
+        },
+        {
+          "Replica": "B",
+          "Waiting": 0,
+          "Matched": 0,
+          "QueueScore": 1,
+          "PrefixScore": 0
+        }
+      ],
+      "weights": {
+        "queue": 1,
+        "prefix": 2
+      },
+      "lab_scores": {
+        "A": 2,
+        "B": 1
+      },
+      "selected": "A",
+      "response": {
+        "id": "prefix2",
+        "group": "X",
+        "pod_header": "A",
+        "http": 200,
+        "echo_matches": true,
+        "prompt_tokens": 17
+      },
+      "background_responses": [
+        {
+          "id": "active",
+          "group": "X",
+          "pod_header": "A",
+          "http": 200,
+          "echo_matches": true,
+          "prompt_tokens": 17
+        },
+        {
+          "id": "waiting",
+          "group": "X",
+          "pod_header": "A",
+          "http": 200,
+          "echo_matches": true,
+          "prompt_tokens": 17
+        }
+      ],
+      "final_metrics": {
+        "A": {
+          "running": 0,
+          "waiting": 0,
+          "hits": 64,
+          "queries": 85
+        },
+        "B": {
+          "running": 0,
+          "waiting": 0,
+          "hits": 0,
+          "queries": 0
+        }
+      },
+      "score_through_echo_ms": 1205.15,
+      "dispatch_through_echo_ms": 1187.02
+    },
+    {
+      "condition": "queue2",
+      "warm_hit_deltas": [
+        0,
+        16
+      ],
+      "load_at_scoring": {
+        "A": {
+          "running": 1,
+          "waiting": 1,
+          "hits": 32,
+          "queries": 51
+        },
+        "B": {
+          "running": 0,
+          "waiting": 0,
+          "hits": 0,
+          "queries": 0
+        }
+      },
+      "A_before_dispatch": {
+        "running": 1,
+        "waiting": 1,
+        "hits": 32,
+        "queries": 51
+      },
+      "plugin_scores": [
+        {
+          "Replica": "A",
+          "Waiting": 1,
+          "Matched": 2,
+          "QueueScore": 0,
+          "PrefixScore": 1
+        },
+        {
+          "Replica": "B",
+          "Waiting": 0,
+          "Matched": 0,
+          "QueueScore": 1,
+          "PrefixScore": 0
+        }
+      ],
+      "weights": {
+        "queue": 2,
+        "prefix": 1
+      },
+      "lab_scores": {
+        "A": 1,
+        "B": 2
+      },
+      "selected": "B",
+      "response": {
+        "id": "queue2",
+        "group": "X",
+        "pod_header": "B",
+        "http": 200,
+        "echo_matches": true,
+        "prompt_tokens": 17
+      },
+      "background_responses": [
+        {
+          "id": "active",
+          "group": "X",
+          "pod_header": "A",
+          "http": 200,
+          "echo_matches": true,
+          "prompt_tokens": 17
+        },
+        {
+          "id": "waiting",
+          "group": "X",
+          "pod_header": "A",
+          "http": 200,
+          "echo_matches": true,
+          "prompt_tokens": 17
+        }
+      ],
+      "final_metrics": {
+        "A": {
+          "running": 0,
+          "waiting": 0,
+          "hits": 48,
+          "queries": 68
+        },
+        "B": {
+          "running": 0,
+          "waiting": 0,
+          "hits": 0,
+          "queries": 17
+        }
+      },
+      "score_through_echo_ms": 427.36,
+      "dispatch_through_echo_ms": 402.48
+    },
+    {
+      "condition": "queue3",
+      "warm_hit_deltas": [
+        0,
+        16
+      ],
+      "load_at_scoring": {
+        "A": {
+          "running": 1,
+          "waiting": 1,
+          "hits": 32,
+          "queries": 51
+        },
+        "B": {
+          "running": 0,
+          "waiting": 0,
+          "hits": 0,
+          "queries": 0
+        }
+      },
+      "A_before_dispatch": {
+        "running": 1,
+        "waiting": 1,
+        "hits": 32,
+        "queries": 51
+      },
+      "plugin_scores": [
+        {
+          "Replica": "A",
+          "Waiting": 1,
+          "Matched": 2,
+          "QueueScore": 0,
+          "PrefixScore": 1
+        },
+        {
+          "Replica": "B",
+          "Waiting": 0,
+          "Matched": 0,
+          "QueueScore": 1,
+          "PrefixScore": 0
+        }
+      ],
+      "weights": {
+        "queue": 2,
+        "prefix": 1
+      },
+      "lab_scores": {
+        "A": 1,
+        "B": 2
+      },
+      "selected": "B",
+      "response": {
+        "id": "queue3",
+        "group": "X",
+        "pod_header": "B",
+        "http": 200,
+        "echo_matches": true,
+        "prompt_tokens": 17
+      },
+      "background_responses": [
+        {
+          "id": "active",
+          "group": "X",
+          "pod_header": "A",
+          "http": 200,
+          "echo_matches": true,
+          "prompt_tokens": 17
+        },
+        {
+          "id": "waiting",
+          "group": "X",
+          "pod_header": "A",
+          "http": 200,
+          "echo_matches": true,
+          "prompt_tokens": 17
+        }
+      ],
+      "final_metrics": {
+        "A": {
+          "running": 0,
+          "waiting": 0,
+          "hits": 48,
+          "queries": 68
+        },
+        "B": {
+          "running": 0,
+          "waiting": 0,
+          "hits": 0,
+          "queries": 17
+        }
+      },
+      "score_through_echo_ms": 422.99,
+      "dispatch_through_echo_ms": 400.69
+    },
+    {
+      "condition": "prefix3",
+      "warm_hit_deltas": [
+        0,
+        16
+      ],
+      "load_at_scoring": {
+        "A": {
+          "running": 1,
+          "waiting": 1,
+          "hits": 32,
+          "queries": 51
+        },
+        "B": {
+          "running": 0,
+          "waiting": 0,
+          "hits": 0,
+          "queries": 0
+        }
+      },
+      "A_before_dispatch": {
+        "running": 1,
+        "waiting": 1,
+        "hits": 32,
+        "queries": 51
+      },
+      "plugin_scores": [
+        {
+          "Replica": "A",
+          "Waiting": 1,
+          "Matched": 2,
+          "QueueScore": 0,
+          "PrefixScore": 1
+        },
+        {
+          "Replica": "B",
+          "Waiting": 0,
+          "Matched": 0,
+          "QueueScore": 1,
+          "PrefixScore": 0
+        }
+      ],
+      "weights": {
+        "queue": 1,
+        "prefix": 2
+      },
+      "lab_scores": {
+        "A": 2,
+        "B": 1
+      },
+      "selected": "A",
+      "response": {
+        "id": "prefix3",
+        "group": "X",
+        "pod_header": "A",
+        "http": 200,
+        "echo_matches": true,
+        "prompt_tokens": 17
+      },
+      "background_responses": [
+        {
+          "id": "active",
+          "group": "X",
+          "pod_header": "A",
+          "http": 200,
+          "echo_matches": true,
+          "prompt_tokens": 17
+        },
+        {
+          "id": "waiting",
+          "group": "X",
+          "pod_header": "A",
+          "http": 200,
+          "echo_matches": true,
+          "prompt_tokens": 17
+        }
+      ],
+      "final_metrics": {
+        "A": {
+          "running": 0,
+          "waiting": 0,
+          "hits": 64,
+          "queries": 85
+        },
+        "B": {
+          "running": 0,
+          "waiting": 0,
+          "hits": 0,
+          "queries": 0
+        }
+      },
+      "score_through_echo_ms": 1205.15,
+      "dispatch_through_echo_ms": 1182.07
+    }
+  ]
+}

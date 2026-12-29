@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can the engine skip the document? | Inside Inference</title>
+<style>html,body{margin:0;background:#faf9f4;color:#20231f}main{padding:clamp(14px,4vw,44px) clamp(12px,4vw,34px)}</style>
+</head>
+<body>
+<main>
+<style>
+.ii-figure {
+  --background:#faf9f4; --foreground:#20231f; --muted-foreground:#5c6059;
+  --line:#cfcec5; --accent:#b33719; --viz-series-1:#b33719;
+  --viz-series-2:#14635e; --viz-series-3:#56488a; --viz-series-4:#956118;
+  color:var(--foreground); background:var(--background);
+  margin:0 auto; width:100%; max-width:58rem;
+  font:400 1rem/1.55 system-ui,-apple-system,sans-serif;
+  text-wrap:pretty; overflow-wrap:break-word; font-variant-numeric:tabular-nums;
+}
+.ii-figure *, .ii-figure *::before, .ii-figure *::after {box-sizing:border-box}
+.ii-figure .ii-tag {
+  border-top:2px solid var(--accent); padding:1rem 0 .35rem;
+  color:var(--accent); font-size:.76rem; font-weight:700; text-transform:uppercase;
+  letter-spacing:.115em;
+}
+.ii-figure h1, .ii-figure h2 {font-family:Georgia,serif; font-weight:400; line-height:1.1; margin:0}
+.ii-figure h1 {font-size:clamp(1.88rem,4vw,2.8rem); letter-spacing:-.025em; margin:.175rem 0 .55rem}
+.ii-figure h2 {font-size:clamp(1.4rem,3vw,1.8rem); margin:0 0 .3rem}
+.ii-figure .text-small {font-size:.905rem}
+.ii-figure .text-muted {color:var(--muted-foreground)}
+.ii-figure .text-end {text-align:end}
+.ii-figure p {margin:0}
+.ii-figure .viz-controls, .ii-figure .viz-row {
+  display:flex; flex-wrap:wrap; align-items:center; gap:.52rem 1rem
+}
+.ii-figure .viz-controls, .ii-figure [role=group] {gap:.45rem; margin:.25rem 0 .5rem}
+.ii-figure .btn {
+  color:var(--foreground); font:600 .9rem/1.25 system-ui,sans-serif;
+  background:transparent; border:1px solid #999b92; border-radius:6px;
+  min-height:44px; padding:.65rem .86rem; cursor:pointer;
+}
+.ii-figure .btn:disabled {color:#747970; border-color:var(--line); cursor:default}
+.ii-figure .btn:hover:enabled {border-color:var(--accent); color:var(--accent)}
+.ii-figure .btn[aria-pressed=true], .ii-figure .btn[aria-pressed=true]:hover {
+  color:var(--background); border-color:var(--accent); background:var(--accent);
+}
+.ii-figure :focus-visible {outline:3px solid var(--viz-series-2); outline-offset:3px}
+.ii-figure hr {border:0;border-top:1px solid var(--line);width:100%;margin:.25rem 0}
+.ii-figure .ii-caption {
+  margin:1.2rem 0 .25rem; padding-top:.9rem; color:var(--muted-foreground);
+  border-top:1px solid var(--line); font-size:.9rem; max-width:86ch;
+}
+.ii-figure [aria-live] {font-variant-numeric:tabular-nums}
+.ii-figure [data-forecast], .ii-figure [data-step] {color:var(--accent);font-weight:650}
+.ii-figure .kv51-stat span {font-weight:600}
+@media(max-width:440px){
+  .ii-figure .btn {font-size:.87rem; padding:.55rem .64rem}
+  .ii-figure .text-small {font-size:.85rem}
+}
+@media print {
+  .ii-figure * {print-color-adjust:exact; -webkit-print-color-adjust:exact}
+}
+</style>
+<section class="ii-figure" aria-label="Can the engine skip the document?">
+<div class="ii-tag">05 / Experimental prediction</div>
+<div id="kv54-comparison">
+  <style>
+    #kv54-comparison {display:grid;gap:14px;--calc:var(--viz-series-1);--reuse:var(--viz-series-2)}
+    #kv54-comparison .kv54-heading {padding-right:0}
+    #kv54-comparison .kv54-stack {display:grid;gap:15px}
+    #kv54-comparison .kv54-plot {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px;align-items:stretch}
+    #kv54-comparison .kv54-blocks {display:grid;grid-template-columns:repeat(32,1fr);gap:3px}
+    #kv54-comparison .kv54-blocks span {background:var(--calc);min-height:15px;border-radius:2px}
+    #kv54-comparison .kv54-reused span, #kv54-comparison .kv54-pattern {background:repeating-linear-gradient(135deg,var(--reuse) 0 3px,color-mix(in srgb,var(--reuse) 30%,var(--background)) 3px 5px)}
+    #kv54-comparison .kv54-tail {border-radius:4px;padding:4px 9px;display:grid;place-items:center;background:color-mix(in srgb,var(--calc) 18%,var(--background))}
+    #kv54-comparison .kv54-pair {display:flex;gap:4px 14px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:5px}
+    #kv54-comparison .kv54-chip {display:inline-flex;align-items:center;gap:5px}
+    #kv54-comparison .kv54-chip i {display:inline-block;width:13px;height:13px;border-radius:2px}
+    #kv54-comparison .kv54-caption {display:flex;gap:5px 12px;flex-wrap:wrap;justify-content:space-between}
+    @media(max-width:500px){#kv54-comparison .kv54-blocks {grid-template-columns:repeat(16,1fr);gap:2px} #kv54-comparison .kv54-blocks span {min-height:11px}}
+  </style>
+  <div class="kv54-heading">
+    <h1>Can the engine skip the document?</h1>
+    <div class="text-small text-muted">Predict which request can benefit from automatic prefix caching (APC). Each of the 64 blocks holds 16 tokens.</div>
+  </div>
+  <div class="viz-row" role="group" aria-label="Request">
+    <button type="button" class="btn" data-choice="cold">First read</button>
+    <button type="button" class="btn" data-choice="warm">New question</button>
+    <button type="button" class="btn" data-choice="edit">First token edited</button>
+    <button type="button" class="btn" data-choice="other">Unrelated</button>
+  </div>
+  <div class="kv54-stack" aria-live="polite">
+    <div>
+      <div class="kv54-pair"><strong>APC off</strong><span class="tabular-nums text-small">1,024 computed · 0 reused</span></div>
+      <div class="kv54-plot"><div class="kv54-blocks" aria-hidden="true"></div><span class="kv54-tail text-small">+ question</span></div>
+    </div>
+    <div>
+      <div class="kv54-pair"><strong>APC on</strong><span data-result class="tabular-nums text-small"></span></div>
+      <div class="kv54-plot"><div class="kv54-blocks" aria-hidden="true"></div><span class="kv54-tail text-small">+ question</span></div>
+    </div>
+    <div class="kv54-caption text-small">
+      <span class="kv54-chip"><i style="background:var(--calc)"></i>New KV</span>
+      <span class="kv54-chip"><i class="kv54-pattern"></i>Reused KV</span>
+      <span>Question processed in both runs</span>
+    </div>
+    <hr>
+    <div class="kv54-caption"><span>Expected first-token latency</span><strong data-forecast></strong></div>
+  </div>
+</div>
+<script>
+(() => {
+  const keyName = "inside-inference.prefix-timing";
+  function remember(value) {
+    try { sessionStorage.setItem(keyName, value); } catch {}
+  }
+  function recall() {
+    try { return sessionStorage.getItem(keyName) ?? undefined; } catch { return undefined; }
+  }
+  const root=document.getElementById("kv54-comparison");
+  const choices=Array.from(root.querySelectorAll("button[data-choice]"));
+  const grids=Array.from(root.querySelectorAll(".kv54-blocks"));
+  for(const grid of grids) {
+    for(let i=0;i<64;i++) grid.append(document.createElement("span"));
+  }
+  function show(key) {
+    const value=choices.some(b=>b.dataset.choice===key)?key:"warm";
+    const hit=value==="warm";
+    for(const b of choices) b.setAttribute("aria-pressed",String(b.dataset.choice===value));
+    grids[1].classList.toggle("kv54-reused",hit);
+    root.querySelector("[data-result]").textContent=hit?"0 computed · 1,024 reused":"1,024 computed · 0 reused";
+    root.querySelector("[data-forecast]").textContent=hit?"Likely lower with APC on":"No expected gain from reuse";
+  }
+  for(const b of choices) b.addEventListener("click",()=>{
+    const promptCase=b.dataset.choice;
+    show(promptCase);
+    remember(promptCase);
+  });
+  show(recall());
+})();
+</script>
+<p class="ii-caption">These are predicted counts for a 1,024-token document in 16-token blocks. The later CPU comparison used 32-token blocks. Both layouts can reuse this exact prefix. The server must still read the question and generate a new answer.</p>
+</section>
+</main>
+</body>
+</html>

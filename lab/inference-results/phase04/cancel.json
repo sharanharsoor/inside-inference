@@ -1,0 +1,29 @@
+{
+  "model": "lab-engine",
+  "limit": 1024,
+  "cut_after_fragments": 32,
+  "before": {
+    "running": 0.0,
+    "waiting": 0.0,
+    "kv_fraction": 0.0,
+    "generated": 1888.0,
+    "finished_stop": 0.0,
+    "finished_length": 23.0,
+    "finished_abort": 0.0,
+    "finished_error": 0.0,
+    "finished_repetition": 0.0
+  },
+  "trace_result": "Engine iterations reached 36 versus 1024 for the control. The last two samples were stable. This supports early stopping.",
+  "after_recovery": {
+    "running": 0.0,
+    "waiting": 0.0,
+    "kv_fraction": 0.0,
+    "generated": 2977.0,
+    "finished_stop": 0.0,
+    "finished_length": 25.0,
+    "finished_abort": 0.0,
+    "finished_error": 0.0,
+    "finished_repetition": 0.0
+  },
+  "idle_result": "Running and waiting are zero. KV usage matches the initial snapshot."
+}

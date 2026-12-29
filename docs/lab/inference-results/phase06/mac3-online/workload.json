@@ -1,0 +1,92 @@
+[
+  {
+    "trial": 1,
+    "concurrency": 1,
+    "success": 8,
+    "output_tokens": 128,
+    "wall_s": 19.3321,
+    "tokens_per_s": 6.62,
+    "first_ms": 1926.5895,
+    "total_ms": 2243.3445
+  },
+  {
+    "trial": 1,
+    "concurrency": 2,
+    "success": 8,
+    "output_tokens": 128,
+    "wall_s": 16.9029,
+    "tokens_per_s": 7.57,
+    "first_ms": 3718.127,
+    "total_ms": 4210.5815
+  },
+  {
+    "trial": 1,
+    "concurrency": 4,
+    "success": 8,
+    "output_tokens": 128,
+    "wall_s": 16.4508,
+    "tokens_per_s": 7.78,
+    "first_ms": 7337.593999999999,
+    "total_ms": 8225.1565
+  },
+  {
+    "trial": 2,
+    "concurrency": 2,
+    "success": 8,
+    "output_tokens": 128,
+    "wall_s": 16.2313,
+    "tokens_per_s": 7.89,
+    "first_ms": 2726.9365,
+    "total_ms": 4057.6189999999997
+  },
+  {
+    "trial": 2,
+    "concurrency": 4,
+    "success": 8,
+    "output_tokens": 128,
+    "wall_s": 16.0142,
+    "tokens_per_s": 7.99,
+    "first_ms": 7304.597,
+    "total_ms": 8006.7965
+  },
+  {
+    "trial": 2,
+    "concurrency": 1,
+    "success": 8,
+    "output_tokens": 128,
+    "wall_s": 17.927,
+    "tokens_per_s": 7.14,
+    "first_ms": 1971.163,
+    "total_ms": 2259.146
+  },
+  {
+    "trial": 3,
+    "concurrency": 4,
+    "success": 8,
+    "output_tokens": 128,
+    "wall_s": 17.3486,
+    "tokens_per_s": 7.38,
+    "first_ms": 7617.056500000001,
+    "total_ms": 8673.872
+  },
+  {
+    "trial": 3,
+    "concurrency": 1,
+    "success": 8,
+    "output_tokens": 128,
+    "wall_s": 17.9031,
+    "tokens_per_s": 7.15,
+    "first_ms": 1926.2289999999998,
+    "total_ms": 2208.12
+  },
+  {
+    "trial": 3,
+    "concurrency": 2,
+    "success": 8,
+    "output_tokens": 128,
+    "wall_s": 16.9957,
+    "tokens_per_s": 7.53,
+    "first_ms": 3803.855,
+    "total_ms": 4265.798000000001
+  }
+]

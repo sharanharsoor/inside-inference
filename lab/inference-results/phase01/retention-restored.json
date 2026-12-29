@@ -1,0 +1,171 @@
+{
+  "utc": "2026-12-29T11:32:48.376490+00:00",
+  "rows": [
+    {
+      "label": "save",
+      "code": 200,
+      "request": {
+        "model": "auto",
+        "stream": false,
+        "max_output_tokens": 32,
+        "input": "Remember this order number ORD-42. Reply with Noted.",
+        "store": true
+      },
+      "backend_calls": 1,
+      "messages_seen": [
+        [
+          {
+            "role": "user",
+            "content": "Remember this order number ORD-42. Reply with Noted."
+          }
+        ]
+      ],
+      "answer": "Noted.",
+      "id": "resp_bfd7283a9315733c89f0968f",
+      "error": null,
+      "ttl": 86400
+    },
+    {
+      "label": "read",
+      "code": 200,
+      "request": "resp_bfd7283a9315733c89f0968f",
+      "backend_calls": 0,
+      "messages_seen": [],
+      "answer": "Noted.",
+      "id": "resp_bfd7283a9315733c89f0968f",
+      "error": null,
+      "ttl": 86400
+    },
+    {
+      "label": "no-context",
+      "code": 200,
+      "request": {
+        "model": "auto",
+        "stream": false,
+        "max_output_tokens": 32,
+        "input": "Which order number did I mention?",
+        "store": false
+      },
+      "backend_calls": 1,
+      "messages_seen": [
+        [
+          {
+            "role": "user",
+            "content": "Which order number did I mention?"
+          }
+        ]
+      ],
+      "answer": "UNKNOWN",
+      "id": "resp_09cc907d8daff3d2cb9531da",
+      "error": null,
+      "ttl": -2
+    },
+    {
+      "label": "linked",
+      "code": 200,
+      "request": {
+        "model": "auto",
+        "stream": false,
+        "max_output_tokens": 32,
+        "input": "Which order number did I mention?",
+        "previous_response_id": "resp_bfd7283a9315733c89f0968f",
+        "store": false
+      },
+      "backend_calls": 1,
+      "messages_seen": [
+        [
+          {
+            "id": "item_37d675ec51df52316293c2f8",
+            "role": "user",
+            "content": "Remember this order number ORD-42. Reply with Noted."
+          },
+          {
+            "id": "item_699f525a54314adcdd950bcf",
+            "role": "assistant",
+            "content": "Noted."
+          },
+          {
+            "role": "user",
+            "content": "Which order number did I mention?"
+          }
+        ]
+      ],
+      "answer": "ORD-42",
+      "id": "resp_1d49c8a09457a22876cf9213",
+      "error": null,
+      "ttl": -2
+    },
+    {
+      "label": "try-read-transient",
+      "code": 404,
+      "request": "resp_1d49c8a09457a22876cf9213",
+      "backend_calls": 0,
+      "messages_seen": [],
+      "answer": null,
+      "id": null,
+      "error": {
+        "type": "invalid_request_error",
+        "code": "not_found",
+        "message": "resource not found",
+        "param": null
+      },
+      "ttl": null
+    },
+    {
+      "label": "manual",
+      "code": 200,
+      "request": {
+        "model": "auto",
+        "stream": false,
+        "max_output_tokens": 32,
+        "input": [
+          {
+            "role": "user",
+            "content": "Remember this order number ORD-42. Reply with Noted."
+          },
+          {
+            "role": "assistant",
+            "content": "Noted."
+          },
+          {
+            "role": "user",
+            "content": "Which order number did I mention?"
+          }
+        ],
+        "store": false
+      },
+      "backend_calls": 1,
+      "messages_seen": [
+        [
+          {
+            "role": "user",
+            "content": "Remember this order number ORD-42. Reply with Noted."
+          },
+          {
+            "role": "assistant",
+            "content": "Noted."
+          },
+          {
+            "role": "user",
+            "content": "Which order number did I mention?"
+          }
+        ]
+      ],
+      "answer": "ORD-42",
+      "id": "resp_34e4e85bb2a32e38307e0f6f",
+      "error": null,
+      "ttl": -2
+    },
+    {
+      "label": "read-original-again",
+      "code": 200,
+      "request": "resp_bfd7283a9315733c89f0968f",
+      "backend_calls": 0,
+      "messages_seen": [],
+      "answer": "Noted.",
+      "id": "resp_bfd7283a9315733c89f0968f",
+      "error": null,
+      "ttl": 86400
+    }
+  ]
+}

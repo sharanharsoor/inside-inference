@@ -1,0 +1,8 @@
+* text=auto eol=lf
+# Keep archived bytes intact on all operating systems for checksum verification.
+lab/** -text
+docs/lab/** -text
+*.png binary
+*.woff2 binary
+*.zip binary
+docs/** linguist-generated=true

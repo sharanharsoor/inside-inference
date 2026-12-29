@@ -1,0 +1,83 @@
+{
+  "prompt": "List the integers from one to twenty, with a short explanation.",
+  "measured": [
+    {
+      "requests": 8,
+      "successful": 8,
+      "errors": 0,
+      "wall_s": 1.4210448749363422,
+      "successful_requests_per_s": 5.629660358444607,
+      "ttfc_median_s": 0.012373437639325857,
+      "ttfc_p95_s_nearest_rank": 0.08802570821717381,
+      "e2e_median_s": 0.1680243955925107,
+      "e2e_p95_s_nearest_rank": 0.24395933328196406,
+      "label": "measured-c1",
+      "concurrency": 1,
+      "max_tokens": 64,
+      "output_tokens": 512,
+      "tokens_per_response": [
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      "output_tokens_per_s": 360.29826294045483
+    },
+    {
+      "requests": 8,
+      "successful": 8,
+      "errors": 0,
+      "wall_s": 0.7194627081044018,
+      "successful_requests_per_s": 11.119408844800214,
+      "ttfc_median_s": 0.01841810392215848,
+      "ttfc_p95_s_nearest_rank": 0.026984083000570536,
+      "e2e_median_s": 0.17766277096234262,
+      "e2e_p95_s_nearest_rank": 0.18613391695544124,
+      "label": "measured-c2",
+      "concurrency": 2,
+      "max_tokens": 64,
+      "output_tokens": 512,
+      "tokens_per_response": [
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      "output_tokens_per_s": 711.6421660672137
+    },
+    {
+      "requests": 8,
+      "successful": 8,
+      "errors": 0,
+      "wall_s": 0.4377073752693832,
+      "successful_requests_per_s": 18.277050952309107,
+      "ttfc_median_s": 0.02655420871451497,
+      "ttfc_p95_s_nearest_rank": 0.033422083128243685,
+      "e2e_median_s": 0.21671381290070713,
+      "e2e_p95_s_nearest_rank": 0.2242970410734415,
+      "label": "measured-c4",
+      "concurrency": 4,
+      "max_tokens": 64,
+      "output_tokens": 512,
+      "tokens_per_response": [
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      "output_tokens_per_s": 1169.7312609477829
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+markdown-it-py==4.4.0
+beautifulsoup4==4.15.0
+Pygments==2.21.1

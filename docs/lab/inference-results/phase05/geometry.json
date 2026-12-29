@@ -1,0 +1,75 @@
+{
+  "geometry": {
+    "layers": 24,
+    "query_heads": 14,
+    "kv_heads": 2,
+    "head_dim": 64,
+    "weight_bits": 4,
+    "assumed_kv_element_bytes": 2,
+    "bytes_per_position": 12288,
+    "positions_per_block": 16,
+    "bytes_per_grouped_block": 196608
+  },
+  "pool": {
+    "budget_bytes": 268435456,
+    "predicted_blocks": 1365,
+    "reported_blocks": 1365,
+    "usable_blocks": 1364,
+    "budget_remainder_bytes": 65536
+  },
+  "snapshot": {
+    "kv_fraction": 0.003665689149560114,
+    "inferred_active_blocks": 5,
+    "assigned_KiB": 960.0,
+    "exact_occupied_slots": null
+  },
+  "calculated_examples": [
+    {
+      "positions": 38,
+      "blocks": 3,
+      "unused_slots": 10,
+      "data_KiB": 456.0,
+      "capacity_KiB": 576.0
+    },
+    {
+      "positions": 48,
+      "blocks": 3,
+      "unused_slots": 0,
+      "data_KiB": 576.0,
+      "capacity_KiB": 576.0
+    },
+    {
+      "positions": 49,
+      "blocks": 4,
+      "unused_slots": 15,
+      "data_KiB": 588.0,
+      "capacity_KiB": 768.0
+    },
+    {
+      "positions": 64,
+      "blocks": 4,
+      "unused_slots": 0,
+      "data_KiB": 768.0,
+      "capacity_KiB": 768.0
+    },
+    {
+      "positions": 65,
+      "blocks": 5,
+      "unused_slots": 15,
+      "data_KiB": 780.0,
+      "capacity_KiB": 960.0
+    },
+    {
+      "positions": 80,
+      "blocks": 5,
+      "unused_slots": 0,
+      "data_KiB": 960.0,
+      "capacity_KiB": 960.0
+    }
+  ],
+  "dense_KV_MiB_at_2048": {
+    "one_sequence": 24.0,
+    "four_without_sharing": 96.0
+  },
+  "source_run": "phase49-QlmPHi"
+}

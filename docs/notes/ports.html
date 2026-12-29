@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which command opened the port? · Inside Inference</title><meta name="description" content="A program called vllm-sr starts Semantic Router. The router&#x27;s management port doesn&#x27;t exist yet. How does the program contact a service that hasn&#x27;t started to ask it to start?"><meta name="author" content="Sharan Harsoor">
+<link rel="canonical" href="https://sharanharsoor.github.io/inside-inference/notes/ports.html"><meta property="og:title" content="Which command opened the port? · Inside Inference"><meta property="og:type" content="article"><meta property="og:description" content="A program called vllm-sr starts Semantic Router. The router&#x27;s management port doesn&#x27;t exist yet. How does the program contact a service that hasn&#x27;t started to ask it to start?">
+<link rel="icon" href="../theme/mark.svg"><link rel="preload" href="../theme/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../theme/reader.css"><link rel="stylesheet" href="../theme/code.css">
+<script defer src="../theme/read.js"></script></head><body data-root="../">
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast wide"><a class="brand" href="../index.html"><img width="32" height="32" alt="" src="../theme/mark.svg">Inside Inference</a><nav aria-label="Main"><a  href="../index.html#chapters">Chapters</a><a aria-current="page" href="../field-notes.html">Field notes</a><a  href="../laboratory.html">Labs</a><a  href="../about.html">About</a></nav>
+<div class="actions"><button data-search title="Search (⌘ K or Ctrl K)" aria-label="Search articles and labs" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg></button><a href="https://github.com/sharanharsoor/inside-inference" aria-label="GitHub repository" title="GitHub"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.45 11.45 0 0 0-3.62 22.31c.57.1.78-.25.78-.55v-2.12c-3.19.69-3.86-1.34-3.86-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.25.73-1.54-2.54-.28-5.22-1.27-5.22-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.15 1.17a11.2 11.2 0 0 1 5.73 0c2.18-1.48 3.14-1.17 3.14-1.17.63 1.58.24 2.74.12 3.03.73.8 1.18 1.82 1.18 3.07 0 4.4-2.68 5.37-5.23 5.65.41.35.78 1.06.78 2.14v3.11c0 .3.2.66.79.55A11.45 11.45 0 0 0 12 .8Z"/></svg></a></div></header>
+<main id="main"><article class="reading">
+    <header class="intro"><div class="eyebrow">Field note</div><h1>Which command opened the port?</h1><div class="lede"><p>A program called <code>vllm-sr</code> starts Semantic Router. The router's management port doesn't exist yet. How does the program contact a service that hasn't started to ask it to start?</p></div>
+    <div class="by">Sharan Harsoor &nbsp; · &nbsp; 7 min read</div><details class="toc"><summary>In this article</summary><a href="#the-command-has-more-than-one-job">The command has more than one job</a><a href="#a-port-can-be-open-in-two-different-places">A port can be open in two different places</a><a href="#who-calls-the-model">Who calls the model?</a><a href="#try-separating-the-two-actions">Try separating the two actions</a><a href="#same-version-different-program">Same version, different program?</a></details></header>
+    <div class="prose">
+<h2 id="the-command-has-more-than-one-job">The command has more than one job<a aria-label="Link to The command has more than one job" class="anchor" href="#the-command-has-more-than-one-job">#</a></h2>
+<p>There's a tidy way to make the puzzle disappear. Draw the arrow from the command to <strong>Docker</strong>.</p>
+<p>In the <a href="../lab/inference-results/phase00/host.json">original Mac lab</a>, the Docker client ran on macOS and talked to an engine running Linux. That engine could start containers long before any chat software was ready. The Semantic Router command-line interface, or CLI, was one of its customers.</p>
+<p>Follow four actions in the <a href="../labs/semantic-router.html">0.4.0 startup walkthrough</a>. They all start with the same program name.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Action</th>
+<th>What receives the work?</th>
+<th>What to look for afterward</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>vllm-sr config validate</code></td>
+<td>A local configuration reader</td>
+<td>A result about the proposed file</td>
+</tr>
+<tr>
+<td><code>vllm-sr config envoy</code></td>
+<td>A local configuration generator</td>
+<td>A preview for the proxy</td>
+</tr>
+<tr>
+<td><code>vllm-sr serve</code> in Docker mode</td>
+<td>Docker, then the programs it starts</td>
+<td>Running containers, published ports and readiness</td>
+</tr>
+<tr>
+<td><code>vllm-sr config plan</code> with an endpoint</td>
+<td>The running management service</td>
+<td>A preview of a proposed change</td>
+</tr>
+</tbody>
+</table></div>
+<p>The launcher prepared files and networks, arranged for the necessary storage and application containers to start, then checked readiness. In this version that check ran inside the router container against its local <code>/ready</code> endpoint. A later operator check from the Mac used <code>/health</code>. The first could succeed even if a host port had never been published.</p>
+<p>The command can finish while the containers keep running. It's a little like booking a rehearsal room. The person who unlocks the building can go home long before the musicians do.</p>
+<h2 id="a-port-can-be-open-in-two-different-places">A port can be open in two different places<a aria-label="Link to A port can be open in two different places" class="anchor" href="#a-port-can-be-open-in-two-different-places">#</a></h2>
+<p>Inside a container, a TCP server ordinarily asks the operating system for a <strong>socket</strong>, binds it to an address and port, and starts listening. The <a href="https://docs.python.org/3/library/socket.html#example">Python socket examples</a> make those calls explicit. A listener can now accept incoming connections where the network allows.</p>
+<p>Outside the container, <a href="https://docs.docker.com/engine/network/port-publishing/">Docker can publish a port</a>. This creates a path from an address on the host to a destination in the container. The exact machinery depends on the runtime. The listening process on a Mac might even belong to <a href="https://docs.orbstack.dev/docker/network#port-forwarding">OrbStack's forwarding layer</a>.</p>
+<p>Here's the <a href="../lab/inference-results/phase01/base.json">second lab's inventory</a>, read from the Mac toward the containers. The host ports were deliberately shifted by 300 so we could recognize the second installation.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Mac loopback</th>
+<th>Destination</th>
+<th>Job</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>9199</td>
+<td>Envoy 8899</td>
+<td>Receive the application's chat</td>
+</tr>
+<tr>
+<td>8380</td>
+<td>Router 8080</td>
+<td>Answer management requests</td>
+</tr>
+<tr>
+<td>9490</td>
+<td>Router 9190</td>
+<td>Expose measurements</td>
+</tr>
+<tr>
+<td>50351</td>
+<td>Router 50051</td>
+<td>Process proxy events</td>
+</tr>
+<tr>
+<td>6679</td>
+<td>Redis 6379</td>
+<td>Store response records</td>
+</tr>
+</tbody>
+</table></div>
+<p>In <code>9199 → 8899</code>, <strong>both numbers describe destinations</strong> at different points in the journey. A client connecting to 9199 usually gets a temporary <em>source</em> port from the operating system. The <a href="https://www.rfc-editor.org/rfc/rfc6056.html#section-2">networking term is ephemeral port</a>. We didn't record its number. It would be a mistake to draw the reply as a fresh connection back to a server on the client's port 9199. The reply travels over the connection the client established.</p>
+<h2 id="who-calls-the-model">Who calls the model?<a aria-label="Link to Who calls the model?" class="anchor" href="#who-calls-the-model">#</a></h2>
+<p>A proxy is a service that accepts a request and can forward it. Envoy did that job here. Semantic Router supplied the policy that helped Envoy decide where to send the chat. A single customer question could involve several independent conversations.</p>
+<figure><a href="../figures/75b9cdf7ed2385.svg"><img alt="Who calls the model?. The text version is under Diagram source." loading="lazy" src="../figures/75b9cdf7ed2385.svg"/></a><figcaption><a href="../figures/75b9cdf7ed2385.svg">Open full size ↗</a><details><summary>Diagram source</summary><pre>flowchart TD
+    C[Chat client] --&gt;|9199 to 8899| E[Envoy]
+    E --&gt;|Processing stream on 50051| R[Semantic Router]
+    E --&gt;|Fresh question on 18002| F[Local test backend]
+    R --&gt;|Saved turns on 6379| S[Redis]
+    O[Operator] --&gt;|8380 to 8080| R</pre></details></figcaption></figure><p>Each arrow shows who initiates the connection. Envoy's <a href="https://www.envoyproxy.io/docs/envoy/v1.35.3/configuration/http/http_filters/ext_proc_filter">external processing filter</a> opens a two-way stream to the router. That stream carries instructions about processing a request or response. The filter lives inside Envoy. The router implements the other end. There's no extra container for the filter.</p>
+<p>For traffic between these containers, Envoy could use the router's network name and port 50051. The router could reach Redis on 6379. Neither needed the host's offset port for that trip. In the <a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/assets/phase-01/retention_control.py">local control</a>, the test backend on the Mac listened on 18002 only while the script was running. A <a href="../lab/inference-results/phase01/hosted-summary.json">different run</a> used a hosted model over HTTPS. Starting a router doesn't, by itself, start every server its configuration names.</p>
+<p>Sometimes the backend isn't needed at all. In the <a href="../lab/inference-results/phase01/retention.json">seven-call trace</a>, reading a saved response by ID returned “Noted.” with zero new backend calls. A linked follow-up made one. That's why a minimal startup could include a Redis container while leaving the optional Dashboard out. The older stopped Dashboard in the <a href="../lab/inference-results/phase00/port-ledger.html">first inventory</a> supplied no web interface to this stack.</p>
+<p>Management had its own path too. After a <a href="../lab/inference-results/phase01/planned.json">configuration preview</a>, 8380 still answered. Only <a href="../lab/inference-results/phase01/changed.json">after activation</a> did 8381 answer in its place. Chat stayed on 9199. In a later <a href="../lab/inference-results/phase09/down.json">deliberate engine outage</a>, management returned 200 while the chat returned 503. You can have a perfectly useful conversation with the operator interface about a broken application.</p>
+<h2 id="try-separating-the-two-actions">Try separating the two actions<a aria-label="Link to Try separating the two actions" class="anchor" href="#try-separating-the-two-actions">#</a></h2>
+<p>Here's an optional experiment with <strong>predicted outcomes</strong>. It wasn't run for this article. It needs a local Docker engine using ordinary bridge networking, Bash or zsh, curl and an unused host port 18180. Docker may download the Python image. Run it on a development machine. It uses one disposable container, no host mounts and no model.</p>
+<p>The trick is to start <a href="https://docs.python.org/3.12/library/http.server.html#command-line-interface">Python's small HTTP server</a> on 8001 while publishing <strong>8000</strong>. Then start a second listener on 8000 in that same container. We can change exactly one thing without touching the mapping.</p>
+<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="o">(</span>
+<span class="w">  </span><span class="nb">set</span><span class="w"> </span>-eu
+<span class="w">  </span><span class="nv">cid</span><span class="o">=</span><span class="k">$(</span>docker<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </span>--rm<span class="w"> </span>-w<span class="w"> </span>/tmp<span class="w"> </span>-p<span class="w"> </span><span class="m">127</span>.0.0.1:18180:8000<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>python:3.12-alpine<span class="w"> </span>python<span class="w"> </span>-m<span class="w"> </span>http.server<span class="w"> </span><span class="m">8001</span><span class="w"> </span>--bind<span class="w"> </span><span class="m">0</span>.0.0.0<span class="k">)</span>
+<span class="w">  </span><span class="nb">trap</span><span class="w"> </span><span class="s1">'docker stop -t 2 "$cid" &gt;/dev/null'</span><span class="w"> </span>EXIT
+
+<span class="w">  </span>wait_for_http<span class="o">()</span><span class="w"> </span><span class="o">{</span>
+<span class="w">    </span>docker<span class="w"> </span><span class="nb">exec</span><span class="w"> </span><span class="s2">"</span><span class="nv">$cid</span><span class="s2">"</span><span class="w"> </span>python<span class="w"> </span>-c<span class="w"> </span><span class="s1">'</span>
+<span class="s1">import http.client, sys, time</span>
+<span class="s1">for _ in range(30):</span>
+<span class="s1">    try:</span>
+<span class="s1">        c = http.client.HTTPConnection("127.0.0.1", int(sys.argv[1]), timeout=1)</span>
+<span class="s1">        c.request("GET", "/")</span>
+<span class="s1">        if c.getresponse().status == 200:</span>
+<span class="s1">            print("HTTP 200 inside on", sys.argv[1])</span>
+<span class="s1">            break</span>
+<span class="s1">    except OSError:</span>
+<span class="s1">        pass</span>
+<span class="s1">    finally:</span>
+<span class="s1">        c.close()</span>
+<span class="s1">    time.sleep(0.1)</span>
+<span class="s1">else:</span>
+<span class="s1">    raise SystemExit("No HTTP 200 inside the container")</span>
+<span class="s1">'</span><span class="w"> </span><span class="s2">"</span><span class="nv">$1</span><span class="s2">"</span>
+<span class="w">  </span><span class="o">}</span>
+
+<span class="w">  </span>host_probe<span class="o">()</span><span class="w"> </span><span class="o">{</span>
+<span class="w">    </span>curl<span class="w"> </span>--noproxy<span class="w"> </span><span class="s1">'*'</span><span class="w"> </span>--max-time<span class="w"> </span><span class="m">3</span><span class="w"> </span>-fsS<span class="w"> </span>-o<span class="w"> </span>/dev/null<span class="w"> </span><span class="se">\</span>
+<span class="w">      </span>-w<span class="w"> </span><span class="s1">'Host HTTP status %{http_code}\n'</span><span class="w"> </span>http://127.0.0.1:18180/
+<span class="w">  </span><span class="o">}</span>
+
+<span class="w">  </span>wait_for_http<span class="w"> </span><span class="m">8001</span>
+<span class="w">  </span>docker<span class="w"> </span>port<span class="w"> </span><span class="s2">"</span><span class="nv">$cid</span><span class="s2">"</span>
+<span class="w">  </span>host_probe<span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"The first host request failed as predicted"</span>
+<span class="w">  </span>docker<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-d<span class="w"> </span><span class="s2">"</span><span class="nv">$cid</span><span class="s2">"</span><span class="w"> </span>python<span class="w"> </span>-m<span class="w"> </span>http.server<span class="w"> </span><span class="m">8000</span><span class="w"> </span>--bind<span class="w"> </span><span class="m">0</span>.0.0.0
+<span class="w">  </span>wait_for_http<span class="w"> </span><span class="m">8000</span>
+<span class="w">  </span>docker<span class="w"> </span>port<span class="w"> </span><span class="s2">"</span><span class="nv">$cid</span><span class="s2">"</span>
+<span class="w">  </span>host_probe
+<span class="o">)</span>
+</code></pre></div>
+<p>First expect HTTP 200 <strong>inside</strong> on 8001, even though <a href="https://docs.docker.com/reference/cli/docker/container/port/">the mapping list</a> has no entry for it. At the same moment, the host has a mapping to 8000 but no HTTP server there. The first host probe should fail to get a successful HTTP reply. A refusal, a reset or an empty reply can look different across runtimes.</p>
+<p>After <a href="https://docs.docker.com/reference/cli/docker/container/exec/">the second process starts</a>, expect the same publication and a successful host response. The subshell stops its own container on exit. If the first host probe already returns 200, check the Docker context and actual mapping before trusting the experiment.</p>
+<h2 id="same-version-different-program">Same version, different program?<a aria-label="Link to Same version, different program?" class="anchor" href="#same-version-different-program">#</a></h2>
+<p>Yes. A version is a label a program reports. In a Python <a href="https://pip.pypa.io/en/stable/topics/local-project-installs/#editable-installs">editable installation</a>, a developer can change a source file and leave the package version untouched. Even the command you invoke can change as your shell switches <a href="https://docs.python.org/3.12/library/venv.html#how-venvs-work">virtual environments</a>.</p>
+<p>Start with <code>command -v vllm-sr</code> to see which command the shell resolves. Compare that result with the launcher you intended to run, for example <code>.venv/bin/vllm-sr --version</code>. Then check the package behind the launcher. A local source checkout and an installed command can point to different copies.</p>
+<p>We checked two later Semantic Router source trees. In each tree's <code>src/vllm-sr</code> directory, the following read the package's version and fingerprinted the file that handles local stack configuration. This checks the source tree directly, independently of any installed command.</p>
+<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>python3<span class="w"> </span>-B<span class="w"> </span>-<span class="w"> </span><span class="s">&lt;&lt;'PY'</span>
+<span class="s">import cli</span>
+<span class="s">from hashlib import sha256</span>
+<span class="s">from pathlib import Path</span>
+<span class="s">source = Path(cli.__file__).with_name("local_stack_config.py")</span>
+<span class="s">print(cli.__version__, sha256(source.read_bytes()).hexdigest()[:12])</span>
+<span class="s">PY</span>
+</code></pre></div>
+<div class="snippet"><div><span>text</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>0.5.0 6a11642a3156
+0.5.0 01ad313ecac3
+</code></pre></div>
+<p>Only the second file defined <code>publishes_management_endpoint</code>, which checks the running management port against Docker's bindings. Those are source observations. The <a href="../lab/inference-results/phase01/live-staging.json">separate live staging test</a> measured behavior across two CLI revisions against one router image. One revision treated the target as remote. The other staged the change locally. The server kept answering on its old port until restart.</p>
+<p>The same question comes up with images. A tag can move. A <a href="https://docs.docker.com/dhi/explore/security-concepts/digests/">registry digest</a> identifies particular content, possibly an index spanning several platforms. To identify an existing container's local image, set <code>container</code> to the name or ID from <code>docker ps</code> and start with the container itself.</p>
+<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>docker<span class="w"> </span>inspect<span class="w"> </span>--format<span class="w"> </span><span class="s1">'{{.Config.Image}} {{.Image}}'</span><span class="w"> </span><span class="s2">"</span><span class="nv">$container</span><span class="s2">"</span>
+</code></pre></div>
+<p>The first field is the requested reference. The second identifies the image used. The Mac lab recorded the image identities and platform, but the images lacked a source revision label.</p>
+<p>So when a teammate says “I have the same version and it works here”, ask them to trace one request with you. Which executable did each shell choose, which image did Docker start, and which process answered?</p>
+</div><section class="related"><h2>Keep exploring</h2><p><a href="../chapters/the-request.html">Who answered on localhost?</a> <span class="arrow" aria-hidden="true">→</span></p><p><a href="../chapters/semantic-router.html">Who remembered the order number?</a> <span class="arrow" aria-hidden="true">→</span></p><p><a href="reading.html">Where to look when the diagram ends</a> <span class="arrow" aria-hidden="true">→</span></p></section>
+    <div class="feedback"><a href="https://github.com/sharanharsoor/inside-inference/blob/main/notes/ports.md">Read the Markdown ↗</a><a href="https://github.com/sharanharsoor/inside-inference/edit/main/notes/ports.md">Suggest an edit ↗</a></div>
+    <nav class="pagepair" aria-label="Continue reading"><a href="atlas.html"><small>← Previous</small>A visual index of one request</a><a href="pools.html"><small>Next →</small>Did either model get the question?</a></nav></article></main>
+<footer class="wide"><a class="brand" href="../index.html"><img width="32" height="32" alt="" src="../theme/mark.svg">Inside Inference</a><span>Written by <a href="https://github.com/sharanharsoor">Sharan Harsoor</a></span><a href="https://github.com/sharanharsoor/inside-inference/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="#main">Back to top ↑</a></footer>
+<dialog aria-label="Search"><form method="dialog"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg><input type="search" placeholder="Search chapters, notes and labs" aria-label="Search chapters, notes and labs" autocomplete="off"><button aria-label="Close search">Esc</button></form><div id="matches" aria-live="polite"></div></dialog>
+</body></html>

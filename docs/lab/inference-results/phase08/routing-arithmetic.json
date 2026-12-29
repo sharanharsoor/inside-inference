@@ -1,0 +1,57 @@
+{
+  "kind": "teaching score with invented inputs, not llm-d's production formula",
+  "formula": "queue_wait + 10 * (1 - cached_fraction)",
+  "cases": {
+    "warm_and_available": {
+      "candidates": [
+        {
+          "name": "A",
+          "queue_wait": 1,
+          "cached_fraction": 0.9,
+          "estimated_cost": 1.9999999999999998
+        },
+        {
+          "name": "B",
+          "queue_wait": 1,
+          "cached_fraction": 0.1,
+          "estimated_cost": 10.0
+        }
+      ],
+      "chosen": "A"
+    },
+    "warm_but_overloaded": {
+      "candidates": [
+        {
+          "name": "A",
+          "queue_wait": 20,
+          "cached_fraction": 0.9,
+          "estimated_cost": 21.0
+        },
+        {
+          "name": "B",
+          "queue_wait": 1,
+          "cached_fraction": 0.1,
+          "estimated_cost": 10.0
+        }
+      ],
+      "chosen": "B"
+    },
+    "after_A_cache_loss": {
+      "candidates": [
+        {
+          "name": "A",
+          "queue_wait": 1,
+          "cached_fraction": 0,
+          "estimated_cost": 11
+        },
+        {
+          "name": "B",
+          "queue_wait": 1,
+          "cached_fraction": 0.1,
+          "estimated_cost": 10.0
+        }
+      ],
+      "chosen": "B"
+    }
+  }
+}

@@ -1,0 +1,45 @@
+[
+  {
+    "input": "Reply only with the word Blue.",
+    "direct": {
+      "status": 200,
+      "ms": 451.76,
+      "headers": {},
+      "model": "lab-engine",
+      "answer": "Blue.",
+      "usage": {
+        "prompt_tokens": 36,
+        "total_tokens": 39,
+        "completion_tokens": 3,
+        "completion_tokens_details": null
+      },
+      "health": null,
+      "error": null
+    },
+    "routed": {
+      "status": 502,
+      "ms": 203.1,
+      "headers": {
+        "x-vsr-schema-version": "2",
+        "x-vsr-response-path": "error"
+      },
+      "model": null,
+      "answer": null,
+      "usage": null,
+      "health": null,
+      "error": "api_error"
+    },
+    "management": {
+      "status": 200,
+      "ms": 1.14,
+      "headers": {
+        "x-request-id": "962880b0-83e9-44d6-8de8-c28120a548b4"
+      },
+      "model": null,
+      "answer": null,
+      "usage": null,
+      "health": "healthy",
+      "error": null
+    }
+  }
+]

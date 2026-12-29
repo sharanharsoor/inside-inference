@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1460" viewBox="0 0 1600 1460" role="img" aria-labelledby="title desc">
+<title id="title">Your current lab: listeners and outgoing connections</title>
+<desc id="desc">A client connects to Envoy through host publication 8899, Envoy initiates connections to Router ExtProc 50051 and Gemini HTTPS 443, and an operator connects to Router management through host publication 9080. Router metrics 9190 and ExtProc 50051 are published. The Redis 6379 path is an earlier observation, not a fresh post-recreation storage check. Outgoing source ports are automatic and unmeasured; replies reuse existing connections.</desc>
+<rect width="100%" height="100%" fill="white"/>
+<text x="50" y="69.4" font-family="Arial, sans-serif" font-size="40" text-anchor="start" fill="#17344c">Your current lab: listeners and outgoing connections</text>
+<text x="50" y="129.94" font-family="Arial, sans-serif" font-size="29" text-anchor="start" fill="#4d6272">CLI/Router v0.4.0, Envoy design. Arrows point to destination listeners.</text>
+<text x="50" y="176.22" font-family="Arial, sans-serif" font-size="27" text-anchor="start" fill="#4d6272">e is a generic source-port placeholder; different connections can use different ports.</text>
+<text x="50" y="245.8" font-family="Arial, sans-serif" font-size="30" text-anchor="start" fill="#1669a4">On your Mac</text>
+<text x="750" y="245.8" font-family="Arial, sans-serif" font-size="30" text-anchor="start" fill="#1669a4">Container listeners</text>
+<text x="1230" y="245.8" font-family="Arial, sans-serif" font-size="30" text-anchor="start" fill="#1669a4">External service</text>
+<rect x="50" y="290" width="470" height="155" rx="14" fill="#eff6fb" stroke="#c6d2db" stroke-width="2"/>
+<text x="285.0" y="340.52" font-family="Arial, sans-serif" font-size="32" text-anchor="middle" fill="#17344c">Client</text>
+<text x="285.0" y="393.22" font-family="Arial, sans-serif" font-size="27" text-anchor="middle" fill="#4d6272">source e → 127.0.0.1:8899</text>
+<rect x="750" y="290" width="400" height="155" rx="14" fill="#eff6fb" stroke="#c6d2db" stroke-width="2"/>
+<text x="950.0" y="340.52" font-family="Arial, sans-serif" font-size="32" text-anchor="middle" fill="#17344c">Envoy</text>
+<text x="950.0" y="393.22" font-family="Arial, sans-serif" font-size="27" text-anchor="middle" fill="#4d6272">listens on 8899</text>
+<text x="950.0" y="429.22" font-family="Arial, sans-serif" font-size="27" text-anchor="middle" fill="#4d6272">outgoing source: e</text>
+<rect x="1230" y="290" width="320" height="155" rx="14" fill="#eff6fb" stroke="#c6d2db" stroke-width="2"/>
+<text x="1390.0" y="340.52" font-family="Arial, sans-serif" font-size="32" text-anchor="middle" fill="#17344c">Gemini</text>
+<text x="1390.0" y="393.22" font-family="Arial, sans-serif" font-size="27" text-anchor="middle" fill="#4d6272">HTTPS listener 443</text>
+<polyline points="520,365 750,365" fill="none" stroke="#1669a4" stroke-width="3"/>
+<polygon points="750.00,365.00 736.49,371.52 736.49,358.48" fill="#1669a4"/>
+<text x="635" y="323.22" font-family="Arial, sans-serif" font-size="27" text-anchor="middle" fill="#1669a4">8899 → 8899</text>
+<text x="635" y="426.36" font-family="Arial, sans-serif" font-size="26" text-anchor="middle" fill="#4d6272">host → container</text>
+<polyline points="1150,365 1230,365" fill="none" stroke="#1669a4" stroke-width="3"/>
+<polygon points="1230.00,365.00 1216.49,371.52 1216.49,358.48" fill="#1669a4"/>
+<text x="1190" y="513.22" font-family="Arial, sans-serif" font-size="27" text-anchor="middle" fill="#1669a4">e → 443</text>
+<rect x="50" y="680" width="470" height="155" rx="14" fill="#eff6fb" stroke="#c6d2db" stroke-width="2"/>
+<text x="285.0" y="730.52" font-family="Arial, sans-serif" font-size="32" text-anchor="middle" fill="#17344c">You / administration client</text>
+<text x="285.0" y="783.22" font-family="Arial, sans-serif" font-size="27" text-anchor="middle" fill="#4d6272">source e → 127.0.0.1:9080</text>
+<rect x="750" y="650" width="400" height="290" rx="14" fill="#eff6fb" stroke="#c6d2db" stroke-width="2"/>
+<text x="950.0" y="700.52" font-family="Arial, sans-serif" font-size="32" text-anchor="middle" fill="#17344c">Semantic Router</text>
+<text x="950.0" y="753.22" font-family="Arial, sans-serif" font-size="27" text-anchor="middle" fill="#4d6272">Management: 9080</text>
+<text x="950.0" y="789.22" font-family="Arial, sans-serif" font-size="27" text-anchor="middle" fill="#4d6272">ExtProc: 50051</text>
+<text x="950.0" y="825.22" font-family="Arial, sans-serif" font-size="27" text-anchor="middle" fill="#4d6272">Metrics: 9190</text>
+<text x="950.0" y="861.22" font-family="Arial, sans-serif" font-size="27" text-anchor="middle" fill="#4d6272">outgoing source: e</text>
+<polyline points="520,755 750,755" fill="none" stroke="#1669a4" stroke-width="3"/>
+<polygon points="750.00,755.00 736.49,761.52 736.49,748.48" fill="#1669a4"/>
+<text x="635" y="713.22" font-family="Arial, sans-serif" font-size="27" text-anchor="middle" fill="#1669a4">9080 → 9080</text>
+<text x="635" y="817.36" font-family="Arial, sans-serif" font-size="26" text-anchor="middle" fill="#4d6272">host → container</text>
+<polyline points="845,445 845,650" fill="none" stroke="#1669a4" stroke-width="3"/>
+<polygon points="845.00,650.00 838.48,636.49 851.52,636.49" fill="#1669a4"/>
+<text x="880" y="559.08" font-family="Arial, sans-serif" font-size="28" text-anchor="start" fill="#1669a4">e → 50051</text>
+<text x="880" y="596.08" font-family="Arial, sans-serif" font-size="28" text-anchor="start" fill="#1669a4">via container DNS</text>
+<text x="50" y="924.94" font-family="Arial, sans-serif" font-size="29" text-anchor="start" fill="#17344c">Also published on the Mac</text>
+<text x="50" y="978.22" font-family="Arial, sans-serif" font-size="27" text-anchor="start" fill="#4d6272">127.0.0.1:50051 → Router:50051</text>
+<text x="50" y="1021.22" font-family="Arial, sans-serif" font-size="27" text-anchor="start" fill="#4d6272">127.0.0.1:9190 → Router:9190</text>
+<text x="50" y="1063.36" font-family="Arial, sans-serif" font-size="26" text-anchor="start" fill="#4d6272">Metrics publication observed; endpoint not probed.</text>
+<text x="50" y="1134.08" font-family="Arial, sans-serif" font-size="28" text-anchor="start" fill="#4d6272">Earlier Redis publication only:</text>
+<text x="50" y="1178.22" font-family="Arial, sans-serif" font-size="27" text-anchor="start" fill="#4d6272">127.0.0.1:6379 → Redis:6379</text>
+<rect x="750" y="1080" width="400" height="125" rx="14" fill="#f6f8fa" stroke="#c6d2db" stroke-width="2"/>
+<text x="950.0" y="1130.52" font-family="Arial, sans-serif" font-size="32" text-anchor="middle" fill="#17344c">Redis</text>
+<text x="950.0" y="1183.22" font-family="Arial, sans-serif" font-size="27" text-anchor="middle" fill="#4d6272">listener 6379, earlier check</text>
+<polyline points="845,940 845,1080" fill="none" stroke="#4d6272" stroke-width="3" stroke-dasharray="10 8"/>
+<polygon points="845.00,1080.00 838.48,1066.49 851.52,1066.49" fill="#4d6272"/>
+<text x="900" y="998.22" font-family="Arial, sans-serif" font-size="27" text-anchor="start" fill="#4d6272">e → 6379</text>
+<text x="900" y="1034.22" font-family="Arial, sans-serif" font-size="27" text-anchor="start" fill="#4d6272">Responses storage only</text>
+<polyline points="50,1250 1550,1250" fill="none" stroke="#c6d2db" stroke-width="2"/>
+<text x="50" y="1314.94" font-family="Arial, sans-serif" font-size="29" text-anchor="start" fill="#17344c">v0.4.0 Envoy lab, 3 Dec 2026: chat 8899 and management 9080 returned HTTP 200.</text>
+<text x="50" y="1363.22" font-family="Arial, sans-serif" font-size="27" text-anchor="start" fill="#4d6272">Dashed Redis path: earlier storage evidence, not rechecked after the latest recreation.</text>
+<text x="50" y="1413.22" font-family="Arial, sans-serif" font-size="27" text-anchor="start" fill="#4d6272">Replies reuse established connections. There is no separate response port.</text>
+</svg>

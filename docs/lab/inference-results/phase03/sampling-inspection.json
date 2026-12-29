@@ -1,0 +1,264 @@
+{
+  "observed_at_utc": "2026-12-17T05:26:21.760893+00:00",
+  "tokenizer_checkpoint_revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+  "torch": "2.12.1",
+  "transformers": "5.17.0",
+  "device": "cpu",
+  "dtype": "torch.float32",
+  "forward_calls": 1,
+  "input_tokens": 38,
+  "seed_reset_per_temperature": 123,
+  "independent_draws_per_temperature": 20,
+  "additional_top_k_or_top_p_filter": false,
+  "greedy_token": {
+    "id": 49,
+    "text": "A"
+  },
+  "temperature_results": [
+    {
+      "temperature": 0.5,
+      "greedy_id_after_scaling": 49,
+      "top_five_probabilities": [
+        {
+          "id": 49,
+          "text": "A",
+          "probability": 0.8302695155143738
+        },
+        {
+          "id": 37519,
+          "text": "Hash",
+          "probability": 0.09329164028167725
+        },
+        {
+          "id": 788,
+          "text": "In",
+          "probability": 0.07355692237615585
+        },
+        {
+          "id": 2427,
+          "text": "When",
+          "probability": 0.0013671431224793196
+        },
+        {
+          "id": 56,
+          "text": "H",
+          "probability": 0.0012443136656656861
+        }
+      ],
+      "sampled_token_ids": [
+        49,
+        49,
+        49,
+        49,
+        49,
+        49,
+        49,
+        49,
+        37519,
+        49,
+        49,
+        49,
+        49,
+        49,
+        49,
+        49,
+        49,
+        49,
+        49,
+        49
+      ],
+      "sampled_counts": [
+        {
+          "id": 49,
+          "text": "A",
+          "count": 19
+        },
+        {
+          "id": 37519,
+          "text": "Hash",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "temperature": 1.0,
+      "greedy_id_after_scaling": 49,
+      "top_five_probabilities": [
+        {
+          "id": 49,
+          "text": "A",
+          "probability": 0.5552660822868347
+        },
+        {
+          "id": 37519,
+          "text": "Hash",
+          "probability": 0.18612854182720184
+        },
+        {
+          "id": 788,
+          "text": "In",
+          "probability": 0.16527356207370758
+        },
+        {
+          "id": 2427,
+          "text": "When",
+          "probability": 0.022531941533088684
+        },
+        {
+          "id": 56,
+          "text": "H",
+          "probability": 0.021495945751667023
+        }
+      ],
+      "sampled_token_ids": [
+        49,
+        49,
+        788,
+        49,
+        49,
+        49,
+        788,
+        49,
+        37519,
+        49,
+        37519,
+        49,
+        49,
+        49,
+        49,
+        49,
+        788,
+        49,
+        788,
+        49
+      ],
+      "sampled_counts": [
+        {
+          "id": 49,
+          "text": "A",
+          "count": 14
+        },
+        {
+          "id": 788,
+          "text": "In",
+          "count": 4
+        },
+        {
+          "id": 37519,
+          "text": "Hash",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "temperature": 1.5,
+      "greedy_id_after_scaling": 49,
+      "top_five_probabilities": [
+        {
+          "id": 49,
+          "text": "A",
+          "probability": 0.29280149936676025
+        },
+        {
+          "id": 37519,
+          "text": "Hash",
+          "probability": 0.14129090309143066
+        },
+        {
+          "id": 788,
+          "text": "In",
+          "probability": 0.1305292546749115
+        },
+        {
+          "id": 2427,
+          "text": "When",
+          "probability": 0.034575726836919785
+        },
+        {
+          "id": 56,
+          "text": "H",
+          "probability": 0.03350759670138359
+        }
+      ],
+      "sampled_token_ids": [
+        504,
+        49,
+        3473,
+        49,
+        788,
+        1937,
+        4182,
+        2083,
+        37519,
+        49,
+        37519,
+        49,
+        49,
+        49,
+        49,
+        788,
+        22030,
+        56,
+        4590,
+        49
+      ],
+      "sampled_counts": [
+        {
+          "id": 49,
+          "text": "A",
+          "count": 8
+        },
+        {
+          "id": 788,
+          "text": "In",
+          "count": 2
+        },
+        {
+          "id": 37519,
+          "text": "Hash",
+          "count": 2
+        },
+        {
+          "id": 504,
+          "text": "The",
+          "count": 1
+        },
+        {
+          "id": 3473,
+          "text": "At",
+          "count": 1
+        },
+        {
+          "id": 1937,
+          "text": "If",
+          "count": 1
+        },
+        {
+          "id": 4182,
+          "text": "Is",
+          "count": 1
+        },
+        {
+          "id": 2083,
+          "text": "Ch",
+          "count": 1
+        },
+        {
+          "id": 22030,
+          "text": "Put",
+          "count": 1
+        },
+        {
+          "id": 56,
+          "text": "H",
+          "count": 1
+        },
+        {
+          "id": 4590,
+          "text": "Here",
+          "count": 1
+        }
+      ]
+    }
+  ]
+}

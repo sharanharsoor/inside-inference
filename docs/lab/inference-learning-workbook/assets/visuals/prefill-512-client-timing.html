@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Client timing at 512 positions per step | Inside Inference</title>
+<style>html,body{margin:0;background:#faf9f4;color:#20231f}main{padding:clamp(14px,4vw,44px) clamp(12px,4vw,34px)}</style>
+</head>
+<body>
+<main>
+<style>
+.ii-figure {
+  --background:#faf9f4; --foreground:#20231f; --muted-foreground:#5c6059;
+  --line:#cfcec5; --accent:#b33719; --viz-series-1:#b33719;
+  --viz-series-2:#14635e; --viz-series-3:#56488a; --viz-series-4:#956118;
+  color:var(--foreground); background:var(--background);
+  margin:0 auto; width:100%; max-width:58rem;
+  font:400 1rem/1.55 system-ui,-apple-system,sans-serif;
+  text-wrap:pretty; overflow-wrap:break-word; font-variant-numeric:tabular-nums;
+}
+.ii-figure *, .ii-figure *::before, .ii-figure *::after {box-sizing:border-box}
+.ii-figure .ii-tag {
+  border-top:2px solid var(--accent); padding:1rem 0 .35rem;
+  color:var(--accent); font-size:.76rem; font-weight:700; text-transform:uppercase;
+  letter-spacing:.115em;
+}
+.ii-figure h1, .ii-figure h2 {font-family:Georgia,serif; font-weight:400; line-height:1.1; margin:0}
+.ii-figure h1 {font-size:clamp(1.88rem,4vw,2.8rem); letter-spacing:-.025em; margin:.175rem 0 .55rem}
+.ii-figure h2 {font-size:clamp(1.4rem,3vw,1.8rem); margin:0 0 .3rem}
+.ii-figure .text-small {font-size:.905rem}
+.ii-figure .text-muted {color:var(--muted-foreground)}
+.ii-figure .text-end {text-align:end}
+.ii-figure p {margin:0}
+.ii-figure .viz-controls, .ii-figure .viz-row {
+  display:flex; flex-wrap:wrap; align-items:center; gap:.52rem 1rem
+}
+.ii-figure .viz-controls, .ii-figure [role=group] {gap:.45rem; margin:.25rem 0 .5rem}
+.ii-figure .btn {
+  color:var(--foreground); font:600 .9rem/1.25 system-ui,sans-serif;
+  background:transparent; border:1px solid #999b92; border-radius:6px;
+  min-height:44px; padding:.65rem .86rem; cursor:pointer;
+}
+.ii-figure .btn:disabled {color:#747970; border-color:var(--line); cursor:default}
+.ii-figure .btn:hover:enabled {border-color:var(--accent); color:var(--accent)}
+.ii-figure .btn[aria-pressed=true], .ii-figure .btn[aria-pressed=true]:hover {
+  color:var(--background); border-color:var(--accent); background:var(--accent);
+}
+.ii-figure :focus-visible {outline:3px solid var(--viz-series-2); outline-offset:3px}
+.ii-figure hr {border:0;border-top:1px solid var(--line);width:100%;margin:.25rem 0}
+.ii-figure .ii-caption {
+  margin:1.2rem 0 .25rem; padding-top:.9rem; color:var(--muted-foreground);
+  border-top:1px solid var(--line); font-size:.9rem; max-width:86ch;
+}
+.ii-figure [aria-live] {font-variant-numeric:tabular-nums}
+.ii-figure [data-forecast], .ii-figure [data-step] {color:var(--accent);font-weight:650}
+.ii-figure .kv51-stat span {font-weight:600}
+@media(max-width:440px){
+  .ii-figure .btn {font-size:.87rem; padding:.55rem .64rem}
+  .ii-figure .text-small {font-size:.85rem}
+}
+@media print {
+  .ii-figure * {print-color-adjust:exact; -webkit-print-color-adjust:exact}
+}
+</style>
+<section class="ii-figure" aria-label="Client timing at 512 positions per step">
+<div class="ii-tag">02 / Recorded client timing</div>
+<style>
+#phase48trial {--wf-columns: minmax(12.5rem, 14rem) minmax(0,1fr) 6.3rem}
+#phase48trial .wf-guide {font-size:.94rem;color:var(--muted-foreground);max-width:77ch}
+#phase48trial .wf-toolbar {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.4rem 1rem;margin-top:1rem}
+#phase48trial .wf-axis, #phase48trial .wf-row {
+ display:grid;grid-template-columns:var(--wf-columns);align-items:center;gap:0 .8rem;
+ padding:.4rem .55rem; width:100%;font-variant-numeric:tabular-nums; text-align:start;
+}
+#phase48trial .wf-axis {font-size:.78rem;line-height:1.4;color:var(--muted-foreground);padding-bottom:.5rem}
+#phase48trial .wf-axis > :last-child, #phase48trial .wf-duration {text-align:end}
+#phase48trial .wf-scale {display:flex;justify-content:space-between;position:relative;height:1.3em}
+#phase48trial .wf-scale span {position:absolute;transform:translateX(-50%)}
+#phase48trial .wf-scale span:first-child {transform:none}
+#phase48trial .wf-scale span:last-child {transform:translateX(-100%)}
+#phase48trial .wf-row {
+ font:inherit;font-size:.875rem;min-height:44px;cursor:pointer;
+ background:transparent;color:var(--foreground);border:0;border-radius:4px;
+}
+#phase48trial .wf-row:hover {background:#e9e7de}
+#phase48trial .wf-row[aria-pressed=true] {background:#f4e4d9;box-shadow:inset 3px 0 var(--accent)}
+#phase48trial .wf-label {text-align:left}
+#phase48trial .wf-sub .wf-label {padding-left:.8rem}
+#phase48trial .wf-main {font-weight:650;border-top:1px solid var(--line)}
+#phase48trial .wf-track {position:relative; background:repeating-linear-gradient(to right,#c8c7bc 0 1px,transparent 1px 20%),#edece4;height:16px;border-right:1px solid #c8c7bc}
+#phase48trial .wf-main .wf-track {height:22px}
+#phase48trial .wf-bar {position:absolute;display:block;top:0;bottom:0;border-radius:2px;background:var(--foreground)}
+#phase48trial .wf-wait .wf-bar {background:var(--viz-series-2)}
+#phase48trial .wf-gap .wf-bar {background:repeating-linear-gradient(135deg,var(--accent) 0 5px,#f1b5a4 5px 7px)}
+#phase48trial .wf-bar.wf-crop {border-right:3px dashed var(--background)}
+#phase48trial .wf-readout {margin:.75rem 0 1rem;padding:.85rem 0;border-block:1px solid var(--line)}
+#phase48trial dl {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin:.6rem 0}
+#phase48trial dt {font-size:.82rem;color:var(--muted-foreground)}
+#phase48trial dd {margin:0;font-weight:600;font-size:clamp(.88rem,2.5vw,1.2rem)}
+#phase48trial summary {cursor:pointer;color:var(--accent);font-size:.92rem;font-weight:600;min-height:44px;padding:.55rem 0}
+#phase48trial table {width:100%;font-size:.89rem;font-variant-numeric:tabular-nums;border-collapse:collapse}
+#phase48trial caption {text-align:left;color:var(--muted-foreground);padding-bottom:.35rem}
+#phase48trial th,#phase48trial td {border-bottom:1px solid var(--line);padding:.5rem .25rem;text-align:right}
+#phase48trial th:first-child {text-align:left}
+#phase48trial tbody th {font-weight:500}
+@media(max-width:670px) {
+ #phase48trial .wf-row,#phase48trial .wf-axis {grid-template-columns:minmax(0,1fr) auto;gap:.35rem .5rem}
+ #phase48trial .wf-axis > :first-child,#phase48trial .wf-axis > :last-child {display:none}
+ #phase48trial .wf-scale, #phase48trial .wf-track {grid-column:1 / -1;grid-row:2}
+ #phase48trial .wf-duration {grid-column:2;grid-row:1}
+ #phase48trial .wf-sub .wf-label {padding-left:0}
+ #phase48trial .wf-row {font-size:.82rem}
+ #phase48trial table {font-size:.76rem}
+ #phase48trial th,#phase48trial td {padding:.45rem .1rem}
+ #phase48trial dd {font-size:.81rem}
+ #phase48trial .wf-label {overflow-wrap:anywhere}
+}
+@media print {
+ #phase48trial .wf-toolbar {display:none}
+ #phase48trial details {break-inside:avoid}
+}
+</style>
+<div id="phase48trial">
+  <h1>Client timing at 512 positions per step</h1>
+  <p class="wf-guide">Trial 1 on Apple silicon. A was already receiving text when B arrived with a long prompt. All three highlighted gaps in A fall inside B’s wait for its first text.</p>
+  <div class="wf-toolbar">
+    <div role="group" aria-label="Clock range" class="viz-controls">
+      <button type="button" class="btn" data-until="550" aria-pressed="true">Full trial</button>
+      <button type="button" class="btn" data-until="275" aria-pressed="false">First 275 ms</button>
+    </div>
+    <span class="text-small text-muted">Shared client clock (ms)</span>
+  </div>
+  <div class="wf-axis" aria-hidden="true">
+    <span>Stream and interval</span>
+    <span class="wf-scale"></span>
+    <span>Duration</span>
+  </div>
+  <div class="wf-rows" role="group" aria-label="Inspect a client interval"></div>
+  <p class="wf-guide" data-guide>Select an interval to read its exact times. Use the up and down arrow keys to move between rows.</p>
+  <div class="wf-readout" role="status" aria-live="polite" aria-atomic="true">
+    <h2 data-selected></h2>
+    <dl>
+      <div><dt>Start (ms)</dt><dd data-start></dd></div>
+      <div><dt>End (ms)</dt><dd data-end></dd></div>
+      <div><dt>Duration (ms)</dt><dd data-length></dd></div>
+    </dl>
+    <p data-context class="wf-guide"></p>
+  </div>
+  <noscript>The interactive waterfall requires JavaScript. Expand the timing table below to read all eight recorded intervals.</noscript>
+  <details>
+    <summary>All eight intervals in a table</summary>
+    <table>
+      <caption>Start and end share one clock. All values are in milliseconds.</caption>
+      <thead><tr><th scope="col">Interval</th><th scope="col">Start</th><th scope="col">End</th><th scope="col">Duration</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">A · 128 output tokens</th><td>0.284</td><td>548.157</td><td>547.873</td></tr>
+        <tr><th scope="row">A · Wait for first text</th><td>0.284</td><td>29.879</td><td>29.595</td></tr>
+        <tr><th scope="row">A · Gap after fragment 4</th><td>38.492</td><td>109.240</td><td>70.748</td></tr>
+        <tr><th scope="row">A · Gap after fragment 5</th><td>109.240</td><td>182.001</td><td>72.761</td></tr>
+        <tr><th scope="row">A · Gap after fragment 6</th><td>182.001</td><td>242.825</td><td>60.824</td></tr>
+        <tr><th scope="row">B · 1,400 prompt tokens</th><td>30.062</td><td>266.056</td><td>235.994</td></tr>
+        <tr><th scope="row">B · Wait for first text</th><td>30.062</td><td>247.179</td><td>217.117</td></tr>
+        <tr><th scope="row">B · First text to finish</th><td>247.179</td><td>266.056</td><td>18.877</td></tr>
+      </tbody>
+    </table>
+  </details>
+</div>
+<script>
+(() => {
+  const root = document.getElementById("phase48trial");
+  const spans = [
+  {id:"a", name:"A · 128 output tokens", service:"Stream A", startMs:0.284, durationMs:547.873},
+  {id:"a-text",parentId:"a",name:"Wait for first text",service:"Stream A",startMs:0.284,durationMs:29.595},
+  {id:"gap1",parentId:"a",name:"Gap after fragment 4",service:"Stream A",startMs:38.492,durationMs:70.748},
+  {id:"gap2",parentId:"a",name:"Gap after fragment 5",service:"Stream A",startMs:109.240,durationMs:72.761},
+  {id:"gap3",parentId:"a",name:"Gap after fragment 6",service:"Stream A",startMs:182.001,durationMs:60.824},
+  {id:"b", name:"B · 1,400 prompt tokens",service:"Stream B",startMs:30.062,durationMs:235.994},
+  {id:"b-text",parentId:"b",name:"Wait for first text",service:"Stream B",startMs:30.062,durationMs:217.117},
+  {id:"b-finish",parentId:"b",name:"First text to finish",service:"Stream B",startMs:247.179,durationMs:18.877}
+];
+  const notes = {
+    a:"A’s duration includes the wait for its first visible text, all subsequent gaps and the end of the stream.",
+    "a-text":"A’s first fragment arrived at 29.879 ms. B was sent 0.183 ms later.",
+    gap1:"A received fragment 4 at 38.492 ms. Fragment 5 arrived 70.748 ms later, while B was waiting.",
+    gap2:"The longest gap between A’s text fragments started after fragment 5 and ended at fragment 6.",
+    gap3:"A received fragment 7 at 242.825 ms, just 4.354 ms before B received its first text.",
+    b:"B’s 1,400 prompt positions were processed in chunks of 511, 511 and 378. The client received eight output tokens.",
+    "b-text":"B was sent 30.062 ms after the clock began. Subtract that from 247.179 ms to get B’s own wait of 217.117 ms.",
+    "b-finish":"B’s first text arrived at 247.179 ms. The remaining stream took 18.877 ms. A was still in progress."
+  };
+  const find = q => root.querySelector(q);
+  const group = find(".wf-rows");
+  const ranges = [...root.querySelectorAll("[data-until]")];
+  const format = value => value.toFixed(3);
+  const end = span => span.startMs + span.durationMs;
+  const label = span => span.parentId ? span.service.slice(-1) + " · " + span.name : span.name;
+  const key = "inside-inference.prefill-512";
+  let saved;
+  try { saved = JSON.parse(sessionStorage.getItem(key)); } catch {}
+  let selected = spans.find(s => s.id === saved?.id) || spans[3];
+  let until = saved?.until === 275 ? 275 : 550;
+  const remember = () => {
+    try { sessionStorage.setItem(key, JSON.stringify({id:selected.id, until})); } catch {}
+  };
+  const rows = spans.map((s, i) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "wf-row " + (s.parentId ? "wf-sub" : "wf-main");
+    if(s.id.startsWith("gap")) button.classList.add("wf-gap");
+    if(s.id.endsWith("-text")) button.classList.add("wf-wait");
+    button.innerHTML = '<span class="wf-label"></span><span class="wf-track" aria-hidden="true"><span class="wf-bar"></span></span><span class="wf-duration"></span>';
+    button.firstElementChild.textContent = label(s);
+    button.lastElementChild.textContent = format(s.durationMs) + " ms";
+    button.setAttribute("aria-label", label(s) + ", start " + format(s.startMs) + " ms, end " + format(end(s)) + " ms, duration " + format(s.durationMs) + " ms");
+    button.addEventListener("click", () => select(s));
+    button.addEventListener("keydown", e => {
+      const positions = {ArrowUp:i-1, ArrowDown:i+1, Home:0, End:spans.length-1};
+      if (!Object.hasOwn(positions, e.key)) return;
+      e.preventDefault();
+      const n = Math.min(rows.length-1,Math.max(0, positions[e.key]));
+      rows[n].focus();
+      select(spans[n]);
+    });
+    group.append(button);
+    return button;
+  });
+  function select(span) {
+    selected = span;
+    rows.forEach((row, i) => row.setAttribute("aria-pressed", String(spans[i] === selected)));
+    find("[data-selected]").textContent = label(span);
+    find("[data-start]").textContent = format(span.startMs);
+    find("[data-end]").textContent = format(end(span));
+    find("[data-length]").textContent = format(span.durationMs);
+    find("[data-context]").textContent = notes[span.id];
+    remember();
+  }
+  function scale(limit) {
+    until = limit;
+    ranges.forEach(b => b.setAttribute("aria-pressed", String(Number(b.dataset.until) === limit)));
+    const axis = find(".wf-scale");
+    axis.replaceChildren();
+    for (let n = 0; n <= 5; n++) {
+      const tick = document.createElement("span");
+      tick.textContent = String(n * limit / 5);
+      tick.style.left = (n*20) + "%";
+      axis.append(tick);
+    }
+    rows.forEach((row, i) => {
+      const s = spans[i];
+      const bar = row.querySelector(".wf-bar");
+      bar.style.left = (100*s.startMs/limit) + "%";
+      bar.style.width = (100*(Math.min(end(s),limit) - s.startMs)/limit) + "%";
+      bar.classList.toggle("wf-crop", end(s) > limit);
+    });
+    find("[data-guide]").textContent = (until === 275 ? "A continues beyond 275 ms. Durations still cover each full interval. " : "") + "Select a row to inspect it, or use the up and down arrow keys.";
+    remember();
+  }
+  ranges.forEach(button => button.addEventListener("click", () => scale(Number(button.dataset.until))));
+  scale(until);
+  select(selected);
+})();
+</script>
+<p class="ii-caption">One trial on the Metal backend. A gap measures time between two nonempty text fragments at the client. Buffering can affect the intervals, so the chart cannot assign a pause to a particular model operation.</p>
+</section>
+</main>
+</body>
+</html>

@@ -1,0 +1,31 @@
+[
+  {
+    "input": "Reply only with the word Blue.",
+    "direct": {
+      "status": null,
+      "error": "ConnectionRefusedError"
+    },
+    "routed": {
+      "status": 503,
+      "ms": 6.11,
+      "headers": {},
+      "model": null,
+      "answer": null,
+      "usage": null,
+      "health": null,
+      "error": null
+    },
+    "management": {
+      "status": 200,
+      "ms": 2.64,
+      "headers": {
+        "x-request-id": "612d8708-64bc-47a1-b603-3a90c2dc2bca"
+      },
+      "model": null,
+      "answer": null,
+      "usage": null,
+      "health": "healthy",
+      "error": null
+    }
+  }
+]

@@ -1,0 +1,15 @@
+{
+  "answer": "A queue is a linear data structure that allows elements to be added and removed from the end of the list, typically in an ordered manner.",
+  "usage": {
+    "prompt_tokens": 37,
+    "total_tokens": 66,
+    "completion_tokens": 29,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "reasoning_tokens": 0,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  }
+}

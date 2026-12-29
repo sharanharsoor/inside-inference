@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My observed port ledger · Inside Inference</title><meta name="description" content="Recorded: 2 December 2026.
+Port mappings and service inventory were observed on 1 December. Traffic:
+127.0.0.1:8899 -&gt; sr-learning-vllm-sr-envoy-container:8899 Management:
+127.0.0.1:8080 -&gt; sr-learnin"><meta name="author" content="Sharan Harsoor">
+<link rel="canonical" href="https://sharanharsoor.github.io/inside-inference/lab/inference-results/phase00/port-ledger.html"><meta property="og:title" content="My observed port ledger · Inside Inference"><meta property="og:type" content="article"><meta property="og:description" content="Recorded: 2 December 2026.
+Port mappings and service inventory were observed on 1 December. Traffic:
+127.0.0.1:8899 -&gt; sr-learning-vllm-sr-envoy-container:8899 Management:
+127.0.0.1:8080 -&gt; sr-learnin">
+<link rel="icon" href="../../../theme/mark.svg"><link rel="preload" href="../../../theme/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../theme/reader.css"><link rel="stylesheet" href="../../../theme/code.css">
+<script defer src="../../../theme/read.js"></script></head><body data-root="../../../">
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast wide"><a class="brand" href="../../../index.html"><img width="32" height="32" alt="" src="../../../theme/mark.svg">Inside Inference</a><nav aria-label="Main"><a  href="../../../index.html#chapters">Chapters</a><a  href="../../../field-notes.html">Field notes</a><a aria-current="page" href="../../../laboratory.html">Labs</a><a  href="../../../about.html">About</a></nav>
+<div class="actions"><button data-search title="Search (⌘ K or Ctrl K)" aria-label="Search articles and labs" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg></button><a href="https://github.com/sharanharsoor/inside-inference" aria-label="GitHub repository" title="GitHub"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.45 11.45 0 0 0-3.62 22.31c.57.1.78-.25.78-.55v-2.12c-3.19.69-3.86-1.34-3.86-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.25.73-1.54-2.54-.28-5.22-1.27-5.22-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.15 1.17a11.2 11.2 0 0 1 5.73 0c2.18-1.48 3.14-1.17 3.14-1.17.63 1.58.24 2.74.12 3.03.73.8 1.18 1.82 1.18 3.07 0 4.4-2.68 5.37-5.23 5.65.41.35.78 1.06.78 2.14v3.11c0 .3.2.66.79.55A11.45 11.45 0 0 0 12 .8Z"/></svg></a></div></header>
+<main id="main"><article class="reading">
+    <header class="intro"><div class="eyebrow">Lab notebook</div><h1>My observed port ledger</h1><div class="lede"></div>
+    <div class="by">Sharan Harsoor &nbsp; · &nbsp; 1 min read</div></header>
+    <div class="prose"><p>Recorded: 2 December 2026.
+Port mappings and service inventory were observed on 1 December.</p>
+<ul>
+<li>
+<p>Traffic:
+127.0.0.1:8899 -&gt; sr-learning-vllm-sr-envoy-container:8899</p>
+</li>
+<li>
+<p>Management:
+127.0.0.1:8080 -&gt; sr-learning-vllm-sr-router-container:8080
+GET /health returned HTTP 200 on 1 December.</p>
+</li>
+<li>
+<p>Metrics:
+127.0.0.1:9190 -&gt; sr-learning-vllm-sr-router-container:9190
+Publication observed; metrics content not checked in this run.</p>
+</li>
+<li>
+<p>External processing:
+Router container port 50051.
+Published on the host as 127.0.0.1:50051.
+Envoy's current configured destination will be rechecked in Phase 1.</p>
+</li>
+<li>
+<p>Redis:
+127.0.0.1:6379 -&gt; sr-learning-vllm-sr-redis:6379
+Responses API storage was previously configured to use
+sr-learning-vllm-sr-redis:6379.
+Fresh response retention has not been verified.</p>
+</li>
+<li>
+<p>Dashboard:
+No Dashboard container in the current named minimal stack.
+The older unprefixed Dashboard container is stopped.</p>
+</li>
+<li>
+<p>CLI:
+Isolated CLI previously reported version 0.4.0.
+Recheck the current executable/version in Phase 1.</p>
+</li>
+<li>
+<p>Router image:
+ghcr.io/vllm-project/semantic-router/vllm-sr:v0.4.0
+Platform: linux/arm64
+Digest: sha256:f6037c06796d6b6f678b2289b4fd618c6fa22b1487b276241f9382f9557ac690
+Source revision label: not-recorded</p>
+</li>
+<li>
+<p>Envoy image:
+envoyproxy/envoy:v1.35.3
+Platform: linux/arm64
+Digest: sha256:4d496918618a7ebd6c71ae8285e31ebff092f3a0a5ad642d50decf4a54eb2456
+Source revision label: not-recorded</p>
+</li>
+<li>
+<p>What I have not verified in this run:
+Current Gemini access and end-to-end generation.
+Fresh Responses API retention and conversation continuation.
+Response-cache hits or inference-engine KV reuse.
+Source commits corresponding to these images.</p>
+</li>
+</ul>
+</div>
+    <div class="feedback"><a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-results/phase00/port-ledger.md">Read the Markdown ↗</a><a href="https://github.com/sharanharsoor/inside-inference/edit/main/lab/inference-results/phase00/port-ledger.md">Suggest an edit ↗</a></div>
+    <nav class="pagepair" aria-label="Continue reading"></nav></article></main>
+<footer class="wide"><a class="brand" href="../../../index.html"><img width="32" height="32" alt="" src="../../../theme/mark.svg">Inside Inference</a><span>Written by <a href="https://github.com/sharanharsoor">Sharan Harsoor</a></span><a href="https://github.com/sharanharsoor/inside-inference/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="#main">Back to top ↑</a></footer>
+<dialog aria-label="Search"><form method="dialog"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg><input type="search" placeholder="Search chapters, notes and labs" aria-label="Search chapters, notes and labs" autocomplete="off"><button aria-label="Close search">Esc</button></form><div id="matches" aria-live="polite"></div></dialog>
+</body></html>

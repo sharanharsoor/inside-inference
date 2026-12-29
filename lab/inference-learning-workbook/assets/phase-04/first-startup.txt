@@ -1,0 +1,26 @@
+24 December 2026, local clock, selected lines from vllm-metal-server.log
+The lab directory has been replaced with [ENGINE_LAB].
+
+W1224 21:59:53.166000 66221 torch/_library/triton.py:54] Triton not available, find_triton_kernels = []
+(APIServer pid=66221) INFO 12-24 21:59:57 [model.py:2434] Using max model len 2048
+(APIServer pid=66221) INFO 12-24 21:59:57 [scheduler.py:394] Chunked prefill is enabled with max_num_batched_tokens=512.
+(APIServer pid=66221) INFO 12-24 21:59:57 [kernel.py:601] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['native'], rotary_embedding=['native'], rotary_embedding_query_only=['native'])
+W1224 22:00:03.167000 66278 torch/_library/triton.py:54] Triton not available, find_triton_kernels = []
+(EngineCore pid=66278) INFO 12-24 22:00:03 [worker.py:143] MLX device set to: Device(gpu, 0)
+(EngineCore pid=66278) INFO 12-24 22:00:03 [worker.py:151] PyTorch device set to: mps
+[W1224 22:00:08.668666000 ProcessGroupGloo.cpp:612] Warning: Unable to resolve hostname to a (local) address. Using the loopback address as fallback. Manually set the network interface to bind to with GLOO_SOCKET_IFNAME. (function operator())
+(EngineCore pid=66278) INFO 12-24 22:01:08 [parallel_state.py:2461] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank N/A, EPLB rank N/A
+(EngineCore pid=66278) INFO 12-24 22:01:08 [model_lifecycle.py:507] MLX-LM model loaded in 0.09s: [ENGINE_LAB]/models/qwen05-mlx
+(EngineCore pid=66278) INFO 12-24 22:01:09 [interface.py:816] Setting kv cache block size to 16 for METAL_ATTN backend(s).
+(EngineCore pid=66278) INFO 12-24 22:01:09 [cache_policy.py:1008] Paged attention: using --kv-cache-memory-bytes=268435456 (0.27GB), overriding --gpu-memory-utilization. Weights, activations and the offload host pool need additional memory.
+(EngineCore pid=66278) INFO 12-24 22:01:10 [kv_cache_utils.py:1218] CPU KV cache size: 21,840 tokens, Maximum concurrency for 2,048 tokens per request: 10.66x
+(EngineCore pid=66278) INFO 12-24 22:01:10 [__init__.py:311] Native paged-attention Metal kernels loaded
+(EngineCore pid=66278) INFO 12-24 22:01:10 [sdpa.py:65] Shared attention cache: 1365 blocks, 0.25 GiB across 24 Metal regions
+(EngineCore pid=66278) INFO 12-24 22:01:10 [cache_policy.py:665] KV cache config received: 1365 grouped blocks (MLX layout initialized from vLLM config)
+(EngineCore pid=66278) INFO 12-24 22:01:10 [model_runner.py:1450] Model warm-up complete
+(EngineCore pid=66278) INFO 12-24 22:01:10 [__init__.py:335] Paged-attention Metal kernel warm-up complete
+(APIServer pid=66221) INFO 12-24 22:01:11 [entry.py:135] Supported tasks: ['generate']
+(APIServer pid=66221) INFO 12-24 22:01:11 [entry.py:139] Starting vLLM server on http://127.0.0.1:8010
+INFO:     Started server process [66221]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.

@@ -1,0 +1,22 @@
+{
+  "plain": {
+    "valid": 0,
+    "correct_parsed": 0,
+    "medians": {
+      "server_ttft_ms": 586.251,
+      "total_ms": 1257.307,
+      "generated": 21.0,
+      "prompt": 47.0
+    }
+  },
+  "schema": {
+    "valid": 6,
+    "correct_parsed": 6,
+    "medians": {
+      "server_ttft_ms": 598.004,
+      "total_ms": 1214.457,
+      "generated": 17.0,
+      "prompt": 47.0
+    }
+  }
+}

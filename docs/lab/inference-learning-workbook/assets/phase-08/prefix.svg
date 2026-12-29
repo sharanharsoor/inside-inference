@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="480" viewBox="0 0 1100 480" role="img" aria-labelledby="t d">
+<title id="t">A warm-looking route can lead to a cold replica</title>
+<desc id="d">The first repeated chapter reached a warm simulator. After unrelated traffic filled its cache, the picker still favored that simulator. The next request had zero reusable tokens.</desc>
+<rect x="0" y="0" width="1100" height="480" fill="#f7f7f1" rx="16"/>
+<g font-family="Inter, Arial, sans-serif">
+<text x="38" y="48" text-anchor="start" font-weight="750" fill="#16343f" font-size="31">When a remembered route goes cold</text>
+<text x="38" y="83" text-anchor="start" font-weight="500" fill="#16343f" font-size="20">The picker estimates reuse. The simulator counts what it actually reused.</text>
+<text x="38" y="144" text-anchor="start" font-weight="650" fill="#16343f" font-size="19">Request</text>
+<text x="38" y="180" text-anchor="start" font-weight="500" fill="#16343f" font-size="18">Destination</text>
+<text x="38" y="243" text-anchor="start" font-weight="650" fill="#4e4291" font-size="19">Selected score</text>
+<text x="38" y="269" text-anchor="start" font-weight="500" fill="#16343f" font-size="16">Scale from 0 to 1</text>
+<text x="38" y="344" text-anchor="start" font-weight="650" fill="#036551" font-size="19">Simulator hits</text>
+<text x="38" y="370" text-anchor="start" font-weight="500" fill="#16343f" font-size="16">Tokens reused / queried</text>
+<text x="347" y="144" text-anchor="middle" font-weight="650" fill="#16343f" font-size="17">1. X via EPP</text>
+<text x="347" y="180" text-anchor="middle" font-weight="650" fill="#16343f" font-size="20">B</text>
+<rect x="294" y="226" width="106" height="14" rx="5" fill="#dfe5e4"/>
+<text x="347" y="268" text-anchor="middle" font-weight="650" fill="#4e4291" font-size="20">0</text>
+<rect x="294" y="327" width="106" height="14" rx="5" fill="#dfe5e4"/>
+<text x="347" y="369" text-anchor="middle" font-weight="650" fill="#036551" font-size="20">0 / 129</text>
+<text x="501" y="144" text-anchor="middle" font-weight="650" fill="#16343f" font-size="17">2. X via EPP</text>
+<text x="501" y="180" text-anchor="middle" font-weight="650" fill="#16343f" font-size="20">B</text>
+<rect x="448" y="226" width="106" height="14" rx="5" fill="#dfe5e4"/>
+<rect x="448" y="226" width="106.00" height="14" rx="5" fill="#4e4291"/>
+<text x="501" y="268" text-anchor="middle" font-weight="650" fill="#4e4291" font-size="20">1</text>
+<rect x="448" y="327" width="106" height="14" rx="5" fill="#dfe5e4"/>
+<rect x="448" y="327" width="105.18" height="14" rx="5" fill="#036551"/>
+<text x="501" y="369" text-anchor="middle" font-weight="650" fill="#036551" font-size="20">128 / 129</text>
+<text x="655" y="144" text-anchor="middle" font-weight="650" fill="#16343f" font-size="17">3. Y direct</text>
+<text x="655" y="180" text-anchor="middle" font-weight="650" fill="#16343f" font-size="20">B</text>
+<text x="655" y="249" text-anchor="middle" font-weight="600" fill="#46575a" font-size="17">Bypassed</text>
+<rect x="602" y="327" width="106" height="14" rx="5" fill="#dfe5e4"/>
+<text x="655" y="369" text-anchor="middle" font-weight="650" fill="#036551" font-size="20">0 / 129</text>
+<rect x="739" y="109" width="140" height="289" rx="9" fill="#f7dfcd" stroke="#bd733a"/>
+<text x="809" y="144" text-anchor="middle" font-weight="650" fill="#16343f" font-size="17">4. X via EPP</text>
+<text x="809" y="180" text-anchor="middle" font-weight="650" fill="#16343f" font-size="20">B</text>
+<rect x="756" y="226" width="106" height="14" rx="5" fill="#dfe5e4"/>
+<rect x="756" y="226" width="106.00" height="14" rx="5" fill="#4e4291"/>
+<text x="809" y="268" text-anchor="middle" font-weight="650" fill="#4e4291" font-size="20">1</text>
+<rect x="756" y="327" width="106" height="14" rx="5" fill="#dfe5e4"/>
+<text x="809" y="369" text-anchor="middle" font-weight="650" fill="#036551" font-size="20">0 / 129</text>
+<text x="963" y="144" text-anchor="middle" font-weight="650" fill="#16343f" font-size="17">5. X via EPP</text>
+<text x="963" y="180" text-anchor="middle" font-weight="650" fill="#16343f" font-size="20">B</text>
+<rect x="910" y="226" width="106" height="14" rx="5" fill="#dfe5e4"/>
+<rect x="910" y="226" width="106.00" height="14" rx="5" fill="#4e4291"/>
+<text x="963" y="268" text-anchor="middle" font-weight="650" fill="#4e4291" font-size="20">1</text>
+<rect x="910" y="327" width="106" height="14" rx="5" fill="#dfe5e4"/>
+<rect x="910" y="327" width="105.18" height="14" rx="5" fill="#036551"/>
+<text x="963" y="369" text-anchor="middle" font-weight="650" fill="#036551" font-size="20">128 / 129</text>
+<text x="38" y="442" text-anchor="start" font-weight="550" fill="#16343f" font-size="19">In step 3 the picker never saw the other passage. Compare steps 2 and 4.</text>
+</g></svg>

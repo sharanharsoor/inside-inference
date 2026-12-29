@@ -1,0 +1,158 @@
+{
+  "observed_at_utc": "2026-12-15T10:07:43.940179+00:00",
+  "model_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+  "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+  "transformers": "5.17.0",
+  "tokenizer_class": "GPT2Tokenizer",
+  "examples": [
+    {
+      "text": "hello world",
+      "characters": 11,
+      "token_count": 2,
+      "ids": [
+        28120,
+        905
+      ],
+      "pieces": [
+        "hello",
+        "Ġworld"
+      ]
+    },
+    {
+      "text": "Hello world",
+      "characters": 11,
+      "token_count": 2,
+      "ids": [
+        19556,
+        905
+      ],
+      "pieces": [
+        "Hello",
+        "Ġworld"
+      ]
+    },
+    {
+      "text": "hello  world",
+      "characters": 12,
+      "token_count": 3,
+      "ids": [
+        28120,
+        216,
+        905
+      ],
+      "pieces": [
+        "hello",
+        "Ġ",
+        "Ġworld"
+      ]
+    },
+    {
+      "text": "invoice 12345",
+      "characters": 13,
+      "token_count": 8,
+      "ids": [
+        9359,
+        9628,
+        216,
+        33,
+        34,
+        35,
+        36,
+        37
+      ],
+      "pieces": [
+        "inv",
+        "oice",
+        "Ġ",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ]
+    },
+    {
+      "text": "发票 12345",
+      "characters": 8,
+      "token_count": 11,
+      "ids": [
+        12034,
+        235,
+        178,
+        115,
+        118,
+        216,
+        33,
+        34,
+        35,
+        36,
+        37
+      ],
+      "pieces": [
+        "åı",
+        "ĳ",
+        "ç",
+        "¥",
+        "¨",
+        "Ġ",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "role": "user",
+      "content": "Explain how a hash table handles collisions."
+    }
+  ],
+  "rendered_chat": "<|im_start|>system\nYou are a helpful AI assistant named SmolLM, trained by Hugging Face<|im_end|>\n<|im_start|>user\nExplain how a hash table handles collisions.<|im_end|>\n<|im_start|>assistant\n",
+  "chat_ids": [
+    1,
+    9690,
+    198,
+    2683,
+    359,
+    253,
+    5356,
+    5646,
+    11173,
+    3365,
+    3511,
+    308,
+    34519,
+    28,
+    7018,
+    411,
+    407,
+    19712,
+    8182,
+    2,
+    198,
+    1,
+    4093,
+    198,
+    36971,
+    638,
+    253,
+    15345,
+    3252,
+    18819,
+    21750,
+    30,
+    2,
+    198,
+    1,
+    520,
+    9531,
+    198
+  ],
+  "raw_question_token_count": 8,
+  "chat_token_count": 38,
+  "eos_token_id": 2,
+  "pad_token_id": 2,
+  "chat_template": "{% for message in messages %}{% if loop.first and messages[0]['role'] != 'system' %}{{ '<|im_start|>system\nYou are a helpful AI assistant named SmolLM, trained by Hugging Face<|im_end|>\n' }}{% endif %}{{'<|im_start|>' + message['role'] + '\n' + message['content'] + '<|im_end|>' + '\n'}}{% endfor %}{% if add_generation_prompt %}{{ '<|im_start|>assistant\n' }}{% endif %}"
+}

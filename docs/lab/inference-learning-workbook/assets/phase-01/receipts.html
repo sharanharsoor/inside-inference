@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The same request after a restart · Inside Inference</title><meta name="description" content="The question is deceptively simple. A customer tells the application an order number and expects it to remember. Does the model remember it, does the application supply it, or does a service reconstru"><meta name="author" content="Sharan Harsoor">
+<link rel="canonical" href="https://sharanharsoor.github.io/inside-inference/lab/inference-learning-workbook/assets/phase-01/receipts.html"><meta property="og:title" content="The same request after a restart · Inside Inference"><meta property="og:type" content="article"><meta property="og:description" content="The question is deceptively simple. A customer tells the application an order number and expects it to remember. Does the model remember it, does the application supply it, or does a service reconstru">
+<link rel="icon" href="../../../../theme/mark.svg"><link rel="preload" href="../../../../theme/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../theme/reader.css"><link rel="stylesheet" href="../../../../theme/code.css">
+<script defer src="../../../../theme/read.js"></script></head><body data-root="../../../../">
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast wide"><a class="brand" href="../../../../index.html"><img width="32" height="32" alt="" src="../../../../theme/mark.svg">Inside Inference</a><nav aria-label="Main"><a  href="../../../../index.html#chapters">Chapters</a><a  href="../../../../field-notes.html">Field notes</a><a aria-current="page" href="../../../../laboratory.html">Labs</a><a  href="../../../../about.html">About</a></nav>
+<div class="actions"><button data-search title="Search (⌘ K or Ctrl K)" aria-label="Search articles and labs" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg></button><a href="https://github.com/sharanharsoor/inside-inference" aria-label="GitHub repository" title="GitHub"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.45 11.45 0 0 0-3.62 22.31c.57.1.78-.25.78-.55v-2.12c-3.19.69-3.86-1.34-3.86-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.25.73-1.54-2.54-.28-5.22-1.27-5.22-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.15 1.17a11.2 11.2 0 0 1 5.73 0c2.18-1.48 3.14-1.17 3.14-1.17.63 1.58.24 2.74.12 3.03.73.8 1.18 1.82 1.18 3.07 0 4.4-2.68 5.37-5.23 5.65.41.35.78 1.06.78 2.14v3.11c0 .3.2.66.79.55A11.45 11.45 0 0 0 12 .8Z"/></svg></a></div></header>
+<main id="main"><article class="reading">
+    <header class="intro"><div class="eyebrow">Lab notebook</div><h1>The same request after a restart</h1><div class="lede"></div>
+    <div class="by">Sharan Harsoor &nbsp; · &nbsp; 6 min read</div></header>
+    <div class="prose"><p>The question is deceptively simple. A customer tells the application an order number and expects it to remember. Does the model remember it, does the application supply it, or does a service reconstruct the conversation?</p>
+<p>We need to observe what crosses the backend boundary. The first run in this chapter used a hosted model. For this control a tiny deterministic handler records every message it receives. It replies <code>ORD-42</code> only if it can see that exact string in its inputs. It has no conversation memory. All data here is synthetic.</p>
+<p>See <a href="../../../inference-results/phase01/hosted-summary.json">the original hosted responses, reduced to the lab fields</a>. The input marker survived in storage, and the linked turn returned it. The deterministic control below adds an independent count of backend calls.</p>
+<h3 id="find-the-right-process-first">Find the right process first<a aria-label="Link to Find the right process first" class="anchor" href="#find-the-right-process-first">#</a></h3>
+<p>Start with <a href="../../../inference-results/phase00/port-ledger.html">the original Phase 0 ledger</a>. The repeat experiment uses a second stack with host offset 300 to avoid old resources. The same diagram covers both if you distinguish host publishing from communication inside Docker.</p>
+<figure><a href="../../../../figures/33013da9106921.svg"><img alt="Find the right process first. The text version is under Diagram source." loading="lazy" src="../../../../figures/33013da9106921.svg"/></a><figcaption><a href="../../../../figures/33013da9106921.svg">Open full size ↗</a><details><summary>Diagram source</summary><pre>flowchart LR
+    U[Application] --&gt;|host 9199 to 8899| E[Envoy]
+    E &lt;--&gt;|gRPC to 50051| R[Semantic Router]
+    E --&gt;|host.docker.internal 18002| B[Instrumented backend]
+    R --&gt;|Docker DNS to 6379| D[Redis]
+    M[Operator] --&gt;|8380 to 8080 then 8381 to 8081| R
+    T[Metrics client] --&gt;|9490 to 9190| R</pre></details></figcaption></figure><p>The arrows show destination ports. The calling process generally uses a temporary source port. Envoy opens a connection to the router's <code>ext_proc</code> service. The same router process also serves management and metrics. Published ports 50351 and 6679 made the two internal services reachable on host loopback. Connections between these containers use 50051 and 6379. The fixture has no model weights. The dashboard was absent from this minimal stack.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Checkpoint</th>
+<th>GET on 8380</th>
+<th>GET on 8381</th>
+<th>Router line from CLI 0.4.0</th>
+<th>Traffic</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../../../inference-results/phase01/base.json">Baseline</a></td>
+<td>200</td>
+<td>refused</td>
+<td>Running</td>
+<td>9199</td>
+</tr>
+<tr>
+<td><a href="../../../inference-results/phase01/planned.json">After plan</a></td>
+<td>200</td>
+<td>refused</td>
+<td>Running</td>
+<td>9199</td>
+</tr>
+<tr>
+<td><a href="../../../inference-results/phase01/changed.json">After activation</a></td>
+<td>refused</td>
+<td>200</td>
+<td>Status unknown</td>
+<td>9199</td>
+</tr>
+<tr>
+<td><a href="../../../inference-results/phase01/restored.json">After restore</a></td>
+<td>200</td>
+<td>refused</td>
+<td>Running</td>
+<td>9199</td>
+</tr>
+</tbody>
+</table></div>
+<p>The <a href="../../../inference-results/phase01/merge-plan.json">merge plan</a> said a valid change was available. It left the old listener active. We explicitly started each candidate with <code>serve --replace-active-config</code>. The CLI's status was wrong on the custom port. The HTTP probe, Docker binding and working chat path let us localize the error. Metrics returned 200 throughout. Counting metric families does not measure inference quality.</p>
+<h3 id="seven-calls-four-trips-to-the-backend">Seven calls, four trips to the backend<a aria-label="Link to Seven calls, four trips to the backend" class="anchor" href="#seven-calls-four-trips-to-the-backend">#</a></h3>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Call through Envoy</th>
+<th style="text-align:right">Actual backend visits</th>
+<th>Response</th>
+<th>What changed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>POST the order with <code>store: true</code></td>
+<td style="text-align:right">1</td>
+<td>Noted.</td>
+<td>Redis TTL 86,400 seconds</td>
+</tr>
+<tr>
+<td>GET the saved ID</td>
+<td style="text-align:right">0</td>
+<td>Noted.</td>
+<td>Reads the stored object</td>
+</tr>
+<tr>
+<td>Ask again with no history, <code>store: false</code></td>
+<td style="text-align:right">1</td>
+<td>UNKNOWN</td>
+<td>Backend saw only the follow-up</td>
+</tr>
+<tr>
+<td>Ask with the saved ID, <code>store: false</code></td>
+<td style="text-align:right">1</td>
+<td>ORD-42</td>
+<td>Backend saw user, assistant, user</td>
+</tr>
+<tr>
+<td>GET the new unsaved ID</td>
+<td style="text-align:right">0</td>
+<td>HTTP 404</td>
+<td>No record to retrieve</td>
+</tr>
+<tr>
+<td>Supply those three messages manually, <code>store: false</code></td>
+<td style="text-align:right">1</td>
+<td>ORD-42</td>
+<td>Application supplied the history</td>
+</tr>
+<tr>
+<td>GET the first ID again</td>
+<td style="text-align:right">0</td>
+<td>Noted.</td>
+<td>The first record still exists</td>
+</tr>
+</tbody>
+</table></div>
+<p>The negative TTL value <code>-2</code> means the specified key did not exist when queried. It is not a remaining lifetime. See the exact messages for the <a href="../../../inference-results/phase01/retention.json">first run</a>, <a href="../../../inference-results/phase01/retention-changed.json">custom port</a> and <a href="../../../inference-results/phase01/retention-restored.json">restored port</a>. We also <a href="../../../inference-results/phase01/post-restart.json">retrieved the original ID</a> after both router restarts. The Redis service remained available across those changes. This says nothing about survival across loss of the Redis volume or expiry.</p>
+<p>Compare the two arrays in <code>messages_seen</code>. Roles and content match in order. The linked call also carries item IDs on the two restored turns, while the manual call omits them. A test for byte-for-byte equality would obscure that distinction.</p>
+<p><strong>Design choice.</strong> For durable history with edits, search, audit and access controls, an application can manage the record in its own database and submit selected context. For a short-lived chain, the gateway can perform that assembly using previous IDs. A request can borrow prior history and still decline storage of the new turn. Keep the application's retention requirements independent from answer-cache and model-KV experiments.</p>
+<h3 id="repeat-without-any-hosted-account">Repeat without any hosted account<a aria-label="Link to Repeat without any hosted account" class="anchor" href="#repeat-without-any-hosted-account">#</a></h3>
+<p>Use <a href="../../../../labs/experiments.html#isolated-router-replay">the shared setup</a>. Start the stack with <code>retention-8080.yaml</code> copied from <code>assets/phase-01</code>. The files for <a href="retention-8080.yaml">8080</a> and <a href="retention-8081.yaml">8081</a> differ in the management port. Run from the isolated working directory. The read-only Redis helper uses the managed configuration, so keep it private.</p>
+<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="nb">export</span><span class="w"> </span><span class="nv">SR_REDIS_CONFIG_FILE</span><span class="o">=</span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">/.vllm-sr/storage-secrets/redis.deep-lab.conf"</span>
+python3<span class="w"> </span>-B<span class="w"> </span><span class="s2">"</span><span class="nv">$BOOK</span><span class="s2">/assets/phase-01/stack_probe.py"</span><span class="w"> </span>base.json
+python3<span class="w"> </span>-B<span class="w"> </span><span class="s2">"</span><span class="nv">$BOOK</span><span class="s2">/assets/phase-01/retention_control.py"</span><span class="w"> </span>retention.json
+<span class="s2">"</span><span class="nv">$SR_CLI</span><span class="s2">"</span><span class="w"> </span>config<span class="w"> </span>plan<span class="w"> </span>--config<span class="w"> </span>retention-8081.yaml<span class="w"> </span>--endpoint<span class="w"> </span>http://127.0.0.1:8380<span class="w"> </span>--mode<span class="w"> </span>merge
+python3<span class="w"> </span>-B<span class="w"> </span><span class="s2">"</span><span class="nv">$BOOK</span><span class="s2">/assets/phase-01/stack_probe.py"</span><span class="w"> </span>planned.json
+</code></pre></div>
+<p>Activate 8081 using the same launcher. Repeat the probes with fresh output names, then restore 8080 and repeat once more. The fixture starts and stops within the control script. A rerun creates new IDs. Compare the sequence and fields before comparing strings.</p>
+<p>Keep the original file untouched. The last GET below reads the ID created before either restart. If Redis was replaced or the TTL expired, stop and record the difference.</p>
+<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>lab_router_start<span class="w"> </span>retention-8081.yaml
+python3<span class="w"> </span>-B<span class="w"> </span><span class="s2">"</span><span class="nv">$BOOK</span><span class="s2">/assets/phase-01/stack_probe.py"</span><span class="w"> </span>changed.json
+python3<span class="w"> </span>-B<span class="w"> </span><span class="s2">"</span><span class="nv">$BOOK</span><span class="s2">/assets/phase-01/retention_control.py"</span><span class="w"> </span>retention-changed.json
+lab_router_start<span class="w"> </span>retention-8080.yaml
+python3<span class="w"> </span>-B<span class="w"> </span><span class="s2">"</span><span class="nv">$BOOK</span><span class="s2">/assets/phase-01/stack_probe.py"</span><span class="w"> </span>restored.json
+python3<span class="w"> </span>-B<span class="w"> </span><span class="s2">"</span><span class="nv">$BOOK</span><span class="s2">/assets/phase-01/retention_control.py"</span><span class="w"> </span>retention-restored.json
+python3<span class="w"> </span>-B<span class="w"> </span>-<span class="w"> </span><span class="s">&lt;&lt;'PY'</span>
+<span class="s">import json</span>
+<span class="s">from pathlib import Path</span>
+<span class="s">from urllib.request import urlopen</span>
+<span class="s">first = json.loads(Path("retention.json").read_text())["rows"][0]</span>
+<span class="s">with urlopen("http://127.0.0.1:9199/v1/responses/" + first["id"], timeout=15) as r:</span>
+<span class="s">    obj = json.load(r)</span>
+<span class="s">    result = dict(status=r.status, original=first["id"], id=obj["id"], answer=obj["output_text"])</span>
+<span class="s">print(result)</span>
+<span class="s">assert result["status"] == 200 and result["id"] == result["original"]</span>
+<span class="s">assert result["answer"] == first["answer"]</span>
+<span class="s">with open("post-restart.json", "x") as out:</span>
+<span class="s">    json.dump(result, out, indent=2)</span>
+<span class="s">PY</span>
+<span class="s2">"</span><span class="nv">$SR_CLI</span><span class="s2">"</span><span class="w"> </span>stop
+</code></pre></div>
+<h3 id="two-fixes-two-different-questions">Two fixes, two different questions<a aria-label="Link to Two fixes, two different questions" class="anchor" href="#two-fixes-two-different-questions">#</a></h3>
+<ol>
+<li><strong>Which listener is live?</strong> The <code>status</code> regression simulates active configuration with a source file edited to another port. The baseline passed the two default cases and failed the custom 9095 case. The fixed version passed all three.</li>
+<li><strong>Is this explicit endpoint our own stack?</strong> The <code>config apply</code> regression models a restart-required reply while the source now asks for 8082 and the active management port is 8081. The test covers a plain URL and a port offset including a path suffix. Before the change all three invocations failed to stage the candidate. After the change all three passed, checking the pending receipt and saved port on repeated applies.</li>
+</ol>
+<p><a href="../../../inference-results/phase01/regression.json">Read the exact revisions and failure messages</a>. These are isolated CLI tests with controlled dependencies. The release experiment above tested activation separately. Then the <a href="staging.html">live staging experiment</a> compared both CLI revisions against a real router and checked activation. For the test replay, <a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/assets/phase-02/regression_replay.py">this script</a> exports both revisions to temporary directories, includes the matching schema and uses an identical test file within each pair. Compatibility changes allow stubs for symbols that were absent in older code. No checkout is switched.</p>
+<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="s2">"</span><span class="nv">$TEST_PYTHON</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$BOOK</span><span class="s2">/assets/phase-02/regression_replay.py"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s2">"</span><span class="nv">$STATUS_REPOSITORY</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$APPLY_REPOSITORY</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">/regression.json"</span>
+</code></pre></div>
+<p>The two local repositories must contain the exact commits in the report. Use a CLI test environment with its dependencies and pytest. If a checkout cannot resolve a historical object, keep this as a reading exercise. A dependency error during collection is not a reproduced regression.</p>
+</div>
+    <div class="feedback"><a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/assets/phase-01/receipts.md">Read the Markdown ↗</a><a href="https://github.com/sharanharsoor/inside-inference/edit/main/lab/inference-learning-workbook/assets/phase-01/receipts.md">Suggest an edit ↗</a></div>
+    <nav class="pagepair" aria-label="Continue reading"></nav></article></main>
+<footer class="wide"><a class="brand" href="../../../../index.html"><img width="32" height="32" alt="" src="../../../../theme/mark.svg">Inside Inference</a><span>Written by <a href="https://github.com/sharanharsoor">Sharan Harsoor</a></span><a href="https://github.com/sharanharsoor/inside-inference/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="#main">Back to top ↑</a></footer>
+<dialog aria-label="Search"><form method="dialog"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg><input type="search" placeholder="Search chapters, notes and labs" aria-label="Search chapters, notes and labs" autocomplete="off"><button aria-label="Close search">Esc</button></form><div id="matches" aria-live="polite"></div></dialog>
+</body></html>

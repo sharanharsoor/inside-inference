@@ -1,0 +1,71 @@
+version: v0.3
+listeners:
+  - name: routing-lab
+    address: 127.0.0.1
+    port: 8899
+    timeout: 30s
+providers:
+  defaults:
+    model: fixture-b
+  models:
+    - name: fixture-a
+      api_format: openai
+      backend_refs:
+        - name: local-a
+          provider: vllm
+          endpoint: host.docker.internal:18001
+          protocol: http
+          weight: 100
+    - name: fixture-b
+      api_format: openai
+      backend_refs:
+        - name: local-b
+          provider: vllm
+          endpoint: host.docker.internal:18002
+          protocol: http
+          weight: 100
+routing:
+  modelCards:
+    - name: fixture-a
+    - name: fixture-b
+  signals:
+    keywords:
+      - name: billing-marker
+        operator: OR
+        keywords: [billing, invoice]
+        case_sensitive: false
+  decisions:
+    - name: billing-route
+      priority: 200
+      rules:
+        operator: AND
+        conditions:
+          - type: keyword
+            name: billing-marker
+      modelRefs:
+        - model: fixture-a
+          use_reasoning: false
+      plugins:
+        - type: response_cache
+          configuration:
+            enabled: false
+    - name: fallback-route
+      priority: 10
+      rules:
+        operator: AND
+        conditions: []
+      modelRefs:
+        - model: fixture-b
+          use_reasoning: false
+      plugins:
+        - type: response_cache
+          configuration:
+            enabled: false
+global:
+  services:
+    response_api:
+      enabled: false
+  stores:
+    response_cache:
+      enabled: false
+      backend_type: memory

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 478.38599999999997 331.90000000000003" width="478.38599999999997" height="331.90000000000003" style="--bg:#fffefa;--fg:#232820;--line:#636758;--accent:#bd381c;background:var(--bg)">
+<style>
+
+  text { font-family: 'Arial', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="1" refY="2.5" orient="auto-start-reverse">
+    <polygon points="8 0, 0 2.5, 8 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="C" data-to="E" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="241.416,58.900000000000006 241.416,88.9" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="E" data-to="R" data-style="solid" data-arrow-start="true" data-arrow-end="true" points="241.416,125.80000000000001 241.416,140.8 127.81949999999999,140.8 127.81949999999999,155.8" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" marker-start="url(#arrowhead-start)" />
+<polyline class="edge" data-from="E" data-to="M" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="241.416,125.80000000000001 241.416,140.8 355.0125,140.8 355.0125,155.8" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="M" data-to="W" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="355.0125,192.70000000000002 355.0125,222.70000000000002" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="R" data-to="D" data-style="dotted" data-arrow-start="false" data-arrow-end="true" data-label="optional retained Responses objects" points="127.81949999999999,192.70000000000002 127.81949999999999,273" fill="none" stroke="var(--_line)" stroke-width="1" stroke-dasharray="4 4" marker-end="url(#arrowhead)" />
+<g class="edge-label" data-from="R" data-to="D" data-label="optional retained Responses objects">
+  <rect x="33.31949999999999" y="217.70000000000002" width="188.12800000000001" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="127.3835" y="232.85000000000002" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">optional retained Responses objects</text>
+</g>
+<g class="node" data-id="C" data-label="Client" data-shape="rectangle">
+  <rect x="204.139" y="22" width="74.554" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="241.416" y="40.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Client</text>
+</g>
+<g class="node" data-id="E" data-label="Envoy traffic entry" data-shape="rectangle">
+  <rect x="167.089" y="88.9" width="148.654" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="241.416" y="107.35000000000001" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Envoy traffic entry</text>
+</g>
+<g class="node" data-id="R" data-label="Semantic Router model policy" data-shape="rectangle">
+  <rect x="22" y="155.8" width="211.63899999999998" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="127.81949999999999" y="174.25" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Semantic Router model policy</text>
+</g>
+<g class="node" data-id="M" data-label="Local real inference engine" data-shape="rectangle">
+  <rect x="253.639" y="155.8" width="202.74699999999996" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="355.0125" y="174.25" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Local real inference engine</text>
+</g>
+<g class="node" data-id="W" data-label="Model weights and KV state" data-shape="rectangle">
+  <rect x="255.12099999999998" y="222.70000000000002" width="199.783" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="355.0125" y="241.15000000000003" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Model weights and KV state</text>
+</g>
+<g class="node" data-id="D" data-label="Redis" data-shape="rectangle">
+  <rect x="89.80149999999999" y="273" width="76.036" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="127.81949999999999" y="291.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Redis</text>
+</g>
+</svg>

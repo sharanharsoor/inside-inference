@@ -1,0 +1,869 @@
+{
+  "simulator": "llm-d-inference-sim v0.8.2",
+  "mode": "echo",
+  "tokens_per_block": 8,
+  "blocks_per_replica": 2,
+  "transport": "in-memory HTTP per process, JSON lines over pipes",
+  "picker": "workbook example, no upstream EPP",
+  "roundrobin": {
+    "policy": "roundrobin",
+    "rows": [
+      {
+        "id": "roundrobin1",
+        "group": "X",
+        "pod_header": "A",
+        "http": 200,
+        "echo_matches": true,
+        "prompt_tokens": 17,
+        "before": {
+          "running": 0,
+          "waiting": 0,
+          "hits": 0,
+          "queries": 0
+        },
+        "after": {
+          "running": 0,
+          "waiting": 0,
+          "hits": 0,
+          "queries": 17
+        },
+        "hits": 0,
+        "predicted_hits": 0
+      },
+      {
+        "id": "roundrobin2",
+        "group": "X",
+        "pod_header": "B",
+        "http": 200,
+        "echo_matches": true,
+        "prompt_tokens": 17,
+        "before": {
+          "running": 0,
+          "waiting": 0,
+          "hits": 0,
+          "queries": 0
+        },
+        "after": {
+          "running": 0,
+          "waiting": 0,
+          "hits": 0,
+          "queries": 17
+        },
+        "hits": 0,
+        "predicted_hits": 0
+      },
+      {
+        "id": "roundrobin3",
+        "group": "Y",
+        "pod_header": "A",
+        "http": 200,
+        "echo_matches": true,
+        "prompt_tokens": 17,
+        "before": {
+          "running": 0,
+          "waiting": 0,
+          "hits": 0,
+          "queries": 17
+        },
+        "after": {
+          "running": 0,
+          "waiting": 0,
+          "hits": 0,
+          "queries": 34
+        },
+        "hits": 0,
+        "predicted_hits": 0
+      },
+      {
+        "id": "roundrobin4",
+        "group": "Y",
+        "pod_header": "B",
+        "http": 200,
+        "echo_matches": true,
+        "prompt_tokens": 17,
+        "before": {
+          "running": 0,
+          "waiting": 0,
+          "hits": 0,
+          "queries": 17
+        },
+        "after": {
+          "running": 0,
+          "waiting": 0,
+          "hits": 0,
+          "queries": 34
+        },
+        "hits": 0,
+        "predicted_hits": 0
+      },
+      {
+        "id": "roundrobin5",
+        "group": "X",
+        "pod_header": "A",
+        "http": 200,
+        "echo_matches": true,
+        "prompt_tokens": 17,
+        "before": {
+          "running": 0,
+          "waiting": 0,
+          "hits": 0,
+          "queries": 34
+        },
+        "after": {
+          "running": 0,
+          "waiting": 0,
+          "hits": 0,
+          "queries": 51
+        },
+        "hits": 0,
+        "predicted_hits": 16
+      },
+      {
+        "id": "roundrobin6",
+        "group": "X",
+        "pod_header": "B",
+        "http": 200,
+        "echo_matches": true,
+        "prompt_tokens": 17,
+        "before": {
+          "running": 0,
+          "waiting": 0,
+          "hits": 0,
+          "queries": 34
+        },
+        "after": {
+          "running": 0,
+          "waiting": 0,
+          "hits": 0,
+          "queries": 51
+        },
+        "hits": 0,
+        "predicted_hits": 16
+      },
+      {
+        "id": "roundrobin7",
+        "group": "Y",
+        "pod_header": "A",
+        "http": 200,
+        "echo_matches": true,
+        "prompt_tokens": 17,
+        "before": {
+          "running": 0,
+          "waiting": 0,
+          "hits": 0,
+          "queries": 51
+        },
+        "after": {
+          "running": 0,
+          "waiting": 0,
+          "hits": 0,
+          "queries": 68
+        },
+        "hits": 0,
+        "predicted_hits": 16
+      },
+      {
+        "id": "roundrobin8",
+        "group": "Y",
+        "pod_header": "B",
+        "http": 200,
+        "echo_matches": true,
+        "prompt_tokens": 17,
+        "before": {
+          "running": 0,
+          "waiting": 0,
+          "hits": 0,
+          "queries": 51
+        },
+        "after": {
+          "running": 0,
+          "waiting": 0,
+          "hits": 0,
+          "queries": 68
+        },
+        "hits": 0,
+        "predicted_hits": 16
+      },
+      {
+        "id": "roundrobin9",
+        "group": "X",
+        "pod_header": "A",
+        "http": 200,
+        "echo_matches": true,
+        "prompt_tokens": 17,
+        "before": {
+          "running": 0,
+          "waiting": 0,
+          "hits": 0,
+          "queries": 68
+        },
+        "after": {
+          "running": 0,
+          "waiting": 0,
+          "hits": 0,
+          "queries": 85
+        },
+        "hits": 0,
+        "predicted_hits": 16
+      },
+      {
+        "id": "roundrobin10",
+        "group": "Y",
+        "pod_header": "B",
+        "http": 200,
+        "echo_matches": true,
+        "prompt_tokens": 17,
+        "before": {
+          "running": 0,
+          "waiting": 0,
+          "hits": 0,
+          "queries": 68
+        },
+        "after": {
+          "running": 0,
+          "waiting": 0,
+          "hits": 16,
+          "queries": 85
+        },
+        "hits": 16,
+        "predicted_hits": 16
+      }
+    ],
+    "hits": 16,
+    "queried": 170
+  },
+  "affinity": {
+    "policy": "affinity",
+    "rows": [
+      {
+        "id": "affinity1",
+        "group": "X",
+        "pod_header": "A",
+        "http": 200,
+        "echo_matches": true,
+        "prompt_tokens": 17,
+        "before": {
+          "running": 0,
+          "waiting": 0,
+          "hits": 0,
+          "queries": 0
+        },
+        "after": {
+          "running": 0,
+          "waiting": 0,
+          "hits": 0,
+          "queries": 17
+        },
+        "hits": 0,
+        "predicted_hits": 0
+      },
+      {
+        "id": "affinity2",
+        "group": "X",
+        "pod_header": "A",
+        "http": 200,
+        "echo_matches": true,
+        "prompt_tokens": 17,
+        "before": {
+          "running": 0,
+          "waiting": 0,
+          "hits": 0,
+          "queries": 17
+        },
+        "after": {
+          "running": 0,
+          "waiting": 0,
+          "hits": 16,
+          "queries": 34
+        },
+        "hits": 16,
+        "predicted_hits": 16
+      },
+      {
+        "id": "affinity3",
+        "group": "Y",
+        "pod_header": "B",
+        "http": 200,
+        "echo_matches": true,
+        "prompt_tokens": 17,
+        "before": {
+          "running": 0,
+          "waiting": 0,
+          "hits": 0,
+          "queries": 0
+        },
+        "after": {
+          "running": 0,
+          "waiting": 0,
+          "hits": 0,
+          "queries": 17
+        },
+        "hits": 0,
+        "predicted_hits": 0
+      },
+      {
+        "id": "affinity4",
+        "group": "Y",
+        "pod_header": "B",
+        "http": 200,
+        "echo_matches": true,
+        "prompt_tokens": 17,
+        "before": {
+          "running": 0,
+          "waiting": 0,
+          "hits": 0,
+          "queries": 17
+        },
+        "after": {
+          "running": 0,
+          "waiting": 0,
+          "hits": 16,
+          "queries": 34
+        },
+        "hits": 16,
+        "predicted_hits": 16
+      },
+      {
+        "id": "affinity5",
+        "group": "X",
+        "pod_header": "A",
+        "http": 200,
+        "echo_matches": true,
+        "prompt_tokens": 17,
+        "before": {
+          "running": 0,
+          "waiting": 0,
+          "hits": 16,
+          "queries": 34
+        },
+        "after": {
+          "running": 0,
+          "waiting": 0,
+          "hits": 32,
+          "queries": 51
+        },
+        "hits": 16,
+        "predicted_hits": 16
+      },
+      {
+        "id": "affinity6",
+        "group": "X",
+        "pod_header": "A",
+        "http": 200,
+        "echo_matches": true,
+        "prompt_tokens": 17,
+        "before": {
+          "running": 0,
+          "waiting": 0,
+          "hits": 32,
+          "queries": 51
+        },
+        "after": {
+          "running": 0,
+          "waiting": 0,
+          "hits": 48,
+          "queries": 68
+        },
+        "hits": 16,
+        "predicted_hits": 16
+      },
+      {
+        "id": "affinity7",
+        "group": "Y",
+        "pod_header": "B",
+        "http": 200,
+        "echo_matches": true,
+        "prompt_tokens": 17,
+        "before": {
+          "running": 0,
+          "waiting": 0,
+          "hits": 16,
+          "queries": 34
+        },
+        "after": {
+          "running": 0,
+          "waiting": 0,
+          "hits": 32,
+          "queries": 51
+        },
+        "hits": 16,
+        "predicted_hits": 16
+      },
+      {
+        "id": "affinity8",
+        "group": "Y",
+        "pod_header": "B",
+        "http": 200,
+        "echo_matches": true,
+        "prompt_tokens": 17,
+        "before": {
+          "running": 0,
+          "waiting": 0,
+          "hits": 32,
+          "queries": 51
+        },
+        "after": {
+          "running": 0,
+          "waiting": 0,
+          "hits": 48,
+          "queries": 68
+        },
+        "hits": 16,
+        "predicted_hits": 16
+      },
+      {
+        "id": "affinity9",
+        "group": "X",
+        "pod_header": "A",
+        "http": 200,
+        "echo_matches": true,
+        "prompt_tokens": 17,
+        "before": {
+          "running": 0,
+          "waiting": 0,
+          "hits": 48,
+          "queries": 68
+        },
+        "after": {
+          "running": 0,
+          "waiting": 0,
+          "hits": 64,
+          "queries": 85
+        },
+        "hits": 16,
+        "predicted_hits": 16
+      },
+      {
+        "id": "affinity10",
+        "group": "Y",
+        "pod_header": "B",
+        "http": 200,
+        "echo_matches": true,
+        "prompt_tokens": 17,
+        "before": {
+          "running": 0,
+          "waiting": 0,
+          "hits": 48,
+          "queries": 68
+        },
+        "after": {
+          "running": 0,
+          "waiting": 0,
+          "hits": 64,
+          "queries": 85
+        },
+        "hits": 16,
+        "predicted_hits": 16
+      }
+    ],
+    "hits": 128,
+    "queried": 170
+  },
+  "load": {
+    "warm": {
+      "id": "warm",
+      "group": "X",
+      "pod_header": "A",
+      "http": 200,
+      "echo_matches": true,
+      "prompt_tokens": 17,
+      "before": {
+        "running": 0,
+        "waiting": 0,
+        "hits": 0,
+        "queries": 0
+      },
+      "after": {
+        "running": 0,
+        "waiting": 0,
+        "hits": 0,
+        "queries": 17
+      },
+      "hits": 0
+    },
+    "load": {
+      "A": {
+        "running": 1,
+        "waiting": 1,
+        "hits": 16,
+        "queries": 34
+      },
+      "B": {
+        "running": 0,
+        "waiting": 0,
+        "hits": 0,
+        "queries": 0
+      }
+    },
+    "cost": {
+      "A": 24,
+      "B": 16
+    },
+    "used_load": true,
+    "probe_elapsed_ms": 301.85,
+    "configured_delay_ms": 300,
+    "chosen": {
+      "id": "probe",
+      "group": "X",
+      "pod_header": "B",
+      "http": 200,
+      "echo_matches": true,
+      "prompt_tokens": 17
+    },
+    "background": [
+      {
+        "id": "hold1",
+        "group": "X",
+        "pod_header": "A",
+        "http": 200,
+        "echo_matches": true,
+        "prompt_tokens": 17
+      },
+      {
+        "id": "hold2",
+        "group": "X",
+        "pod_header": "A",
+        "http": 200,
+        "echo_matches": true,
+        "prompt_tokens": 17
+      }
+    ],
+    "drained": {
+      "A": {
+        "running": 0,
+        "waiting": 0,
+        "hits": 32,
+        "queries": 51
+      },
+      "B": {
+        "running": 0,
+        "waiting": 0,
+        "hits": 0,
+        "queries": 17
+      }
+    }
+  },
+  "blind": {
+    "warm": {
+      "id": "warm",
+      "group": "X",
+      "pod_header": "A",
+      "http": 200,
+      "echo_matches": true,
+      "prompt_tokens": 17,
+      "before": {
+        "running": 0,
+        "waiting": 0,
+        "hits": 0,
+        "queries": 0
+      },
+      "after": {
+        "running": 0,
+        "waiting": 0,
+        "hits": 0,
+        "queries": 17
+      },
+      "hits": 0
+    },
+    "load": {
+      "A": {
+        "running": 1,
+        "waiting": 1,
+        "hits": 16,
+        "queries": 34
+      },
+      "B": {
+        "running": 0,
+        "waiting": 0,
+        "hits": 0,
+        "queries": 0
+      }
+    },
+    "cost": {
+      "A": 0,
+      "B": 16
+    },
+    "used_load": false,
+    "probe_elapsed_ms": 903.8,
+    "configured_delay_ms": 300,
+    "chosen": {
+      "id": "probe",
+      "group": "X",
+      "pod_header": "A",
+      "http": 200,
+      "echo_matches": true,
+      "prompt_tokens": 17
+    },
+    "background": [
+      {
+        "id": "hold1",
+        "group": "X",
+        "pod_header": "A",
+        "http": 200,
+        "echo_matches": true,
+        "prompt_tokens": 17
+      },
+      {
+        "id": "hold2",
+        "group": "X",
+        "pod_header": "A",
+        "http": 200,
+        "echo_matches": true,
+        "prompt_tokens": 17
+      }
+    ],
+    "drained": {
+      "A": {
+        "running": 0,
+        "waiting": 0,
+        "hits": 48,
+        "queries": 68
+      },
+      "B": {
+        "running": 0,
+        "waiting": 0,
+        "hits": 0,
+        "queries": 0
+      }
+    }
+  },
+  "recovery": {
+    "prefix": [
+      {
+        "id": "case0",
+        "group": "X",
+        "pod_header": "A",
+        "http": 200,
+        "echo_matches": true,
+        "prompt_tokens": 17,
+        "before": {
+          "running": 0,
+          "waiting": 0,
+          "hits": 0,
+          "queries": 0
+        },
+        "after": {
+          "running": 0,
+          "waiting": 0,
+          "hits": 0,
+          "queries": 17
+        },
+        "hits": 0
+      },
+      {
+        "id": "case1",
+        "group": "X",
+        "pod_header": "A",
+        "http": 200,
+        "echo_matches": true,
+        "prompt_tokens": 17,
+        "before": {
+          "running": 0,
+          "waiting": 0,
+          "hits": 0,
+          "queries": 17
+        },
+        "after": {
+          "running": 0,
+          "waiting": 0,
+          "hits": 16,
+          "queries": 34
+        },
+        "hits": 16
+      },
+      {
+        "id": "case2",
+        "group": "Z",
+        "pod_header": "A",
+        "http": 200,
+        "echo_matches": true,
+        "prompt_tokens": 17,
+        "before": {
+          "running": 0,
+          "waiting": 0,
+          "hits": 16,
+          "queries": 34
+        },
+        "after": {
+          "running": 0,
+          "waiting": 0,
+          "hits": 24,
+          "queries": 51
+        },
+        "hits": 8
+      },
+      {
+        "id": "case3",
+        "group": "Z",
+        "pod_header": "A",
+        "http": 200,
+        "echo_matches": true,
+        "prompt_tokens": 17,
+        "before": {
+          "running": 0,
+          "waiting": 0,
+          "hits": 24,
+          "queries": 51
+        },
+        "after": {
+          "running": 0,
+          "waiting": 0,
+          "hits": 40,
+          "queries": 68
+        },
+        "hits": 16
+      },
+      {
+        "id": "case4",
+        "group": "Y",
+        "pod_header": "A",
+        "http": 200,
+        "echo_matches": true,
+        "prompt_tokens": 17,
+        "before": {
+          "running": 0,
+          "waiting": 0,
+          "hits": 40,
+          "queries": 68
+        },
+        "after": {
+          "running": 0,
+          "waiting": 0,
+          "hits": 40,
+          "queries": 85
+        },
+        "hits": 0
+      },
+      {
+        "id": "case5",
+        "group": "X",
+        "pod_header": "A",
+        "http": 200,
+        "echo_matches": true,
+        "prompt_tokens": 17,
+        "before": {
+          "running": 0,
+          "waiting": 0,
+          "hits": 40,
+          "queries": 85
+        },
+        "after": {
+          "running": 0,
+          "waiting": 0,
+          "hits": 40,
+          "queries": 102
+        },
+        "hits": 0
+      }
+    ],
+    "sleeping": true,
+    "ready_during_sleep": 200,
+    "diverted": {
+      "id": "divert",
+      "group": "X",
+      "pod_header": "B",
+      "http": 200,
+      "echo_matches": true,
+      "prompt_tokens": 17,
+      "before": {
+        "running": 0,
+        "waiting": 0,
+        "hits": 0,
+        "queries": 0
+      },
+      "after": {
+        "running": 0,
+        "waiting": 0,
+        "hits": 0,
+        "queries": 17
+      },
+      "hits": 0
+    },
+    "awake": {
+      "id": "awake",
+      "group": "X",
+      "pod_header": "A",
+      "http": 200,
+      "echo_matches": true,
+      "prompt_tokens": 17,
+      "before": {
+        "running": 0,
+        "waiting": 0,
+        "hits": 40,
+        "queries": 102
+      },
+      "after": {
+        "running": 0,
+        "waiting": 0,
+        "hits": 40,
+        "queries": 119
+      },
+      "hits": 0
+    },
+    "survivor": {
+      "id": "alone",
+      "group": "X",
+      "pod_header": "B",
+      "http": 200,
+      "echo_matches": true,
+      "prompt_tokens": 17,
+      "before": {
+        "running": 0,
+        "waiting": 0,
+        "hits": 0,
+        "queries": 17
+      },
+      "after": {
+        "running": 0,
+        "waiting": 0,
+        "hits": 16,
+        "queries": 34
+      },
+      "hits": 16
+    },
+    "replacement": [
+      {
+        "id": "restart",
+        "group": "X",
+        "pod_header": "A2",
+        "http": 200,
+        "echo_matches": true,
+        "prompt_tokens": 17,
+        "before": {
+          "running": 0,
+          "waiting": 0,
+          "hits": 0,
+          "queries": 0
+        },
+        "after": {
+          "running": 0,
+          "waiting": 0,
+          "hits": 0,
+          "queries": 17
+        },
+        "hits": 0
+      },
+      {
+        "id": "repeat",
+        "group": "X",
+        "pod_header": "A2",
+        "http": 200,
+        "echo_matches": true,
+        "prompt_tokens": 17,
+        "before": {
+          "running": 0,
+          "waiting": 0,
+          "hits": 0,
+          "queries": 17
+        },
+        "after": {
+          "running": 0,
+          "waiting": 0,
+          "hits": 16,
+          "queries": 34
+        },
+        "hits": 16
+      }
+    ]
+  }
+}

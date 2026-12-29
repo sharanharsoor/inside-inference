@@ -1,0 +1,39 @@
+{"ts": "2026-12-29T11:27:57.539", "event": "llm_usage", "request_id": "ed3ccc29-b8fd-444c-9590-2aaa620baba3"}
+{"ts": "2026-12-29T11:27:57.542", "event": "cache_hit", "backend": "memory", "threshold": 0.65, "similarity": 0.9999997}
+{"ts": "2026-12-29T11:27:57.542", "event": "llm_usage", "from_cache": true, "request_id": "20298ae1-958e-495a-b0f7-b88caae33ac5"}
+{"ts": "2026-12-29T11:27:57.542", "event": "cache_hit", "negation_guard": "checked", "category": "billing-route", "request_id": "20298ae1-958e-495a-b0f7-b88caae33ac5", "threshold": 0.65}
+{"ts": "2026-12-29T11:27:57.557", "event": "cache_hit", "backend": "memory", "threshold": 0.65, "similarity": 0.85738635}
+{"ts": "2026-12-29T11:27:57.557", "event": "llm_usage", "from_cache": true, "request_id": "e94f159f-7431-4c6d-bafc-aafd0e9481b2"}
+{"ts": "2026-12-29T11:27:57.557", "event": "cache_hit", "negation_guard": "not_applicable", "category": "billing-route", "request_id": "e94f159f-7431-4c6d-bafc-aafd0e9481b2", "threshold": 0.65}
+{"ts": "2026-12-29T11:27:57.575", "event": "llm_usage", "request_id": "bb16ac19-01ad-41e6-b3ca-c717bf9a2c3e"}
+{"ts": "2026-12-29T11:27:57.582", "event": "llm_usage", "request_id": "5b03cdef-b0e9-4caa-8d88-95ee55e0ea1e"}
+{"ts": "2026-12-29T11:27:57.587", "event": "llm_usage", "request_id": "3936545f-70c9-4b71-9b81-0ceeb8bb0a46"}
+{"ts": "2026-12-29T11:27:57.591", "event": "llm_usage", "request_id": "fd157056-226c-46b3-9ba8-4901d11cb25b"}
+{"ts": "2026-12-29T11:27:57.595", "event": "llm_usage", "request_id": "9008a3dd-7b45-4966-85a4-41411131961a"}
+{"ts": "2026-12-29T11:27:57.611", "event": "llm_usage", "request_id": "e0a7effd-a4f0-4b8d-8cee-20a925ddde57"}
+{"ts": "2026-12-29T11:27:57.614", "event": "cache_hit", "backend": "memory", "threshold": 0.65, "similarity": 1.0000004}
+{"ts": "2026-12-29T11:27:57.614", "event": "llm_usage", "from_cache": true, "request_id": "3101a362-a35b-4955-bbc9-6c8fb0b99967"}
+{"ts": "2026-12-29T11:27:57.614", "event": "cache_hit", "negation_guard": "checked", "category": "fallback-route", "request_id": "3101a362-a35b-4955-bbc9-6c8fb0b99967", "threshold": 0.65}
+{"ts": "2026-12-29T11:27:57.617", "event": "cache_hit", "backend": "memory", "threshold": 0.65, "similarity": 0.9999997}
+{"ts": "2026-12-29T11:27:57.617", "event": "llm_usage", "from_cache": true, "request_id": "425d4025-c2ba-40d6-9002-29cbe6af6240"}
+{"ts": "2026-12-29T11:27:57.617", "event": "cache_hit", "negation_guard": "checked", "category": "billing-route", "request_id": "425d4025-c2ba-40d6-9002-29cbe6af6240", "threshold": 0.65}
+{"ts": "2026-12-29T11:27:57.633", "event": "cache_hit", "backend": "memory", "threshold": 0.65, "similarity": 0.9680809}
+{"ts": "2026-12-29T11:27:57.633", "event": "llm_usage", "from_cache": true, "request_id": "fcf7a525-3252-4d13-b4f0-53324e39fcb2"}
+{"ts": "2026-12-29T11:27:57.633", "event": "cache_hit", "negation_guard": "checked", "category": "billing-route", "request_id": "fcf7a525-3252-4d13-b4f0-53324e39fcb2", "threshold": 0.65}
+{"ts": "2026-12-29T11:27:57.648", "event": "cache_miss", "backend": "memory", "threshold": 0.65}
+{"ts": "2026-12-29T11:27:57.653", "event": "llm_usage", "request_id": "7f0c7ed2-6f62-4249-b373-7cc3d1953bd3"}
+{"ts": "2026-12-29T11:27:57.670", "event": "cache_hit", "backend": "memory", "threshold": 0.65, "similarity": 0.9888768}
+{"ts": "2026-12-29T11:27:57.670", "event": "llm_usage", "from_cache": true, "request_id": "0d2edbe2-2335-465d-ba26-cf0982bf988b"}
+{"ts": "2026-12-29T11:27:57.670", "event": "cache_hit", "negation_guard": "not_applicable", "category": "billing-route", "request_id": "0d2edbe2-2335-465d-ba26-cf0982bf988b", "threshold": 0.65}
+{"ts": "2026-12-29T11:27:57.672", "event": "cache_hit", "backend": "memory", "threshold": 0.65, "similarity": 0.9999996}
+{"ts": "2026-12-29T11:27:57.673", "event": "llm_usage", "from_cache": true, "request_id": "9e9d26b0-9816-4be2-8a31-ca12b92e8b03"}
+{"ts": "2026-12-29T11:27:57.673", "event": "cache_hit", "negation_guard": "checked", "category": "billing-route", "request_id": "9e9d26b0-9816-4be2-8a31-ca12b92e8b03", "threshold": 0.65}
+{"ts": "2026-12-29T11:27:57.691", "event": "cache_hit", "backend": "memory", "threshold": 0.65, "similarity": 0.72024715}
+{"ts": "2026-12-29T11:27:57.691", "event": "llm_usage", "from_cache": true, "request_id": "8d9ca75a-b7c1-4e4f-8d91-42cc12910198"}
+{"ts": "2026-12-29T11:27:57.691", "event": "cache_hit", "negation_guard": "not_applicable", "category": "billing-route", "request_id": "8d9ca75a-b7c1-4e4f-8d91-42cc12910198", "threshold": 0.65}
+{"ts": "2026-12-29T11:27:57.710", "event": "cache_hit", "backend": "memory", "threshold": 0.65, "similarity": 0.70975626}
+{"ts": "2026-12-29T11:27:57.711", "event": "llm_usage", "from_cache": true, "request_id": "dbe86b8f-6354-4ad5-83d2-5b3d513bdddf"}
+{"ts": "2026-12-29T11:27:57.711", "event": "cache_hit", "negation_guard": "not_applicable", "category": "billing-route", "request_id": "dbe86b8f-6354-4ad5-83d2-5b3d513bdddf", "threshold": 0.65}
+{"ts": "2026-12-29T11:27:57.729", "event": "cache_hit", "backend": "memory", "threshold": 0.65, "similarity": 0.7246716}
+{"ts": "2026-12-29T11:27:57.730", "event": "llm_usage", "from_cache": true, "request_id": "48b82b06-2893-4039-ad01-23de23ec84e4"}
+{"ts": "2026-12-29T11:27:57.730", "event": "cache_hit", "negation_guard": "not_applicable", "category": "billing-route", "request_id": "48b82b06-2893-4039-ad01-23de23ec84e4", "threshold": 0.65}

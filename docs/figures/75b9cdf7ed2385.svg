@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 459.10300000000007 432.50000000000006" width="459.10300000000007" height="432.50000000000006" style="--bg:#fffefa;--fg:#232820;--line:#636758;--accent:#bd381c;background:var(--bg)">
+<style>
+
+  text { font-family: 'Arial', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="1" refY="2.5" orient="auto-start-reverse">
+    <polygon points="8 0, 0 2.5, 8 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="C" data-to="E" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="9199 to 8899" points="170.35200000000003,58.900000000000006 170.35200000000003,139.2" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="E" data-to="R" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Processing stream on 50051" points="183.76566666666668,176.10000000000002 183.76566666666668,194.10000000000002 242.15400000000005,194.10000000000002 242.15400000000005,244.4000000000001 277.9428333333334,244.4000000000001 277.9428333333334,256.4000000000001" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="E" data-to="F" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Fresh question on 18002" points="156.9383333333334,176.10000000000002 156.9383333333334,194.10000000000002 98.55000000000001,194.10000000000002 98.55000000000001,256.40000000000003" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="R" data-to="S" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Saved turns on 6379" points="300.86600000000004,293.30000000000007 300.86600000000004,373.6000000000001" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="O" data-to="R" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="8380 to 8080" points="359.57800000000003,176.10000000000002 359.5780000000001,244.4000000000001 323.7891666666667,244.4000000000001 323.7891666666667,256.4000000000001" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<g class="edge-label" data-from="C" data-to="E" data-label="9199 to 8899">
+  <rect x="133.35200000000003" y="83.9" width="73.48599999999999" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="170.09500000000003" y="99.05000000000001" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">9199 to 8899</text>
+</g>
+<g class="edge-label" data-from="E" data-to="R" data-label="Processing stream on 50051">
+  <rect x="167.65400000000005" y="201.10000000000002" width="148.92400000000004" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="242.11600000000007" y="216.25000000000003" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Processing stream on 50051</text>
+</g>
+<g class="edge-label" data-from="E" data-to="F" data-label="Fresh question on 18002">
+  <rect x="32.55000000000001" y="201.10000000000002" width="131.10400000000004" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="98.10200000000003" y="216.25000000000003" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Fresh question on 18002</text>
+</g>
+<g class="edge-label" data-from="R" data-to="S" data-label="Saved turns on 6379">
+  <rect x="243.366" y="318.30000000000007" width="114.47200000000002" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="300.60200000000003" y="333.45000000000005" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Saved turns on 6379</text>
+</g>
+<g class="edge-label" data-from="O" data-to="R" data-label="8380 to 8080">
+  <rect x="320.5780000000001" y="201.10000000000008" width="77.05000000000001" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="359.10300000000007" y="216.25000000000009" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">8380 to 8080</text>
+</g>
+<g class="node" data-id="C" data-label="Chat client" data-shape="rectangle">
+  <rect x="119.36650000000003" y="22" width="101.971" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="170.35200000000003" y="40.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Chat client</text>
+</g>
+<g class="node" data-id="E" data-label="Envoy" data-shape="rectangle">
+  <rect x="130.11100000000005" y="139.2" width="80.482" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="170.35200000000003" y="157.64999999999998" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Envoy</text>
+</g>
+<g class="node" data-id="R" data-label="Semantic Router" data-shape="rectangle">
+  <rect x="232.09650000000005" y="256.4000000000001" width="137.539" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="300.86600000000004" y="274.8500000000001" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Semantic Router</text>
+</g>
+<g class="node" data-id="F" data-label="Local test backend" data-shape="rectangle">
+  <rect x="22" y="256.40000000000003" width="153.10000000000002" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="98.55000000000001" y="274.85" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Local test backend</text>
+</g>
+<g class="node" data-id="S" data-label="Redis" data-shape="rectangle">
+  <rect x="262.84800000000007" y="373.6000000000001" width="76.036" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="300.8660000000001" y="392.05000000000007" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Redis</text>
+</g>
+<g class="node" data-id="O" data-label="Operator" data-shape="rectangle">
+  <rect x="311.927" y="139.2" width="95.30199999999999" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="359.57800000000003" y="157.64999999999998" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Operator</text>
+</g>
+</svg>

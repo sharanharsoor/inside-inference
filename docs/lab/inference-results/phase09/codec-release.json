@@ -1,0 +1,187 @@
+{
+  "cases": [
+    {
+      "case": "no extension",
+      "input": {
+        "id": "chatcmpl-lab",
+        "object": "chat.completion",
+        "created": 123,
+        "model": "lab-engine",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "Blue."
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 36,
+          "completion_tokens": 3,
+          "total_tokens": 39
+        }
+      },
+      "ok": true,
+      "result": {
+        "id": "chatcmpl-lab",
+        "object": "chat.completion",
+        "created": 123,
+        "model": "lab-engine",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "Blue."
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 36,
+          "completion_tokens": 3,
+          "total_tokens": 39
+        }
+      }
+    },
+    {
+      "case": "null",
+      "error": "invalid_upstream_json: upstream response JSON contains a non-canonical field",
+      "input": {
+        "id": "chatcmpl-lab",
+        "object": "chat.completion",
+        "created": 123,
+        "model": "lab-engine",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "Blue."
+            },
+            "finish_reason": "stop",
+            "weight_versions": null
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 36,
+          "completion_tokens": 3,
+          "total_tokens": 39
+        }
+      },
+      "ok": false
+    },
+    {
+      "case": "populated",
+      "error": "invalid_upstream_json: upstream response JSON contains a non-canonical field",
+      "input": {
+        "id": "chatcmpl-lab",
+        "object": "chat.completion",
+        "created": 123,
+        "model": "lab-engine",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "Blue."
+            },
+            "finish_reason": "stop",
+            "weight_versions": [
+              {
+                "version": "v1",
+                "start": 0,
+                "end": 3
+              }
+            ]
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 36,
+          "completion_tokens": 3,
+          "total_tokens": 39
+        }
+      },
+      "ok": false
+    },
+    {
+      "case": "unknown control",
+      "error": "invalid_upstream_json: upstream response JSON contains a non-canonical field",
+      "input": {
+        "id": "chatcmpl-lab",
+        "object": "chat.completion",
+        "created": 123,
+        "model": "lab-engine",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "Blue."
+            },
+            "finish_reason": "stop",
+            "example_unknown_probe": true
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 36,
+          "completion_tokens": 3,
+          "total_tokens": 39
+        }
+      },
+      "ok": false
+    },
+    {
+      "case": "malformed without extension",
+      "error": "invalid_upstream_json: upstream response JSON contains a non-canonical field",
+      "input": {
+        "id": "chatcmpl-lab",
+        "object": "chat.completion",
+        "created": 123,
+        "model": "lab-engine",
+        "choices": [
+          {
+            "index": 0,
+            "message": 42,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 36,
+          "completion_tokens": 3,
+          "total_tokens": 39
+        }
+      },
+      "ok": false
+    },
+    {
+      "case": "malformed choice",
+      "error": "invalid_upstream_json: upstream response JSON contains a non-canonical field",
+      "input": {
+        "id": "chatcmpl-lab",
+        "object": "chat.completion",
+        "created": 123,
+        "model": "lab-engine",
+        "choices": [
+          {
+            "index": 0,
+            "message": 42,
+            "finish_reason": "stop",
+            "weight_versions": null
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 36,
+          "completion_tokens": 3,
+          "total_tokens": 39
+        }
+      },
+      "ok": false
+    }
+  ],
+  "commit": "6573123715e214a9eaa3ad23372ee5157411e519",
+  "go": "go1.27.2",
+  "scope": "In-process default Chat to Chat translation"
+}

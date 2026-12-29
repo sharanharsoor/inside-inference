@@ -1,0 +1,285 @@
+{
+  "observed_at_utc": "2026-12-15T10:54:15.097536+00:00",
+  "tokenizer_checkpoint_revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+  "torch": "2.12.1",
+  "transformers": "5.17.0",
+  "device": "cpu",
+  "dtype": "torch.float32",
+  "uncached_input_positions_total": 522,
+  "cached_fresh_input_positions_total": 49,
+  "forward_calls_per_path": 12,
+  "all_step_logits_close": true,
+  "all_step_greedy_tokens_match": true,
+  "final_cache_tokens": 49,
+  "final_prompt_plus_output_tokens": 50,
+  "generated_token_ids": [
+    49,
+    15345,
+    3252,
+    28,
+    597,
+    1343,
+    347,
+    253,
+    15345,
+    4141,
+    355,
+    15345
+  ],
+  "generated_text": "A hash table, also known as a hash map or hash",
+  "stop_reason": "max_new_tokens",
+  "steps": [
+    {
+      "step": 1,
+      "uncached_input_tokens": 38,
+      "cached_fresh_input_tokens": 38,
+      "kv_tokens_after_forward": 38,
+      "selected_token_id": 49,
+      "selected_token_text": "A",
+      "max_abs_logit_difference": 0.0,
+      "first_layer_K_shape": [
+        1,
+        3,
+        38,
+        64
+      ],
+      "first_layer_V_shape": [
+        1,
+        3,
+        38,
+        64
+      ]
+    },
+    {
+      "step": 2,
+      "uncached_input_tokens": 39,
+      "cached_fresh_input_tokens": 1,
+      "kv_tokens_after_forward": 39,
+      "selected_token_id": 15345,
+      "selected_token_text": " hash",
+      "max_abs_logit_difference": 3.62396240234375e-05,
+      "first_layer_K_shape": [
+        1,
+        3,
+        39,
+        64
+      ],
+      "first_layer_V_shape": [
+        1,
+        3,
+        39,
+        64
+      ]
+    },
+    {
+      "step": 3,
+      "uncached_input_tokens": 40,
+      "cached_fresh_input_tokens": 1,
+      "kv_tokens_after_forward": 40,
+      "selected_token_id": 3252,
+      "selected_token_text": " table",
+      "max_abs_logit_difference": 6.341934204101562e-05,
+      "first_layer_K_shape": [
+        1,
+        3,
+        40,
+        64
+      ],
+      "first_layer_V_shape": [
+        1,
+        3,
+        40,
+        64
+      ]
+    },
+    {
+      "step": 4,
+      "uncached_input_tokens": 41,
+      "cached_fresh_input_tokens": 1,
+      "kv_tokens_after_forward": 41,
+      "selected_token_id": 28,
+      "selected_token_text": ",",
+      "max_abs_logit_difference": 6.389617919921875e-05,
+      "first_layer_K_shape": [
+        1,
+        3,
+        41,
+        64
+      ],
+      "first_layer_V_shape": [
+        1,
+        3,
+        41,
+        64
+      ]
+    },
+    {
+      "step": 5,
+      "uncached_input_tokens": 42,
+      "cached_fresh_input_tokens": 1,
+      "kv_tokens_after_forward": 42,
+      "selected_token_id": 597,
+      "selected_token_text": " also",
+      "max_abs_logit_difference": 3.123283386230469e-05,
+      "first_layer_K_shape": [
+        1,
+        3,
+        42,
+        64
+      ],
+      "first_layer_V_shape": [
+        1,
+        3,
+        42,
+        64
+      ]
+    },
+    {
+      "step": 6,
+      "uncached_input_tokens": 43,
+      "cached_fresh_input_tokens": 1,
+      "kv_tokens_after_forward": 43,
+      "selected_token_id": 1343,
+      "selected_token_text": " known",
+      "max_abs_logit_difference": 7.343292236328125e-05,
+      "first_layer_K_shape": [
+        1,
+        3,
+        43,
+        64
+      ],
+      "first_layer_V_shape": [
+        1,
+        3,
+        43,
+        64
+      ]
+    },
+    {
+      "step": 7,
+      "uncached_input_tokens": 44,
+      "cached_fresh_input_tokens": 1,
+      "kv_tokens_after_forward": 44,
+      "selected_token_id": 347,
+      "selected_token_text": " as",
+      "max_abs_logit_difference": 3.814697265625e-05,
+      "first_layer_K_shape": [
+        1,
+        3,
+        44,
+        64
+      ],
+      "first_layer_V_shape": [
+        1,
+        3,
+        44,
+        64
+      ]
+    },
+    {
+      "step": 8,
+      "uncached_input_tokens": 45,
+      "cached_fresh_input_tokens": 1,
+      "kv_tokens_after_forward": 45,
+      "selected_token_id": 253,
+      "selected_token_text": " a",
+      "max_abs_logit_difference": 4.863739013671875e-05,
+      "first_layer_K_shape": [
+        1,
+        3,
+        45,
+        64
+      ],
+      "first_layer_V_shape": [
+        1,
+        3,
+        45,
+        64
+      ]
+    },
+    {
+      "step": 9,
+      "uncached_input_tokens": 46,
+      "cached_fresh_input_tokens": 1,
+      "kv_tokens_after_forward": 46,
+      "selected_token_id": 15345,
+      "selected_token_text": " hash",
+      "max_abs_logit_difference": 6.198883056640625e-05,
+      "first_layer_K_shape": [
+        1,
+        3,
+        46,
+        64
+      ],
+      "first_layer_V_shape": [
+        1,
+        3,
+        46,
+        64
+      ]
+    },
+    {
+      "step": 10,
+      "uncached_input_tokens": 47,
+      "cached_fresh_input_tokens": 1,
+      "kv_tokens_after_forward": 47,
+      "selected_token_id": 4141,
+      "selected_token_text": " map",
+      "max_abs_logit_difference": 4.482269287109375e-05,
+      "first_layer_K_shape": [
+        1,
+        3,
+        47,
+        64
+      ],
+      "first_layer_V_shape": [
+        1,
+        3,
+        47,
+        64
+      ]
+    },
+    {
+      "step": 11,
+      "uncached_input_tokens": 48,
+      "cached_fresh_input_tokens": 1,
+      "kv_tokens_after_forward": 48,
+      "selected_token_id": 355,
+      "selected_token_text": " or",
+      "max_abs_logit_difference": 7.081031799316406e-05,
+      "first_layer_K_shape": [
+        1,
+        3,
+        48,
+        64
+      ],
+      "first_layer_V_shape": [
+        1,
+        3,
+        48,
+        64
+      ]
+    },
+    {
+      "step": 12,
+      "uncached_input_tokens": 49,
+      "cached_fresh_input_tokens": 1,
+      "kv_tokens_after_forward": 49,
+      "selected_token_id": 15345,
+      "selected_token_text": " hash",
+      "max_abs_logit_difference": 5.53131103515625e-05,
+      "first_layer_K_shape": [
+        1,
+        3,
+        49,
+        64
+      ],
+      "first_layer_V_shape": [
+        1,
+        3,
+        49,
+        64
+      ]
+    }
+  ]
+}

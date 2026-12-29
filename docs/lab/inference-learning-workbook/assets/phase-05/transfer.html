@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can a second process continue after the first one exits? · Inside Inference</title><meta name="description" content="Imagine a reader has already processed a long document. Its worker exits. A replacement worker has the same model weights and receives the same prompt. Must it read the document again? In the earlier "><meta name="author" content="Sharan Harsoor">
+<link rel="canonical" href="https://sharanharsoor.github.io/inside-inference/lab/inference-learning-workbook/assets/phase-05/transfer.html"><meta property="og:title" content="Can a second process continue after the first one exits? · Inside Inference"><meta property="og:type" content="article"><meta property="og:description" content="Imagine a reader has already processed a long document. Its worker exits. A replacement worker has the same model weights and receives the same prompt. Must it read the document again? In the earlier ">
+<link rel="icon" href="../../../../theme/mark.svg"><link rel="preload" href="../../../../theme/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../theme/reader.css"><link rel="stylesheet" href="../../../../theme/code.css">
+<script defer src="../../../../theme/read.js"></script></head><body data-root="../../../../">
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast wide"><a class="brand" href="../../../../index.html"><img width="32" height="32" alt="" src="../../../../theme/mark.svg">Inside Inference</a><nav aria-label="Main"><a  href="../../../../index.html#chapters">Chapters</a><a  href="../../../../field-notes.html">Field notes</a><a aria-current="page" href="../../../../laboratory.html">Labs</a><a  href="../../../../about.html">About</a></nav>
+<div class="actions"><button data-search title="Search (⌘ K or Ctrl K)" aria-label="Search articles and labs" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg></button><a href="https://github.com/sharanharsoor/inside-inference" aria-label="GitHub repository" title="GitHub"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.45 11.45 0 0 0-3.62 22.31c.57.1.78-.25.78-.55v-2.12c-3.19.69-3.86-1.34-3.86-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.25.73-1.54-2.54-.28-5.22-1.27-5.22-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.15 1.17a11.2 11.2 0 0 1 5.73 0c2.18-1.48 3.14-1.17 3.14-1.17.63 1.58.24 2.74.12 3.03.73.8 1.18 1.82 1.18 3.07 0 4.4-2.68 5.37-5.23 5.65.41.35.78 1.06.78 2.14v3.11c0 .3.2.66.79.55A11.45 11.45 0 0 0 12 .8Z"/></svg></a></div></header>
+<main id="main"><article class="reading">
+    <header class="intro"><div class="eyebrow">Lab notebook</div><h1>Can a second process continue after the first one exits?</h1><div class="lede"></div>
+    <div class="by">Sharan Harsoor &nbsp; · &nbsp; 5 min read</div></header>
+    <div class="prose"><p>Imagine a reader has already processed a long document. Its worker exits. A replacement worker has the same model weights and receives the same prompt. Must it read the document again?</p>
+<p>In the earlier <a href="https://docs.vllm.ai/en/latest/features/automatic_prefix_caching/">automatic prefix caching experiment</a>, a running engine looked up its own retained KV blocks. Those in-memory blocks disappear with the process that owns them. This experiment gives the replacement process a different source of state. We explicitly save the keys and values to a local file before the first process exits.</p>
+<p>We return to the 38-token hash-table chat from Phase 3. SmolLM2 runs on CPU, so the experiment needs no server or accelerator. Keep one token in reserve.</p>
+<div class="snippet"><div><span>text</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>Writer                                 Reader
+prompt positions 0 through 36          same model, fresh Python process
+       |                                            |
+       v                                            |
+prefill 37 positions                                |
+       |                                            |
+       +--&gt; 30 K tensors + 30 V tensors             |
+                  |                                 |
+                  v                                 v
+           Safetensors file -----------------&gt; rebuild DynamicCache
+           + identity manifest                 supply position 37
+                                                    |
+writer exits before reader starts                   v
+                                               predict A, then hash, ...
+</code></pre></div>
+<p><strong>Why leave out position 37?</strong> The cache contains the attention state for earlier positions. It does not contain the final vocabulary scores. Holding back one prompt token gives the receiver an input whose forward pass produces the scores for the first answer token. No answer token crosses the boundary. This is one deliberate handoff design. Other protocols can send a sampled first token alongside a fully populated prompt cache.</p>
+<h4 id="run-the-handoff">Run the handoff<a aria-label="Link to Run the handoff" class="anchor" href="#run-the-handoff">#</a></h4>
+<p>Open a terminal in the workbook root containing <code>assets/</code>. The script uses the local Phase 3 Python environment, checkpoint and tokenizer evidence. It checks the prompt against the original token IDs. A new directory on every run prevents mixing results.</p>
+<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="nb">export</span><span class="w"> </span><span class="nv">WORKBOOK</span><span class="o">=</span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">"</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">LEARN_ROOT</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/Projects/learning/inference-lab"</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">PHASE3</span><span class="o">=</span><span class="s2">"</span><span class="nv">$LEARN_ROOT</span><span class="s2">/inference-foundations"</span>
+mkdir<span class="w"> </span>-p<span class="w"> </span><span class="s2">"</span><span class="nv">$LEARN_ROOT</span><span class="s2">/engine-lab/evidence/kv"</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">HANDOFF</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>mktemp<span class="w"> </span>-d<span class="w"> </span><span class="s2">"</span><span class="nv">$LEARN_ROOT</span><span class="s2">/engine-lab/evidence/kv/transfer-XXXXXX"</span><span class="k">)</span><span class="s2">"</span>
+<span class="nv">HF_HUB_OFFLINE</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="s2">"</span><span class="nv">$PHASE3</span><span class="s2">/.venv/bin/python"</span><span class="w"> </span>-B<span class="w"> </span><span class="s2">"</span><span class="nv">$WORKBOOK</span><span class="s2">/assets/phase-05/transfer.py"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--phase3<span class="w"> </span><span class="s2">"</span><span class="nv">$PHASE3</span><span class="s2">"</span><span class="w"> </span>--out<span class="w"> </span><span class="s2">"</span><span class="nv">$HANDOFF</span><span class="s2">"</span>
+</code></pre></div>
+<p>The parent launches the writer and waits for a clean exit before launching the reader. The two child processes load the same local weights independently. The reader reconstructs a <a href="https://huggingface.co/docs/transformers/en/cache_explanation">Transformers cache</a> from the <a href="https://huggingface.co/docs/safetensors/en/api/torch">Safetensors file</a>, consumes one fresh position at a time and checks each prediction against a separate full-prefix calculation. The script removes its temporary tensor bundle and keeps the report.</p>
+<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>python3<span class="w"> </span>-<span class="w"> </span><span class="s2">"</span><span class="nv">$HANDOFF</span><span class="s2">/roundtrip.json"</span><span class="w"> </span><span class="s">&lt;&lt;'PY'</span>
+<span class="s">import json, sys</span>
+<span class="s">report = json.load(open(sys.argv[1]))</span>
+<span class="s">writer, reader = report["writer"], report["reader"]</span>
+<span class="s">print("Writer and reader PIDs", writer["writer_pid"], reader["reader_pid"])</span>
+<span class="s">print("Writer exited first", report["writer_exited_before_reader_launch"])</span>
+<span class="s">print("Bytes in tensors and file", writer["tensor_payload_bytes"], writer["safetensors_file_bytes"])</span>
+<span class="s">print("Rejected controls", reader["rejected_controls"])</span>
+<span class="s">print("step  KV before  fresh  KV after  reference  selected token ID")</span>
+<span class="s">for row in reader["trace"]:</span>
+<span class="s">    print(row["step"], row["cached_before"], row["new_input_positions"],</span>
+<span class="s">          row["cached_after"], row["reference_positions"], row["selected_id"], sep="\t")</span>
+<span class="s">print("Identical token IDs", reader["restored_ids"] == reader["reference_ids"])</span>
+<span class="s">print("Largest logit gap", reader["max_abs_logit_difference"])</span>
+<span class="s">print("Text", reader["decoded_text"])</span>
+<span class="s">PY</span>
+</code></pre></div>
+<h4 id="read-the-evidence-in-order">Read the evidence in order<a aria-label="Link to Read the evidence in order" class="anchor" href="#read-the-evidence-in-order">#</a></h4>
+<ol>
+<li><strong>Check the process boundary.</strong> The recorded run used writer PID 869 and reader PID 898. Your IDs will differ. The launch order matters more than the numbers. The writer had already exited, so its Python objects were unavailable to the reader.</li>
+<li><strong>Count the payload.</strong> Each K or V tensor had shape <code>[1, 3, 37, 64]</code>. With 30 layers and four-byte float32 elements, the payload was <code>2 × 30 × 3 × 37 × 64 × 4 = 1,704,960</code> bytes. The file was 1,709,792 bytes, including 4,832 bytes for its header and length. The separate manifest was 1,358 bytes in this run. These are SmolLM2 tensors. The earlier Qwen experiment used a different architecture and element width.</li>
+<li><strong>Inspect step one.</strong> The restored path began with 37 positions. It supplied the withheld token, ID 198, reached 38 cached positions and selected ID 49, <code>A</code>. The reference recomputed all 38 prompt positions.</li>
+<li><strong>Inspect step two.</strong> The reader fed <code>A</code> into the cache, reached 39 positions and selected <code> hash</code>. The independent reference took all 39 input positions.</li>
+<li><strong>Check the entire continuation.</strong> All 12 greedy token IDs matched. Every step's vocabulary scores passed a floating-point comparison with absolute and relative tolerances of 0.0001. The largest absolute difference was about 0.000083. The text ended at the 12-token cap.</li>
+</ol>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th style="text-align:right">Restored KV before</th>
+<th style="text-align:right">Fresh positions</th>
+<th style="text-align:right">KV after</th>
+<th style="text-align:right">Full-prefix reference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td style="text-align:right">37</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">38</td>
+<td style="text-align:right">38</td>
+</tr>
+<tr>
+<td>2</td>
+<td style="text-align:right">38</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">39</td>
+<td style="text-align:right">39</td>
+</tr>
+<tr>
+<td>12</td>
+<td style="text-align:right">48</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">49</td>
+<td style="text-align:right">49</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Where did the work go?</strong> The reader's cached path processed 12 new input positions. The writer had already processed 37, giving 49 across the two stages. Ordinary cached decoding in one process also took 49 in Phase 3. A fresh worker without saved state could process 38 positions once and 11 more during decode. Restoring this prefix therefore spared the replacement worker 37 fresh positions compared with that ordinary cached path. The 522 positions belong to the deliberately uncached validation calculation. Comparing 12 with 522 as a speedup would count two different savings together and ignore file I/O and setup.</p>
+<h4 id="prove-that-the-reader-can-decline-a-bad-handoff">Prove that the reader can decline a bad handoff<a aria-label="Link to Prove that the reader can decline a bad handoff" class="anchor" href="#prove-that-the-reader-can-decline-a-bad-handoff">#</a></h4>
+<p>The reader ran seven negative checks before generation. It rejected a missing file, a one-token prefix change, a different expected weight digest, an incorrect bundle digest, a missing V tensor, a shortened K tensor and a changed K data type. These are controlled test inputs. The comparisons use local files and a trusted local manifest. They do not authenticate an external sender.</p>
+<p>A correct fallback on a cache miss would be to recompute from the input. Here the test records the rejection, then restores the valid bundle. Use the public practice prompt. The report contains token IDs, and the temporary tensors represent prompt-dependent state.</p>
+<h4 id="what-lmcache-adds">What LMCache adds<a aria-label="Link to What LMCache adds" class="anchor" href="#what-lmcache-adds">#</a></h4>
+<p>This helper knows the exact file to open and the exact 37 positions to restore. It has one writer, one reader and no need to choose what to retain. In a serving system, workers must find reusable chunks, decide where to store them, retrieve them into a compatible execution layout and handle misses while serving other users.</p>
+<p>The <a href="https://docs.lmcache.ai/getting_started/quickstart.html">LMCache quickstart</a> describes a standalone cache service and engine connector. Depending on deployment, <a href="https://docs.lmcache.ai/kv_cache/storage_backends/index.html">LMCache storage backends</a> can extend storage beyond the model worker. Engine-local KV allocation still matters during inference. The external layer gives a worker another place to look for state.</p>
+<p>The local result proves that compatible processes can reuse real KV tensors across a process exit. It leaves connector compatibility, accelerator-to-host transfer, network latency, concurrent eviction and any serving speedup open. The next experiment asks whether an actual connector performs that handoff.</p>
+<p>Before moving to a dedicated connector, <a href="transfer-timing.html">time restoring saved state against recomputing the prompt</a>. This follow-up keeps one CPU model loaded, changes the prefix length and measures both paths in paired trials.</p>
+</div>
+    <div class="feedback"><a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/assets/phase-05/transfer.md">Read the Markdown ↗</a><a href="https://github.com/sharanharsoor/inside-inference/edit/main/lab/inference-learning-workbook/assets/phase-05/transfer.md">Suggest an edit ↗</a></div>
+    <nav class="pagepair" aria-label="Continue reading"></nav></article></main>
+<footer class="wide"><a class="brand" href="../../../../index.html"><img width="32" height="32" alt="" src="../../../../theme/mark.svg">Inside Inference</a><span>Written by <a href="https://github.com/sharanharsoor">Sharan Harsoor</a></span><a href="https://github.com/sharanharsoor/inside-inference/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="#main">Back to top ↑</a></footer>
+<dialog aria-label="Search"><form method="dialog"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg><input type="search" placeholder="Search chapters, notes and labs" aria-label="Search chapters, notes and labs" autocomplete="off"><button aria-label="Close search">Esc</button></form><div id="matches" aria-live="polite"></div></dialog>
+</body></html>

@@ -1,0 +1,18 @@
+{
+  "observed_at_utc": "2026-12-17T15:54:51.291306+00:00",
+  "vllm_platform_class": "vllm_metal.platform.MetalPlatform",
+  "mlx_metal_available": true,
+  "requested_matmul_device": "gpu",
+  "result": [
+    [
+      7.0,
+      10.0
+    ],
+    [
+      15.0,
+      22.0
+    ]
+  ],
+  "matrix_product_matches_expected": true,
+  "scope": "Platform registration and one MLX GPU matmul; no model loaded or generation tested"
+}

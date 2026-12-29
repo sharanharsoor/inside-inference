@@ -1,0 +1,62 @@
+{
+  "scope": "Selected fields from saved 3 December 2026 lab responses. No new hosted calls. IDs withheld after checking equality.",
+  "chat": {
+    "answer": "SR backend connected.",
+    "usage": {
+      "completion_tokens": 4,
+      "prompt_tokens": 9,
+      "total_tokens": 13
+    },
+    "model": "gemini-2.5-flash-lite"
+  },
+  "post-port-change": {
+    "answer": "SR backend connected.",
+    "usage": {
+      "completion_tokens": 4,
+      "prompt_tokens": 9,
+      "total_tokens": 13
+    },
+    "model": "gemini-2.5-flash-lite"
+  },
+  "restored-baseline": {
+    "answer": "SR backend connected.",
+    "usage": {
+      "completion_tokens": 4,
+      "prompt_tokens": 9,
+      "total_tokens": 13
+    },
+    "model": "gemini-2.5-flash-lite"
+  },
+  "turns": {
+    "same_id": true,
+    "saved_output": "Noted.",
+    "linked_output": "ORD-42",
+    "stored_input_contains_marker": true,
+    "usage": [
+      {
+        "input_tokens": 21,
+        "output_tokens": 3,
+        "total_tokens": 24,
+        "input_tokens_details": {
+          "cached_tokens": null,
+          "cache_write_tokens": null
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      {
+        "input_tokens": 40,
+        "output_tokens": 4,
+        "total_tokens": 44,
+        "input_tokens_details": {
+          "cached_tokens": null,
+          "cache_write_tokens": null
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    ]
+  }
+}

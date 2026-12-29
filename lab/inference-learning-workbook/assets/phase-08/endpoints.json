@@ -1,0 +1,6 @@
+{
+  "endpoints": [
+    {"name":"a","namespace":"lab","address":"127.0.0.2","port":"18001"},
+    {"name":"b","namespace":"lab","address":"127.0.0.3","port":"18002"}
+  ]
+}

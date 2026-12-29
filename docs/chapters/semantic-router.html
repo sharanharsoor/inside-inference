@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Who remembered the order number? · Inside Inference</title><meta name="description" content="The assistant remembered ORD-42 perfectly. Then we replaced the language model with a few lines of Python that had no memory of the conversation. It remembered just as well."><meta name="author" content="Sharan Harsoor">
+<link rel="canonical" href="https://sharanharsoor.github.io/inside-inference/chapters/semantic-router.html"><meta property="og:title" content="Who remembered the order number? · Inside Inference"><meta property="og:type" content="article"><meta property="og:description" content="The assistant remembered ORD-42 perfectly. Then we replaced the language model with a few lines of Python that had no memory of the conversation. It remembered just as well.">
+<link rel="icon" href="../theme/mark.svg"><link rel="preload" href="../theme/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../theme/reader.css"><link rel="stylesheet" href="../theme/code.css">
+<script defer src="../theme/read.js"></script></head><body data-root="../">
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast wide"><a class="brand" href="../index.html"><img width="32" height="32" alt="" src="../theme/mark.svg">Inside Inference</a><nav aria-label="Main"><a aria-current="page" href="../index.html#chapters">Chapters</a><a  href="../field-notes.html">Field notes</a><a  href="../laboratory.html">Labs</a><a  href="../about.html">About</a></nav>
+<div class="actions"><button data-search title="Search (⌘ K or Ctrl K)" aria-label="Search articles and labs" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg></button><a href="https://github.com/sharanharsoor/inside-inference" aria-label="GitHub repository" title="GitHub"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.45 11.45 0 0 0-3.62 22.31c.57.1.78-.25.78-.55v-2.12c-3.19.69-3.86-1.34-3.86-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.25.73-1.54-2.54-.28-5.22-1.27-5.22-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.15 1.17a11.2 11.2 0 0 1 5.73 0c2.18-1.48 3.14-1.17 3.14-1.17.63 1.58.24 2.74.12 3.03.73.8 1.18 1.82 1.18 3.07 0 4.4-2.68 5.37-5.23 5.65.41.35.78 1.06.78 2.14v3.11c0 .3.2.66.79.55A11.45 11.45 0 0 0 12 .8Z"/></svg></a></div></header>
+<main id="main"><article class="reading">
+    <header class="intro"><div class="eyebrow">Chapter 01 &nbsp; / &nbsp; Semantic Router</div><h1>Who remembered the order number?</h1><div class="lede"><p>The assistant remembered <code>ORD-42</code> perfectly. Then we replaced the language model with a few lines of Python that had no memory of the conversation. It remembered just as well.</p></div>
+    <div class="by">Sharan Harsoor &nbsp; · &nbsp; 7 min read · <a href="../labs/semantic-router.html">Run the lab</a></div><details class="toc"><summary>In this article</summary><a href="#the-answer-leaves-out-the-important-part">The answer leaves out the important part</a><a href="#give-the-backend-a-very-small-vocabulary">Give the backend a very small vocabulary</a><a href="#seven-calls-four-visits">Seven calls, four visits</a><a href="#a-successful-turn-can-leave-a-missing-record">A successful turn can leave a missing record</a><a href="#move-the-management-port-while-the-customer-waits">Move the management port while the customer waits</a></details></header>
+    <div class="prose">
+<h2 id="the-answer-leaves-out-the-important-part">The answer leaves out the important part<a aria-label="Link to The answer leaves out the important part" class="anchor" href="#the-answer-leaves-out-the-important-part">#</a></h2>
+<p>“Noted.” That's all we asked the assistant to say when we gave it an order number. It makes a useful first reply precisely because it leaves the number out. Someone who kept only the assistant's answer would have a hard time reconstructing the order.</p>
+<p>A real chat had already made the trip through Envoy and Semantic Router. Together these programs served as the <strong>gateway</strong>, a single entry point for the application. With <code>model</code> set to <code>auto</code>, the client let the gateway choose the destination. The <a href="../lab/inference-results/phase01/hosted-summary.json">saved hosted result</a> names Gemini 2.5 Flash-Lite and reports nine input tokens and four output tokens for the short connectivity check. Tokens are the pieces of text a language model processes. That exchange established that this path could return a generated answer at the time of the test.</p>
+<p>The order experiment used a different interface on the same gateway, the <strong>Responses API</strong>. It gives a result an identifier. A client can use that identifier to read a saved result or to continue a conversation. The <a href="https://developers.openai.com/api/docs/guides/conversation-state">conversation state guide</a> describes the pattern. Our question was how this particular gateway implemented it.</p>
+<p>The hosted run returned the right order number on the linked turn. Its input count went from 21 tokens on the first turn to 40 on the second. Something was different about the second request. Those counts alone couldn't tell us what words the backend received.</p>
+<h2 id="give-the-backend-a-very-small-vocabulary">Give the backend a very small vocabulary<a aria-label="Link to Give the backend a very small vocabulary" class="anchor" href="#give-the-backend-a-very-small-vocabulary">#</a></h2>
+<p>The simplest way to see the incoming messages was to own the receiving end. For the repeat experiment, Envoy and Semantic Router stayed in the path. Redis supplied storage. On the Mac, a <a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/assets/phase-01/retention_control.py">test handler</a> accepted the same kind of chat request a model server would receive. Its entire answer policy fits here.</p>
+<div class="snippet"><div><span>python</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="k">if</span> <span class="s2">"Remember"</span> <span class="ow">in</span> <span class="nb">str</span><span class="p">(</span><span class="n">messages</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]):</span>
+    <span class="n">answer</span> <span class="o">=</span> <span class="s2">"Noted."</span>
+<span class="k">elif</span> <span class="s2">"ORD-42"</span> <span class="ow">in</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">messages</span><span class="p">):</span>
+    <span class="n">answer</span> <span class="o">=</span> <span class="s2">"ORD-42"</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="n">answer</span> <span class="o">=</span> <span class="s2">"UNKNOWN"</span>
+</code></pre></div>
+<p>The handler logged every incoming message list for the experiment. Its answer depended exclusively on the current list. Think of a clerk working one envelope at a time. The clerk may read every page inside the envelope, but never gets to open yesterday's mail. If yesterday's number comes back, look for a copy in today's envelope.</p>
+<p>We also disabled answer caching in the <a href="../lab/inference-learning-workbook/assets/phase-01/retention-8080.yaml">router configuration</a>. That left a clean distinction between looking up a stored object and asking the handler a new question.</p>
+<h2 id="seven-calls-four-visits">Seven calls, four visits<a aria-label="Link to Seven calls, four visits" class="anchor" href="#seven-calls-four-visits">#</a></h2>
+<p>The first request to <code>POST /v1/responses</code> carried the sentence “Remember this order number ORD-42. Reply with Noted.” We set <code>store</code> to <code>true</code> and kept the resulting ID. For the follow-up we asked “Which order number did I mention?” Three variations of that question did most of the investigative work.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Client operation</th>
+<th>Reply</th>
+<th style="text-align:right">New backend calls</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Save the first turn</td>
+<td>Noted.</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr>
+<td>GET the first response by ID</td>
+<td>Noted.</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>Ask the follow-up alone</td>
+<td>UNKNOWN</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr>
+<td>Ask with the first ID</td>
+<td>ORD-42</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr>
+<td>Read the unsaved follow-up ID</td>
+<td>HTTP 404</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>Send the three messages manually</td>
+<td>ORD-42</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr>
+<td>Read the first ID again</td>
+<td>Noted.</td>
+<td style="text-align:right">0</td>
+</tr>
+</tbody>
+</table></div>
+<p>Reading an old turn means sending <code>GET /v1/responses/{id}</code>. Continuing the conversation means sending a new <code>POST /v1/responses</code> with <code>previous_response_id</code> and fresh input. A client can do either using the same ID.</p>
+<p>Start with rows three and four of the <a href="../lab/inference-results/phase01/retention.json">request log</a>. Both asked for a new answer. Both set <code>store</code> to <code>false</code>. Only the second gave the gateway a <code>previous_response_id</code>. Look at the handler's <code>messages_seen</code> field for that one, reduced here to roles and content.</p>
+<div class="snippet"><div><span>text</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>user       Remember this order number ORD-42. Reply with Noted.
+assistant  Noted.
+user       Which order number did I mention?
+</code></pre></div>
+<p>The client sent one new sentence and a reference. The handler saw a transcript. The missing number was sitting in the <strong>original user message</strong>. Looking up the assistant's saved output alone would have produced “Noted.” again.</p>
+<figure><a href="../figures/44f579fbb2bfa8.svg"><img alt="Seven calls, four visits. The text version is under Diagram source." loading="lazy" src="../figures/44f579fbb2bfa8.svg"/></a><figcaption><a href="../figures/44f579fbb2bfa8.svg">Open full size ↗</a><details><summary>Diagram source</summary><pre>sequenceDiagram
+    participant C as Client
+    participant G as Gateway
+    participant S as Redis
+    participant B as Handler
+    C-&gt;&gt;G: Read the first ID
+    G-&gt;&gt;S: Fetch stored turn
+    S--&gt;&gt;G: Original record
+    G--&gt;&gt;C: Noted.
+    C-&gt;&gt;G: New question with first ID
+    G-&gt;&gt;S: Fetch history
+    S--&gt;&gt;G: Original record
+    G-&gt;&gt;B: User, assistant, user
+    B--&gt;&gt;G: ORD-42
+    G--&gt;&gt;C: ORD-42</pre></details></figcaption></figure><p>The manual replay is a useful check on that interpretation. It sent the same three messages from the client without asking the gateway to fetch anything. The roles and text arrived in the same order. The restored messages had extra item IDs, so comparing raw bytes would have reported a difference. The handler gave the same answer.</p>
+<h2 id="a-successful-turn-can-leave-a-missing-record">A successful turn can leave a missing record<a aria-label="Link to A successful turn can leave a missing record" class="anchor" href="#a-successful-turn-can-leave-a-missing-record">#</a></h2>
+<p>Row five would look like a bug on a dashboard that counts HTTP errors. The client tried to fetch the follow-up by its newly issued ID and got a 404. The previous call had just succeeded. Where did the answer go?</p>
+<p>There were two independent instructions in that previous call. Borrow the earlier history. Decline to retain this new result. Both took effect.</p>
+<p>Redis's <strong>time to live</strong> measures how many seconds remain before a key expires. The original key had 86,400 seconds left when checked. The linked turn's key returned <code>-2</code>, which <a href="https://redis.io/docs/latest/commands/ttl/">Redis defines as an absent key</a>. Reading the first response again still worked. The client could use a saved conversation as a starting point without saving the branch it had just explored.</p>
+<p>A product team can make this choice visible. If a customer expects to return to a draft tomorrow, how long will the history be available? Who can supply it if the reference expires? The manual replay gives an application another way to assemble context from records it controls. It also explains why sending a short ID needn't make the model's input short.</p>
+<h2 id="move-the-management-port-while-the-customer-waits">Move the management port while the customer waits<a aria-label="Link to Move the management port while the customer waits" class="anchor" href="#move-the-management-port-while-the-customer-waits">#</a></h2>
+<p>A restart gave us a way to press on the word <em>saved</em>. We moved the router's management listener from 8080 to 8081, then restored it. On the Mac the corresponding ports were 8380 and 8381. Chat kept the same address, 9199. We repeated the seven calls at each checkpoint.</p>
+<p>The <a href="../lab/inference-results/phase01/changed.json">changed-port snapshot</a> contains a small contradiction. The 0.4.0 command-line tool printed <code>Router  Status unknown</code>. A direct health check on 8381 succeeded. The <a href="../lab/inference-results/phase01/retention-changed.json">conversation control</a> also worked. Which port had the tool asked about?</p>
+<p>The <a href="https://github.com/vllm-project/semantic-router/blob/ef6630708e67e887c50fc720b22873445ca57723/src/vllm-sr/tests/test_core_status.py#L20">regression test for the status command</a> sets a neat trap. It gives the running container a management port of 9095 and writes 9096 into the editable file. A simulated health check succeeds only on the active port. Code that always uses the default fails. Code that trusts the latest file also fails. In the <a href="../lab/inference-results/phase01/regression.json">paired replay</a>, the earlier revision passed both default cases and failed the custom case. The revised probe passed all three.</p>
+<p>After both restarts we asked for the <a href="../lab/inference-results/phase01/post-restart.json">very first saved ID</a>. Same ID, same “Noted.” Redis had remained available throughout. Losing its data or waiting past expiry would be a different experiment.</p>
+<p>In a <a href="../lab/inference-results/phase01/live-staging.json">separate live test with two newer command-line revisions</a>, the revised tool saved a change for the next start. Applying it again printed <code>unchanged</code>. A restart was still pending. Health answered on 8471 until activation moved it to 8470. The router also reported a tracing change, so that test can't isolate the port as the sole reason for restarting. It does show why an operator needs to ask <em>which copy of the configuration</em> a command inspected.</p>
+<p>There are now two ways for the gateway to answer a customer. It can fetch an old result by ID, or it can assemble context and ask a backend to do fresh work. Suppose we give it a choice of two backends, and permission to reuse answers to similar questions. What happens when the customer changes just one digit?</p>
+</div><section class="related"><h2>Keep exploring</h2><p><a href="../labs/semantic-router.html">Operate the router</a> <span class="arrow" aria-hidden="true">→</span></p><p><a href="../lab/inference-learning-workbook/assets/phase-01/receipts.html">The same request after a restart</a> <span class="arrow" aria-hidden="true">→</span></p><p><a href="../lab/inference-learning-workbook/assets/phase-01/staging.html">When is a saved change actually live?</a> <span class="arrow" aria-hidden="true">→</span></p><p><a href="../notes/ports.html">Which command opened the port?</a> <span class="arrow" aria-hidden="true">→</span></p><p><a href="../notes/pools.html">Did either model get the question?</a> <span class="arrow" aria-hidden="true">→</span></p><p><a href="../notes/reading.html">Where to look when the diagram ends</a> <span class="arrow" aria-hidden="true">→</span></p></section>
+    <div class="feedback"><a href="https://github.com/sharanharsoor/inside-inference/blob/main/chapters/01.md">Read the Markdown ↗</a><a href="https://github.com/sharanharsoor/inside-inference/edit/main/chapters/01.md">Suggest an edit ↗</a></div>
+    <nav class="pagepair" aria-label="Continue reading"><a href="the-request.html"><small>← Previous</small>Who answered on localhost?</a><a href="model-selection.html"><small>Next →</small>The invoice that changed its total</a></nav></article></main>
+<footer class="wide"><a class="brand" href="../index.html"><img width="32" height="32" alt="" src="../theme/mark.svg">Inside Inference</a><span>Written by <a href="https://github.com/sharanharsoor">Sharan Harsoor</a></span><a href="https://github.com/sharanharsoor/inside-inference/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="#main">Back to top ↑</a></footer>
+<dialog aria-label="Search"><form method="dialog"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg><input type="search" placeholder="Search chapters, notes and labs" aria-label="Search chapters, notes and labs" autocomplete="off"><button aria-label="Close search">Esc</button></form><div id="matches" aria-live="polite"></div></dialog>
+</body></html>

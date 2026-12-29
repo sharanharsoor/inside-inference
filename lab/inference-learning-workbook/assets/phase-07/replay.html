@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which guesses survive? | Speculative decoding</title>
+<style>
+:root{font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#11233e;background:white;--blue:#194bc4;--ink:#11233e;--mute:#50617b;--line:#d8e1f1;--soft:#f3f7ff;--green:#076845;--red:#ac391d}
+*{box-sizing:border-box}
+body{margin:0}main{width:min(100%,850px);margin:auto;padding:clamp(15px,4vw,38px)}
+h1,h2,p{margin:0}h1{letter-spacing:-.045em;line-height:1.1;font-size:clamp(1.85rem,5vw,2.7rem);margin:.3em 0 .32em}
+.kicker,.eyebrow{font:700 .73rem/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.1em;color:var(--blue)}
+.eyebrow{color:var(--mute);font-size:.69rem}p{color:var(--mute)}
+button{font:inherit;font-weight:600;color:var(--ink);background:white;border:1px solid var(--line);border-radius:8px;padding:9px 14px;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #e89632;outline-offset:3px}
+button:not(:disabled):hover{border-color:var(--blue);color:var(--blue)}
+button:disabled{cursor:default;opacity:.42}
+button[aria-pressed=true],#next{background:var(--blue);color:white;border-color:var(--blue)}
+button[aria-pressed=true]:hover,#next:hover{background:#133b98;color:white}
+.switch{display:flex;gap:.55rem;flex-wrap:wrap;margin:1.25rem 0 .75rem}
+#prompt{font:1rem/1.45 Georgia,serif;color:var(--ink);border-left:3px solid #799cf3;padding-left:.8rem}
+.totals{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:1rem 0;border-bottom:1px solid var(--line)}
+strong{font-variant-numeric:tabular-nums}
+.totals strong{display:block;font-size:1.5rem;letter-spacing:-.035em}.totals span{font-size:.85rem;color:var(--mute)}
+.controls{display:flex;align-items:center;gap:1rem;padding:1rem 0}
+.controls label{font-variant-numeric:tabular-nums;font-weight:650;white-space:nowrap}
+input[type=range]{min-width:0;width:100%;accent-color:var(--blue);cursor:pointer}
+#context{padding-bottom:.7rem}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:500 1rem/1.65 ui-monospace,SFMono-Regular,monospace;margin:.25rem 0 0}
+#rows{display:grid;gap:.38rem}
+.pos{display:grid;grid-template-columns:1.5rem 1fr 1fr 1.05fr;gap:8px;align-items:center}
+.pos span{min-width:0;font:600 .9rem/1.25 ui-monospace,monospace;padding:9px 4px;text-align:center;overflow-wrap:anywhere;border-radius:6px;background:#f3f5f9}
+.pos span:first-child{background:none;color:var(--mute);padding:0;font-size:.75rem}
+.pos.heading span{background:none;padding:0 0 2px;font:600 .77rem/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--mute)}
+.pos span.green{color:var(--green);background:#def5e9}
+.pos span.red{color:var(--red);background:#ffede7}
+.pos span.blue{color:var(--blue);background:#e6eeff}
+.pos span.faded{color:#616c7c;text-decoration:line-through}
+#reason{padding:.75rem 0 1rem;font-size:.93rem;color:var(--ink)}
+.result{background:var(--soft);border-left:3px solid var(--blue);padding:.8rem 1rem}
+mark{background:#dbe8ff;color:#153886;padding:2px 0}
+small{color:var(--mute);display:block;line-height:1.45;margin-top:1rem}
+.action{display:flex;gap:.45rem;justify-content:space-between;margin-top:.8rem;flex-wrap:wrap}
+#jump{color:var(--blue);border:0;padding-inline:0;font-size:.9rem}
+.details{font-size:.81rem}
+@media(max-width:500px){.pos{gap:4px;grid-template-columns:1rem 1fr 1fr 1fr}.pos span{font-size:.75rem;padding:9px 2px}.totals span{font-size:.76rem}.switch button{flex:1;font-size:.85rem;padding:9px 6px}.controls{gap:.5rem;flex-wrap:wrap}.controls input{order:4}.controls label{flex:1}.controls button{font-size:.9rem}.action{font-size:.88rem}}
+</style>
+</head>
+<body>
+<main>
+<div class="kicker">07.4 &nbsp; / &nbsp; Speculative decoding</div>
+<h1>Which guesses survive?</h1>
+<p>Follow one call to SmolLM2 at a time. The draft borrows words from the earlier text. The target decides what to keep.</p>
+<div class="switch" role="group" aria-label="Choose prompt">
+<button type="button" id="copy" aria-pressed="true">Copy a sentence</button>
+<button type="button" id="explain" aria-pressed="false">Explain a hash table</button>
+</div>
+<p id="prompt"></p>
+<div class="totals">
+<div><strong id="plain"></strong><span>Ordinary calls</span></div>
+<div><strong id="calls" style="color:var(--blue)"></strong><span>Calls with drafting</span></div>
+<div><strong id="rate" style="color:var(--green)"></strong><span>Accepted / proposed</span></div>
+</div>
+<div class="controls">
+<label for="range" id="step"></label>
+<input type="range" min="1" max="5" value="4" id="range">
+<button type="button" id="back">← Back</button>
+<button type="button" id="next">Next →</button>
+</div>
+<div id="context"><div class="eyebrow">Answer so far</div><pre id="before"></pre></div>
+<div class="pos heading" aria-hidden="true"><span>#</span><span>Draft guess</span><span>Target pick</span><span>Action</span></div>
+<div id="rows" role="list" aria-label="Draft, target and decision by position"></div>
+<div aria-live="polite" aria-atomic="true">
+<p id="reason"></p>
+<div class="result"><div class="eyebrow">After this call · new tokens highlighted</div><pre id="answer"></pre></div>
+</div>
+<div class="action"><button id="jump" type="button">Jump to the first proposal</button><button type="button" id="restart">Restart</button></div>
+<small>Totals cover the complete run. A dot (·) marks a leading space. EOS ends the answer. Struck-through predictions depended on a rejected prefix.</small>
+<small>Recorded CPU inference · SmolLM2 135M Instruct · greedy decoding · 16-token cap · full prefixes without KV reuse. Both runs matched ordinary greedy token IDs. Call counts alone cannot establish a speedup.</small>
+<noscript>Enable JavaScript to replay the recorded traces. Section 7.4 has both results in a text table.</noscript>
+</main>
+<script type="application/json" id="trace">[{"prompt":"Repeat exactly: The red fox jumps over the brown dog. The red fox jumps over the brown dog.","base":10,"accepted":5,"proposed":5,"steps":[{"draft":[],"target":["The"],"kept":0,"emit":["The"],"kind":"ordinary"},{"draft":[],"target":[" red"],"kept":0,"emit":[" red"],"kind":"ordinary"},{"draft":[],"target":[" fox"],"kept":0,"emit":[" fox"],"kind":"ordinary"},{"draft":[" jumps"," over"," the"," brown"],"target":[" jumps"," over"," the"," brown"," dog"],"kept":4,"emit":[" jumps"," over"," the"," brown"," dog"],"kind":"bonus"},{"draft":["."],"target":[".","\u003c|im_end|>"],"kept":1,"emit":[".","\u003c|im_end|>"],"kind":"bonus"}]},{"prompt":"Explain how a hash table handles collisions.","base":16,"accepted":1,"proposed":9,"steps":[{"draft":[],"target":["A"],"kept":0,"emit":["A"],"kind":"ordinary"},{"draft":[],"target":[" hash"],"kept":0,"emit":[" hash"],"kind":"ordinary"},{"draft":[],"target":[" table"],"kept":0,"emit":[" table"],"kind":"ordinary"},{"draft":[" handles"," collisions","."],"target":[","," collisions"," by"," In"],"kept":0,"emit":[","],"kind":"correction"},{"draft":[],"target":[" also"],"kept":0,"emit":[" also"],"kind":"ordinary"},{"draft":[],"target":[" known"],"kept":0,"emit":[" known"],"kind":"ordinary"},{"draft":[],"target":[" as"],"kept":0,"emit":[" as"],"kind":"ordinary"},{"draft":[],"target":[" a"],"kept":0,"emit":[" a"],"kind":"ordinary"},{"draft":[],"target":[" hash"],"kept":0,"emit":[" hash"],"kind":"ordinary"},{"draft":[" table"," handles"," collisions","."],"target":[" map"," or"," collisions"," by"," In"],"kept":0,"emit":[" map"],"kind":"correction"},{"draft":[],"target":[" or"],"kept":0,"emit":[" or"],"kind":"ordinary"},{"draft":[],"target":[" hash"],"kept":0,"emit":[" hash"],"kind":"ordinary"},{"draft":[],"target":[" table"],"kept":0,"emit":[" table"],"kind":"ordinary"},{"draft":[","," also"],"target":[","," is"," handles"],"kept":1,"emit":[","," is"],"kind":"correction"},{"draft":[],"target":[" a"],"kept":0,"emit":[" a"],"kind":"ordinary"}]}]</script>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const samples=JSON.parse(el("trace").textContent);
+let sample=0, index=3;
+function pretty(value){
+  if(value===undefined)return "· · ·";
+  return value==="<|im_end|>"?"EOS":value.replace(/^ /,"·");
+}
+function readable(tokens){return tokens.map(t=>t==="<|im_end|>"?" [EOS]":t).join("")}
+function draw(){
+  const example=samples[sample],steps=example.steps;
+  index=Math.max(0,Math.min(index,steps.length-1));
+  const step=steps[index], draft=step.draft, action=step.kind;
+  el("copy").setAttribute("aria-pressed",String(sample===0));
+  el("explain").setAttribute("aria-pressed",String(sample===1));
+  el("prompt").textContent=example.prompt;
+  el("plain").textContent=example.base;
+  el("calls").textContent=steps.length;
+  el("rate").textContent=example.accepted+" / "+example.proposed;
+  el("step").textContent="Call "+(index+1)+" of "+steps.length;
+  el("range").max=steps.length;
+  el("range").value=index+1;
+  el("next").disabled=index===steps.length-1;
+  el("back").disabled=index===0;
+  const previous=readable(steps.slice(0,index).flatMap(s=>s.emit));
+  el("before").textContent=previous||"No answer tokens yet";
+  el("rows").replaceChildren();
+  step.target.forEach((candidate,i)=>{
+    const row=document.createElement("div");
+    row.className="pos";
+    const matched=i<step.kept, skipped=i>step.kept, wrong=i===step.kept&&action==="correction";
+    const label=matched?"Keep":skipped?"Discard":wrong?"Correct":action==="bonus"?"Bonus":"Emit";
+    const values=[String(i+1),pretty(draft[i]),pretty(candidate),label];
+    const colors=["",matched?"green":wrong?"red":skipped&&draft[i]!==undefined?"faded":"",skipped?"faded":matched?"green":"blue",matched?"green":wrong?"red":skipped?"":"blue"];
+    row.setAttribute("role","listitem");
+    row.setAttribute("aria-label","Position "+(i+1)+", draft "+(draft[i]===undefined?"absent":values[1])+", target "+values[2]+", action "+label);
+    values.forEach((v,j)=>{
+      const cell=document.createElement("span");
+      cell.textContent=v;
+      cell.className=colors[j];
+      row.append(cell);
+    });
+    el("rows").append(row);
+  });
+  let reason;
+  if(action==="ordinary")reason="No eligible draft at this step. The target supplies one token.";
+  if(action==="bonus")reason="Every guess matched. The target already scored the next position, so it can commit a bonus token too.";
+  if(action==="correction")reason="The first disagreement is at position "+(step.kept+1)+". Keep the earlier matches and the target’s correction. Discard later predictions because they assumed the wrong prefix.";
+  if(index===steps.length-1)reason+=step.emit.includes("<|im_end|>")?" The model reached EOS.":" The answer reached the 16-token cap.";
+  el("reason").textContent=reason;
+  const mark=document.createElement("mark");
+  mark.textContent=readable(step.emit);
+  el("answer").replaceChildren(document.createTextNode(previous),mark);
+}
+function firstDraft(){
+  index=Math.max(0,samples[sample].steps.findIndex(row=>row.draft.length));
+  draw();
+}
+el("copy").onclick=()=>{sample=0;firstDraft()};
+el("explain").onclick=()=>{sample=1;firstDraft()};
+el("back").onclick=()=>{index--;draw()};
+el("next").onclick=()=>{index++;draw()};
+el("jump").onclick=firstDraft;
+el("restart").onclick=()=>{index=0;draw()};
+el("range").oninput=e=>{index=Number(e.target.value)-1;draw()};
+firstDraft();
+</script>
+</body>
+</html>

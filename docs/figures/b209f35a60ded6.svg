@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 574.4181666666666 566.3" width="574.4181666666666" height="566.3" style="--bg:#fffefa;--fg:#232820;--line:#636758;--accent:#bd381c;background:var(--bg)">
+<style>
+
+  text { font-family: 'Arial', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="1" refY="2.5" orient="auto-start-reverse">
+    <polygon points="8 0, 0 2.5, 8 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="User" data-to="Front" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="9199 on the host" points="232.52674999999994,58.900000000000006 232.52674999999996,139.2" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Front" data-to="Policy" data-style="solid" data-arrow-start="true" data-arrow-end="true" data-label="ext_proc to 50051" points="214.04958333333332,176.10000000000002 214.04958333333332,194.10000000000002 160.79674999999997,194.10000000000002 160.79674999999997,256.40000000000003" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" marker-start="url(#arrowhead-start)" />
+<polyline class="edge" data-from="Front" data-to="Second" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="host 18010 to 18899" points="251.00391666666664,176.10000000000002 251.00391666666664,194.10000000000002 304.25674999999995,194.10000000000002 304.25674999999995,256.40000000000003" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Second" data-to="EPP" data-style="solid" data-arrow-start="true" data-arrow-end="true" data-label="ext_proc to 9002" points="286.0265833333333,293.3 286.0265833333333,311.3 227.45299999999997,311.3 227.453,373.6" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" marker-start="url(#arrowhead-start)" />
+<polyline class="edge" data-from="EPP" data-to="A" data-style="dotted" data-arrow-start="false" data-arrow-end="true" data-label="reads queue metrics" points="200.08383333333333,410.5 200.08383333333333,428.5 75,428.5 75,495.4 129.01383333333334,495.4 129.01383333333334,496.1" fill="none" stroke="var(--_line)" stroke-width="1" stroke-dasharray="4 4" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="EPP" data-to="B" data-style="dotted" data-arrow-start="false" data-arrow-end="true" data-label="reads queue metrics" points="254.82216666666665,410.5 254.82216666666665,422.50000000000006 379.906,422.50000000000006 379.906,472.80000000000007 420.102,472.80000000000007 420.102,496.1" fill="none" stroke="var(--_line)" stroke-width="1" stroke-dasharray="4 4" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Second" data-to="B" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="selected destination" points="322.4869166666666,293.3 322.4869166666666,390.20000000000005 474.46416666666664,390.20000000000005 474.46416666666664,472.80000000000007 465.9483333333333,472.80000000000007 465.9483333333333,496.1" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Load" data-to="A" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="227.39200000000005,477.4 227.39200000000005,495.4 173.3781666666667,495.4 173.3781666666667,496.1" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<g class="edge-label" data-from="User" data-to="Front" data-label="9199 on the host">
+  <rect x="187.52675" y="83.9" width="89.524" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="232.28875" y="99.05000000000001" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">9199 on the host</text>
+</g>
+<g class="edge-label" data-from="Front" data-to="Policy" data-label="ext_proc to 50051">
+  <rect x="111.29674999999997" y="201.10000000000002" width="98.43400000000003" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="160.51375" y="216.25000000000003" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">ext_proc to 50051</text>
+</g>
+<g class="edge-label" data-from="Front" data-to="Second" data-label="host 18010 to 18899">
+  <rect x="253.75674999999995" y="201.10000000000002" width="100.21600000000001" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="303.86474999999996" y="216.25000000000003" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">host 18010 to 18899</text>
+</g>
+<g class="edge-label" data-from="Second" data-to="EPP" data-label="ext_proc to 9002">
+  <rect x="178.95299999999997" y="318.3" width="96.05800000000002" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="226.98199999999997" y="333.45" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">ext_proc to 9002</text>
+</g>
+<g class="edge-label" data-from="EPP" data-to="A" data-label="reads queue metrics">
+  <rect x="18" y="452.09999999999997" width="113.87800000000004" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="74.93900000000002" y="467.24999999999994" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">reads queue metrics</text>
+</g>
+<g class="edge-label" data-from="EPP" data-to="B" data-label="reads queue metrics">
+  <rect x="322.906" y="429.50000000000006" width="113.87800000000004" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="379.845" y="444.65000000000003" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">reads queue metrics</text>
+</g>
+<g class="edge-label" data-from="Second" data-to="B" data-label="selected destination">
+  <rect x="418.96416666666664" y="397.20000000000005" width="110.90800000000003" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="474.41816666666665" y="412.35" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">selected destination</text>
+</g>
+<g class="node" data-id="User" data-label="Client" data-shape="rectangle">
+  <rect x="195.24974999999995" y="22" width="74.554" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="232.52674999999994" y="40.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Client</text>
+</g>
+<g class="node" data-id="Front" data-label="First Envoy" data-shape="rectangle">
+  <rect x="177.09524999999996" y="139.2" width="110.863" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="232.52674999999996" y="157.64999999999998" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">First Envoy</text>
+</g>
+<g class="node" data-id="Policy" data-label="Semantic Router" data-shape="rectangle">
+  <rect x="92.02724999999998" y="256.40000000000003" width="137.539" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="160.79674999999997" y="274.85" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Semantic Router</text>
+</g>
+<g class="node" data-id="Second" data-label="Pool Envoy" data-shape="rectangle">
+  <rect x="249.56624999999997" y="256.40000000000003" width="109.381" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="304.25674999999995" y="274.85" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Pool Envoy</text>
+</g>
+<g class="node" data-id="EPP" data-label="llm-d Endpoint Picker" data-shape="rectangle">
+  <rect x="145.34550000000002" y="373.6" width="164.21499999999997" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="227.453" y="392.05" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">llm-d Endpoint Picker</text>
+</g>
+<g class="node" data-id="A" data-label="Qwen A on 18001" data-shape="rectangle">
+  <rect x="84.64949999999999" y="496.1" width="133.09300000000002" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="151.196" y="514.5500000000001" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Qwen A on 18001</text>
+</g>
+<g class="node" data-id="B" data-label="Qwen B on 18002" data-shape="rectangle">
+  <rect x="374.2556666666667" y="496.1" width="137.539" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="443.0251666666667" y="514.5500000000001" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Qwen B on 18002</text>
+</g>
+<g class="node" data-id="Load" data-label="Two direct requests" data-shape="rectangle">
+  <rect x="147.87800000000004" y="440.5" width="159.028" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="227.39200000000005" y="458.95" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Two direct requests</text>
+</g>
+</svg>

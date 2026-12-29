@@ -1,0 +1,57 @@
+[
+  {
+    "input": "Reply only with the word Blue.",
+    "direct": {
+      "status": 200,
+      "ms": 624.9,
+      "headers": {},
+      "model": "lab-engine",
+      "answer": "Blue.",
+      "usage": {
+        "prompt_tokens": 36,
+        "total_tokens": 39,
+        "completion_tokens": 3,
+        "completion_tokens_details": null
+      },
+      "health": null,
+      "error": null
+    },
+    "routed": {
+      "status": 200,
+      "ms": 368.01,
+      "headers": {
+        "x-envoy-upstream-service-time": "348",
+        "x-vsr-schema-version": "2",
+        "x-vsr-response-path": "upstream",
+        "x-vsr-selected-recipe": "default",
+        "x-vsr-selected-decision": "local-default",
+        "x-vsr-selected-confidence": "0.0000",
+        "x-vsr-selected-algorithm": "static",
+        "x-vsr-selected-model": "local-engine-lab",
+        "x-vsr-routing-latency-ms": "2.047"
+      },
+      "model": "lab-engine",
+      "answer": "Blue.",
+      "usage": {
+        "prompt_tokens": 36,
+        "total_tokens": 39,
+        "completion_tokens": 3,
+        "completion_tokens_details": null
+      },
+      "health": null,
+      "error": null
+    },
+    "management": {
+      "status": 200,
+      "ms": 1.36,
+      "headers": {
+        "x-request-id": "ffb53d41-fddb-44f2-b39e-3a56ca9527d0"
+      },
+      "model": null,
+      "answer": null,
+      "usage": null,
+      "health": "healthy",
+      "error": null
+    }
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "version": "1.0.1",
+  "device": "cpu",
+  "dtype": "bfloat16",
+  "max_total_tokens": 256,
+  "page_size": 1,
+  "max_running_requests": 1,
+  "radix_eviction_policy": "lru",
+  "disable_radix_cache": false,
+  "enable_cache_report": true,
+  "attention_backend": "torch_native",
+  "chunked_prefill_size": 128,
+  "context_length": 192
+}

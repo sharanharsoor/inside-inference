@@ -1,0 +1,67 @@
+{
+  "kind": "expected-value model, not a measured speculative decoder",
+  "assumptions": {
+    "proposed_tokens": 4,
+    "verification_cost_in_target_token_units": 1.3,
+    "independent_constant_acceptance": true,
+    "excludes": "queueing, draft/target overlap, device memory pressure and batch effects"
+  },
+  "rows": [
+    {
+      "acceptance_probability": 0.1,
+      "draft_cost_per_token": 0.05,
+      "expected_committed_tokens": 1.1111,
+      "iteration_cost_in_target_token_units": 1.5,
+      "modeled_speed_ratio": 0.740733
+    },
+    {
+      "acceptance_probability": 0.1,
+      "draft_cost_per_token": 0.2,
+      "expected_committed_tokens": 1.1111,
+      "iteration_cost_in_target_token_units": 2.1,
+      "modeled_speed_ratio": 0.529095
+    },
+    {
+      "acceptance_probability": 0.4,
+      "draft_cost_per_token": 0.05,
+      "expected_committed_tokens": 1.6496,
+      "iteration_cost_in_target_token_units": 1.5,
+      "modeled_speed_ratio": 1.099733
+    },
+    {
+      "acceptance_probability": 0.4,
+      "draft_cost_per_token": 0.2,
+      "expected_committed_tokens": 1.6496,
+      "iteration_cost_in_target_token_units": 2.1,
+      "modeled_speed_ratio": 0.785524
+    },
+    {
+      "acceptance_probability": 0.7,
+      "draft_cost_per_token": 0.05,
+      "expected_committed_tokens": 2.7731,
+      "iteration_cost_in_target_token_units": 1.5,
+      "modeled_speed_ratio": 1.848733
+    },
+    {
+      "acceptance_probability": 0.7,
+      "draft_cost_per_token": 0.2,
+      "expected_committed_tokens": 2.7731,
+      "iteration_cost_in_target_token_units": 2.1,
+      "modeled_speed_ratio": 1.320524
+    },
+    {
+      "acceptance_probability": 0.9,
+      "draft_cost_per_token": 0.05,
+      "expected_committed_tokens": 4.0951,
+      "iteration_cost_in_target_token_units": 1.5,
+      "modeled_speed_ratio": 2.730067
+    },
+    {
+      "acceptance_probability": 0.9,
+      "draft_cost_per_token": 0.2,
+      "expected_committed_tokens": 4.0951,
+      "iteration_cost_in_target_token_units": 2.1,
+      "modeled_speed_ratio": 1.950048
+    }
+  ]
+}

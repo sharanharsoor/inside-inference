@@ -1,0 +1,106 @@
+version: v0.3
+listeners:
+- name: routing-lab
+  address: 127.0.0.1
+  port: 8899
+  timeout: 30s
+providers:
+  defaults:
+    model: smol-tutor
+  models:
+  - name: qwen-tutor
+    api_format: openai
+    backend_refs:
+    - name: local-a
+      provider: vllm
+      endpoint: host.docker.internal:18010
+      protocol: http
+      weight: 100
+    provider_model_id: lab-engine
+  - name: smol-tutor
+    api_format: openai
+    backend_refs:
+    - name: local-b
+      provider: vllm
+      endpoint: host.docker.internal:18011
+      protocol: http
+      weight: 100
+    provider_model_id: lab-smol
+routing:
+  modelCards:
+  - name: qwen-tutor
+  - name: smol-tutor
+  signals:
+    domains:
+    - name: computer science
+      description: Computer science and software engineering requests.
+      mmlu_categories:
+      - computer science
+    - name: math
+      description: Mathematics requests.
+      mmlu_categories:
+      - math
+  decisions:
+  - name: computer-science-route
+    priority: 200
+    rules:
+      operator: AND
+      conditions:
+      - type: domain
+        name: computer science
+    modelRefs:
+    - model: qwen-tutor
+      use_reasoning: false
+    plugins:
+    - type: response_cache
+      configuration:
+        enabled: false
+  - name: math-route
+    priority: 150
+    rules:
+      operator: AND
+      conditions:
+      - type: domain
+        name: math
+    modelRefs:
+    - model: smol-tutor
+      use_reasoning: false
+    plugins:
+    - type: response_cache
+      configuration:
+        enabled: false
+  - name: fallback-route
+    priority: 10
+    rules:
+      operator: AND
+      conditions: []
+    modelRefs:
+    - model: smol-tutor
+      use_reasoning: false
+    plugins:
+    - type: response_cache
+      configuration:
+        enabled: false
+global:
+  services:
+    response_api:
+      enabled: false
+  stores:
+    response_cache:
+      enabled: false
+      backend_type: memory
+  model_catalog:
+    system:
+      domain_classifier: models/Vela-1.0-Encoder-307M-Domain
+    modules:
+      classifier:
+        domain:
+          enabled: true
+          model_ref: domain_classifier
+          model_id: models/Vela-1.0-Encoder-307M-Domain
+          variant: mmbert32k
+          use_cpu: true
+          max_sequence_length: 512
+          threshold: 0.5
+          category_mapping_path: models/Vela-1.0-Encoder-307M-Domain/category_mapping.json
+          fallback_category: other

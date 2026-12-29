@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The experiment index · Inside Inference</title><meta name="description" content="Local course, 29 December 2026. Start here after a break. This is a record of experiments and their interpretation. The checkboxes in the chapters are personal comprehension checks. Executing a test d"><meta name="author" content="Sharan Harsoor">
+<link rel="canonical" href="https://sharanharsoor.github.io/inside-inference/labs/experiments.html"><meta property="og:title" content="The experiment index · Inside Inference"><meta property="og:type" content="article"><meta property="og:description" content="Local course, 29 December 2026. Start here after a break. This is a record of experiments and their interpretation. The checkboxes in the chapters are personal comprehension checks. Executing a test d">
+<link rel="icon" href="../theme/mark.svg"><link rel="preload" href="../theme/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../theme/reader.css"><link rel="stylesheet" href="../theme/code.css">
+<script defer src="../theme/read.js"></script></head><body data-root="../">
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast wide"><a class="brand" href="../index.html"><img width="32" height="32" alt="" src="../theme/mark.svg">Inside Inference</a><nav aria-label="Main"><a  href="../index.html#chapters">Chapters</a><a  href="../field-notes.html">Field notes</a><a aria-current="page" href="../laboratory.html">Labs</a><a  href="../about.html">About</a></nav>
+<div class="actions"><button data-search title="Search (⌘ K or Ctrl K)" aria-label="Search articles and labs" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg></button><a href="https://github.com/sharanharsoor/inside-inference" aria-label="GitHub repository" title="GitHub"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.45 11.45 0 0 0-3.62 22.31c.57.1.78-.25.78-.55v-2.12c-3.19.69-3.86-1.34-3.86-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.25.73-1.54-2.54-.28-5.22-1.27-5.22-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.15 1.17a11.2 11.2 0 0 1 5.73 0c2.18-1.48 3.14-1.17 3.14-1.17.63 1.58.24 2.74.12 3.03.73.8 1.18 1.82 1.18 3.07 0 4.4-2.68 5.37-5.23 5.65.41.35.78 1.06.78 2.14v3.11c0 .3.2.66.79.55A11.45 11.45 0 0 0 12 .8Z"/></svg></a></div></header>
+<main id="main"><article class="reading">
+    <header class="intro"><div class="eyebrow">Lab notebook</div><h1>The experiment index</h1><div class="lede"></div>
+    <div class="by">Sharan Harsoor &nbsp; · &nbsp; 8 min read</div><details class="toc"><summary>In this article</summary><a href="#follow-a-single-question">Follow a single question</a><a href="#four-kinds-of-reuse">Four kinds of reuse</a><a href="#read-these-numbers-together">Read these numbers together</a><a href="#failure-matrix">Failure matrix</a><a href="#isolated-router-replay">Isolated router replay</a><a href="#evidence-boundaries">Evidence boundaries</a></details></header>
+    <div class="prose"><p><strong>Local course, 29 December 2026.</strong> Start here after a break. This is a record of experiments and their interpretation. The checkboxes in the chapters are personal comprehension checks. Executing a test does not certify anyone's understanding.</p>
+<p>For a quick offline check run <code>python3 -B check_results.py</code> from this folder. The <a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/check_results.py">checker</a> reads the adjacent saved evidence and runs no models or services. For an independent calculation, run <code>python3 -B rebuild_traces.py</code> with Python 3.10 or newer. It <a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/rebuild_traces.py">rebuilds the reports</a> for SGLang scheduling, pressure and distributed routing using temporary copies. The <a href="../lab/inference-learning-workbook/assets/visuals/index.html">lab diagrams</a> include source files for reuse.</p>
+<h2 id="follow-a-single-question">Follow a single question<a aria-label="Link to Follow a single question" class="anchor" href="#follow-a-single-question">#</a></h2>
+<p>An app asks a model for help. Sometimes the answer is wrong, sometimes it takes a second longer, and sometimes nothing comes back. Start at the last point where you have proof. Follow the links for the setup, predictions, commands, actual data and controls.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Question</th>
+<th>Evidence and next step</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="the-request.html">0. Map the machine</a></td>
+<td>What is actually running?</td>
+<td><a href="../lab/inference-results/phase00/host.json">Host</a>, <a href="../lab/inference-results/phase00/port-ledger.html">original ledger</a> and <a href="../lab/inference-results/phase01/base.json">repeat inventory</a>. The original host was an Apple M4 Pro, 48 GiB, macOS 26.7.1. A listener lets us try a request.</td>
+</tr>
+<tr>
+<td><a href="semantic-router.html">1. Operate the router</a></td>
+<td>Who remembers a conversation?</td>
+<td><a href="../lab/inference-learning-workbook/assets/phase-01/receipts.html">Seven calls</a>, repeated before, during and after changing the management listener. <a href="../lab/inference-learning-workbook/assets/phase-01/staging.html">Watch a staged CLI change become live</a>. Replaying a saved ID, supplying prior context and asking for new generation have different costs.</td>
+</tr>
+<tr>
+<td><a href="model-selection.html">2. Route a request</a></td>
+<td>Why did one model receive the question?</td>
+<td><a href="../lab/inference-learning-workbook/assets/phase-02/measured.html">Two real models, nine prompts, two explicit overrides</a>. Compare Vela with D3, then observe a wrong result from reusing a similar question.</td>
+</tr>
+<tr>
+<td><a href="attention.html">3. Generate tokens</a></td>
+<td>What work repeats?</td>
+<td><a href="../lab/inference-results/phase03/tokenization.json">Tokenization</a>, <a href="../lab/inference-results/phase03/first-forward.json">forward pass</a>, <a href="../lab/inference-results/phase03/qkv-inspection.json">QKV</a>, <a href="../lab/inference-results/phase03/kv-decode-comparison.json">decode comparison</a>, <a href="../lab/inference-results/phase03/prefill-decode-timing.json">timing</a> and <a href="../lab/inference-results/phase03/sampled-generations.json">sampling</a>. The implementation has to schedule that work for many people.</td>
+</tr>
+<tr>
+<td><a href="vllm.html">4. Serve concurrently</a></td>
+<td>Who waits when a prompt arrives?</td>
+<td><a href="../lab/inference-results/phase04/batching.json">Two-request trace</a>, <a href="../lab/inference-results/phase04/concurrency.json">1/2/4 concurrent users</a>, <a href="../lab/inference-results/phase04/cpu-512.json">512</a> and <a href="../lab/inference-results/phase04/cpu-1024.json">1,024</a> token budgets, <a href="../lab/inference-results/phase04/cancel.json">cancellation</a>. What resource became available when the request ended?</td>
+</tr>
+<tr>
+<td><a href="kv-cache.html">5. Manage KV state</a></td>
+<td>Can we skip old work?</td>
+<td><a href="../lab/inference-results/phase05/comparison.json">Cache on/off</a>, <a href="../lab/inference-learning-workbook/assets/phase-05/active-pressure.html">active pressure</a>, <a href="../lab/inference-learning-workbook/assets/phase-05/transfer.html">process handoff</a> and <a href="../lab/inference-learning-workbook/assets/phase-05/transfer-timing.html">32 paired timing trials</a>. Now try the same question in another engine.</td>
+</tr>
+<tr>
+<td><a href="sglang.html">6. Study SGLang</a></td>
+<td>Which results survive a change of engine?</td>
+<td><a href="../lab/inference-results/phase06/comparison.json">Shared-prefix plan</a>, <a href="../lab/inference-results/phase06/pressure/pressure-summary.json">eviction</a>, <a href="../lab/inference-results/phase06/stream-audit.json">144 stream audit</a> and <a href="../lab/inference-results/phase06/schema/summary.json">constrained generation</a>. Correct structure, answer quality and latency are separate outcomes.</td>
+</tr>
+<tr>
+<td><a href="speculative-decoding.html">7. Change the computation</a></td>
+<td>Can less memory or fewer calls preserve useful output?</td>
+<td><a href="../lab/inference-results/phase07/kv-precision.json">KV precision</a>, <a href="../lab/inference-results/phase07/cached-draft.json">draft verification</a> and <a href="../lab/inference-results/phase07/transfer.json">transfer estimates</a>. Single-host measurements and analytical models have different scopes.</td>
+</tr>
+<tr>
+<td><a href="llm-d.html">8. Select a replica</a></td>
+<td>Where should the next request go?</td>
+<td><a href="../lab/inference-results/phase08/live-epp.json">Stock Endpoint Picker</a>, <a href="../lab/inference-results/phase08/live-membership.json">live membership change</a>, <a href="../lab/inference-results/phase08/live-prefix.json">stale prefix</a> and <a href="../lab/inference-results/phase08/autoscale.json">autoscaling</a>. The picker and Kubernetes ran in separate experiments with simulated model servers.</td>
+</tr>
+<tr>
+<td><a href="integration.html">9. Diagnose the full path</a></td>
+<td>Can we prove both routing decisions for a generated answer?</td>
+<td><a href="../lab/inference-learning-workbook/assets/phase-09/real-pool.html">Two real Qwen replicas, one model and a live picker</a>, plus <a href="../lab/inference-results/phase09/trace.json">the original version compatibility incident</a>. The <a href="../lab/inference-learning-workbook/assets/phase-09/codec.html">six-case source replay</a> explains why the old error did not warrant a new issue.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="four-kinds-of-reuse">Four kinds of reuse<a aria-label="Link to Four kinds of reuse" class="anchor" href="#four-kinds-of-reuse">#</a></h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Mechanism</th>
+<th>Lookup identity</th>
+<th>What a hit supplies</th>
+<th>What still has to happen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Saved Responses object</td>
+<td>Prior response ID</td>
+<td>Exact prior record</td>
+<td>A GET only reads. A linked POST still generates.</td>
+</tr>
+<tr>
+<td>Answer cache</td>
+<td>Configured namespace and exact or semantic lookup</td>
+<td>Previously generated answer</td>
+<td>Ensure the answer is still appropriate and current.</td>
+</tr>
+<tr>
+<td>Active decoding KV</td>
+<td>Same request and previously computed positions</td>
+<td>Layer keys and values</td>
+<td>Compute each new position, attend to the retained context, choose a token.</td>
+</tr>
+<tr>
+<td>Reusable prefix KV</td>
+<td>Compatible token prefix and engine cache identity</td>
+<td>Previously computed prefix state</td>
+<td>Process the suffix and generate an answer. A prediction of a hit can be stale.</td>
+</tr>
+</tbody>
+</table></div>
+<p>A file carrying compatible KV between processes is a transport and storage experiment. The live engine's own block manager is still responsible for its local allocation. The CPU transfer experiment used an explicit saved tensor bundle. It did not run an external LMCache service.</p>
+<h2 id="read-these-numbers-together">Read these numbers together<a aria-label="Link to Read these numbers together" class="anchor" href="#read-these-numbers-together">#</a></h2>
+<ul>
+<li>The same 38-position prompt and 12 generated tokens consumed 522 input positions with full recomputation and 49 newly processed positions with caching. The last emitted token had not yet gone back into the model. The totals count input positions, not measured FLOPs.</li>
+<li>In the 32-output-token CPU run, changing the prompt from 64 to 256 positions moved median prefill from 38.41 to 74.63 ms. The median of the trials' mean decode times moved from 11.67 to 13.31 ms. One new token still reads older keys and values. These two points do not identify an asymptotic curve.</li>
+<li>In the earlier Metal concurrency run, aggregate output increased from about 360 to 712 to 1,170 tokens per second while median full completion rose from 168 to 178 to 217 ms. Throughput and individual waiting time can both increase.</li>
+<li>In the paired CPU chunking test, the largest visible pause for the streaming request rose from a median 1,332 ms to 2,389 ms. The other request's median first text moved from 3,547 to 3,513 ms. Three trials per budget are too few to prefer the larger budget on that small difference.</li>
+<li>On the vLLM CPU warm-prefix case, 1,024 positions were reused and eight still needed computing. Median server TTFT moved from 2,566 to 43 ms. SGLang also reused 1,024 positions. The engine environments differed. Use each engine's own disabled control.</li>
+<li>In the SGLang pressure test, a 32-position shortage could evict a 96-position path. In vLLM a pool that held both prompts could still preempt one stream as answers grew. Different experiments expose different reasons to lose reusable work.</li>
+<li>In the two-replica prefix experiment the picker could report a perfect score even after a distractor displaced the simulator's cached state. That is why the engine's hit counter matters after the routing decision.</li>
+</ul>
+<h2 id="failure-matrix">Failure matrix<a aria-label="Link to Failure matrix" class="anchor" href="#failure-matrix">#</a></h2>
+<p>These are observations from specific test configurations. A status code alone is insufficient to diagnose another system.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Symptom in this lab</th>
+<th>Independent observation</th>
+<th>Best next place to inspect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Second apply said unchanged</td>
+<td>Pending receipt still present, old port healthy</td>
+<td>Check the live endpoint again after activation</td>
+</tr>
+<tr>
+<td>Router status unknown</td>
+<td>Health and traffic still worked on the custom port</td>
+<td>CLI probe and active endpoint</td>
+</tr>
+<tr>
+<td>Saved-response GET returned 404</td>
+<td>The linked POST generated but storage was disabled for that turn</td>
+<td>New response ID and retention policy</td>
+</tr>
+<tr>
+<td>Chat returned a wrong invoice total with HTTP 200</td>
+<td>Changed number, no new backend call, reverse order reversed result</td>
+<td>Answer-cache eligibility</td>
+</tr>
+<tr>
+<td>HTTP 502</td>
+<td>Direct generation succeeded, response decoder named an unknown field</td>
+<td>Wire contract at the router</td>
+</tr>
+<tr>
+<td>HTTP 503</td>
+<td>Direct backend connection failed while management stayed healthy</td>
+<td>Backend availability</td>
+</tr>
+<tr>
+<td>HTTP 500</td>
+<td>Router chose the model, picker was stopped, no replica completed a call</td>
+<td>Pool proxy and picker</td>
+</tr>
+<tr>
+<td>No scale-down</td>
+<td>Missing telemetry produced a failed metric condition</td>
+<td>Metric source and discovery before assuming idle</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="isolated-router-replay">Isolated router replay<a aria-label="Link to Isolated router replay" class="anchor" href="#isolated-router-replay">#</a></h2>
+<p>Use this setup for the additional Phase 1, 2 and 9 experiments. Run one stack at a time. The workspace must be fresh. A stopped container can still own its name. Check ports before starting. These scripts target the tested Linux ARM64 Docker images on an Apple Silicon Mac with host loopback accessible to containers. The original isolated v0.4.0 CLI installation is covered in Phase 1.</p>
+<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="nb">export</span><span class="w"> </span><span class="nv">BOOK</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/inference-learning-workbook"</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">ROOT_LAB</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/Projects/learning/inference-lab"</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">SR_CLI</span><span class="o">=</span><span class="s2">"</span><span class="nv">$ROOT_LAB</span><span class="s2">/sr-from-scratch/.venv/bin/vllm-sr"</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">PHASE3</span><span class="o">=</span><span class="s2">"</span><span class="nv">$ROOT_LAB</span><span class="s2">/inference-foundations"</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">D3_LAB</span><span class="o">=</span><span class="s2">"</span><span class="nv">$ROOT_LAB</span><span class="s2">/decision-model-lab"</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">VELA_DOMAIN</span><span class="o">=</span><span class="s2">"</span><span class="nv">$ROOT_LAB</span><span class="s2">/sr-routing-lab/models/Vela-1.0-Encoder-307M-Domain"</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">QWEN_HF</span><span class="o">=</span><span class="s2">"</span><span class="nv">$ROOT_LAB</span><span class="s2">/engine-lab/models/qwen05-hf"</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">VLLM_SR_STACK_NAME</span><span class="o">=</span>deep-lab<span class="w"> </span><span class="nv">VLLM_SR_PORT_OFFSET</span><span class="o">=</span><span class="m">300</span>
+<span class="s2">"</span><span class="nv">$SR_CLI</span><span class="s2">"</span><span class="w"> </span>--version
+docker<span class="w"> </span>ps<span class="w"> </span>-a<span class="w"> </span>--filter<span class="w"> </span><span class="nv">name</span><span class="o">=</span>deep-lab<span class="w"> </span>--filter<span class="w"> </span><span class="nv">name</span><span class="o">=</span>pool9-<span class="w"> </span>--format<span class="w"> </span><span class="s1">'{{.Names}} {{.Status}}'</span>
+<span class="k">for</span><span class="w"> </span>port<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="m">8380</span><span class="w"> </span><span class="m">8381</span><span class="w"> </span><span class="m">9199</span><span class="w"> </span><span class="m">9490</span><span class="w"> </span><span class="m">50351</span><span class="w"> </span><span class="m">6679</span><span class="w"> </span><span class="m">18001</span><span class="w"> </span><span class="m">18002</span><span class="w"> </span><span class="m">18010</span><span class="w"> </span><span class="m">18011</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="w">  </span>lsof<span class="w"> </span>-nP<span class="w"> </span>-iTCP:<span class="s2">"</span><span class="nv">$port</span><span class="s2">"</span><span class="w"> </span>-sTCP:LISTEN<span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">true</span>
+<span class="k">done</span>
+</code></pre></div>
+<p>If any names or ports are already in use, resolve the conflict before continuing. An empty listener check can return exit status 1. Leave unrelated services alone. Use an absolute path for <code>BOOK</code> if the archive was extracted elsewhere. Set <code>QWEN_HF</code> to the folder with the full BF16 Hugging Face model in your lab.</p>
+<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="nb">export</span><span class="w"> </span><span class="nv">RUN</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>mktemp<span class="w"> </span>-d<span class="w"> </span><span class="s2">"</span><span class="nv">$ROOT_LAB</span><span class="s2">/replay.XXXXXXXX"</span><span class="k">)</span><span class="s2">"</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">XDG_STATE_HOME</span><span class="o">=</span><span class="s2">"</span><span class="nv">$RUN</span><span class="s2">/state"</span><span class="w"> </span><span class="nv">XDG_CACHE_HOME</span><span class="o">=</span><span class="s2">"</span><span class="nv">$RUN</span><span class="s2">/cache"</span>
+mkdir<span class="w"> </span>-p<span class="w"> </span><span class="s2">"</span><span class="nv">$RUN</span><span class="s2">/router"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$XDG_STATE_HOME</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$XDG_CACHE_HOME</span><span class="s2">"</span>
+<span class="nb">cd</span><span class="w"> </span><span class="s2">"</span><span class="nv">$RUN</span><span class="s2">/router"</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span>
+cp<span class="w"> </span><span class="s2">"</span><span class="nv">$BOOK</span><span class="s2">/assets/phase-01"</span>/retention-808?.yaml<span class="w"> </span>.
+lab_router_start<span class="o">()</span><span class="w"> </span><span class="o">{</span>
+<span class="w">  </span><span class="s2">"</span><span class="nv">$SR_CLI</span><span class="s2">"</span><span class="w"> </span>config<span class="w"> </span>validate<span class="w"> </span>--config<span class="w"> </span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">/</span><span class="nv">$1</span><span class="s2">"</span><span class="w"> </span><span class="o">&amp;&amp;</span>
+<span class="w">  </span><span class="s2">"</span><span class="nv">$SR_CLI</span><span class="s2">"</span><span class="w"> </span>serve<span class="w"> </span>--config<span class="w"> </span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">/</span><span class="nv">$1</span><span class="s2">"</span><span class="w"> </span>--replace-active-config<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--target<span class="w"> </span>docker<span class="w"> </span>--runtime<span class="w"> </span>docker<span class="w"> </span>--minimal<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--router-image<span class="w"> </span>ghcr.io/vllm-project/semantic-router/vllm-sr:v0.4.0<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--envoy-image<span class="w"> </span>envoyproxy/envoy:v1.35.3<span class="w"> </span>--image-pull-policy<span class="w"> </span>never
+<span class="o">}</span>
+</code></pre></div>
+<p>For Phase 1 run <code>lab_router_start retention-8080.yaml</code> first. For the port change run <code>lab_router_start retention-8081.yaml</code>, then switch back with the first command. Run <code>"$SR_CLI" stop</code> in the same shell when finished. Normal shutdown can leave Docker volumes. The generated runtime folder can contain service credentials. Keep it separate from educational materials.</p>
+<h2 id="evidence-boundaries">Evidence boundaries<a aria-label="Link to Evidence boundaries" class="anchor" href="#evidence-boundaries">#</a></h2>
+<p>The early Mac traces are historical measurements. Additional tests ran locally on 29 December 2026. Apple GPU access was unavailable to the automated rerun. vLLM used its Linux ARM64 CPU image, SGLang used a pinned macOS CPU compatibility patch, and the SmolLM2 experiments used CPU PyTorch. Several processes shared the machine. These are controlled mechanism tests and illustrative timings, not a hardware leaderboard.</p>
+<p>The hardware extensions remain open. GPU-specific kernels, real multi-GPU sharding, LMCache serving integration, GPU prefill/decode transfer, and an integrated Kubernetes InferencePool with a real GPU pool require their own environments. The HPA experiment used a small metrics adapter and simulated inference. The live CPU capstone used static file discovery. No paid cluster was provisioned and no upstream issue or pull request was filed.</p>
+<p>For future writing, start with the wrong invoice, the 62 repeated positions or the picker outage. Show the expected observation first. Then show the trace that distinguishes two plausible explanations. Keep the machine, model, measurement boundary and negative control beside every result.</p>
+</div>
+    <div class="feedback"><a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/EXPERIMENTS.md">Read the Markdown ↗</a><a href="https://github.com/sharanharsoor/inside-inference/edit/main/lab/inference-learning-workbook/EXPERIMENTS.md">Suggest an edit ↗</a></div>
+    <nav class="pagepair" aria-label="Continue reading"></nav></article></main>
+<footer class="wide"><a class="brand" href="../index.html"><img width="32" height="32" alt="" src="../theme/mark.svg">Inside Inference</a><span>Written by <a href="https://github.com/sharanharsoor">Sharan Harsoor</a></span><a href="https://github.com/sharanharsoor/inside-inference/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="#main">Back to top ↑</a></footer>
+<dialog aria-label="Search"><form method="dialog"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg><input type="search" placeholder="Search chapters, notes and labs" aria-label="Search chapters, notes and labs" autocomplete="off"><button aria-label="Close search">Esc</button></form><div id="matches" aria-live="polite"></div></dialog>
+</body></html>

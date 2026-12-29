@@ -1,0 +1,511 @@
+{
+  "scope": "SGLang RadixCache.create_simulated, unlimited CPU slots, prompt IDs only",
+  "tokenizer_sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+  "prompt_plan_sha256": "551010927749f898dcdc07c5604ad81cb5e20e5d2d0308fc171e1c30e3c0e5b4",
+  "rows": [
+    {
+      "mode": "on",
+      "page": 1,
+      "label": "warmup",
+      "tokens": 1032,
+      "hits": 0,
+      "indexed": 1032
+    },
+    {
+      "mode": "on",
+      "page": 1,
+      "label": "01-cold",
+      "tokens": 1033,
+      "hits": 0,
+      "indexed": 2065
+    },
+    {
+      "mode": "on",
+      "page": 1,
+      "label": "01-warm",
+      "tokens": 1032,
+      "hits": 1024,
+      "indexed": 2073
+    },
+    {
+      "mode": "on",
+      "page": 1,
+      "label": "01-early-change",
+      "tokens": 1033,
+      "hits": 0,
+      "indexed": 3106
+    },
+    {
+      "mode": "on",
+      "page": 1,
+      "label": "01-unrelated",
+      "tokens": 1032,
+      "hits": 0,
+      "indexed": 4138
+    },
+    {
+      "mode": "on",
+      "page": 1,
+      "label": "02-cold",
+      "tokens": 1033,
+      "hits": 0,
+      "indexed": 5171
+    },
+    {
+      "mode": "on",
+      "page": 1,
+      "label": "02-warm",
+      "tokens": 1032,
+      "hits": 1024,
+      "indexed": 5179
+    },
+    {
+      "mode": "on",
+      "page": 1,
+      "label": "02-early-change",
+      "tokens": 1033,
+      "hits": 0,
+      "indexed": 6212
+    },
+    {
+      "mode": "on",
+      "page": 1,
+      "label": "02-unrelated",
+      "tokens": 1032,
+      "hits": 0,
+      "indexed": 7244
+    },
+    {
+      "mode": "on",
+      "page": 1,
+      "label": "03-cold",
+      "tokens": 1033,
+      "hits": 0,
+      "indexed": 8277
+    },
+    {
+      "mode": "on",
+      "page": 1,
+      "label": "03-warm",
+      "tokens": 1032,
+      "hits": 1024,
+      "indexed": 8285
+    },
+    {
+      "mode": "on",
+      "page": 1,
+      "label": "03-early-change",
+      "tokens": 1033,
+      "hits": 0,
+      "indexed": 9318
+    },
+    {
+      "mode": "on",
+      "page": 1,
+      "label": "03-unrelated",
+      "tokens": 1032,
+      "hits": 0,
+      "indexed": 10350
+    },
+    {
+      "mode": "on",
+      "page": 1,
+      "label": "04-cold",
+      "tokens": 1033,
+      "hits": 0,
+      "indexed": 11383
+    },
+    {
+      "mode": "on",
+      "page": 1,
+      "label": "04-warm",
+      "tokens": 1032,
+      "hits": 1024,
+      "indexed": 11391
+    },
+    {
+      "mode": "on",
+      "page": 1,
+      "label": "04-early-change",
+      "tokens": 1033,
+      "hits": 0,
+      "indexed": 12424
+    },
+    {
+      "mode": "on",
+      "page": 1,
+      "label": "04-unrelated",
+      "tokens": 1032,
+      "hits": 0,
+      "indexed": 13456
+    },
+    {
+      "mode": "on",
+      "page": 1,
+      "label": "05-cold",
+      "tokens": 1033,
+      "hits": 0,
+      "indexed": 14489
+    },
+    {
+      "mode": "on",
+      "page": 1,
+      "label": "05-warm",
+      "tokens": 1032,
+      "hits": 1024,
+      "indexed": 14497
+    },
+    {
+      "mode": "on",
+      "page": 1,
+      "label": "05-early-change",
+      "tokens": 1033,
+      "hits": 0,
+      "indexed": 15530
+    },
+    {
+      "mode": "on",
+      "page": 1,
+      "label": "05-unrelated",
+      "tokens": 1032,
+      "hits": 0,
+      "indexed": 16562
+    },
+    {
+      "mode": "on",
+      "page": 32,
+      "label": "warmup",
+      "tokens": 1032,
+      "hits": 0,
+      "indexed": 1024
+    },
+    {
+      "mode": "on",
+      "page": 32,
+      "label": "01-cold",
+      "tokens": 1033,
+      "hits": 0,
+      "indexed": 2048
+    },
+    {
+      "mode": "on",
+      "page": 32,
+      "label": "01-warm",
+      "tokens": 1032,
+      "hits": 1024,
+      "indexed": 2048
+    },
+    {
+      "mode": "on",
+      "page": 32,
+      "label": "01-early-change",
+      "tokens": 1033,
+      "hits": 0,
+      "indexed": 3072
+    },
+    {
+      "mode": "on",
+      "page": 32,
+      "label": "01-unrelated",
+      "tokens": 1032,
+      "hits": 0,
+      "indexed": 4096
+    },
+    {
+      "mode": "on",
+      "page": 32,
+      "label": "02-cold",
+      "tokens": 1033,
+      "hits": 0,
+      "indexed": 5120
+    },
+    {
+      "mode": "on",
+      "page": 32,
+      "label": "02-warm",
+      "tokens": 1032,
+      "hits": 1024,
+      "indexed": 5120
+    },
+    {
+      "mode": "on",
+      "page": 32,
+      "label": "02-early-change",
+      "tokens": 1033,
+      "hits": 0,
+      "indexed": 6144
+    },
+    {
+      "mode": "on",
+      "page": 32,
+      "label": "02-unrelated",
+      "tokens": 1032,
+      "hits": 0,
+      "indexed": 7168
+    },
+    {
+      "mode": "on",
+      "page": 32,
+      "label": "03-cold",
+      "tokens": 1033,
+      "hits": 0,
+      "indexed": 8192
+    },
+    {
+      "mode": "on",
+      "page": 32,
+      "label": "03-warm",
+      "tokens": 1032,
+      "hits": 1024,
+      "indexed": 8192
+    },
+    {
+      "mode": "on",
+      "page": 32,
+      "label": "03-early-change",
+      "tokens": 1033,
+      "hits": 0,
+      "indexed": 9216
+    },
+    {
+      "mode": "on",
+      "page": 32,
+      "label": "03-unrelated",
+      "tokens": 1032,
+      "hits": 0,
+      "indexed": 10240
+    },
+    {
+      "mode": "on",
+      "page": 32,
+      "label": "04-cold",
+      "tokens": 1033,
+      "hits": 0,
+      "indexed": 11264
+    },
+    {
+      "mode": "on",
+      "page": 32,
+      "label": "04-warm",
+      "tokens": 1032,
+      "hits": 1024,
+      "indexed": 11264
+    },
+    {
+      "mode": "on",
+      "page": 32,
+      "label": "04-early-change",
+      "tokens": 1033,
+      "hits": 0,
+      "indexed": 12288
+    },
+    {
+      "mode": "on",
+      "page": 32,
+      "label": "04-unrelated",
+      "tokens": 1032,
+      "hits": 0,
+      "indexed": 13312
+    },
+    {
+      "mode": "on",
+      "page": 32,
+      "label": "05-cold",
+      "tokens": 1033,
+      "hits": 0,
+      "indexed": 14336
+    },
+    {
+      "mode": "on",
+      "page": 32,
+      "label": "05-warm",
+      "tokens": 1032,
+      "hits": 1024,
+      "indexed": 14336
+    },
+    {
+      "mode": "on",
+      "page": 32,
+      "label": "05-early-change",
+      "tokens": 1033,
+      "hits": 0,
+      "indexed": 15360
+    },
+    {
+      "mode": "on",
+      "page": 32,
+      "label": "05-unrelated",
+      "tokens": 1032,
+      "hits": 0,
+      "indexed": 16384
+    },
+    {
+      "mode": "off",
+      "page": 1,
+      "label": "warmup",
+      "tokens": 1032,
+      "hits": 0,
+      "indexed": 0
+    },
+    {
+      "mode": "off",
+      "page": 1,
+      "label": "01-cold",
+      "tokens": 1033,
+      "hits": 0,
+      "indexed": 0
+    },
+    {
+      "mode": "off",
+      "page": 1,
+      "label": "01-warm",
+      "tokens": 1032,
+      "hits": 0,
+      "indexed": 0
+    },
+    {
+      "mode": "off",
+      "page": 1,
+      "label": "01-early-change",
+      "tokens": 1033,
+      "hits": 0,
+      "indexed": 0
+    },
+    {
+      "mode": "off",
+      "page": 1,
+      "label": "01-unrelated",
+      "tokens": 1032,
+      "hits": 0,
+      "indexed": 0
+    },
+    {
+      "mode": "off",
+      "page": 1,
+      "label": "02-cold",
+      "tokens": 1033,
+      "hits": 0,
+      "indexed": 0
+    },
+    {
+      "mode": "off",
+      "page": 1,
+      "label": "02-warm",
+      "tokens": 1032,
+      "hits": 0,
+      "indexed": 0
+    },
+    {
+      "mode": "off",
+      "page": 1,
+      "label": "02-early-change",
+      "tokens": 1033,
+      "hits": 0,
+      "indexed": 0
+    },
+    {
+      "mode": "off",
+      "page": 1,
+      "label": "02-unrelated",
+      "tokens": 1032,
+      "hits": 0,
+      "indexed": 0
+    },
+    {
+      "mode": "off",
+      "page": 1,
+      "label": "03-cold",
+      "tokens": 1033,
+      "hits": 0,
+      "indexed": 0
+    },
+    {
+      "mode": "off",
+      "page": 1,
+      "label": "03-warm",
+      "tokens": 1032,
+      "hits": 0,
+      "indexed": 0
+    },
+    {
+      "mode": "off",
+      "page": 1,
+      "label": "03-early-change",
+      "tokens": 1033,
+      "hits": 0,
+      "indexed": 0
+    },
+    {
+      "mode": "off",
+      "page": 1,
+      "label": "03-unrelated",
+      "tokens": 1032,
+      "hits": 0,
+      "indexed": 0
+    },
+    {
+      "mode": "off",
+      "page": 1,
+      "label": "04-cold",
+      "tokens": 1033,
+      "hits": 0,
+      "indexed": 0
+    },
+    {
+      "mode": "off",
+      "page": 1,
+      "label": "04-warm",
+      "tokens": 1032,
+      "hits": 0,
+      "indexed": 0
+    },
+    {
+      "mode": "off",
+      "page": 1,
+      "label": "04-early-change",
+      "tokens": 1033,
+      "hits": 0,
+      "indexed": 0
+    },
+    {
+      "mode": "off",
+      "page": 1,
+      "label": "04-unrelated",
+      "tokens": 1032,
+      "hits": 0,
+      "indexed": 0
+    },
+    {
+      "mode": "off",
+      "page": 1,
+      "label": "05-cold",
+      "tokens": 1033,
+      "hits": 0,
+      "indexed": 0
+    },
+    {
+      "mode": "off",
+      "page": 1,
+      "label": "05-warm",
+      "tokens": 1032,
+      "hits": 0,
+      "indexed": 0
+    },
+    {
+      "mode": "off",
+      "page": 1,
+      "label": "05-early-change",
+      "tokens": 1033,
+      "hits": 0,
+      "indexed": 0
+    },
+    {
+      "mode": "off",
+      "page": 1,
+      "label": "05-unrelated",
+      "tokens": 1032,
+      "hits": 0,
+      "indexed": 0
+    }
+  ]
+}

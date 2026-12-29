@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One command, two vLLM processes · Inside Inference</title><meta name="description" content="Phase 4.5, 24 December 2026. Back to the lab . Where did the queue question go? # The lab used vllm serve once. In this Mac setup, vLLM started its own
+HTTP frontend and a separate EngineCore. The lab"><meta name="author" content="Sharan Harsoor">
+<link rel="canonical" href="https://sharanharsoor.github.io/inside-inference/lab/inference-learning-workbook/assets/phase-04/first-chat-and-ipc.html"><meta property="og:title" content="One command, two vLLM processes · Inside Inference"><meta property="og:type" content="article"><meta property="og:description" content="Phase 4.5, 24 December 2026. Back to the lab . Where did the queue question go? # The lab used vllm serve once. In this Mac setup, vLLM started its own
+HTTP frontend and a separate EngineCore. The lab">
+<link rel="icon" href="../../../../theme/mark.svg"><link rel="preload" href="../../../../theme/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../theme/reader.css"><link rel="stylesheet" href="../../../../theme/code.css">
+<script defer src="../../../../theme/read.js"></script></head><body data-root="../../../../">
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast wide"><a class="brand" href="../../../../index.html"><img width="32" height="32" alt="" src="../../../../theme/mark.svg">Inside Inference</a><nav aria-label="Main"><a  href="../../../../index.html#chapters">Chapters</a><a  href="../../../../field-notes.html">Field notes</a><a aria-current="page" href="../../../../laboratory.html">Labs</a><a  href="../../../../about.html">About</a></nav>
+<div class="actions"><button data-search title="Search (⌘ K or Ctrl K)" aria-label="Search articles and labs" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg></button><a href="https://github.com/sharanharsoor/inside-inference" aria-label="GitHub repository" title="GitHub"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.45 11.45 0 0 0-3.62 22.31c.57.1.78-.25.78-.55v-2.12c-3.19.69-3.86-1.34-3.86-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.25.73-1.54-2.54-.28-5.22-1.27-5.22-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.15 1.17a11.2 11.2 0 0 1 5.73 0c2.18-1.48 3.14-1.17 3.14-1.17.63 1.58.24 2.74.12 3.03.73.8 1.18 1.82 1.18 3.07 0 4.4-2.68 5.37-5.23 5.65.41.35.78 1.06.78 2.14v3.11c0 .3.2.66.79.55A11.45 11.45 0 0 0 12 .8Z"/></svg></a></div></header>
+<main id="main"><article class="reading">
+    <header class="intro"><div class="eyebrow">Lab notebook</div><h1>One command, two vLLM processes</h1><div class="lede"></div>
+    <div class="by">Sharan Harsoor &nbsp; · &nbsp; 3 min read</div><details class="toc"><summary>In this article</summary><a href="#where-did-the-queue-question-go">Where did the queue question go?</a><a href="#what-succeeded">What succeeded?</a><a href="#connect-zeromq-to-unix-file-descriptors">Connect ZeroMQ to Unix file descriptors</a><a href="#read-the-installed-implementation">Read the installed implementation</a></details></header>
+    <div class="prose"><p>Phase 4.5, 24 December 2026. <a href="../../../../labs/vllm.html#45-start-one-model-with-bounded-memory">Back to the lab</a>.</p>
+<h2 id="where-did-the-queue-question-go">Where did the queue question go?<a aria-label="Link to Where did the queue question go?" class="anchor" href="#where-did-the-queue-question-go">#</a></h2>
+<p>The lab used <code>vllm serve</code> once. In this Mac setup, vLLM started its own
+HTTP frontend and a separate EngineCore. The lab directory holds the virtual
+environment and model files. It has no role in serving a request.</p>
+<figure><a href="../../../../figures/7f8f280c3e81a6.svg"><img alt="Where did the queue question go?. The text version is under Diagram source." loading="lazy" src="../../../../figures/7f8f280c3e81a6.svg"/></a><figcaption><a href="../../../../figures/7f8f280c3e81a6.svg">Open full size ↗</a><details><summary>Diagram source</summary><pre>sequenceDiagram
+    participant C as curl
+    participant A as vLLM API server (66221)
+    participant E as vLLM EngineCore (66278)
+    C-&gt;&gt;A: HTTP POST to port 8010 with chat JSON
+    A-&gt;&gt;A: Prepare the chat template and tokenize
+    A-&gt;&gt;E: ZeroMQ request with ID, prompt token IDs and sampling settings
+    E-&gt;&gt;E: Schedule work, manage KV blocks and run Qwen via the Metal worker
+    E--&gt;&gt;A: ZeroMQ results with generated token IDs and finish information
+    A-&gt;&gt;A: Convert token IDs to text and assemble the response
+    A--&gt;&gt;C: HTTP 200 with one JSON response</pre></details></figcaption></figure><p>This diagram combines the <a href="first-startup.txt">startup log</a>, the recorded
+terminal output and the installed vLLM 0.35.0 source. It summarizes the
+exchange. A response with 57 generated tokens does not tell us how many
+messages crossed the process boundary.</p>
+<p>The frontend runs a FastAPI application served by Uvicorn. vLLM supplies
+the endpoint logic. The split lets the frontend accept another request
+while the engine schedules ongoing generation. In this single-device setup
+the engine calls the Metal worker through its executor. The model weights
+and KV blocks stay on the execution side of this exchange.</p>
+<h2 id="what-succeeded">What succeeded?<a aria-label="Link to What succeeded?" class="anchor" href="#what-succeeded">#</a></h2>
+<p>We observed health HTTP 200 and a model list containing
+<code>lab-engine</code> with a 2,048-token context limit. The stronger test was a
+nonstreaming POST to <code>/v1/chat/completions</code> with the question
+“Explain a queue in two sentences.” The answer began “A queue is a data
+structure that stores and organizes items in a specific order”.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Evidence</th>
+<th>Observation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chat response shown in the terminal</td>
+<td><code>chatcmpl-a892a07ddab34aca</code>, HTTP 200, finish reason <code>stop</code></td>
+</tr>
+<tr>
+<td>Usage</td>
+<td>37 prompt tokens, 57 generated, 94 total</td>
+</tr>
+<tr>
+<td>curl total</td>
+<td>0.205030 seconds for this one call, including HTTP</td>
+</tr>
+<tr>
+<td>Separate saved response in <code>evidence/vllm-first.response.json</code></td>
+<td><code>chatcmpl-9f6f31afecf2bc8a</code>, also 37 + 57 tokens</td>
+</tr>
+</tbody>
+</table></div>
+<p>The two IDs distinguish the calls. The timing belongs to the terminal
+example only. It cannot establish throughput, time to first token or the
+effect of prefix caching.</p>
+<h2 id="connect-zeromq-to-unix-file-descriptors">Connect ZeroMQ to Unix file descriptors<a aria-label="Link to Connect ZeroMQ to Unix file descriptors" class="anchor" href="#connect-zeromq-to-unix-file-descriptors">#</a></h2>
+<p>IPC means inter-process communication. The launch command already used
+one form of IPC when the shell connected vLLM's log output to <code>tee</code> with
+a pipe. A pipe carries a byte stream. For inference vLLM uses ZeroMQ, a
+messaging library in each process. It preserves message boundaries and
+queues messages. Here its <code>ipc://</code> transport uses Unix domain sockets on
+the same machine. Linux supports this too. No separate broker is required.</p>
+<p>The following read-only commands use the PIDs from this launch. After a
+restart, take the new PIDs from the startup log.</p>
+<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>lsof<span class="w"> </span>-nP<span class="w"> </span>-a<span class="w"> </span>-p<span class="w"> </span><span class="m">66221</span>,66278<span class="w"> </span>-iTCP:8010<span class="w"> </span>-sTCP:LISTEN
+lsof<span class="w"> </span>-nP<span class="w"> </span>-a<span class="w"> </span>-p<span class="w"> </span><span class="m">66221</span>,66278<span class="w"> </span>-U
+</code></pre></div>
+<p>The API process held the TCP listener on file descriptor 10. In the Unix
+socket listing, the peer address after <code>-&gt;</code> on an engine row matched the
+<code>DEVICE</code> value on an API row. The observed pairs were as follows.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>API file descriptor</th>
+<th>Engine file descriptor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>42</td>
+<td>95</td>
+</tr>
+<tr>
+<td>44</td>
+<td>107</td>
+</tr>
+</tbody>
+</table></div>
+<p>A file descriptor is a number local to one process. Two peers can have
+different numbers for their respective ends of one connection. These
+pairs establish connectivity. The listing alone cannot identify the message
+contents or assign a particular pair to requests versus results.</p>
+<p>Follow the same question into a cluster in <a href="distributed-request.html">When one chat URL serves many machines</a>.</p>
+<h2 id="read-the-installed-implementation">Read the installed implementation<a aria-label="Link to Read the installed implementation" class="anchor" href="#read-the-installed-implementation">#</a></h2>
+<p>Paths below are relative to the installed <code>vllm</code> package in the lab environment.</p>
+<ul>
+<li><code>entrypoints/launchers/app.py</code> and <code>entrypoints/launchers/launcher.py</code> create the FastAPI application and run Uvicorn.</li>
+<li><code>v1/engine/async_llm.py</code> connects frontend input and output handling to the engine client.</li>
+<li><code>v1/engine/utils.py</code> and <code>utils/network_utils.py</code> select local IPC addresses.</li>
+<li><code>v1/engine/core_client.py</code> and <code>v1/engine/core.py</code> connect the two sides. The request path uses ROUTER and DEALER. The result path uses PUSH and PULL.</li>
+<li><code>v1/engine/__init__.py</code> defines the request and output records.</li>
+</ul>
+<p>See the <a href="https://docs.vllm.ai/en/latest/design/arch_overview/">vLLM architecture overview</a>,
+<a href="https://fastapi.tiangolo.com/deployment/manually/">FastAPI deployment guide</a>
+and <a href="https://libzmq.readthedocs.io/en/latest/zmq_ipc.html">ZeroMQ IPC transport</a>.</p>
+</div>
+    <div class="feedback"><a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/assets/phase-04/first-chat-and-ipc.md">Read the Markdown ↗</a><a href="https://github.com/sharanharsoor/inside-inference/edit/main/lab/inference-learning-workbook/assets/phase-04/first-chat-and-ipc.md">Suggest an edit ↗</a></div>
+    <nav class="pagepair" aria-label="Continue reading"></nav></article></main>
+<footer class="wide"><a class="brand" href="../../../../index.html"><img width="32" height="32" alt="" src="../../../../theme/mark.svg">Inside Inference</a><span>Written by <a href="https://github.com/sharanharsoor">Sharan Harsoor</a></span><a href="https://github.com/sharanharsoor/inside-inference/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="#main">Back to top ↑</a></footer>
+<dialog aria-label="Search"><form method="dialog"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg><input type="search" placeholder="Search chapters, notes and labs" aria-label="Search chapters, notes and labs" autocomplete="off"><button aria-label="Close search">Esc</button></form><div id="matches" aria-live="polite"></div></dialog>
+</body></html>

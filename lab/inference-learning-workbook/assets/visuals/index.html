@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>From request to reuse | Inference lab</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --paper:#f7f7f2; --panel:#fff; --ink:#172f31; --dim:#496264; --line:#d3dfdd;
+    --tone:#006a65; --wash:#e2f1eb; --textwait:#2e6eae; --gap:#b95b1e; --stream:#157d70;
+    --track:#e6ebeb; --grid:#cbd8d7;
+  }
+  @media (prefers-color-scheme:dark) {
+    :root {
+      --paper:#101d20; --panel:#16282c; --ink:#ecf5ef; --dim:#b0c9c9; --line:#30474a;
+      --tone:#86dfce; --wash:#203f3b; --textwait:#83bdff; --gap:#ffb378; --stream:#42bdab;
+      --track:#253b40; --grid:#40595e;
+    }
+  }
+  * { box-sizing:border-box }
+  body { margin:0; font:1rem/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    background:var(--paper); color:var(--ink) }
+  main { max-width:1010px; margin:auto; padding:clamp(16px,4vw,44px) }
+  header { padding:16px 0 26px; max-width:750px }
+  h1,h2,h3,p,figure { margin:0 }
+  h1 { font:normal clamp(2.1rem,6vw,4.15rem)/1.04 Georgia,serif; letter-spacing:-.04em; margin:.19em 0 .28em }
+  h2 { font-size:clamp(1.22rem,2.7vw,1.54rem); line-height:1.24; letter-spacing:-.025em; margin:.4em 0 }
+  h3 { font-size:1rem; line-height:1.42 }
+  .tag { color:var(--tone); text-transform:uppercase; font:.76rem/1.5 ui-monospace,monospace; letter-spacing:.09em }
+  .deck { color:var(--dim); font-size:1.08rem; max-width:62ch }
+  .gallery { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px }
+  article { min-width:0; display:flex; flex-direction:column; background:var(--panel);
+    border:1px solid var(--line); border-radius:16px; padding:clamp(16px,3vw,25px); break-inside:avoid }
+  .wide { grid-column:1/-1 }
+  .wide p { max-width:76ch }
+  .tip { margin:14px 0 18px; padding:9px 12px; border-left:3px solid var(--tone);
+    color:var(--ink); background:var(--wash); font-size:.94rem }
+  .links { display:flex; gap:6px 16px; align-items:center; flex-wrap:wrap; margin-top:auto }
+  a { color:var(--tone); text-underline-offset:3px; font-size:.93rem; font-weight:550 }
+  a:focus-visible { outline:3px solid var(--gap); outline-offset:3px }
+  .links a { display:inline-flex; min-height:44px; align-items:center }
+  .open { color:var(--panel); background:var(--tone); border-radius:8px; padding:8px 14px; text-decoration:none }
+  .open:hover { text-decoration:underline }
+  figure { border-block:1px solid var(--line); padding:16px 0; margin:18px 0 10px; font-variant-numeric:tabular-nums }
+  .legend { display:flex; flex-wrap:wrap; gap:5px 18px; margin:7px 0 12px }
+  .legend span { display:inline-flex; align-items:center; gap:6px }
+  .legend, .axis, figcaption, footer, .timing { font-size:.85rem; color:var(--dim) }
+  .legend i { width:11px; height:11px; border-radius:3px }
+  .wait { background:var(--textwait) }
+  .response { background:var(--stream) }
+  .pause { background:repeating-linear-gradient(120deg,var(--gap) 0 5px,var(--panel) 5px 6px) }
+  .tracks { display:grid; grid-template-columns:15px minmax(0,1fr); gap:9px 7px; align-items:center }
+  .track { position:relative; height:26px; background:repeating-linear-gradient(to right,var(--grid) 0 1px,transparent 1px 25%),var(--track); border-radius:4px; overflow:hidden }
+  .track span { position:absolute; top:0; bottom:0; left:calc(var(--s) * 100% / 550); width:calc(var(--d) * 100% / 550) }
+  .track .pause { box-shadow:inset 1px 0 var(--panel) }
+  .axis { grid-column:2; display:grid; grid-template-columns:1fr auto 1fr; font-size:.78rem }
+  .axis span:last-child { text-align:right }
+  .timing { display:grid; grid-template-columns:1fr 1fr; gap:8px 20px; margin:12px 0 }
+  .timing b { color:var(--ink) }
+  footer { margin:22px 0 8px; max-width:78ch }
+  @media (max-width:690px) { .gallery,.timing { grid-template-columns:1fr } .deck{font-size:1rem} }
+  @media print { * { print-color-adjust:exact } body { background:white; color:black } .gallery { display:block } article { margin-bottom:12px } .links { display:none } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="tag">Inference lab &nbsp; / &nbsp; Phases 4 and 5</div>
+    <h1>From request to reuse</h1>
+    <p class="deck">Follow a request into vLLM, see where a second reader waits, then explore how keeping earlier work can shorten that wait.</p>
+  </header>
+  <div class="gallery">
+    <article class="wide">
+      <div class="tag">01 &nbsp; / &nbsp; Architecture</div>
+      <h2>Where does the prompt go?</h2>
+      <p>Follow the prompt IDs from the API server to EngineCore and the worker. The Mac view describes one observed deployment. The other views illustrate alternative layouts.</p>
+      <p class="tip"><b>Predict</b> &nbsp; Switch from two replicas to a split model. Does one request need work from both machines?</p>
+      <div class="links"><a class="open" href="./vllm-request-path.html">Trace a request</a><a href="./source/vllm-request-path.html" download>Download source</a></div>
+    </article>
+    <article class="wide">
+      <div class="tag">02 &nbsp; / &nbsp; Recorded client timing</div>
+      <h2>When a long prompt joins a stream</h2>
+      <p>A was already receiving text when B submitted a 1,400-token prompt. Compare B’s first wait with the three longest gaps between A’s text fragments.</p>
+      <figure>
+        <h3>Trial 1 · Budget of 512 positions per step</h3>
+        <div class="legend" aria-hidden="true">
+          <span><i class="wait"></i>Wait for first text</span>
+          <span><i class="response"></i>Response interval</span>
+          <span><i class="pause"></i>Highlighted gaps</span>
+        </div>
+        <div class="tracks" aria-hidden="true">
+          <b>A</b><div class="track">
+            <span class="response" style="--s:0.284;--d:547.873"></span>
+            <span class="wait" style="--s:0.284;--d:29.595"></span>
+            <span class="pause" style="--s:38.492;--d:70.748"></span>
+            <span class="pause" style="--s:109.240;--d:72.761"></span>
+            <span class="pause" style="--s:182.001;--d:60.824"></span>
+          </div>
+          <b>B</b><div class="track">
+            <span class="wait" style="--s:30.062;--d:217.117"></span>
+            <span class="response" style="--s:247.179;--d:18.877"></span>
+          </div>
+          <div class="axis"><span>0</span><span>275</span><span>550 ms</span></div>
+        </div>
+        <div class="timing">
+          <div><b>A · 128 output tokens</b><br>Started at 0.284 ms. Waited 29.595 ms for first text. Total duration was 547.873 ms.</div>
+          <div><b>B · 1,400 prompt tokens</b><br>Started at 30.062 ms. Waited 217.117 ms for first text, then finished in another 18.877 ms.</div>
+        </div>
+        <figcaption>Both streams share the same clock. A’s gaps after fragments 4, 5 and 6 lasted 70.748, 72.761 and 60.824 ms respectively. These are client observations from one trial. Both this timeline and the detailed trace work offline.</figcaption>
+      </figure>
+      <p class="tip"><b>Check</b> &nbsp; B received its first text at 247.179 ms on the common clock. Why is its own wait shorter?</p>
+      <div class="links"><a class="open" href="./prefill-512-client-timing.html">Inspect the trace</a><a href="./source/prefill-512-client-timing.html" download>Download source</a></div>
+    </article>
+    <article>
+      <div class="tag">03 &nbsp; / &nbsp; Calculated capacity</div>
+      <h2>One more position, one more block</h2>
+      <p>The Qwen example gives each block 16 positions. Follow the difference between bytes filled with keys and values and bytes assigned to the request.</p>
+      <p class="tip"><b>Predict</b> &nbsp; Compare 64 and 65 positions. Which grows more, the KV data or its assigned capacity?</p>
+      <div class="links"><a class="open" href="./qwen-kv-blocks.html">Fill the blocks</a><a href="./source/qwen-kv-blocks.html" download>Download source</a></div>
+    </article>
+    <article>
+      <div class="tag">04 &nbsp; / &nbsp; Simulated reuse</div>
+      <h2>Can a full cache miss?</h2>
+      <p>Step through nine requests competing for eight slots. Each toy block contains four words. The order follows the simulation’s least-recently-used rule.</p>
+      <p class="tip"><b>Check</b> &nbsp; After request four, two original blocks remain. Can a lookup still match from the beginning?</p>
+      <div class="links"><a class="open" href="./prefix-reuse-order.html">Replay evictions</a><a href="./source/prefix-reuse-order.html" download>Download source</a></div>
+    </article>
+    <article class="wide">
+      <div class="tag">05 &nbsp; / &nbsp; Experimental prediction</div>
+      <h2>Will the next reader wait less?</h2>
+      <p>Automatic prefix caching can skip work on a shared beginning. The server still processes the changed suffix and generates the answer. Compare cache hits alongside time to first token (TTFT).</p>
+      <p class="tip"><b>Predict</b> &nbsp; Which request benefits most when caching is enabled? Check the prediction against the measured server counters before interpreting latency.</p>
+      <div class="links"><a class="open" href="./prefix-timing.html">Explore prefill and TTFT</a><a href="./source/prefix-timing.html" download>Download source</a></div>
+    </article>
+  </div>
+  <footer>Each source download contains the editable visual fragment. Each standalone page can run directly from a local copy. Keep the source and the observed evidence together when adapting an example for a lesson.</footer>
+</main>
+</body>
+</html>

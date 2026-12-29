@@ -1,0 +1,74 @@
+{
+  "scope": "Kind HPA and real queue counters, 450 ms synthetic service delay. No GPU.",
+  "observations_s_since_burst_launch": {
+    "burst": 0.0,
+    "load_observed": 2.1,
+    "scale_up": 15.213,
+    "ready_two": 17.284,
+    "additional_reply": 17.545,
+    "hide_signal": 19.497,
+    "metric_unavailable": 19.758,
+    "hpa_lost_signal": 30.932,
+    "drained": 49.45,
+    "restore_signal": 68.903,
+    "metric_restored": 69.29,
+    "scale_down": 75.056,
+    "ready_one": 75.25
+  },
+  "first_additional_reply_client_s": 17.184,
+  "peak_observed_outstanding": 6,
+  "no_metric_after_drain_s": 19.453,
+  "recovery_after_signal_restored_s": 5.96,
+  "requests_started": 170,
+  "verified_echoes": 170,
+  "failures": 0,
+  "destinations": {
+    "original": 102,
+    "additional": 68
+  },
+  "load_snapshot": {
+    "additional": {
+      "running": 1,
+      "waiting": 3
+    },
+    "original": {
+      "running": 1,
+      "waiting": 1
+    }
+  },
+  "replies_observed_while_hpa_blind": 74,
+  "replicas_observed_while_hpa_blind": 2,
+  "window_boundary_excluded": 7,
+  "latency_by_client_window": {
+    "completed_before_extra_reply": {
+      "n": 38,
+      "median_ms": 2711.74
+    },
+    "started_after_extra_reply": {
+      "n": 125,
+      "median_ms": 1355.9
+    }
+  },
+  "events": [
+    {
+      "reason": "SuccessfulRescale",
+      "count": 1,
+      "rescale": "New size: 2; reason: external metric sim_outstanding(nil) above target"
+    },
+    {
+      "reason": "FailedGetExternalMetric",
+      "count": 3,
+      "rescale": null
+    },
+    {
+      "reason": "FailedComputeMetricsReplicas",
+      "count": 3,
+      "rescale": null
+    },
+    {
+      "reason": "SuccessfulRescale",
+      "count": 1,
+      "rescale": "New size: 1; reason: All metrics below target"
+    }
+  ]
+}

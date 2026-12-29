@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5.6B. When is reading saved KV worth it? · Inside Inference</title><meta name="description" content="Suppose an engine has lost a prefix from its local cache. Another worker has saved that prefix to a file. Your next question adds just 12 tokens. Would you first read the saved keys and values, or sen"><meta name="author" content="Sharan Harsoor">
+<link rel="canonical" href="https://sharanharsoor.github.io/inside-inference/lab/inference-learning-workbook/assets/phase-05/transfer-timing.html"><meta property="og:title" content="5.6B. When is reading saved KV worth it? · Inside Inference"><meta property="og:type" content="article"><meta property="og:description" content="Suppose an engine has lost a prefix from its local cache. Another worker has saved that prefix to a file. Your next question adds just 12 tokens. Would you first read the saved keys and values, or sen">
+<link rel="icon" href="../../../../theme/mark.svg"><link rel="preload" href="../../../../theme/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../theme/reader.css"><link rel="stylesheet" href="../../../../theme/code.css">
+<script defer src="../../../../theme/read.js"></script></head><body data-root="../../../../">
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast wide"><a class="brand" href="../../../../index.html"><img width="32" height="32" alt="" src="../../../../theme/mark.svg">Inside Inference</a><nav aria-label="Main"><a  href="../../../../index.html#chapters">Chapters</a><a  href="../../../../field-notes.html">Field notes</a><a aria-current="page" href="../../../../laboratory.html">Labs</a><a  href="../../../../about.html">About</a></nav>
+<div class="actions"><button data-search title="Search (⌘ K or Ctrl K)" aria-label="Search articles and labs" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg></button><a href="https://github.com/sharanharsoor/inside-inference" aria-label="GitHub repository" title="GitHub"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.45 11.45 0 0 0-3.62 22.31c.57.1.78-.25.78-.55v-2.12c-3.19.69-3.86-1.34-3.86-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.25.73-1.54-2.54-.28-5.22-1.27-5.22-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.15 1.17a11.2 11.2 0 0 1 5.73 0c2.18-1.48 3.14-1.17 3.14-1.17.63 1.58.24 2.74.12 3.03.73.8 1.18 1.82 1.18 3.07 0 4.4-2.68 5.37-5.23 5.65.41.35.78 1.06.78 2.14v3.11c0 .3.2.66.79.55A11.45 11.45 0 0 0 12 .8Z"/></svg></a></div></header>
+<main id="main"><article class="reading">
+    <header class="intro"><div class="eyebrow">Lab notebook</div><h1>5.6B. When is reading saved KV worth it?</h1><div class="lede"></div>
+    <div class="by">Sharan Harsoor &nbsp; · &nbsp; 7 min read</div></header>
+    <div class="prose"><p>Suppose an engine has lost a prefix from its local cache. Another worker has saved that prefix to a file. Your next question adds just 12 tokens. Would you first read the saved keys and values, or send the entire prompt through the model again?</p>
+<p>The previous experiment proved a process boundary could be crossed. Starting a new interpreter would obscure the cost of the next decision. Here we keep <strong>one CPU process and one model</strong> alive. We replace just the way the engine obtains state for the prefix.</p>
+<h4 id="choose-the-timer-before-running-anything">Choose the timer before running anything<a aria-label="Link to Choose the timer before running anything" class="anchor" href="#choose-the-timer-before-running-anything">#</a></h4>
+<div class="snippet"><div><span>text</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>                          Same model, same requested token IDs
+                     ┌───────────────────┴────────────────────┐
+Recompute            │                                        │   Restore
+                     v                                        v
+       Process prefix + 12 suffix tokens         Read and validate identity manifest
+       with an empty KV cache                     Read complete tensor file
+                     │                            Check its digest and load tensors
+                     │                            Rebuild all 30 layers of state
+                     │                            Process 12 fresh suffix tokens
+                     v                                        v
+              Select first ID                         Select first ID
+                     └───────────────────┬────────────────────┘
+                                         v
+                     Compare both IDs and all vocabulary scores
+</code></pre></div>
+<p>The timer starts with token IDs already available. It stops after greedy selection of the first output ID. Both paths leave a working cache of the same length. An end-of-message token counts as a selection even when the reader would see no text. The result is a <strong>local time to the first selected ID</strong>. There is no network, queue, streaming client or rendering step.</p>
+<p>We compare exact token prefixes of length 4, 32, 128 and 512. Each comes from the same repeated sentence about a blue cube and a red ball. The test appends the same 12-token suffix to each prefix. We deliberately join token IDs rather than asking a tokenizer to find the same text boundary again. The file contains the prefix only. It has never seen the question.</p>
+<div class="snippet"><div><span>text</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>Question: What color is the cube?
+Answer:
+</code></pre></div>
+<p>This is a controlled token workload. Some lengths end mid-sentence. The shortest prefix ends before the color fact is complete. A plausible answer on that prefix would not demonstrate retrieval of a fact. We judge whether the two computational paths agree.</p>
+<h4 id="run-the-experiment">Run the experiment<a aria-label="Link to Run the experiment" class="anchor" href="#run-the-experiment">#</a></h4>
+<p>Open a terminal in the workbook root, the folder containing <code>assets/</code>. The code requires the existing Phase 3 SmolLM2 checkpoint, tokenizer evidence and Python environment. It runs offline. It writes temporary tensors, removes them after measurement, and keeps the JSON in a fresh directory.</p>
+<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="nb">export</span><span class="w"> </span><span class="nv">WORKBOOK</span><span class="o">=</span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">"</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">LEARN_ROOT</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/Projects/learning/inference-lab"</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">PHASE3</span><span class="o">=</span><span class="s2">"</span><span class="nv">$LEARN_ROOT</span><span class="s2">/inference-foundations"</span>
+mkdir<span class="w"> </span>-p<span class="w"> </span><span class="s2">"</span><span class="nv">$LEARN_ROOT</span><span class="s2">/engine-lab/evidence/kv"</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">TIMING</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>mktemp<span class="w"> </span>-d<span class="w"> </span><span class="s2">"</span><span class="nv">$LEARN_ROOT</span><span class="s2">/engine-lab/evidence/kv/timed-XXXXXX"</span><span class="k">)</span><span class="s2">"</span>
+<span class="nv">HF_HUB_OFFLINE</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="s2">"</span><span class="nv">$PHASE3</span><span class="s2">/.venv/bin/python"</span><span class="w"> </span>-B<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s2">"</span><span class="nv">$WORKBOOK</span><span class="s2">/assets/phase-05/transfer_benchmark.py"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--phase3<span class="w"> </span><span class="s2">"</span><span class="nv">$PHASE3</span><span class="s2">"</span><span class="w"> </span>--out<span class="w"> </span><span class="s2">"</span><span class="nv">$TIMING</span><span class="s2">"</span><span class="w"> </span>--pairs<span class="w"> </span><span class="m">8</span>
+</code></pre></div>
+<p>The script first checks the model identity and loads the weights once. For each length it creates a bundle with just that prefix. It discards the original cache after export. The reader opens a new file handle, reads all the bytes and creates a fresh cache for every trial. Both paths receive two warm-ups per length. Across eight pairs at each length, each path goes first four times. A seeded shuffle varies the order of the four lengths in each round.</p>
+<p><strong>Make a prediction.</strong> A 512-position prefix has 128 times as many KV values as a four-position prefix. If the reads scale up that quickly, which of the two should be harder to justify restoring? Look at the time saved by avoiding the forward pass as well as the transfer cost.</p>
+<h4 id="what-happened-in-32-paired-trials">What happened in 32 paired trials<a aria-label="Link to What happened in 32 paired trials" class="anchor" href="#what-happened-in-32-paired-trials">#</a></h4>
+<p>The reference run used the same SmolLM2-135M-Instruct checkpoint and eager float32 execution as the handoff test. PyTorch used two threads on the arm64 Mac. Host load varied during the run. These are descriptive observations from a machine with other activity.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align:right">Cached prefix</th>
+<th style="text-align:right">File + manifest bytes</th>
+<th style="text-align:right">Recompute median</th>
+<th style="text-align:right">Restore + suffix median</th>
+<th style="text-align:right">Paired saving</th>
+<th style="text-align:right">Restore faster</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">4</td>
+<td style="text-align:right">189,646</td>
+<td style="text-align:right">21.09 ms</td>
+<td style="text-align:right">22.31 ms</td>
+<td style="text-align:right">−0.47 ms</td>
+<td style="text-align:right">4/8</td>
+</tr>
+<tr>
+<td style="text-align:right">32</td>
+<td style="text-align:right">1,480,206</td>
+<td style="text-align:right">28.40 ms</td>
+<td style="text-align:right">20.39 ms</td>
+<td style="text-align:right">7.12 ms</td>
+<td style="text-align:right">8/8</td>
+</tr>
+<tr>
+<td style="text-align:right">128</td>
+<td style="text-align:right">5,904,556</td>
+<td style="text-align:right">60.96 ms</td>
+<td style="text-align:right">26.21 ms</td>
+<td style="text-align:right">34.75 ms</td>
+<td style="text-align:right">8/8</td>
+</tr>
+<tr>
+<td style="text-align:right">512</td>
+<td style="text-align:right">23,601,529</td>
+<td style="text-align:right">197.43 ms</td>
+<td style="text-align:right">40.10 ms</td>
+<td style="text-align:right">156.56 ms</td>
+<td style="text-align:right">8/8</td>
+</tr>
+</tbody>
+</table></div>
+<p>For each trial, subtract the restore time from the corresponding recompute time. The paired saving is the median of those eight differences. Subtracting two separately calculated medians can produce a different result. Print all the differences before drawing a conclusion.</p>
+<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>python3<span class="w"> </span>-<span class="w"> </span><span class="s2">"</span><span class="nv">$TIMING</span><span class="s2">/transfer-benchmark.json"</span><span class="w"> </span><span class="s">&lt;&lt;'PY'</span>
+<span class="s">import json, statistics, sys</span>
+<span class="s">data = json.load(open(sys.argv[1]))</span>
+<span class="s">for case in data["cases"]:</span>
+<span class="s">    n = case["prefix_length"]</span>
+<span class="s">    rows = [r for r in data["trials"] if r["prefix_length"] == n]</span>
+<span class="s">    savings = [r["recomputed"]["ready_ms"] - r["restored"]["ready_ms"] for r in rows]</span>
+<span class="s">    print(n, "paired savings in ms", [round(x, 2) for x in savings])</span>
+<span class="s">    print("median", round(statistics.median(savings), 2), "wins", sum(t &gt; 0 for t in savings))</span>
+<span class="s">    print("control", case["identity_miss"]["lookup"])</span>
+<span class="s">    print("continuation", repr(case["six_token_check"]["decoded"]))</span>
+<span class="s">PY</span>
+</code></pre></div>
+<p>Four observations explain the result.</p>
+<ol>
+<li><strong>Short prefixes can lose.</strong> At four positions the paired differences ranged from a 3.64 ms penalty to a 3.00 ms benefit. Finding, verifying and rebuilding 60 small tensors has a cost even for a tiny file. Four wins and four losses give no dependable advantage here.</li>
+<li><strong>Longer prefixes can pay back that cost.</strong> At 512 positions the direct path processed 524 fresh positions. The other path restored 512 and supplied 12 new positions. Its paired savings ranged from 137.52 to 188.37 ms. That result describes this implementation, prefix and warmed filesystem. It does not imply a universal break-even length.</li>
+<li><strong>The suffix can still cost more with a longer prefix.</strong> Its queries attend to more saved keys and values. Median suffix execution including selection increased from 19.06 ms at 32 positions to 27.75 ms at 512. The experiment isolates the entire suffix forward pass. It does not measure attention alone.</li>
+<li><strong>Matching the target can still give an empty response.</strong> At 128 positions both branches selected EOS immediately. At the other lengths both branches produced the same six-token continuation, including the line break. The reported latency for the 128-position case is meaningful for an engine step. A user-visible first-text timestamp would be undefined.</li>
+</ol>
+<h4 id="separate-reading-from-rebuilding">Separate reading from rebuilding<a aria-label="Link to Separate reading from rebuilding" class="anchor" href="#separate-reading-from-rebuilding">#</a></h4>
+<p>Each SmolLM2 position occupies <code>2 × 30 × 3 × 64 × 4 = 46,080</code> payload bytes. At 512 positions that is exactly 22.5 MiB. The tensor file adds 5,032 bytes for the header and length field. The identity manifest adds 3,537 bytes.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align:right">Prefix length</th>
+<th style="text-align:right">Median read of tensor bytes</th>
+<th style="text-align:right">Median integrity check</th>
+<th style="text-align:right">Median deserialization + rebuild</th>
+<th style="text-align:right">Median total restore</th>
+<th style="text-align:right">Median suffix + selection</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">4</td>
+<td style="text-align:right">0.06 ms</td>
+<td style="text-align:right">0.07 ms</td>
+<td style="text-align:right">0.35 ms</td>
+<td style="text-align:right">0.66 ms</td>
+<td style="text-align:right">21.67 ms</td>
+</tr>
+<tr>
+<td style="text-align:right">32</td>
+<td style="text-align:right">0.15 ms</td>
+<td style="text-align:right">0.51 ms</td>
+<td style="text-align:right">0.44 ms</td>
+<td style="text-align:right">1.28 ms</td>
+<td style="text-align:right">19.06 ms</td>
+</tr>
+<tr>
+<td style="text-align:right">128</td>
+<td style="text-align:right">0.44 ms</td>
+<td style="text-align:right">2.04 ms</td>
+<td style="text-align:right">0.63 ms</td>
+<td style="text-align:right">3.30 ms</td>
+<td style="text-align:right">22.50 ms</td>
+</tr>
+<tr>
+<td style="text-align:right">512</td>
+<td style="text-align:right">1.61 ms</td>
+<td style="text-align:right">8.13 ms</td>
+<td style="text-align:right">2.34 ms</td>
+<td style="text-align:right">12.59 ms</td>
+<td style="text-align:right">27.75 ms</td>
+</tr>
+</tbody>
+</table></div>
+<p>Total restore also includes reading and comparing the manifest. Component medians need not sum exactly. The files were recently written and warmed. We did not flush the operating system's file cache or observe physical device reads. These are bytes returned by file reads. Dividing them by the elapsed time would not establish SSD or network bandwidth.</p>
+<p>On the longest prefix the integrity check took longer than reading the bytes. That identifies a cost in this helper's implementation. Skipping the check would change the experiment's correctness conditions.</p>
+<h4 id="try-to-use-the-wrong-prefix">Try to use the wrong prefix<a aria-label="Link to Try to use the wrong prefix" class="anchor" href="#try-to-use-the-wrong-prefix">#</a></h4>
+<p>Before warm-up the script changes only token index 1, keeps the length fixed and performs a lookup. All four test cases rejected that identity before touching the tensor file. The fallback recomputed the changed prompt with an empty cache. The longest control therefore processed all 524 positions. The matching path separately checked the whole score vector at every timed selection, then compared independently generated continuations for up to six tokens per length. All token IDs matched. The largest first-step absolute score difference was about 0.0000344.</p>
+<p>The example accepts only the entire stored prefix or a complete miss. Other implementations can find a shorter shared prefix. Read <a href="https://docs.vllm.ai/en/stable/design/prefix_caching/">vLLM's prefix cache design</a> and <a href="https://docs.lmcache.ai/developer_guide/cache_identity.html">LMCache identity tags</a> before mapping this toy lookup policy to an engine.</p>
+<h4 id="account-for-the-first-writer">Account for the first writer<a aria-label="Link to Account for the first writer" class="anchor" href="#account-for-the-first-writer">#</a></h4>
+<p>A hit is useful only if someone already paid to create the state. In one setup observation for 512 positions, computing the prefix took 194.32 ms. Serializing, hashing and writing it took another 24.63 ms. A single request that first computes this state for itself and then retrieves it would pay both costs, plus the reader's work. A previous request that already needed the prefill has a different budget. Only the additional export work and retention costs need to be recovered by later hits.</p>
+<div class="snippet"><div><span>text</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>Expected benefit for later uses
+  = hits × (recompute time − restore-and-continue time)
+    − extra export cost
+    − storage and miss-handling costs
+</code></pre></div>
+<p>The setup observation includes a buffered write with no durable flush. Use repeated service measurements for a capacity decision. The 512-position result leaves roughly 157 ms of paired median margin for extra transport or queueing in this local comparison. At 32 positions the corresponding margin is only about 7 ms. These are useful questions for an actual connector benchmark. No LMCache service, GPU copy, remote worker, or network transfer was measured.</p>
+<p><strong>Takeaway.</strong> A cache hit is a correctness event. A time saving is an experimental outcome. Verify them independently.</p>
+</div>
+    <div class="feedback"><a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/assets/phase-05/transfer-timing.md">Read the Markdown ↗</a><a href="https://github.com/sharanharsoor/inside-inference/edit/main/lab/inference-learning-workbook/assets/phase-05/transfer-timing.md">Suggest an edit ↗</a></div>
+    <nav class="pagepair" aria-label="Continue reading"></nav></article></main>
+<footer class="wide"><a class="brand" href="../../../../index.html"><img width="32" height="32" alt="" src="../../../../theme/mark.svg">Inside Inference</a><span>Written by <a href="https://github.com/sharanharsoor">Sharan Harsoor</a></span><a href="https://github.com/sharanharsoor/inside-inference/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="#main">Back to top ↑</a></footer>
+<dialog aria-label="Search"><form method="dialog"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg><input type="search" placeholder="Search chapters, notes and labs" aria-label="Search chapters, notes and labs" autocomplete="off"><button aria-label="Close search">Esc</button></form><div id="matches" aria-live="polite"></div></dialog>
+</body></html>

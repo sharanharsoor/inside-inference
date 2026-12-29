@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When guessing costs more than thinking · Inside Inference</title><meta name="description" content="The model was asked to explain a hash table. A shortcut saved one call to the model and made the answer slower in all six timed pairs. The trouble started with a comma."><meta name="author" content="Sharan Harsoor">
+<link rel="canonical" href="https://sharanharsoor.github.io/inside-inference/chapters/speculative-decoding.html"><meta property="og:title" content="When guessing costs more than thinking · Inside Inference"><meta property="og:type" content="article"><meta property="og:description" content="The model was asked to explain a hash table. A shortcut saved one call to the model and made the answer slower in all six timed pairs. The trouble started with a comma.">
+<link rel="icon" href="../theme/mark.svg"><link rel="preload" href="../theme/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../theme/reader.css"><link rel="stylesheet" href="../theme/code.css">
+<script defer src="../theme/read.js"></script></head><body data-root="../">
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast wide"><a class="brand" href="../index.html"><img width="32" height="32" alt="" src="../theme/mark.svg">Inside Inference</a><nav aria-label="Main"><a aria-current="page" href="../index.html#chapters">Chapters</a><a  href="../field-notes.html">Field notes</a><a  href="../laboratory.html">Labs</a><a  href="../about.html">About</a></nav>
+<div class="actions"><button data-search title="Search (⌘ K or Ctrl K)" aria-label="Search articles and labs" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg></button><a href="https://github.com/sharanharsoor/inside-inference" aria-label="GitHub repository" title="GitHub"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.45 11.45 0 0 0-3.62 22.31c.57.1.78-.25.78-.55v-2.12c-3.19.69-3.86-1.34-3.86-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.25.73-1.54-2.54-.28-5.22-1.27-5.22-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.15 1.17a11.2 11.2 0 0 1 5.73 0c2.18-1.48 3.14-1.17 3.14-1.17.63 1.58.24 2.74.12 3.03.73.8 1.18 1.82 1.18 3.07 0 4.4-2.68 5.37-5.23 5.65.41.35.78 1.06.78 2.14v3.11c0 .3.2.66.79.55A11.45 11.45 0 0 0 12 .8Z"/></svg></a></div></header>
+<main id="main"><article class="reading">
+    <header class="intro"><div class="eyebrow">Chapter 07 &nbsp; / &nbsp; Speculative decoding</div><h1>When guessing costs more than thinking</h1><div class="lede"><p>The model was asked to explain a hash table. A shortcut saved one call to the model and made the answer slower in all six timed pairs. The trouble started with a comma.</p></div>
+    <div class="by">Sharan Harsoor &nbsp; · &nbsp; 8 min read · <a href="../labs/speculative-decoding.html">Run the lab</a></div><details class="toc"><summary>In this article</summary><a href="#read-five-predictions-in-one-pass">Read five predictions in one pass</a><a href="#why-one-comma-erases-three-guesses">Why one comma erases three guesses</a><a href="#make-the-ordinary-decoder-a-fair-opponent">Make the ordinary decoder a fair opponent</a><a href="#what-if-the-reader-wants-variety">What if the reader wants variety?</a><a href="#a-smaller-number-on-the-label">A smaller number on the label</a><a href="#where-the-hardware-enters">Where the hardware enters</a></details></header>
+    <div class="prose">
+<h2 id="read-five-predictions-in-one-pass">Read five predictions in one pass<a aria-label="Link to Read five predictions in one pass" class="anchor" href="#read-five-predictions-in-one-pass">#</a></h2>
+<p>Ask a language model to repeat “The red fox jumps over the brown dog.” Once the answer begins “The red fox”, you can make a pretty good guess at the next four words. You have just seen them. Would checking your guess take less time than asking for those words individually?</p>
+<p>That is the bet behind <strong>speculative decoding</strong>. A cheap method proposes a continuation. The model whose answers we want, called the target, checks it. The <a href="https://proceedings.mlr.press/v202/leviathan23a.html">original paper</a> explains how to preserve a target distribution. We'll start with an easier rule, greedy decoding, which always chooses the token with the highest score.</p>
+<p>A draft can come from a smaller model, as in <a href="https://huggingface.co/blog/assisted-generation">Hugging Face's introduction to assisted generation</a>. Our <a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/assets/phase-07/verification.py">proposal function</a> needs no extra weights. It looks for a previous appearance of the most recent two to five token IDs and copies up to four IDs that followed. A sequence of this kind is called an <em>n-gram</em>. Compare it with the <a href="https://github.com/huggingface/transformers/blob/v5.17.0/src/transformers/generation/candidate_generator.py#L918">Transformers prompt lookup implementation</a>.</p>
+<p>On the fourth call in the <a href="../lab/inference-learning-workbook/assets/phase-07/replay.html">recorded replay</a>, the draft offered “jumps over the brown”. The model could now process those guesses together because the inputs were available. Causal attention still restricted every position to its own history.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Last input visible at this position</th>
+<th>Target predicts</th>
+<th>Decision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>fox</td>
+<td>jumps</td>
+<td>Accept</td>
+</tr>
+<tr>
+<td>jumps</td>
+<td>over</td>
+<td>Accept</td>
+</tr>
+<tr>
+<td>over</td>
+<td>the</td>
+<td>Accept</td>
+</tr>
+<tr>
+<td>the</td>
+<td>brown</td>
+<td>Accept</td>
+</tr>
+<tr>
+<td>brown</td>
+<td>dog</td>
+<td>Take the bonus</td>
+</tr>
+</tbody>
+</table></div>
+<p>Four guesses bought five predictions. The score after “brown” was already available, so we could take “dog” too. That bonus depends on every previous guess having survived.</p>
+<h2 id="why-one-comma-erases-three-guesses">Why one comma erases three guesses<a aria-label="Link to Why one comma erases three guesses" class="anchor" href="#why-one-comma-erases-three-guesses">#</a></h2>
+<p>Now try “Explain how a hash table handles collisions.” The answer begins “A hash table”. The proposal function finds the final two tokens, <code> hash</code> and <code> table</code>, in the question. The capital <code>A</code> differs from the earlier <code> a</code>. It takes what followed the matching pair and offers “handles collisions.” This time the target wants a comma after “table”.</p>
+<p>The surprising part of the <a href="../lab/inference-results/phase07/model-lab.json">prediction trace</a> is that a later prediction agreed with “collisions”. Could we salvage it? That prediction answered “What comes after <em>A hash table handles</em>?” The answer we are actually writing now ends in “A hash table,”. The model has yet to score the next token in that history.</p>
+<p>Here is the decision in isolation. The caller reserves room for a bonus or correction and handles the output limit and stop token.</p>
+<div class="snippet"><div><span>python</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="k">def</span><span class="w"> </span><span class="nf">choose</span><span class="p">(</span><span class="n">draft</span><span class="p">,</span> <span class="n">predictions</span><span class="p">):</span>
+    <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">predictions</span><span class="p">)</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">draft</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span>
+    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">guess</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">draft</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">guess</span> <span class="o">!=</span> <span class="n">predictions</span><span class="p">[</span><span class="n">i</span><span class="p">]:</span>
+            <span class="k">return</span> <span class="n">draft</span><span class="p">[:</span><span class="n">i</span><span class="p">]</span> <span class="o">+</span> <span class="p">[</span><span class="n">predictions</span><span class="p">[</span><span class="n">i</span><span class="p">]],</span> <span class="n">i</span>
+    <span class="k">return</span> <span class="n">draft</span> <span class="o">+</span> <span class="p">[</span><span class="n">predictions</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]],</span> <span class="nb">len</span><span class="p">(</span><span class="n">draft</span><span class="p">)</span>
+</code></pre></div>
+<p>The second return value counts accepted guesses. The <a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/assets/phase-07/cached_draft.py">cached decoder</a> needs that count to repair its memory. On the fourth call it began with 40 positions already in cache. The last selected token, “ table”, was still waiting to go through the model. Add that token and three guesses, and the cache temporarily grows to 44.</p>
+<figure><a href="../figures/7af1d46500f962.svg"><img alt="Why one comma erases three guesses. The text version is under Diagram source." loading="lazy" src="../figures/7af1d46500f962.svg"/></a><figcaption><a href="../figures/7af1d46500f962.svg">Open full size ↗</a><details><summary>Diagram source</summary><pre>flowchart TD
+    A[40 cached positions] --&gt; B[Process table and three guesses]
+    B --&gt; C[44 provisional positions]
+    C --&gt; D[Keep the state for table]
+    D --&gt; E[Remove three guesses]
+    E --&gt; F[41 cached positions and a pending comma]</pre></details></figcaption></figure><p>After <a href="https://github.com/huggingface/transformers/blob/v5.17.0/src/transformers/cache_utils.py">cropping the cache</a>, the comma is the next input. Here is a useful assertion for a maintainer after every step of this particular decoder.</p>
+<div class="snippet"><div><span>python</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="k">assert</span> <span class="n">cache</span><span class="o">.</span><span class="n">get_seq_length</span><span class="p">()</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">prompt_ids</span><span class="p">)</span> <span class="o">+</span> <span class="nb">len</span><span class="p">(</span><span class="n">emitted_ids</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span>
+</code></pre></div>
+<p>That final subtraction catches a subtle bug. The model has selected the comma. It hasn't processed it yet. Keeping a guessed key and value in its place would silently feed the next call the wrong history.</p>
+<h2 id="make-the-ordinary-decoder-a-fair-opponent">Make the ordinary decoder a fair opponent<a aria-label="Link to Make the ordinary decoder a fair opponent" class="anchor" href="#make-the-ordinary-decoder-a-fair-opponent">#</a></h2>
+<p>For a first demonstration, we recomputed the whole prefix on every call. A better timing test gives <strong>both</strong> paths a live KV cache. The <a href="../lab/inference-results/phase07/cached-draft.json">paired experiment</a> used SmolLM2-135M-Instruct in float32 on two CPU threads. We warmed both paths, alternated which went first, and timed cache creation through final selection. Each output matched the full-prefix reference token for token.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Prompt and method</th>
+<th>Model calls</th>
+<th>Fresh positions</th>
+<th>Discarded positions</th>
+<th>Median elapsed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Copy normally</td>
+<td>10</td>
+<td>60</td>
+<td>0</td>
+<td>114.78 ms</td>
+</tr>
+<tr>
+<td>Copy with guesses</td>
+<td>5</td>
+<td>60</td>
+<td>0</td>
+<td>84.76 ms</td>
+</tr>
+<tr>
+<td>Explain normally</td>
+<td>16</td>
+<td>53</td>
+<td>0</td>
+<td>164.94 ms</td>
+</tr>
+<tr>
+<td>Explain with guesses</td>
+<td>15</td>
+<td>61</td>
+<td>8</td>
+<td>189.76 ms</td>
+</tr>
+</tbody>
+</table></div>
+<p>Copying won all six pairs. Every one of five guesses survived. The same 60 input positions went through the model in half as many calls.</p>
+<p>Explaining lost all six pairs. One guess out of nine survived. The model processed eight extra positions to save one call. Searching for the draft took a median 0.19 milliseconds across an explanation. Verification and cropping took 0.35. Most of the measured difference lay inside the region that set up inputs, ran the target and selected the highest scores.</p>
+<p>These were instrumented, sequential CPU runs. To decide whether to enable speculation on a serving fleet, separate copying, free-form writing and other actual workloads. Measure accepted positions per pass, time per pass and the effect on other requests sharing the batch. The <a href="https://huggingface.co/blog/dynamic_speculation_lookahead">dynamic lookahead study</a> explores adjusting the number of guesses as confidence changes.</p>
+<h2 id="what-if-the-reader-wants-variety">What if the reader wants variety?<a aria-label="Link to What if the reader wants variety?" class="anchor" href="#what-if-the-reader-wants-variety">#</a></h2>
+<p>Choosing the highest score every time removes the randomness of sampling. Suppose the desired probabilities for A, B and C are 50%, 30% and 20%. A draft suggests them at 20%, 70% and 10%. Accepting every suggestion would produce far too many Bs.</p>
+<p>For a proposed token, divide its target probability by its draft probability and cap the result at one. Keep every A and C here, and accept B with probability 3/7. That leaves 20%, 30% and 10% of total probability accounted for. Redistribute the remaining 40% in proportion to the shortfalls. A needs 30 percentage points. C needs ten. After a rejection, draw A three quarters of the time and C one quarter.</p>
+<p>The <a href="../lab/inference-results/phase07/probabilities.json">exact fraction calculation</a> recovers the desired probabilities. This is a one-position sampling example. The timed decoder above used the greedy rule.</p>
+<h2 id="a-smaller-number-on-the-label">A smaller number on the label<a aria-label="Link to A smaller number on the label" class="anchor" href="#a-smaller-number-on-the-label">#</a></h2>
+<p>There is another way to make a model call cheaper. Represent each weight with fewer bits. <strong>Quantization</strong> maps a range of numbers to a smaller set of codes. The trick is to count everything needed to interpret those codes.</p>
+<p>In the <a href="../lab/inference-results/phase07/weight-file.json">four-bit Qwen file</a>, 64 weights occupy 32 bytes of packed codes. Add a two-byte scale and a two-byte bias for the group, as in <a href="https://ml-explore.github.io/mlx/build/html/python/_autosummary/mlx.core.quantize.html">MLX affine quantization</a>. That's 36 bytes for 64 weights, or <strong>4.5 bits per grouped weight</strong>. The complete file also includes other parameters and a header.</p>
+<p>How much does rounding change predictions? In a separate SmolLM2 experiment we rounded just the query, key and value projection weights, then reconstructed floating-point arrays. The first selected token stayed “A”. Its probability moved from 55.53% to 78.48% with four-bit rounding in groups of 576 and to 46.81% in groups of 64. An equality test on the winning token would miss both changes. This <a href="../lab/inference-results/phase07/model-lab.json">numerical test</a> ran floating-point operations throughout.</p>
+<p>We also <a href="../lab/inference-results/phase07/kv-precision.json">compressed saved KV state</a>. A 64-element float32 vector uses 256 bytes. One-byte codes plus a four-byte scale used 68. Yet each restore expanded back to float32, and complete response times overlapped substantially. All formats also reproduced the baseline's mistakes on three of four color questions. Agreement with the baseline and correctness deserve separate columns in a test report.</p>
+<h2 id="where-the-hardware-enters">Where the hardware enters<a aria-label="Link to Where the hardware enters" class="anchor" href="#where-the-hardware-enters">#</a></h2>
+<p><a href="https://arxiv.org/abs/2205.14135">FlashAttention</a> tackles the cost of moving intermediate results between GPU memory and faster on-chip storage. It processes attention in tiles. To combine them, keep a running maximum score, a sum of exponential weights and a weighted sum of values. When a later tile raises the maximum, rescale both earlier sums by the exponential of the old maximum minus the new one.</p>
+<p>In our <a href="../lab/inference-results/phase07/model-lab.json">single-row calculation</a>, the fourth tile raised the maximum from 3.19737 to 3.34513. Multiplying the previous sums by about 0.863 let us continue. Five tiles covered 38 positions and agreed with the model to within 0.00000002. We checked the arithmetic on CPU. GPU traffic and kernel speed remain unmeasured.</p>
+<p>Now split the following matrix multiplication across three workers, as in <a href="https://arxiv.org/abs/1909.08053">tensor parallelism</a>. We tried the split locally. Each third of the input produced a full 38-by-576 partial result, 87,552 bytes in float32. Only their sum reproduced the complete projection within rounding error.</p>
+<p>On one machine the sum was an ordinary addition. Put those workers on separate devices and somebody has to move the partial results. Put prompt processing and decoding on separate servers and somebody has to move the KV state too. The next scheduling decision is where that work should live.</p>
+</div><section class="related"><h2>Keep exploring</h2><p><a href="../labs/speculative-decoding.html">Test speculative decoding</a> <span class="arrow" aria-hidden="true">→</span></p><p><a href="../notes/kernels.html">The two warnings before a correct answer</a> <span class="arrow" aria-hidden="true">→</span></p><p><a href="../notes/tenfold.html">What shrank when the cache got smaller?</a> <span class="arrow" aria-hidden="true">→</span></p><p><a href="../notes/reading.html">Where to look when the diagram ends</a> <span class="arrow" aria-hidden="true">→</span></p></section>
+    <div class="feedback"><a href="https://github.com/sharanharsoor/inside-inference/blob/main/chapters/07.md">Read the Markdown ↗</a><a href="https://github.com/sharanharsoor/inside-inference/edit/main/chapters/07.md">Suggest an edit ↗</a></div>
+    <nav class="pagepair" aria-label="Continue reading"><a href="sglang.html"><small>← Previous</small>The branch SGLang lets go</a><a href="llm-d.html"><small>Next →</small>The replica that forgot the prompt</a></nav></article></main>
+<footer class="wide"><a class="brand" href="../index.html"><img width="32" height="32" alt="" src="../theme/mark.svg">Inside Inference</a><span>Written by <a href="https://github.com/sharanharsoor">Sharan Harsoor</a></span><a href="https://github.com/sharanharsoor/inside-inference/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="#main">Back to top ↑</a></footer>
+<dialog aria-label="Search"><form method="dialog"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg><input type="search" placeholder="Search chapters, notes and labs" aria-label="Search chapters, notes and labs" autocomplete="off"><button aria-label="Close search">Esc</button></form><div id="matches" aria-live="polite"></div></dialog>
+</body></html>

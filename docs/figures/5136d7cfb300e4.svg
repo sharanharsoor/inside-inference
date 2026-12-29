@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 578.6444999999999 465.7" width="578.6444999999999" height="465.7" style="--bg:#fffefa;--fg:#232820;--line:#636758;--accent:#bd381c;background:var(--bg)">
+<style>
+
+  text { font-family: 'Arial', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="1" refY="2.5" orient="auto-start-reverse">
+    <polygon points="8 0, 0 2.5, 8 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="P" data-to="I" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="276.243,58.900000000000006 276.243,80.60000000000001" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="I" data-to="K" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="compatible hit" points="245.16883333333334,117.50000000000001 245.16883333333334,143.8 230.986,143.8 230.986,261 245.53933333333333,261 245.53933333333333,273" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="I" data-to="F" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="miss" points="307.31716666666665,117.50000000000001 307.31716666666665,143.8 321.5,143.8 321.5,206.10000000000002" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="F" data-to="K" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="321.5,243.00000000000003 321.5,261 306.94666666666666,261 306.94666666666666,273" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="K" data-to="D" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="245.53933333333333,309.90000000000003 245.53933333333333,327.90000000000003 154.4955,327.90000000000003 154.4955,339.90000000000003" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="D" data-to="A" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="154.4955,376.8 154.4955,406.8" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="K" data-to="H" data-style="dotted" data-arrow-start="false" data-arrow-end="true" points="306.94666666666666,309.90000000000003 306.94666666666666,327.90000000000003 397.99049999999994,327.90000000000003 397.99049999999994,339.90000000000003" fill="none" stroke="var(--_line)" stroke-width="1" stroke-dasharray="4 4" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="R" data-to="O" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="472.68449999999996,117.50000000000001 472.68449999999996,139.20000000000002" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<g class="edge-label" data-from="I" data-to="K" data-label="compatible hit">
+  <rect x="190.486" y="150.8" width="80.02000000000002" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="230.496" y="165.95000000000002" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">compatible hit</text>
+</g>
+<g class="edge-label" data-from="I" data-to="F" data-label="miss">
+  <rect x="301.5" y="150.8" width="39.034000000000006" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="321.017" y="165.95000000000002" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">miss</text>
+</g>
+<g class="node" data-id="P" data-label="Incoming token prefix" data-shape="rectangle">
+  <rect x="193.765" y="22" width="164.95600000000002" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="276.243" y="40.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Incoming token prefix</text>
+</g>
+<g class="node" data-id="I" data-label="Identity and prefix lookup" data-shape="rectangle">
+  <rect x="183.02049999999997" y="80.60000000000001" width="186.44500000000002" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="276.243" y="99.05000000000001" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Identity and prefix lookup</text>
+</g>
+<g class="node" data-id="K" data-label="Existing K and V tensors" data-shape="rectangle">
+  <rect x="184.132" y="273" width="184.22199999999998" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="276.243" y="291.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Existing K and V tensors</text>
+</g>
+<g class="node" data-id="F" data-label="Compute prefix state" data-shape="rectangle">
+  <rect x="241.986" y="206.10000000000002" width="159.02800000000002" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="321.5" y="224.55" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Compute prefix state</text>
+</g>
+<g class="node" data-id="D" data-label="Compute new suffix and decode tokens" data-shape="rectangle">
+  <rect x="22" y="339.90000000000003" width="264.991" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="154.4955" y="358.35" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Compute new suffix and decode tokens</text>
+</g>
+<g class="node" data-id="A" data-label="New answer" data-shape="rectangle">
+  <rect x="97.582" y="406.8" width="113.827" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="154.4955" y="425.25" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">New answer</text>
+</g>
+<g class="node" data-id="H" data-label="Optional external KV tier" data-shape="rectangle">
+  <rect x="306.991" y="339.90000000000003" width="181.99899999999997" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="397.9905" y="358.35" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Optional external KV tier</text>
+</g>
+<g class="node" data-id="R" data-label="Retained response ID" data-shape="rectangle">
+  <rect x="388.7245" y="80.60000000000001" width="167.92" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="472.68449999999996" y="99.05000000000001" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Retained response ID</text>
+</g>
+<g class="node" data-id="O" data-label="Past response object" data-shape="rectangle">
+  <rect x="389.46549999999996" y="139.20000000000002" width="166.438" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="472.68449999999996" y="157.65000000000003" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Past response object</text>
+</g>
+</svg>

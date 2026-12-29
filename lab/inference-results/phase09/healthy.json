@@ -1,0 +1,167 @@
+[
+  {
+    "input": "Reply only with the word Blue.",
+    "direct": {
+      "status": 200,
+      "ms": 373.82,
+      "headers": {},
+      "model": "lab-engine",
+      "answer": "Blue.",
+      "usage": {
+        "prompt_tokens": 36,
+        "total_tokens": 39,
+        "completion_tokens": 3,
+        "completion_tokens_details": null
+      },
+      "health": null,
+      "error": null
+    },
+    "routed": {
+      "status": 200,
+      "ms": 208.04,
+      "headers": {
+        "x-envoy-upstream-service-time": "151",
+        "x-vsr-schema-version": "2",
+        "x-vsr-response-path": "upstream",
+        "x-vsr-selected-recipe": "default",
+        "x-vsr-selected-decision": "local-default",
+        "x-vsr-selected-confidence": "0.0000",
+        "x-vsr-selected-algorithm": "static",
+        "x-vsr-selected-model": "local-engine-lab",
+        "x-vsr-routing-latency-ms": "8.654"
+      },
+      "model": "lab-engine",
+      "answer": "Blue.",
+      "usage": {
+        "prompt_tokens": 36,
+        "total_tokens": 39,
+        "completion_tokens": 3,
+        "completion_tokens_details": null
+      },
+      "health": null,
+      "error": null
+    },
+    "management": {
+      "status": 200,
+      "ms": 2.29,
+      "headers": {
+        "x-request-id": "ff463538-a0ad-4bea-a124-67f38148bee4"
+      },
+      "model": null,
+      "answer": null,
+      "usage": null,
+      "health": "healthy",
+      "error": null
+    }
+  },
+  {
+    "input": "Name the capital of France.",
+    "direct": {
+      "status": 200,
+      "ms": 644.73,
+      "headers": {},
+      "model": "lab-engine",
+      "answer": "The capital of France is Paris.",
+      "usage": {
+        "prompt_tokens": 35,
+        "total_tokens": 43,
+        "completion_tokens": 8,
+        "completion_tokens_details": null
+      },
+      "health": null,
+      "error": null
+    },
+    "routed": {
+      "status": 200,
+      "ms": 395.16,
+      "headers": {
+        "x-envoy-upstream-service-time": "390",
+        "x-vsr-schema-version": "2",
+        "x-vsr-response-path": "upstream",
+        "x-vsr-selected-recipe": "default",
+        "x-vsr-selected-decision": "local-default",
+        "x-vsr-selected-confidence": "0.0000",
+        "x-vsr-selected-algorithm": "static",
+        "x-vsr-selected-model": "local-engine-lab",
+        "x-vsr-routing-latency-ms": "0.790"
+      },
+      "model": "lab-engine",
+      "answer": "The capital of France is Paris.",
+      "usage": {
+        "prompt_tokens": 35,
+        "total_tokens": 43,
+        "completion_tokens": 8,
+        "completion_tokens_details": null
+      },
+      "health": null,
+      "error": null
+    },
+    "management": {
+      "status": 200,
+      "ms": 1.08,
+      "headers": {
+        "x-request-id": "defb2bc4-45a4-4f38-b545-8e717ce216e8"
+      },
+      "model": null,
+      "answer": null,
+      "usage": null,
+      "health": "healthy",
+      "error": null
+    }
+  },
+  {
+    "input": "What is 14 plus 8? Answer with a number.",
+    "direct": {
+      "status": 200,
+      "ms": 804.65,
+      "headers": {},
+      "model": "lab-engine",
+      "answer": "14 + 8 = 22",
+      "usage": {
+        "prompt_tokens": 43,
+        "total_tokens": 53,
+        "completion_tokens": 10,
+        "completion_tokens_details": null
+      },
+      "health": null,
+      "error": null
+    },
+    "routed": {
+      "status": 200,
+      "ms": 551.43,
+      "headers": {
+        "x-envoy-upstream-service-time": "547",
+        "x-vsr-schema-version": "2",
+        "x-vsr-response-path": "upstream",
+        "x-vsr-selected-recipe": "default",
+        "x-vsr-selected-decision": "local-default",
+        "x-vsr-selected-confidence": "0.0000",
+        "x-vsr-selected-algorithm": "static",
+        "x-vsr-selected-model": "local-engine-lab",
+        "x-vsr-routing-latency-ms": "1.064"
+      },
+      "model": "lab-engine",
+      "answer": "14 + 8 = 22",
+      "usage": {
+        "prompt_tokens": 43,
+        "total_tokens": 53,
+        "completion_tokens": 10,
+        "completion_tokens_details": null
+      },
+      "health": null,
+      "error": null
+    },
+    "management": {
+      "status": 200,
+      "ms": 1.51,
+      "headers": {
+        "x-request-id": "42c6bc75-7ba8-418a-8d1e-8dd0f03bcef0"
+      },
+      "model": null,
+      "answer": null,
+      "usage": null,
+      "health": "healthy",
+      "error": null
+    }
+  }
+]

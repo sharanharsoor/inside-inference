@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1220" viewBox="0 0 1400 1220" role="img" aria-labelledby="title desc">
+<title id="title">Ask a stronger question at each checkpoint</title>
+<desc id="desc">Five evidence checkpoints distinguish software presence, process state, management health, real model generation, and retained object retrieval. Passing one does not prove the next.</desc>
+<rect width="100%" height="100%" fill="white"/>
+<text x="50" y="68.53999999999999" font-family="Arial, sans-serif" font-size="39" text-anchor="start" fill="#17344c">Ask a stronger question at each checkpoint</text>
+<text x="50" y="123.22" font-family="Arial, sans-serif" font-size="27" text-anchor="start" fill="#4d6272">Phase 0 builds the map. Phase 1 tests what the system can actually do.</text>
+<text x="130" y="202.36" font-family="Arial, sans-serif" font-size="26" text-anchor="start" fill="#4d6272">Checkpoint</text>
+<text x="550" y="202.36" font-family="Arial, sans-serif" font-size="26" text-anchor="start" fill="#4d6272">What it establishes</text>
+<text x="1000" y="202.36" font-family="Arial, sans-serif" font-size="26" text-anchor="start" fill="#4d6272">What remains unknown</text>
+<text x="65" y="272.52" font-family="Arial, sans-serif" font-size="32" text-anchor="start" fill="#1669a4">1</text>
+<text x="130" y="269.22" font-family="Arial, sans-serif" font-size="27" text-anchor="start" fill="#1669a4">Image is present</text>
+<text x="130" y="321.64" font-family="Arial, sans-serif" font-size="24" text-anchor="start" fill="#4d6272">image inspection</text>
+<text x="550" y="269.22" font-family="Arial, sans-serif" font-size="27" text-anchor="start" fill="#17344c">Software package</text>
+<text x="550" y="305.22" font-family="Arial, sans-serif" font-size="27" text-anchor="start" fill="#17344c">is available locally.</text>
+<text x="1000" y="268.36" font-family="Arial, sans-serif" font-size="26" text-anchor="start" fill="#4d6272">Has a container</text>
+<text x="1000" y="303.36" font-family="Arial, sans-serif" font-size="26" text-anchor="start" fill="#4d6272">been started?</text>
+<polyline points="50,372 1350,372" fill="none" stroke="#c6d2db" stroke-width="2"/>
+<polyline points="75,295 75,385" fill="none" stroke="#1669a4" stroke-width="2"/>
+<polygon points="75.00,385.00 68.48,371.49 81.52,371.49" fill="#1669a4"/>
+<text x="65" y="432.52" font-family="Arial, sans-serif" font-size="32" text-anchor="start" fill="#1669a4">2</text>
+<text x="130" y="429.22" font-family="Arial, sans-serif" font-size="27" text-anchor="start" fill="#1669a4">Container is running</text>
+<text x="130" y="481.64" font-family="Arial, sans-serif" font-size="24" text-anchor="start" fill="#4d6272">container inventory</text>
+<text x="550" y="429.22" font-family="Arial, sans-serif" font-size="27" text-anchor="start" fill="#17344c">Its main process</text>
+<text x="550" y="465.22" font-family="Arial, sans-serif" font-size="27" text-anchor="start" fill="#17344c">is running.</text>
+<text x="1000" y="428.36" font-family="Arial, sans-serif" font-size="26" text-anchor="start" fill="#4d6272">Is the application</text>
+<text x="1000" y="463.36" font-family="Arial, sans-serif" font-size="26" text-anchor="start" fill="#4d6272">ready to respond?</text>
+<polyline points="50,532 1350,532" fill="none" stroke="#c6d2db" stroke-width="2"/>
+<polyline points="75,455 75,545" fill="none" stroke="#1669a4" stroke-width="2"/>
+<polygon points="75.00,545.00 68.48,531.49 81.52,531.49" fill="#1669a4"/>
+<text x="65" y="592.52" font-family="Arial, sans-serif" font-size="32" text-anchor="start" fill="#1669a4">3</text>
+<text x="130" y="589.22" font-family="Arial, sans-serif" font-size="27" text-anchor="start" fill="#1669a4">Management answers</text>
+<text x="130" y="641.64" font-family="Arial, sans-serif" font-size="24" text-anchor="start" fill="#4d6272">HTTP health probe</text>
+<text x="550" y="589.22" font-family="Arial, sans-serif" font-size="27" text-anchor="start" fill="#17344c">That management</text>
+<text x="550" y="625.22" font-family="Arial, sans-serif" font-size="27" text-anchor="start" fill="#17344c">endpoint answered.</text>
+<text x="1000" y="588.36" font-family="Arial, sans-serif" font-size="26" text-anchor="start" fill="#4d6272">Can the model path</text>
+<text x="1000" y="623.36" font-family="Arial, sans-serif" font-size="26" text-anchor="start" fill="#4d6272">generate an answer?</text>
+<polyline points="50,692 1350,692" fill="none" stroke="#c6d2db" stroke-width="2"/>
+<polyline points="75,615 75,705" fill="none" stroke="#1669a4" stroke-width="2"/>
+<polygon points="75.00,705.00 68.48,691.49 81.52,691.49" fill="#1669a4"/>
+<text x="65" y="752.52" font-family="Arial, sans-serif" font-size="32" text-anchor="start" fill="#69518b">4</text>
+<text x="130" y="749.22" font-family="Arial, sans-serif" font-size="27" text-anchor="start" fill="#69518b">A model answer arrives</text>
+<text x="130" y="801.64" font-family="Arial, sans-serif" font-size="24" text-anchor="start" fill="#4d6272">real generation request</text>
+<text x="550" y="749.22" font-family="Arial, sans-serif" font-size="27" text-anchor="start" fill="#17344c">That model request</text>
+<text x="550" y="785.22" font-family="Arial, sans-serif" font-size="27" text-anchor="start" fill="#17344c">succeeded.</text>
+<text x="1000" y="748.36" font-family="Arial, sans-serif" font-size="26" text-anchor="start" fill="#4d6272">Was that response</text>
+<text x="1000" y="783.36" font-family="Arial, sans-serif" font-size="26" text-anchor="start" fill="#4d6272">retained in storage?</text>
+<polyline points="50,852 1350,852" fill="none" stroke="#c6d2db" stroke-width="2"/>
+<polyline points="75,775 75,865" fill="none" stroke="#69518b" stroke-width="2"/>
+<polygon points="75.00,865.00 68.48,851.49 81.52,851.49" fill="#69518b"/>
+<text x="65" y="912.52" font-family="Arial, sans-serif" font-size="32" text-anchor="start" fill="#69518b">5</text>
+<text x="130" y="909.22" font-family="Arial, sans-serif" font-size="27" text-anchor="start" fill="#69518b">Saved ID can be read</text>
+<text x="130" y="961.64" font-family="Arial, sans-serif" font-size="24" text-anchor="start" fill="#4d6272">exact stored-object lookup</text>
+<text x="550" y="909.22" font-family="Arial, sans-serif" font-size="27" text-anchor="start" fill="#17344c">That response was</text>
+<text x="550" y="945.22" font-family="Arial, sans-serif" font-size="27" text-anchor="start" fill="#17344c">retained and retrieved.</text>
+<text x="1000" y="908.36" font-family="Arial, sans-serif" font-size="26" text-anchor="start" fill="#4d6272">This still does not prove</text>
+<text x="1000" y="943.36" font-family="Arial, sans-serif" font-size="26" text-anchor="start" fill="#4d6272">a cache hit or KV reuse.</text>
+<polyline points="50,1012 1350,1012" fill="none" stroke="#c6d2db" stroke-width="2"/>
+<text x="50" y="1105.8" font-family="Arial, sans-serif" font-size="30" text-anchor="start" fill="#17344c">Passing one checkpoint never proves the next one passed.</text>
+<text x="50" y="1154.36" font-family="Arial, sans-serif" font-size="26" text-anchor="start" fill="#4d6272">Ask which boundary your evidence crossed before deciding what to test or repair next.</text>
+<text x="50" y="1199.78" font-family="Arial, sans-serif" font-size="23" text-anchor="start" fill="#4d6272">Conceptual evidence guide. These are questions to verify, not reported test results.</text>
+</svg>

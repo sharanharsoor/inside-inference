@@ -1,0 +1,277 @@
+{
+  "kind_cluster": "p8-77b3abece7",
+  "node_image": "kindest/node@sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5",
+  "image": "local/phase8-sim:p8-77b3abece7",
+  "cleaned_up": true,
+  "kind": "kind v0.33.0 go1.26.7 darwin/arm64",
+  "kubectl": "Client Version: v1.37.0\nKustomize Version: v5.8.1",
+  "image_digest": "sha256:f741061f8affa1ed183602f8ca75e3ca45935d54f5df727c73693bad8f913fa6",
+  "node": {
+    "kubeletVersion": "v1.37.0",
+    "architecture": "arm64",
+    "operatingSystem": "linux"
+  },
+  "bridge": [
+    {
+      "name": "inference-bridge-67bbd47c77-895q9",
+      "uid": "b2ac2f3e-2186-4b21-b39e-194c4f8b6a48",
+      "image": "docker.io/library/import-2026-12-29@sha256:ef8131e352672060a562dfa63f68e0eaf7a5f65efbb62f0595fbd7218e6a04bf"
+    },
+    {
+      "name": "inference-bridge-67bbd47c77-p8f9r",
+      "uid": "36a5719c-020c-4b21-9115-542cb764d028",
+      "image": "docker.io/library/import-2026-12-29@sha256:ef8131e352672060a562dfa63f68e0eaf7a5f65efbb62f0595fbd7218e6a04bf"
+    }
+  ],
+  "one_tunnel": [
+    "inference-bridge-67bbd47c77-895q9",
+    "inference-bridge-67bbd47c77-895q9",
+    "inference-bridge-67bbd47c77-895q9"
+  ],
+  "healthy": {
+    "status": 200,
+    "pod": "inference-bridge-67bbd47c77-p8f9r"
+  },
+  "broken": {
+    "request": {
+      "status": 0,
+      "error": "URLError"
+    },
+    "ready_endpoints": [],
+    "unchanged_pods": true
+  },
+  "repaired": {
+    "status": 200,
+    "pod": "inference-bridge-67bbd47c77-895q9"
+  },
+  "initial_sim": [
+    {
+      "name": "replica-7566578ccd-jpklv",
+      "uid": "306232fa-7d13-45d5-afff-0861641cbe42",
+      "image": "docker.io/library/import-2026-12-29@sha256:43ad5373efc3b761ecd6b555aa1c228c321d1173899ace7ad0c594e42dfed5b4"
+    }
+  ],
+  "solo": [
+    {
+      "id": "solo1",
+      "pod": "replica-7566578ccd-jpklv",
+      "echo": true,
+      "status": 200
+    }
+  ],
+  "pool": [
+    {
+      "name": "replica-7566578ccd-h7ghs",
+      "uid": "6eefa7b4-eed3-45e8-9416-96b25f4c1912",
+      "image": "docker.io/library/import-2026-12-29@sha256:43ad5373efc3b761ecd6b555aa1c228c321d1173899ace7ad0c594e42dfed5b4"
+    },
+    {
+      "name": "replica-7566578ccd-jpklv",
+      "uid": "306232fa-7d13-45d5-afff-0861641cbe42",
+      "image": "docker.io/library/import-2026-12-29@sha256:43ad5373efc3b761ecd6b555aa1c228c321d1173899ace7ad0c594e42dfed5b4"
+    }
+  ],
+  "pair": [
+    {
+      "id": "pair1",
+      "pod": "replica-7566578ccd-jpklv",
+      "echo": true,
+      "status": 200
+    },
+    {
+      "id": "pair2",
+      "pod": "replica-7566578ccd-jpklv",
+      "echo": true,
+      "status": 200
+    },
+    {
+      "id": "pair3",
+      "pod": "replica-7566578ccd-jpklv",
+      "echo": true,
+      "status": 200
+    },
+    {
+      "id": "pair4",
+      "pod": "replica-7566578ccd-jpklv",
+      "echo": true,
+      "status": 200
+    },
+    {
+      "id": "pair5",
+      "pod": "replica-7566578ccd-jpklv",
+      "echo": true,
+      "status": 200
+    },
+    {
+      "id": "pair6",
+      "pod": "replica-7566578ccd-jpklv",
+      "echo": true,
+      "status": 200
+    },
+    {
+      "id": "pair7",
+      "pod": "replica-7566578ccd-jpklv",
+      "echo": true,
+      "status": 200
+    },
+    {
+      "id": "pair8",
+      "pod": "replica-7566578ccd-jpklv",
+      "echo": true,
+      "status": 200
+    },
+    {
+      "id": "pair9",
+      "pod": "replica-7566578ccd-jpklv",
+      "echo": true,
+      "status": 200
+    },
+    {
+      "id": "pair10",
+      "pod": "replica-7566578ccd-jpklv",
+      "echo": true,
+      "status": 200
+    }
+  ],
+  "distinct_backends": 1,
+  "metrics_after_pair": {
+    "replica-7566578ccd-h7ghs": {
+      "vllm:num_requests_running": 0.0,
+      "vllm:num_requests_waiting": 0.0
+    },
+    "replica-7566578ccd-jpklv": {
+      "vllm:num_requests_running": 0.0,
+      "vllm:num_requests_waiting": 0.0,
+      "vllm:prefix_cache_hits": 160.0,
+      "vllm:prefix_cache_queries": 187.0
+    }
+  },
+  "pause_seconds": 5,
+  "settled": [
+    {
+      "id": "settled1",
+      "pod": "replica-7566578ccd-jpklv",
+      "echo": true,
+      "status": 200
+    },
+    {
+      "id": "settled2",
+      "pod": "replica-7566578ccd-h7ghs",
+      "echo": true,
+      "status": 200
+    },
+    {
+      "id": "settled3",
+      "pod": "replica-7566578ccd-jpklv",
+      "echo": true,
+      "status": 200
+    },
+    {
+      "id": "settled4",
+      "pod": "replica-7566578ccd-h7ghs",
+      "echo": true,
+      "status": 200
+    },
+    {
+      "id": "settled5",
+      "pod": "replica-7566578ccd-jpklv",
+      "echo": true,
+      "status": 200
+    },
+    {
+      "id": "settled6",
+      "pod": "replica-7566578ccd-jpklv",
+      "echo": true,
+      "status": 200
+    },
+    {
+      "id": "settled7",
+      "pod": "replica-7566578ccd-jpklv",
+      "echo": true,
+      "status": 200
+    },
+    {
+      "id": "settled8",
+      "pod": "replica-7566578ccd-jpklv",
+      "echo": true,
+      "status": 200
+    },
+    {
+      "id": "settled9",
+      "pod": "replica-7566578ccd-h7ghs",
+      "echo": true,
+      "status": 200
+    },
+    {
+      "id": "settled10",
+      "pod": "replica-7566578ccd-h7ghs",
+      "echo": true,
+      "status": 200
+    }
+  ],
+  "metrics_after_settled": {
+    "replica-7566578ccd-h7ghs": {
+      "vllm:num_requests_running": 0.0,
+      "vllm:num_requests_waiting": 0.0,
+      "vllm:prefix_cache_hits": 48.0,
+      "vllm:prefix_cache_queries": 68.0
+    },
+    "replica-7566578ccd-jpklv": {
+      "vllm:num_requests_running": 0.0,
+      "vllm:num_requests_waiting": 0.0,
+      "vllm:prefix_cache_hits": 256.0,
+      "vllm:prefix_cache_queries": 289.0
+    }
+  },
+  "during_replacement": [
+    "replica-7566578ccd-jpklv"
+  ],
+  "during": [
+    {
+      "id": "during1",
+      "pod": "replica-7566578ccd-jpklv",
+      "echo": true,
+      "status": 200
+    }
+  ],
+  "replaced": [
+    {
+      "name": "replica-7566578ccd-jpklv",
+      "uid": "306232fa-7d13-45d5-afff-0861641cbe42",
+      "image": "docker.io/library/import-2026-12-29@sha256:43ad5373efc3b761ecd6b555aa1c228c321d1173899ace7ad0c594e42dfed5b4"
+    },
+    {
+      "name": "replica-7566578ccd-qmhlj",
+      "uid": "990e4d3f-91e9-4a2f-bc61-02704f3ad82e",
+      "image": "docker.io/library/import-2026-12-29@sha256:43ad5373efc3b761ecd6b555aa1c228c321d1173899ace7ad0c594e42dfed5b4"
+    }
+  ],
+  "healed": [
+    {
+      "id": "healed1",
+      "pod": "replica-7566578ccd-jpklv",
+      "echo": true,
+      "status": 200
+    }
+  ],
+  "rolled": [
+    {
+      "name": "replica-fc9b7ccc9-2kkcg",
+      "uid": "dd9a5d12-8d6b-4e19-a74e-8582f6b46e10",
+      "image": "docker.io/library/import-2026-12-29@sha256:43ad5373efc3b761ecd6b555aa1c228c321d1173899ace7ad0c594e42dfed5b4"
+    },
+    {
+      "name": "replica-fc9b7ccc9-c2pzr",
+      "uid": "d7cff759-b53e-41a4-b725-9428b07b7fc9",
+      "image": "docker.io/library/import-2026-12-29@sha256:43ad5373efc3b761ecd6b555aa1c228c321d1173899ace7ad0c594e42dfed5b4"
+    }
+  ],
+  "afterrollout": [
+    {
+      "id": "afterrollout1",
+      "pod": "replica-fc9b7ccc9-2kkcg",
+      "echo": true,
+      "status": 200
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+flowchart TD
+    A[Image present: package exists, runtime unknown]
+    B[Container running: main process exists, readiness unknown]
+    C[Management answers: endpoint works, generation unknown]
+    D[Real model answer: request succeeded, retention unknown]
+    E[Saved response ID can be read: object retained, caching and KV reuse unproven]
+    A -->|Test process state| B
+    B -->|Test management endpoint| C
+    C -->|Send a real model request| D
+    D -->|Read the exact saved object| E

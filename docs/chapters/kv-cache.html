@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What fits in a token? · Inside Inference</title><meta name="description" content="The first reader asks about red boxes. The second asks about the blue things inside them. The server can give the two readers different answers while skipping almost every line of the document the sec"><meta name="author" content="Sharan Harsoor">
+<link rel="canonical" href="https://sharanharsoor.github.io/inside-inference/chapters/kv-cache.html"><meta property="og:title" content="What fits in a token? · Inside Inference"><meta property="og:type" content="article"><meta property="og:description" content="The first reader asks about red boxes. The second asks about the blue things inside them. The server can give the two readers different answers while skipping almost every line of the document the sec">
+<link rel="icon" href="../theme/mark.svg"><link rel="preload" href="../theme/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../theme/reader.css"><link rel="stylesheet" href="../theme/code.css">
+<script defer src="../theme/read.js"></script></head><body data-root="../">
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast wide"><a class="brand" href="../index.html"><img width="32" height="32" alt="" src="../theme/mark.svg">Inside Inference</a><nav aria-label="Main"><a aria-current="page" href="../index.html#chapters">Chapters</a><a  href="../field-notes.html">Field notes</a><a  href="../laboratory.html">Labs</a><a  href="../about.html">About</a></nav>
+<div class="actions"><button data-search title="Search (⌘ K or Ctrl K)" aria-label="Search articles and labs" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg></button><a href="https://github.com/sharanharsoor/inside-inference" aria-label="GitHub repository" title="GitHub"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.45 11.45 0 0 0-3.62 22.31c.57.1.78-.25.78-.55v-2.12c-3.19.69-3.86-1.34-3.86-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.25.73-1.54-2.54-.28-5.22-1.27-5.22-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.15 1.17a11.2 11.2 0 0 1 5.73 0c2.18-1.48 3.14-1.17 3.14-1.17.63 1.58.24 2.74.12 3.03.73.8 1.18 1.82 1.18 3.07 0 4.4-2.68 5.37-5.23 5.65.41.35.78 1.06.78 2.14v3.11c0 .3.2.66.79.55A11.45 11.45 0 0 0 12 .8Z"/></svg></a></div></header>
+<main id="main"><article class="reading">
+    <header class="intro"><div class="eyebrow">Chapter 05 &nbsp; / &nbsp; KV cache</div><h1>What fits in a token?</h1><div class="lede"><p>The first reader asks about red boxes. The second asks about the blue things inside them. The server can give the two readers different answers while skipping almost every line of the document the second time. What survives from the first reading?</p></div>
+    <div class="by">Sharan Harsoor &nbsp; · &nbsp; 9 min read · <a href="../labs/kv-cache.html">Run the lab</a></div><details class="toc"><summary>In this article</summary><a href="#a-word-carries-its-history">A word carries its history</a><a href="#count-one-position-then-find-the-fifth-block">Count one position, then find the fifth block</a><a href="#same-document-different-question">Same document, different question</a><a href="#two-ways-to-run-out-of-room">Two ways to run out of room</a><a href="#can-the-work-outlive-the-process">Can the work outlive the process?</a></details></header>
+    <div class="prose">
+<h2 id="a-word-carries-its-history">A word carries its history<a aria-label="Link to A word carries its history" class="anchor" href="#a-word-carries-its-history">#</a></h2>
+<p>Try finishing “The bank beside the river was covered in …” and then “The bank beside the courthouse was covered in …”. The words at the end are identical. The preceding words change what a reasonable continuation looks like. A language model needs a way to consult earlier positions as it predicts the next one.</p>
+<p>At an attention layer, the current position produces a <strong>query</strong>, a list of numbers representing what it is looking for. Each position available to it has a <strong>key</strong> for comparison with that query and a <strong>value</strong> that contributes to the result. The query's match with each key helps determine how much of each value enters the weighted sum. A head is one such attention calculation. Several heads can run side by side.</p>
+<p>A causal model lets a position look at itself and earlier positions. Append a word and the old positions still have exactly the history they had before. Their keys and values can stay put. Save those arrays at each layer and the next step can bring just the new input. This saved state is the <strong>KV cache</strong>. The <a href="https://huggingface.co/docs/transformers/en/cache_explanation">Transformers guide to caching</a> shows how the arrays grow during generation.</p>
+<p>Each new query still compares against the relevant keys and draws from the values. That distinction matters on a long conversation. You can eliminate a great deal of repeated calculation and still spend considerable time reading memory on every step.</p>
+<h2 id="count-one-position-then-find-the-fifth-block">Count one position, then find the fifth block<a aria-label="Link to Count one position, then find the fifth block" class="anchor" href="#count-one-position-then-find-the-fifth-block">#</a></h2>
+<p>The <a href="../lab/inference-results/phase05/geometry.json">Qwen measurement</a> gives us a chance to predict a server counter from a few small numbers. This model has 24 layers and 14 query heads. Thanks to <a href="https://arxiv.org/abs/2305.13245">grouped-query attention</a>, those queries share just two sets of keys and values per layer. Each key or value has 64 elements.</p>
+<p>Start with the Metal run. The weights were stored in four-bit form. For the KV calculation we assume two bytes per element. Weights describe the fixed model, while the keys and values are arrays produced as a particular prompt moves through it. Their storage formats can differ.</p>
+<div class="snippet"><div><span>python</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="n">layers</span><span class="p">,</span> <span class="n">kv_heads</span><span class="p">,</span> <span class="n">width</span> <span class="o">=</span> <span class="mi">24</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">64</span>
+<span class="n">bytes_per_element</span> <span class="o">=</span> <span class="mi">2</span>
+<span class="n">per_position</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">layers</span> <span class="o">*</span> <span class="n">kv_heads</span> <span class="o">*</span> <span class="n">width</span> <span class="o">*</span> <span class="n">bytes_per_element</span>
+<span class="k">assert</span> <span class="n">per_position</span> <span class="o">==</span> <span class="mi">12_288</span>
+
+<span class="n">block_size</span> <span class="o">=</span> <span class="mi">16</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">reserved_bytes</span><span class="p">(</span><span class="n">positions</span><span class="p">):</span>
+    <span class="n">blocks</span> <span class="o">=</span> <span class="p">(</span><span class="n">positions</span> <span class="o">+</span> <span class="n">block_size</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">//</span> <span class="n">block_size</span>
+    <span class="k">return</span> <span class="n">blocks</span> <span class="o">*</span> <span class="n">block_size</span> <span class="o">*</span> <span class="n">per_position</span>
+
+<span class="k">assert</span> <span class="n">reserved_bytes</span><span class="p">(</span><span class="mi">64</span><span class="p">)</span> <span class="o">==</span> <span class="mi">768</span> <span class="o">*</span> <span class="mi">1024</span>
+<span class="k">assert</span> <span class="n">reserved_bytes</span><span class="p">(</span><span class="mi">65</span><span class="p">)</span> <span class="o">==</span> <span class="mi">960</span> <span class="o">*</span> <span class="mi">1024</span>
+</code></pre></div>
+<p>That first factor of two pays for a key and a value. One position costs 12 KiB, where a KiB is 1,024 bytes. At 2,048 positions we need 24 MiB per sequence for these arrays alone. This estimate applies to the dense, full-attention layout we counted. A model that retains a sliding window at some layers needs a different accounting.</p>
+<p>Why did one more position add 192 KiB? vLLM assigns cache space in <strong>blocks</strong>. Here a block has room for 16 positions. At 64 we've filled four. At 65 we must acquire a fifth, and fifteen of its slots can take future positions.</p>
+<p>The <a href="https://arxiv.org/abs/2309.06180">PagedAttention paper</a> borrows a useful idea from operating systems. A program can see a continuous stretch of memory even if the physical pages lie far apart. Here a table maps the sequence's logical blocks to wherever the allocator found room. The <a href="https://vllm.ai/blog/2023-06-20-vllm">vLLM team's diagrams</a> show how the table grows during generation.</p>
+<figure><a href="../figures/82ac1aa74d82fb.svg"><img alt="Count one position, then find the fifth block. The text version is under Diagram source." loading="lazy" src="../figures/82ac1aa74d82fb.svg"/></a><figcaption><a href="../figures/82ac1aa74d82fb.svg">Open full size ↗</a><details><summary>Diagram source</summary><pre>flowchart TD
+    A[Positions 1 to 16] --&gt; X[Physical block 12]
+    B[Positions 17 to 32] --&gt; Y[Physical block 3]
+    C[Positions 33 to 48] --&gt; Z[Physical block 27]</pre></details></figcaption></figure><p>Those addresses are illustrative. We have a much better measurement of the total. A 256 MiB budget fits 1,365 whole blocks, with 64 KiB left over. The engine reported 1,365. The <a href="https://github.com/vllm-project/vllm/blob/v0.35.0/vllm/v1/core/block_pool.py#L938-L952">block pool</a> excludes one reserved block when computing usage. Multiply the sampled fraction, 0.00366569, by 1,364. The result is five active blocks, just as the cancellation experiment suggested. The gauge cannot distinguish 65 occupied positions from 80.</p>
+<h2 id="same-document-different-question">Same document, different question<a aria-label="Link to Same document, different question" class="anchor" href="#same-document-different-question">#</a></h2>
+<p>So far one reader has saved work between successive tokens. To let a second reader benefit, the engine needs to identify a <strong>prefix</strong>, the uninterrupted sequence of matching IDs starting at the very beginning.</p>
+<p>Our <a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/assets/engine-labs/prefix_compare.py">prompt builder</a> constructed an inventory. Each record says that a red box contains three blue tokens. Here “tokens” means the little objects in the story. We gave the document a one-token label, then cut the shared part at exactly 1,024 model tokens, including a marker for the question. One reader asks for the box color. The other asks for the color of the contents.</p>
+<p>The client joined arrays of IDs directly. Tokenizing two separately written strings can change where a token ends at the join. A comparison of the visible text would miss that change.</p>
+<p>For this experiment we switched to Linux ARM64 CPU execution, BF16 Qwen weights and <strong>32 positions per block</strong>. We restarted vLLM between the <a href="../lab/inference-results/phase05/off.json">reuse-off</a> and <a href="../lab/inference-results/phase05/on.json">reuse-on</a> runs. Both kept the active cache during generation. The switch governed whether later requests could borrow earlier work.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Request</th>
+<th>Positions reused with caching on</th>
+<th>Positions computed with caching on</th>
+<th>First token off</th>
+<th>First token on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>First reading</td>
+<td>0</td>
+<td>1,033</td>
+<td>2,542 ms</td>
+<td>2,445 ms</td>
+</tr>
+<tr>
+<td>New question</td>
+<td>1,024</td>
+<td>8</td>
+<td>2,566 ms</td>
+<td>43 ms</td>
+</tr>
+<tr>
+<td>Change the first ID</td>
+<td>0</td>
+<td>1,033</td>
+<td>2,546 ms</td>
+<td>2,520 ms</td>
+</tr>
+<tr>
+<td>Unrelated document</td>
+<td>0</td>
+<td>1,032</td>
+<td>2,575 ms</td>
+<td>2,423 ms</td>
+</tr>
+</tbody>
+</table></div>
+<figure><a href="../art/prefix.svg"><img alt="The warm request is the only one with reused positions. Smaller differences appear even when the engine reports zero hits." loading="lazy" src="../art/prefix.svg"/></a><figcaption>The warm request is the only one with reused positions. Smaller differences appear even when the engine reports zero hits.</figcaption></figure>
+<p>The <a href="../lab/inference-results/phase05/comparison.json">comparison</a> gives medians of five server measurements per case. The most informative equality is <strong>1,024 + 8 = 1,032</strong>. Thirty-two complete blocks supplied the shared document. Eight positions supplied the new question. The engine still generated 16 output tokens. In the first warm trial, the client saw text after 51 milliseconds and the stream finished after 616.</p>
+<p>Changing the first ID cost us the entire hit. In <a href="https://docs.vllm.ai/en/latest/design/prefix_caching/">vLLM's prefix index</a> a block's identity depends on its tokens, its predecessor's identity and relevant extras such as adapter information. Consequently, a change in the first block propagates through the chain. For an application with a stable handbook and a changing question, consider putting the common material first when that preserves the intended meaning. Then inspect the actual token IDs after applying the chat template.</p>
+<h3 id="the-unrelated-prompt-got-faster-too">The unrelated prompt got faster too<a aria-label="Link to The unrelated prompt got faster too" class="anchor" href="#the-unrelated-prompt-got-faster-too">#</a></h3>
+<p>Here is a trap in that last row. Switching on prefix caching saved the unrelated prompt almost 152 milliseconds by the same comparison of medians. Did it get a small hit somewhere?</p>
+<figure><a href="../art/individual-trials.svg"><img alt="All forty server timing observations. The five warm, cache-on requests reused 1,024 positions each. Every other point had zero hits." loading="lazy" src="../art/individual-trials.svg"/></a><figcaption>All forty server timing observations. The five warm, cache-on requests reused 1,024 positions each. Every other point had zero hits.</figcaption></figure>
+<p>Each line pairs the same trial number from <a href="../lab/inference-results/phase05/off.json">two</a> <a href="../lab/inference-results/phase05/on.json">runs</a>. Every unrelated request computed the whole prompt. Their latency ranges were 2,479 to 2,659 ms with reuse disabled and 2,407 to 2,478 ms with reuse enabled. Even the fastest disabled trial ran slightly longer than the slowest enabled trial. The hit counter still read zero.</p>
+<p>We measured one server configuration first, restarted, then measured the other. The timestamps put the disabled run first. Machine conditions and time order are intertwined with the setting. We cannot tell how much of that smaller difference will repeat. In a follow-up, reverse the order on a fresh pair of servers, alternate the order across pairs and preserve the warm-up and prompt order <strong>within</strong> each run. Reset the cache between pairs. Keep both the measured latency and the number of fresh positions.</p>
+<p>In the warm case, every enabled trial landed between 33 and 49 ms and every disabled one took at least 2.44 seconds. More importantly, we can name the exact 1,024 positions the engine skipped on each run. The counter explains the timing.</p>
+<h2 id="two-ways-to-run-out-of-room">Two ways to run out of room<a aria-label="Link to Two ways to run out of room" class="anchor" href="#two-ways-to-run-out-of-room">#</a></h2>
+<p>We cut the CPU pool to 32 MiB. Each block now held 384 KiB, leaving 84 usable blocks after the reservation. First we asked the inventory questions, verified the hit, then sent twelve unrelated documents through the <a href="../lab/inference-results/phase05/pressure.json">same server</a>. The original document came back with zero reusable positions. Asking the second question again recovered the full 1,024. An idle prefix had lost its place.</p>
+<p>Next we made the competing readers stay. Two independent prompts of 1,280 positions require 40 blocks each. Both fit. At 128 outputs, the last forward pass has consumed 1,280 + 127 positions per request. The final selected token has yet to be fed back. If the two streams advance together, they'll need 44 blocks apiece. <strong>The prompts fit. The growing answers can outgrow the pool.</strong></p>
+<p>In the <a href="../lab/inference-results/phase05/iterations32.json">small-pool trace</a>, iteration 87 shows two streams generating at 100% usage. At 88 only one generates. At 150 usage reaches zero. At 151 the engine processes another 62 context positions. The <a href="../lab/inference-results/phase05/preempt32.json">preemption counter</a> increased once for this pair. Both clients eventually received their full answers.</p>
+<p><a href="https://github.com/vllm-project/vllm/blob/v0.35.0/vllm/v1/core/sched/scheduler.py#L1877-L1919">Preemption</a> lets the scheduler interrupt a live request and queue it again. Reusable blocks can reduce the cost when it returns. Each of three long pairs incurred one interruption and 62 additional context positions. The <a href="../lab/inference-results/phase05/iterations48.json">48 MiB run</a> had no such extra steps. Each run also included one short-output pair before the three long pairs and one after. That makes ten prompts of 1,280 positions apiece. A dashboard adding up incoming prompt lengths would show 12,800 in both runs and miss all 186 extra positions.</p>
+<h2 id="can-the-work-outlive-the-process">Can the work outlive the process?<a aria-label="Link to Can the work outlive the process?" class="anchor" href="#can-the-work-outlive-the-process">#</a></h2>
+<p>We tried a deliberately small handoff with a different model, SmolLM2-135M-Instruct. A writer saved 37 positions of floating-point KV tensors and exited. A reader loaded those tensors, supplied the withheld 38th input, and predicted the letter A. It then fed A back and continued. All twelve greedy token choices matched an independent calculation that reread the entire sequence at every step. The <a href="../lab/inference-results/phase05-transfer/roundtrip.json">handoff report</a> also records seven rejected controls, including a changed prefix and a missing value tensor.</p>
+<p>A separate <a href="../lab/inference-results/phase05-transfer/transfer-benchmark.json">timing experiment</a> kept one CPU model loaded. Reading and validating a warm local file beat recomputing four positions in just four of eight pairs. At 512 positions it won all eight. Those measurements include processing a fresh suffix and selecting the first output ID. A network transfer would have its own costs.</p>
+<p>This reader knew exactly which file to open. A server with thousands of overlapping prompts has to discover which part of which earlier request is still usable. SGLang gives that search a shape we can draw.</p>
+</div><section class="related"><h2>Keep exploring</h2><p><a href="../labs/kv-cache.html">Measure reuse and eviction</a> <span class="arrow" aria-hidden="true">→</span></p><p><a href="../lab/inference-learning-workbook/assets/phase-05/active-pressure.html">5.5B. What if both customers are still typing?</a> <span class="arrow" aria-hidden="true">→</span></p><p><a href="../lab/inference-learning-workbook/assets/phase-05/transfer-timing.html">5.6B. When is reading saved KV worth it?</a> <span class="arrow" aria-hidden="true">→</span></p><p><a href="../lab/inference-learning-workbook/assets/phase-05/transfer.html">Can a second process continue after the first one exits?</a> <span class="arrow" aria-hidden="true">→</span></p><p><a href="../notes/heads.html">Nine readers, three sets of notes</a> <span class="arrow" aria-hidden="true">→</span></p><p><a href="../notes/tenfold.html">What shrank when the cache got smaller?</a> <span class="arrow" aria-hidden="true">→</span></p><p><a href="../notes/disaggregation.html">The price of moving a prompt</a> <span class="arrow" aria-hidden="true">→</span></p><p><a href="../notes/reading.html">Where to look when the diagram ends</a> <span class="arrow" aria-hidden="true">→</span></p></section>
+    <div class="feedback"><a href="https://github.com/sharanharsoor/inside-inference/blob/main/chapters/05.md">Read the Markdown ↗</a><a href="https://github.com/sharanharsoor/inside-inference/edit/main/chapters/05.md">Suggest an edit ↗</a></div>
+    <nav class="pagepair" aria-label="Continue reading"><a href="vllm.html"><small>← Previous</small>The moment vLLM lets someone else in</a><a href="sglang.html"><small>Next →</small>The branch SGLang lets go</a></nav></article></main>
+<footer class="wide"><a class="brand" href="../index.html"><img width="32" height="32" alt="" src="../theme/mark.svg">Inside Inference</a><span>Written by <a href="https://github.com/sharanharsoor">Sharan Harsoor</a></span><a href="https://github.com/sharanharsoor/inside-inference/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="#main">Back to top ↑</a></footer>
+<dialog aria-label="Search"><form method="dialog"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg><input type="search" placeholder="Search chapters, notes and labs" aria-label="Search chapters, notes and labs" autocomplete="off"><button aria-label="Close search">Esc</button></form><div id="matches" aria-live="polite"></div></dialog>
+</body></html>

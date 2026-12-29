@@ -1,0 +1,35 @@
+[2026-12-29 16:54:28 PID14336] max_total_num_tokens=512, chunked_prefill_size=128, max_prefill_tokens=16384, max_running_requests=1, context_len=192, available_cpu_mem=12.66 GB
+[2026-12-29 16:54:30 PID14336] Schedule prefill: #picked=1, #left-in-queue=0, #running=0, #preempted=0, kv-free-tokens=512, kv-evictable-tokens=0
+[2026-12-29 16:54:30 PID14336] Prefill batch, #new-seq: 1, #new-token: 6, #cached-token: 0, token usage: 0.01, #running-req: 0, #queue-req: 0, #pending-token: 0
+[2026-12-29 16:54:33 PID14336] Schedule prefill: #picked=1, #left-in-queue=0, #running=0, #preempted=0, kv-free-tokens=499, kv-evictable-tokens=13
+[2026-12-29 16:54:33 PID14336] Prefill batch, #new-seq: 1, #new-token: 1, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, #pending-token: 0
+[2026-12-29 16:54:34 PID14336] Cache flushed successfully!
+[2026-12-29 16:54:34 PID14336] Schedule prefill: #picked=1, #left-in-queue=0, #running=0, #preempted=0, kv-free-tokens=512, kv-evictable-tokens=0
+[2026-12-29 16:54:35 PID14336] Prefill batch, #new-seq: 1, #new-token: 96, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, #pending-token: 0
+[2026-12-29 16:54:35 PID14336] Schedule prefill: #picked=1, #left-in-queue=0, #running=0, #preempted=0, kv-free-tokens=416, kv-evictable-tokens=96
+[2026-12-29 16:54:36 PID14336] Prefill batch, #new-seq: 1, #new-token: 96, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, #pending-token: 0
+[2026-12-29 16:54:36 PID14336] Schedule prefill: #picked=1, #left-in-queue=0, #running=0, #preempted=0, kv-free-tokens=320, kv-evictable-tokens=97
+[2026-12-29 16:54:36 PID14336] Prefill batch, #new-seq: 1, #new-token: 1, #cached-token: 95, token usage: 0.00, #running-req: 0, #queue-req: 0, #pending-token: 0
+[2026-12-29 16:54:36 PID14336] Schedule prefill: #picked=1, #left-in-queue=0, #running=0, #preempted=0, kv-free-tokens=320, kv-evictable-tokens=192
+[2026-12-29 16:54:37 PID14336] Prefill batch, #new-seq: 1, #new-token: 96, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, #pending-token: 0
+[2026-12-29 16:54:37 PID14336] Schedule prefill: #picked=1, #left-in-queue=0, #running=0, #preempted=0, kv-free-tokens=224, kv-evictable-tokens=193
+[2026-12-29 16:54:37 PID14336] Prefill batch, #new-seq: 1, #new-token: 1, #cached-token: 95, token usage: 0.00, #running-req: 0, #queue-req: 0, #pending-token: 0
+[2026-12-29 16:54:37 PID14336] Schedule prefill: #picked=1, #left-in-queue=0, #running=0, #preempted=0, kv-free-tokens=224, kv-evictable-tokens=193
+[2026-12-29 16:54:37 PID14336] Prefill batch, #new-seq: 1, #new-token: 1, #cached-token: 95, token usage: 0.00, #running-req: 0, #queue-req: 0, #pending-token: 0
+[2026-12-29 16:54:37 PID14336] Schedule prefill: #picked=1, #left-in-queue=0, #running=0, #preempted=0, kv-free-tokens=224, kv-evictable-tokens=193
+[2026-12-29 16:54:37 PID14336] Prefill batch, #new-seq: 1, #new-token: 1, #cached-token: 95, token usage: 0.00, #running-req: 0, #queue-req: 0, #pending-token: 0
+[2026-12-29 16:54:37 PID14336] Cache flushed successfully!
+[2026-12-29 16:54:37 PID14336] Schedule prefill: #picked=1, #left-in-queue=0, #running=0, #preempted=0, kv-free-tokens=512, kv-evictable-tokens=0
+[2026-12-29 16:54:38 PID14336] Prefill batch, #new-seq: 1, #new-token: 96, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, #pending-token: 0
+[2026-12-29 16:54:38 PID14336] Schedule prefill: #picked=1, #left-in-queue=0, #running=0, #preempted=0, kv-free-tokens=416, kv-evictable-tokens=96
+[2026-12-29 16:54:39 PID14336] Prefill batch, #new-seq: 1, #new-token: 96, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, #pending-token: 0
+[2026-12-29 16:54:40 PID14336] Schedule prefill: #picked=1, #left-in-queue=0, #running=0, #preempted=0, kv-free-tokens=320, kv-evictable-tokens=97
+[2026-12-29 16:54:40 PID14336] Prefill batch, #new-seq: 1, #new-token: 1, #cached-token: 95, token usage: 0.00, #running-req: 0, #queue-req: 0, #pending-token: 0
+[2026-12-29 16:54:40 PID14336] Schedule prefill: #picked=1, #left-in-queue=0, #running=0, #preempted=0, kv-free-tokens=320, kv-evictable-tokens=192
+[2026-12-29 16:54:41 PID14336] Prefill batch, #new-seq: 1, #new-token: 96, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, #pending-token: 0
+[2026-12-29 16:54:41 PID14336] Schedule prefill: #picked=1, #left-in-queue=0, #running=0, #preempted=0, kv-free-tokens=224, kv-evictable-tokens=193
+[2026-12-29 16:54:41 PID14336] Prefill batch, #new-seq: 1, #new-token: 1, #cached-token: 95, token usage: 0.00, #running-req: 0, #queue-req: 0, #pending-token: 0
+[2026-12-29 16:54:41 PID14336] Schedule prefill: #picked=1, #left-in-queue=0, #running=0, #preempted=0, kv-free-tokens=224, kv-evictable-tokens=193
+[2026-12-29 16:54:41 PID14336] Prefill batch, #new-seq: 1, #new-token: 1, #cached-token: 95, token usage: 0.00, #running-req: 0, #queue-req: 0, #pending-token: 0
+[2026-12-29 16:54:41 PID14336] Schedule prefill: #picked=1, #left-in-queue=0, #running=0, #preempted=0, kv-free-tokens=224, kv-evictable-tokens=193
+[2026-12-29 16:54:41 PID14336] Prefill batch, #new-seq: 1, #new-token: 1, #cached-token: 95, token usage: 0.00, #running-req: 0, #queue-req: 0, #pending-token: 0

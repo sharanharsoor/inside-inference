@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1010" viewBox="0 0 1600 1010">
+<rect width="100%" height="100%" fill="white"/>
+<text x="45" y="64.4" text-anchor="start" font-family="Arial, sans-serif" font-size="40" fill="#15314b">A proposed port is not a running port</text>
+<text x="45" y="111.5" text-anchor="start" font-family="Arial, sans-serif" font-size="25" fill="#4d6174">Phase 1, Lab 3 | Validation and plan completed. Activation has not been performed.</text>
+<rect x="45" y="200" width="430" height="560" rx="15" fill="#eef9f4" stroke="#afcebf" stroke-width="2"/>
+<text x="260" y="254.94" text-anchor="middle" font-family="Arial, sans-serif" font-size="29" fill="#19725a">1  Running now</text>
+<rect x="585" y="200" width="430" height="560" rx="15" fill="#eef5fc" stroke="#bad1e5" stroke-width="2"/>
+<text x="800" y="254.94" text-anchor="middle" font-family="Arial, sans-serif" font-size="29" fill="#1766a5">2  Preview the proposal</text>
+<rect x="1125" y="200" width="430" height="560" rx="15" fill="#fff7eb" stroke="#e5c7a0" stroke-width="2"/>
+<text x="1340" y="254.94" text-anchor="middle" font-family="Arial, sans-serif" font-size="29" fill="#a85f13">3  Activate later</text>
+<text x="260" y="331.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="25" fill="#15314b">Router management port</text>
+<text x="260" y="404.88" text-anchor="middle" font-family="Arial, sans-serif" font-size="58" fill="#19725a">8080</text>
+<text x="260" y="471.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="25" fill="#15314b">Health probe: HTTP 200</text>
+<text x="260" y="503.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="25" fill="#15314b">Docker binding: 8080</text>
+<text x="260" y="535.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="25" fill="#15314b"></text>
+<text x="260" y="567.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="25" fill="#15314b">The running service remains</text>
+<text x="260" y="599.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="25" fill="#15314b">on its existing port.</text>
+<text x="800" y="331.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="25" fill="#15314b">Separate proposed file</text>
+<text x="800" y="404.88" text-anchor="middle" font-family="Arial, sans-serif" font-size="58" fill="#1766a5">9080</text>
+<text x="800" y="471.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="25" fill="#15314b">validate: valid</text>
+<text x="800" y="503.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="25" fill="#15314b">plan: valid=true</text>
+<text x="800" y="535.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="25" fill="#15314b">changed=true</text>
+<text x="800" y="567.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="25" fill="#15314b"></text>
+<text x="800" y="599.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="25" fill="#15314b">Preview only.</text>
+<text x="800" y="631.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="25" fill="#15314b">Nothing activated.</text>
+<text x="1340" y="344.4" text-anchor="middle" font-family="Arial, sans-serif" font-size="40" fill="#a85f13">Not done</text>
+<text x="1340" y="420.64" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" fill="#15314b">Activate configuration</text>
+<text x="1340" y="451.64" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" fill="#15314b">and recreate/restart the stack.</text>
+<text x="1340" y="482.64" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" fill="#15314b"></text>
+<text x="1340" y="513.64" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" fill="#15314b">Then check the new listener</text>
+<text x="1340" y="544.64" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" fill="#15314b">and Docker port mapping.</text>
+<text x="1340" y="575.64" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" fill="#15314b"></text>
+<text x="1340" y="606.64" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" fill="#15314b">This is a future action.</text>
+<polyline points="475,480 585,480" fill="none" stroke="#1766a5" stroke-width="3"/>
+<polygon points="585.00,480.00 571.49,486.52 571.49,473.48" fill="#1766a5"/>
+<text x="530" y="407.2" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#4d6174">Inspect</text>
+<text x="530" y="434.2" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#4d6174">only</text>
+<polyline points="1015,480 1125,480" fill="none" stroke="#a85f13" stroke-width="3" stroke-dasharray="9 8"/>
+<polygon points="1125.00,480.00 1111.49,486.52 1111.49,473.48" fill="#a85f13"/>
+<text x="1070" y="407.2" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#a85f13">Future</text>
+<text x="1070" y="434.2" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#a85f13">action</text>
+<rect x="45" y="810" width="1510" height="110" rx="15" fill="#f8fafc" stroke="#d4dde6" stroke-width="2"/>
+<text x="75" y="854.22" text-anchor="start" font-family="Arial, sans-serif" font-size="27" fill="#15314b">validate = check the blueprint      plan = preview its effect      activation = change the running system</text>
+<text x="75" y="898.5" text-anchor="start" font-family="Arial, sans-serif" font-size="25" fill="#4d6174">The validated 9080 proposal did not change the live 8080 listener or its published port.</text>
+<text x="45" y="972.2" text-anchor="start" font-family="Arial, sans-serif" font-size="20" fill="#4d6174">Technical illustration from learner observations. The third state is explicitly future, not executed.</text>
+</svg>

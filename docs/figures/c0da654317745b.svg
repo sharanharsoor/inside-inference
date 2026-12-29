@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 308.991 398.8" width="308.991" height="398.8" style="--bg:#fffefa;--fg:#232820;--line:#636758;--accent:#bd381c;background:var(--bg)">
+<style>
+
+  text { font-family: 'Arial', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="1" refY="2.5" orient="auto-start-reverse">
+    <polygon points="8 0, 0 2.5, 8 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="M" data-to="T" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="154.4955,58.900000000000006 154.4955,88.9" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="T" data-to="S" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="154.4955,125.80000000000001 154.4955,155.8" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="S" data-to="I" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="154.4955,192.70000000000002 154.4955,222.70000000000002" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="I" data-to="F" data-style="dotted" data-arrow-start="false" data-arrow-end="true" data-label="Next checkpoint" points="154.4955,259.6 154.4955,339.90000000000003" fill="none" stroke="var(--_line)" stroke-width="1" stroke-dasharray="4 4" marker-end="url(#arrowhead)" />
+<g class="edge-label" data-from="I" data-to="F" data-label="Next checkpoint">
+  <rect x="107.49549999999999" y="284.6" width="93.08800000000002" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="154.0395" y="299.75" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Next checkpoint</text>
+</g>
+<g class="node" data-id="M" data-label="Chat messages" data-shape="rectangle">
+  <rect x="88.69" y="22" width="131.611" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="154.4955" y="40.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Chat messages</text>
+</g>
+<g class="node" data-id="T" data-label="Chat template: roles and control tokens" data-shape="rectangle">
+  <rect x="22" y="88.9" width="264.991" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="154.4955" y="107.35000000000001" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Chat template: roles and control tokens</text>
+</g>
+<g class="node" data-id="S" data-label="Formatted text" data-shape="rectangle">
+  <rect x="92.39499999999998" y="155.8" width="124.20100000000001" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="154.4955" y="174.25" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Formatted text</text>
+</g>
+<g class="node" data-id="I" data-label="Tokenizer produces token IDs" data-shape="rectangle">
+  <rect x="44.23000000000001" y="222.70000000000002" width="220.53099999999995" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="154.4955" y="241.15000000000003" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Tokenizer produces token IDs</text>
+</g>
+<g class="node" data-id="F" data-label="Model forward pass" data-shape="rectangle">
+  <rect x="75.35199999999998" y="339.90000000000003" width="158.287" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="154.4955" y="358.35" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Model forward pass</text>
+</g>
+</svg>

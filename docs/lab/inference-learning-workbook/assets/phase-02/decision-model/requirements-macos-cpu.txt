@@ -1,0 +1,11 @@
+# Direct Decision-model teaching lane: native macOS ARM64, Python 3.12.
+# Core pairing follows PyTorch's OSX installation matrix.
+torch==2.12.1
+torchvision==0.27.1
+transformers==5.17.0
+accelerate==1.16.0
+safetensors==0.8.0
+# Record resolved auxiliary versions with uv pip freeze after installation.
+pillow>=10
+opencv-python-headless
+einops

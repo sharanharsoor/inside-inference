@@ -1,0 +1,16 @@
+flowchart TD
+    C[Your client]
+    E[Envoy HTTP 8899: app network only]
+    S[Semantic Router ExtProc 50051: app and data networks]
+    G[Google Gemini HTTPS 443]
+    R[Redis storage 6379: data network only]
+    C -->|Chat request| E
+    E -->|Chat reply| C
+    E -->|Model request| G
+    G -->|Model reply| E
+    E -->|Inspect request and response| S
+    S -->|Routing and response instructions| E
+    S -.->|Responses API storage: startup connection verified by redis_store_initialized| R
+    N[Supporting response storage does not establish a Redis operation on every chat request. Response cache defaults to memory. This is unrelated to an inference engine's KV cache.]
+    A[App network connects Envoy and Semantic Router]
+    D[Data network connects Semantic Router and Redis]

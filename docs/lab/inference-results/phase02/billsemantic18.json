@@ -1,0 +1,44 @@
+{
+  "utc": "2026-12-29T11:30:21.127398+00:00",
+  "ledger": {
+    "What is the total on invoice number 17?": "17.40",
+    "What is the total on invoice number 18?": "96.10"
+  },
+  "rows": [
+    {
+      "invoice": 18,
+      "expected": "96.10",
+      "actual": "96.10",
+      "correct": true,
+      "calls": 1,
+      "source": "upstream"
+    },
+    {
+      "invoice": 17,
+      "expected": "17.40",
+      "actual": "96.10",
+      "correct": false,
+      "calls": 0,
+      "source": "cache"
+    },
+    {
+      "invoice": 17,
+      "expected": "17.40",
+      "actual": "96.10",
+      "correct": false,
+      "calls": 0,
+      "source": "cache"
+    },
+    {
+      "invoice": 18,
+      "expected": "96.10",
+      "actual": "96.10",
+      "correct": true,
+      "calls": 0,
+      "source": "cache"
+    }
+  ],
+  "received_by_backend": [
+    "What is the total on invoice number 18?"
+  ]
+}

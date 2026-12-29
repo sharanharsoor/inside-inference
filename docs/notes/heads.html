@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nine readers, three sets of notes · Inside Inference</title><meta name="description" content="The entire question is already in memory. The model has written its first letter, A. What can possibly be left to compute except the next letter? A single row of numbers in the first attention layer g"><meta name="author" content="Sharan Harsoor">
+<link rel="canonical" href="https://sharanharsoor.github.io/inside-inference/notes/heads.html"><meta property="og:title" content="Nine readers, three sets of notes · Inside Inference"><meta property="og:type" content="article"><meta property="og:description" content="The entire question is already in memory. The model has written its first letter, A. What can possibly be left to compute except the next letter? A single row of numbers in the first attention layer g">
+<link rel="icon" href="../theme/mark.svg"><link rel="preload" href="../theme/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../theme/reader.css"><link rel="stylesheet" href="../theme/code.css">
+<script defer src="../theme/read.js"></script></head><body data-root="../">
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast wide"><a class="brand" href="../index.html"><img width="32" height="32" alt="" src="../theme/mark.svg">Inside Inference</a><nav aria-label="Main"><a  href="../index.html#chapters">Chapters</a><a aria-current="page" href="../field-notes.html">Field notes</a><a  href="../laboratory.html">Labs</a><a  href="../about.html">About</a></nav>
+<div class="actions"><button data-search title="Search (⌘ K or Ctrl K)" aria-label="Search articles and labs" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg></button><a href="https://github.com/sharanharsoor/inside-inference" aria-label="GitHub repository" title="GitHub"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.45 11.45 0 0 0-3.62 22.31c.57.1.78-.25.78-.55v-2.12c-3.19.69-3.86-1.34-3.86-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.25.73-1.54-2.54-.28-5.22-1.27-5.22-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.15 1.17a11.2 11.2 0 0 1 5.73 0c2.18-1.48 3.14-1.17 3.14-1.17.63 1.58.24 2.74.12 3.03.73.8 1.18 1.82 1.18 3.07 0 4.4-2.68 5.37-5.23 5.65.41.35.78 1.06.78 2.14v3.11c0 .3.2.66.79.55A11.45 11.45 0 0 0 12 .8Z"/></svg></a></div></header>
+<main id="main"><article class="reading">
+    <header class="intro"><div class="eyebrow">Field note</div><h1>Nine readers, three sets of notes</h1><div class="lede"><p>The entire question is already in memory. The model has written its first letter, A. What can possibly be left to compute except the next letter? A single row of numbers in the first attention layer gives a surprisingly good answer.</p></div>
+    <div class="by">Sharan Harsoor &nbsp; · &nbsp; 6 min read</div><details class="toc"><summary>In this article</summary><a href="#the-smallest-useful-attention-head">The smallest useful attention head</a><a href="#find-both-products-in-a-real-model">Find both products in a real model</a><a href="#the-two-forward-passes-hiding-in-one-line">The two forward passes hiding in one line</a><a href="#why-one-token-can-still-take-longer">Why one token can still take longer</a></details></header>
+    <div class="prose">
+<h2 id="the-smallest-useful-attention-head">The smallest useful attention head<a aria-label="Link to The smallest useful attention head" class="anchor" href="#the-smallest-useful-attention-head">#</a></h2>
+<p>Imagine asking two librarians to recommend a passage from the same two books. They see identical index cards and have different questions. One may send you mostly to book one, the other mostly to book two. A third might give the books equal weight.</p>
+<p>In attention, the query is the question a <strong>head</strong> brings. A head is one parallel computation inside a layer, with learned projections that create its vectors. The keys provide the features the query can compare. Values provide the information a position can contribute. Human labels such as “the grammar head” are hypotheses you would have to test.</p>
+<p>Let's do the whole calculation for one position that can see two tokens. We'll use two dimensions so it fits on paper. Both keys have two components. Both values happen to have two components too. A query produces a score for each key, and dividing by the square root of the key width sets the scale. Softmax turns the two scores into positive weights summing to one. The weighted mixture of the values becomes the answer from this head.</p>
+<div class="snippet"><div><span>python</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="n">exp</span><span class="p">,</span> <span class="n">sqrt</span>
+
+<span class="n">keys</span> <span class="o">=</span> <span class="p">[(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)]</span>
+<span class="n">values</span> <span class="o">=</span> <span class="p">[(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">20</span><span class="p">)]</span>
+<span class="n">queries</span> <span class="o">=</span> <span class="p">[(</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span><span class="p">)),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)]</span>
+
+<span class="k">for</span> <span class="n">q</span> <span class="ow">in</span> <span class="n">queries</span><span class="p">:</span>
+    <span class="n">scores</span> <span class="o">=</span> <span class="p">[</span><span class="nb">sum</span><span class="p">(</span><span class="n">x</span><span class="o">*</span><span class="n">y</span> <span class="k">for</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">q</span><span class="p">,</span> <span class="n">k</span><span class="p">))</span> <span class="o">/</span> <span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">keys</span><span class="p">]</span>
+    <span class="n">mass</span> <span class="o">=</span> <span class="p">[</span><span class="n">exp</span><span class="p">(</span><span class="n">s</span> <span class="o">-</span> <span class="nb">max</span><span class="p">(</span><span class="n">scores</span><span class="p">))</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">scores</span><span class="p">]</span>
+    <span class="n">weights</span> <span class="o">=</span> <span class="p">[</span><span class="n">p</span> <span class="o">/</span> <span class="nb">sum</span><span class="p">(</span><span class="n">mass</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">mass</span><span class="p">]</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="p">[</span><span class="nb">sum</span><span class="p">(</span><span class="n">w</span><span class="o">*</span><span class="n">v</span> <span class="k">for</span> <span class="n">w</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">weights</span><span class="p">,</span> <span class="n">col</span><span class="p">))</span> <span class="k">for</span> <span class="n">col</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="o">*</span><span class="n">values</span><span class="p">)]</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">' '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">n</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1">'</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">weights</span> <span class="o">+</span> <span class="n">result</span><span class="p">))</span>
+</code></pre></div>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Query</th>
+<th style="text-align:right">Weight on token 1</th>
+<th style="text-align:right">Weight on token 2</th>
+<th>Head output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Points along the first key</td>
+<td style="text-align:right">0.731</td>
+<td style="text-align:right">0.269</td>
+<td>(7.311, 5.379)</td>
+</tr>
+<tr>
+<td>Points along the second</td>
+<td style="text-align:right">0.269</td>
+<td style="text-align:right">0.731</td>
+<td>(2.689, 14.621)</td>
+</tr>
+<tr>
+<td>Zero</td>
+<td style="text-align:right">0.500</td>
+<td style="text-align:right">0.500</td>
+<td>(5.000, 10.000)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Change the 20 in the second value to 200. The weights stay the same. The second coordinate of every result grows tenfold. Change the second <strong>key</strong> instead, and the mix itself can shift. That is why saying “multiply KV” loses the main idea. K and V form a pair because a position has an address and a payload. The products are <strong>Q times K transposed</strong>, then <strong>weights times V</strong>.</p>
+<h2 id="find-both-products-in-a-real-model">Find both products in a real model<a aria-label="Link to Find both products in a real model" class="anchor" href="#find-both-products-in-a-real-model">#</a></h2>
+<p>The <a href="https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct/blob/12fd25f77366fa6b3b4b768ec3050bf629380bac/config.json">configuration used in the experiment</a> has 576 hidden features, nine query heads and three KV heads. The query projection supplies 576 features per position. Splitting that into nine groups of 64 gives nine distinct questions. Each of the key and value projections supplies just 192 features per position.</p>
+<figure><a href="../figures/fe567e36ec3037.svg"><img alt="Find both products in a real model. The text version is under Diagram source." loading="lazy" src="../figures/fe567e36ec3037.svg"/></a><figcaption><a href="../figures/fe567e36ec3037.svg">Open full size ↗</a><details><summary>Diagram source</summary><pre>flowchart TD
+  X["One hidden vector · 576 numbers"] --&gt; Q["Nine queries · 64 each"]
+  X --&gt; K["Three keys and three values · 64 each"]
+  Q --&gt; A["Queries 0, 1, 2"]
+  Q --&gt; B["Queries 3, 4, 5"]
+  Q --&gt; C["Queries 6, 7, 8"]
+  K --&gt; D["KV 0"]
+  K --&gt; E["KV 1"]
+  K --&gt; F["KV 2"]
+  A --&gt; G["Three mixtures"]
+  D --&gt; G
+  B --&gt; H["Three mixtures"]
+  E --&gt; H
+  C --&gt; I["Three mixtures"]
+  F --&gt; I</pre></details></figcaption></figure><p>In Transformers 5.17.0, open <a href="https://github.com/huggingface/transformers/blob/v5.17.0/src/transformers/models/llama/modeling_llama.py#L217-L268">the attention module</a>. Follow the reshaping, then the rotation of queries and keys that encodes position, then the cache update. Now jump <strong>up</strong> the file to <a href="https://github.com/huggingface/transformers/blob/v5.17.0/src/transformers/models/llama/modeling_llama.py#L179-L213">the eager implementation</a>. Look for <code>repeat_kv</code>, <code>transpose</code> and the two matrix products. The expansion there gives every query a matching view of its group. A specialized kernel may organize the computation differently.</p>
+<p>This order matters. Look again at <a href="../lab/inference-results/phase03/qkv-inspection.json">the actual tensors</a>. In the stored keys there are still only three heads. We can account for the 38-position prefill for one layer using 32-bit floats.</p>
+<div class="snippet"><div><span>text</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>Keys                 3 × 38 × 64 × 4 bytes = 29,184 bytes
+Values               3 × 38 × 64 × 4 bytes = 29,184 bytes
+One layer                                            57 KiB
+Thirty layers                                     1,710 KiB
+</code></pre></div>
+<p>Nine independent KV heads at the same width and precision would triple these arrays. One shared KV head would cut them to a third. Those are layout calculations. They tell us nothing about a change in accuracy.</p>
+<p>A checkpoint trained with grouped-query attention implements its learned architecture exactly when it shares these heads. A different architecture with independent projections has more freedom. Whether the extra freedom buys a better model depends on training, parameter allocation and the evaluation. <a href="https://arxiv.org/abs/2305.13245">Ainslie and colleagues</a> trained and compared alternatives. You cannot infer a quality gain from an array shape.</p>
+<h2 id="the-two-forward-passes-hiding-in-one-line">The two forward passes hiding in one line<a aria-label="Link to The two forward passes hiding in one line" class="anchor" href="#the-two-forward-passes-hiding-in-one-line">#</a></h2>
+<p>Our <a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/assets/phase-03/compare_kv_decode.py">comparison loop</a> executes two paths for the same question. Think of them as a calculator and a hand calculation kept beside it so we can catch a mistake.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Call</th>
+<th style="text-align:right">Reference receives</th>
+<th style="text-align:right">Cached path receives</th>
+<th style="text-align:right">Positions now available</th>
+<th>Next choice</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td style="text-align:right">38</td>
+<td style="text-align:right">38</td>
+<td style="text-align:right">38</td>
+<td><code>A</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td style="text-align:right">39</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">39</td>
+<td><code> hash</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td style="text-align:right">40</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">40</td>
+<td><code> table</code></td>
+</tr>
+<tr>
+<td>12</td>
+<td style="text-align:right">49</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">49</td>
+<td><code> hash</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>At step two, read the <strong>one</strong> in the middle alongside <a href="../lab/inference-results/phase03/qkv-inspection.json">the measured attention shape</a>, <code>[1, 9, 1, 39]</code>. One batch item. Nine queries at one new position. Each compares against 39 positions. Only one new token went into the cached forward call. The earlier 38 positions were available through <code>past_key_values</code>. During this exercise Transformers owns the cache object in the model process. No other service needs to start.</p>
+<p>This is stronger evidence than getting the same text twice. We can see what went in, the shape of the computation that used the stored vectors, and what the reference produced. The <a href="../lab/inference-results/phase03/kv-decode-comparison.json">paired result</a> reports close logits and identical greedy choices at every step. The two paths processed 522 and 49 fresh input positions respectively. Dividing those numbers does not give a speedup.</p>
+<h2 id="why-one-token-can-still-take-longer">Why one token can still take longer<a aria-label="Link to Why one token can still take longer" class="anchor" href="#why-one-token-can-still-take-longer">#</a></h2>
+<p>Picture the last row of a very large spreadsheet. The model writes one new row. To compute it, full attention still reads across a growing range of previous positions. For a fixed architecture, much of the work on the current token, including applying the dense feed-forward layers, stays similar. The attention component grows with the visible context. Eventually memory traffic can dominate.</p>
+<p>We timed <a href="../lab/inference-results/phase03/prefill-decode-timing.json">a CPU run with four threads</a>. It used repeated token IDs and disabled early stopping. Each row below summarizes three runs. We took the median of each quantity separately.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align:right">Input</th>
+<th style="text-align:right">Selected outputs</th>
+<th style="text-align:right">First token ready</th>
+<th style="text-align:right">Mean decode step, median across runs</th>
+<th style="text-align:right">Entire loop</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">64</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">37.87 ms</td>
+<td style="text-align:right">11.64 ms</td>
+<td style="text-align:right">119.79 ms</td>
+</tr>
+<tr>
+<td style="text-align:right">64</td>
+<td style="text-align:right">32</td>
+<td style="text-align:right">38.46 ms</td>
+<td style="text-align:right">11.67 ms</td>
+<td style="text-align:right">402.45 ms</td>
+</tr>
+<tr>
+<td style="text-align:right">256</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">74.95 ms</td>
+<td style="text-align:right">13.72 ms</td>
+<td style="text-align:right">171.58 ms</td>
+</tr>
+<tr>
+<td style="text-align:right">256</td>
+<td style="text-align:right">32</td>
+<td style="text-align:right">74.68 ms</td>
+<td style="text-align:right">13.31 ms</td>
+<td style="text-align:right">488.72 ms</td>
+</tr>
+</tbody>
+</table></div>
+<figure><a href="../lab/inference-learning-workbook/assets/phase-03/timing-results/decode-step-timings.svg"><img alt="Individual CPU decode steps after prefill. Read these as short sequences from one machine." loading="lazy" src="../lab/inference-learning-workbook/assets/phase-03/timing-results/decode-step-timings.svg"/></a><figcaption>Individual CPU decode steps after prefill. Read these as short sequences from one machine.</figcaption></figure>
+<p>Double-check the last row with the back of an envelope. The first token arrives from prefill, leaving 31 more selections. That gives roughly 74.68 + 31 × 13.31 = 487.29 milliseconds. The difference from 488.72 is small. It includes operations beyond forward time and the effect of separate medians.</p>
+<p>A longer request can have a bigger first wait and fairly steady subsequent waits at the same time. Here the per-step numbers change modestly when we quadruple prompt length. Extrapolating the same slope to a 128K prompt would be a guess. If the question is how this feels to a person at a keyboard, add a second user. <a href="../chapters/vllm.html">That is where the scheduler comes in</a>.</p>
+</div><section class="related"><h2>Keep exploring</h2><p><a href="../chapters/attention.html">The missing fiftieth token</a> <span class="arrow" aria-hidden="true">→</span></p><p><a href="../chapters/kv-cache.html">What fits in a token?</a> <span class="arrow" aria-hidden="true">→</span></p><p><a href="reading.html">Where to look when the diagram ends</a> <span class="arrow" aria-hidden="true">→</span></p></section>
+    <div class="feedback"><a href="https://github.com/sharanharsoor/inside-inference/blob/main/notes/heads.md">Read the Markdown ↗</a><a href="https://github.com/sharanharsoor/inside-inference/edit/main/notes/heads.md">Suggest an edit ↗</a></div>
+    <nav class="pagepair" aria-label="Continue reading"><a href="decisions.html"><small>← Previous</small>Which confidence did you mean?</a><a href="kernels.html"><small>Next →</small>The two warnings before a correct answer</a></nav></article></main>
+<footer class="wide"><a class="brand" href="../index.html"><img width="32" height="32" alt="" src="../theme/mark.svg">Inside Inference</a><span>Written by <a href="https://github.com/sharanharsoor">Sharan Harsoor</a></span><a href="https://github.com/sharanharsoor/inside-inference/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="#main">Back to top ↑</a></footer>
+<dialog aria-label="Search"><form method="dialog"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg><input type="search" placeholder="Search chapters, notes and labs" aria-label="Search chapters, notes and labs" autocomplete="off"><button aria-label="Close search">Esc</button></form><div id="matches" aria-live="polite"></div></dialog>
+</body></html>

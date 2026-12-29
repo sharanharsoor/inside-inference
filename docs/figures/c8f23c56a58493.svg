@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 361.0025 438.755" width="361.0025" height="438.755" style="--bg:#fffefa;--fg:#232820;--line:#636758;--accent:#bd381c;background:var(--bg)">
+<style>
+
+  text { font-family: 'Arial', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="1" refY="2.5" orient="auto-start-reverse">
+    <polygon points="8 0, 0 2.5, 8 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="P" data-to="V" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="207.0715,58.900000000000006 207.07150000000001,88.9" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="V" data-to="R" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="207.07150000000001,125.80000000000001 207.07150000000001,155.8" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="R" data-to="Q" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Computer science" points="171.13275000000002,263.61625000000004 171.13275000000002,317.555 82.989,317.555 82.989,379.855" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="R" data-to="S" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Math" points="207.07150000000001,299.555 207.07150000000001,367.855 210.81233333333336,367.855 210.81233333333336,379.855" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="R" data-to="S" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Fallback" points="243.01025,263.61625000000004 243.01025,317.555 261.38750000000005,317.555 261.38750000000005,367.855 257.6466666666667,367.855 257.6466666666667,379.855" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<g class="edge-label" data-from="R" data-to="Q" data-label="Computer science">
+  <rect x="31.48899999999999" y="324.555" width="102.59200000000001" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="82.785" y="339.705" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Computer science</text>
+</g>
+<g class="edge-label" data-from="R" data-to="S" data-label="Math">
+  <rect x="186.57150000000001" y="324.555" width="40.816" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="206.97950000000003" y="339.705" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Math</text>
+</g>
+<g class="edge-label" data-from="R" data-to="S" data-label="Fallback">
+  <rect x="231.3875" y="324.555" width="59.230000000000004" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="261.0025" y="339.705" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Fallback</text>
+</g>
+<g class="node" data-id="P" data-label="Question" data-shape="rectangle">
+  <rect x="160.1615" y="22" width="93.82000000000001" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="207.0715" y="40.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Question</text>
+</g>
+<g class="node" data-id="V" data-label="Vela subject signals" data-shape="rectangle">
+  <rect x="127.5575" y="88.9" width="159.02800000000002" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="207.07150000000001" y="107.35000000000001" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Vela subject signals</text>
+</g>
+<g class="node" data-id="R" data-label="Router policy" data-shape="diamond">
+  <polygon points="207.07150000000001,155.8 278.949,227.6775 207.07150000000001,299.555 135.19400000000002,227.6775" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="207.07150000000001" y="227.6775" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Router policy</text>
+</g>
+<g class="node" data-id="Q" data-label="Qwen on 18010" data-shape="rectangle">
+  <rect x="22" y="379.855" width="121.978" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="82.989" y="398.305" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Qwen on 18010</text>
+</g>
+<g class="node" data-id="S" data-label="SmolLM2 on 18011" data-shape="rectangle">
+  <rect x="163.978" y="379.855" width="140.50300000000001" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="234.22950000000003" y="398.305" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">SmolLM2 on 18011</text>
+</g>
+</svg>

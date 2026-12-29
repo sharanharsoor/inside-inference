@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Should we file a bug for the 502? · Inside Inference</title><meta name="description" content="A generated answer reached the old gateway, which then returned HTTP 502. If we send that error straight to the maintainers, we may be asking them to fix something they have already fixed. Make a mini"><meta name="author" content="Sharan Harsoor">
+<link rel="canonical" href="https://sharanharsoor.github.io/inside-inference/lab/inference-learning-workbook/assets/phase-09/codec.html"><meta property="og:title" content="Should we file a bug for the 502? · Inside Inference"><meta property="og:type" content="article"><meta property="og:description" content="A generated answer reached the old gateway, which then returned HTTP 502. If we send that error straight to the maintainers, we may be asking them to fix something they have already fixed. Make a mini">
+<link rel="icon" href="../../../../theme/mark.svg"><link rel="preload" href="../../../../theme/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../theme/reader.css"><link rel="stylesheet" href="../../../../theme/code.css">
+<script defer src="../../../../theme/read.js"></script></head><body data-root="../../../../">
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast wide"><a class="brand" href="../../../../index.html"><img width="32" height="32" alt="" src="../../../../theme/mark.svg">Inside Inference</a><nav aria-label="Main"><a  href="../../../../index.html#chapters">Chapters</a><a  href="../../../../field-notes.html">Field notes</a><a aria-current="page" href="../../../../laboratory.html">Labs</a><a  href="../../../../about.html">About</a></nav>
+<div class="actions"><button data-search title="Search (⌘ K or Ctrl K)" aria-label="Search articles and labs" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg></button><a href="https://github.com/sharanharsoor/inside-inference" aria-label="GitHub repository" title="GitHub"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.45 11.45 0 0 0-3.62 22.31c.57.1.78-.25.78-.55v-2.12c-3.19.69-3.86-1.34-3.86-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.25.73-1.54-2.54-.28-5.22-1.27-5.22-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.15 1.17a11.2 11.2 0 0 1 5.73 0c2.18-1.48 3.14-1.17 3.14-1.17.63 1.58.24 2.74.12 3.03.73.8 1.18 1.82 1.18 3.07 0 4.4-2.68 5.37-5.23 5.65.41.35.78 1.06.78 2.14v3.11c0 .3.2.66.79.55A11.45 11.45 0 0 0 12 .8Z"/></svg></a></div></header>
+<main id="main"><article class="reading">
+    <header class="intro"><div class="eyebrow">Lab notebook</div><h1>Should we file a bug for the 502?</h1><div class="lede"></div>
+    <div class="by">Sharan Harsoor &nbsp; · &nbsp; 3 min read</div><details class="toc"><summary>In this article</summary><a href="#narrow-the-claim">Narrow the claim</a><a href="#repeat-the-comparison">Repeat the comparison</a></details></header>
+    <div class="prose"><p>A generated answer reached the old gateway, which then returned HTTP 502. If we send that error straight to the maintainers, we may be asking them to fix something they have already fixed. Make a minimal test that fits in two source checkouts.</p>
+<h2 id="narrow-the-claim">Narrow the claim<a aria-label="Link to Narrow the claim" class="anchor" href="#narrow-the-claim">#</a></h2>
+<p>The <a href="../../../inference-results/phase09/trace.json">live trace</a> identified a specific nested response member. The compatibility adapter let the rest of the capstone run. To decide whether the symptom survived, we replayed the same six synthetic, non-streaming chat responses through each revision's public <code>NewBuiltinEngine().TranslateResponse</code> with its default policy. Input and output wire formats were both OpenAI Chat. These unit-level probes use a fixed response with the answer <code>Blue.</code> and 39 total tokens. No generation is involved in the replay.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>One difference in the input</th>
+<th><a href="../../../inference-results/phase09/codec-release.json">Release source</a></th>
+<th><a href="../../../inference-results/phase09/codec-target-main.json">Later source</a></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No optional extension</td>
+<td>Accepted</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td><code>weight_versions: null</code> in the choice</td>
+<td>Rejected</td>
+<td>Accepted, member removed</td>
+</tr>
+<tr>
+<td>Same field populated with a version array</td>
+<td>Rejected</td>
+<td>Accepted, member removed</td>
+</tr>
+<tr>
+<td>An arbitrary field named <code>example_unknown_probe</code></td>
+<td>Rejected</td>
+<td>Accepted, field present in output</td>
+</tr>
+<tr>
+<td>The message is the number 42</td>
+<td>Rejected</td>
+<td>Rejected</td>
+</tr>
+<tr>
+<td>The message is 42 and the extension is null</td>
+<td>Rejected</td>
+<td>Rejected</td>
+</tr>
+</tbody>
+</table></div>
+<p>For both forms of <code>weight_versions</code>, the later codec preserved the assistant text, finish reason and usage. Check the arbitrary control before generalizing. The later default policy treats this server field differently from the arbitrary field. Both revisions rejected malformed message shapes, even when the optional member was absent. This is why we include a negative control that the newer implementation should still reject.</p>
+<h3 id="follow-the-evidence-upstream">Follow the evidence upstream<a aria-label="Link to Follow the evidence upstream" class="anchor" href="#follow-the-evidence-upstream">#</a></h3>
+<ol>
+<li>The source for <a href="https://github.com/vllm-project/semantic-router/tree/6573123715e214a9eaa3ad23372ee5157411e519">v0.4.0</a> and the original installed image gave consistent results on this field. The image has its own digest. That agreement alone cannot establish its build revision.</li>
+<li>Searches for <code>weight_versions</code>, <code>weight versions chat</code> and <code>non-canonical field</code> led to <a href="https://github.com/vllm-project/semantic-router/issues/6279">issue 6279</a> and <a href="https://github.com/vllm-project/semantic-router/pull/6280">merged change 6280</a>. <a href="https://github.com/vllm-project/semantic-router/pull/6978">Change 6978</a> also discusses which model-server fields belong in the final output.</li>
+<li>In <a href="https://github.com/vllm-project/semantic-router/blob/5b37ea275876c0e27333bca54d1b773b740d9937/src/semantic-router/pkg/protocolcodec/codec_openai_chat_response_wire.go#L152">the 29 December source snapshot</a>, the wire type lists this field. <a href="https://github.com/vllm-project/semantic-router/blob/5b37ea275876c0e27333bca54d1b773b740d9937/src/semantic-router/pkg/protocolcodec/chat_server_fields.go#L18">The output rules</a> also list it. We ran <a href="https://github.com/vllm-project/semantic-router/blob/5b37ea275876c0e27333bca54d1b773b740d9937/src/semantic-router/pkg/protocolcodec/vllm_serving_metadata_test.go">the upstream provider tests</a> in that checkout. All 11 reply fixtures and 11 streaming fixtures <a href="../../../inference-results/phase09/provider-tests.txt">passed</a>.</li>
+<li>The <a href="https://github.com/vllm-project/semantic-router/blob/5b37ea275876c0e27333bca54d1b773b740d9937/CONTRIBUTING.md#L36">contribution rules we read</a> require prior acceptance and one owning workgroup for nontrivial changes. The tested field already has a fix and coverage. <strong>Do not open a duplicate for this reproduction.</strong> No issue, comment or pull request was submitted.</li>
+</ol>
+<p>The working combination for the live CPU pool still used the old release with the narrowly scoped adapter. We did not rebuild that pool with the newer router. Before removing the adapter from another installation, replay the direct and gateway checks using that installation's specific image and policy.</p>
+<h2 id="repeat-the-comparison">Repeat the comparison<a aria-label="Link to Repeat the comparison" class="anchor" href="#repeat-the-comparison">#</a></h2>
+<p>Use Go with the version supported by the pinned module and a clean workspace. We ran Go 1.27.2. Set <code>BOOK</code> to the workbook path. The commands below use a temporary clone and two detached worktrees. The direct probes are outside the repository, so these tests do not edit the source. A network connection is needed for Git and uncached Go dependencies.</p>
+<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="nb">export</span><span class="w"> </span><span class="nv">CODEC_LAB</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>mktemp<span class="w"> </span>-d<span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/codec-replay.XXXXXXXX"</span><span class="k">)</span><span class="s2">"</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">GOWORK</span><span class="o">=</span>off
+git<span class="w"> </span>clone<span class="w"> </span>--filter<span class="o">=</span>blob:none<span class="w"> </span>--no-checkout<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>https://github.com/vllm-project/semantic-router.git<span class="w"> </span><span class="s2">"</span><span class="nv">$CODEC_LAB</span><span class="s2">/repository"</span>
+git<span class="w"> </span>-C<span class="w"> </span><span class="s2">"</span><span class="nv">$CODEC_LAB</span><span class="s2">/repository"</span><span class="w"> </span>worktree<span class="w"> </span>add<span class="w"> </span>--detach<span class="w"> </span><span class="s2">"</span><span class="nv">$CODEC_LAB</span><span class="s2">/release"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>6573123715e214a9eaa3ad23372ee5157411e519
+git<span class="w"> </span>-C<span class="w"> </span><span class="s2">"</span><span class="nv">$CODEC_LAB</span><span class="s2">/repository"</span><span class="w"> </span>worktree<span class="w"> </span>add<span class="w"> </span>--detach<span class="w"> </span><span class="s2">"</span><span class="nv">$CODEC_LAB</span><span class="s2">/target-main"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>5b37ea275876c0e27333bca54d1b773b740d9937
+<span class="k">for</span><span class="w"> </span>version<span class="w"> </span><span class="k">in</span><span class="w"> </span>release<span class="w"> </span>target-main<span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="w">  </span><span class="o">(</span>
+<span class="w">    </span><span class="nb">cd</span><span class="w"> </span><span class="s2">"</span><span class="nv">$CODEC_LAB</span><span class="s2">/</span><span class="nv">$version</span><span class="s2">/src/semantic-router"</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span>
+<span class="w">    </span>go<span class="w"> </span>run<span class="w"> </span>-mod<span class="o">=</span><span class="nb">readonly</span><span class="w"> </span><span class="s2">"</span><span class="nv">$BOOK</span><span class="s2">/assets/phase-09/codec_probe.go"</span><span class="w"> </span><span class="s2">"</span><span class="k">$(</span>git<span class="w"> </span>rev-parse<span class="w"> </span>HEAD<span class="k">)</span><span class="s2">"</span>
+<span class="w">  </span><span class="o">)</span><span class="w"> </span>&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$CODEC_LAB</span><span class="s2">/codec-</span><span class="nv">$version</span><span class="s2">.json"</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="k">break</span>
+<span class="k">done</span>
+<span class="o">(</span>
+<span class="w">  </span><span class="nb">cd</span><span class="w"> </span><span class="s2">"</span><span class="nv">$CODEC_LAB</span><span class="s2">/target-main/src/semantic-router"</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span>
+<span class="w">  </span>go<span class="w"> </span><span class="nb">test</span><span class="w"> </span>-mod<span class="o">=</span><span class="nb">readonly</span><span class="w"> </span>./pkg/protocolcodec<span class="w"> </span>-count<span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-run<span class="w"> </span><span class="s1">'^TestVLLM(RepliesDecode|StreamsTranslateToEveryClient)$'</span><span class="w"> </span>-v
+<span class="o">)</span>
+</code></pre></div>
+<p>Inspect <a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/assets/phase-09/codec_probe.go">the complete probe</a> before interpreting the outputs. The local run used two sparse checkouts of these same revisions. A match on this table cannot certify every backend, protocol pair, runtime policy or release.</p>
+</div>
+    <div class="feedback"><a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/assets/phase-09/codec.md">Read the Markdown ↗</a><a href="https://github.com/sharanharsoor/inside-inference/edit/main/lab/inference-learning-workbook/assets/phase-09/codec.md">Suggest an edit ↗</a></div>
+    <nav class="pagepair" aria-label="Continue reading"></nav></article></main>
+<footer class="wide"><a class="brand" href="../../../../index.html"><img width="32" height="32" alt="" src="../../../../theme/mark.svg">Inside Inference</a><span>Written by <a href="https://github.com/sharanharsoor">Sharan Harsoor</a></span><a href="https://github.com/sharanharsoor/inside-inference/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="#main">Back to top ↑</a></footer>
+<dialog aria-label="Search"><form method="dialog"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg><input type="search" placeholder="Search chapters, notes and labs" aria-label="Search chapters, notes and labs" autocomplete="off"><button aria-label="Close search">Esc</button></form><div id="matches" aria-live="polite"></div></dialog>
+</body></html>

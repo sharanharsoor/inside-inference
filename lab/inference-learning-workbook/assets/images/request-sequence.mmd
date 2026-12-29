@@ -1,0 +1,15 @@
+sequenceDiagram
+    participant C as Your client
+    participant E as Envoy :8899
+    participant R as Semantic Router :50051
+    participant G as Google Gemini :443
+    Note over C,G: Request path only. Supporting storage omitted.
+
+    C->>E: Chat request, model=auto
+    E->>R: Inspect request through ExtProc
+    R-->>E: default-route selects gemini-lab
+    E->>G: Request gemini-2.5-flash-lite
+    G-->>E: Generated answer and token usage
+    E->>R: Process and validate response
+    R-->>E: Accept response and attach routing metadata
+    E-->>C: HTTP 200 and generated answer

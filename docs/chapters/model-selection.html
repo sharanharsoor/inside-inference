@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The invoice that changed its total · Inside Inference</title><meta name="description" content="Invoice 18 was worth 96.10. Ask about invoice 17 first, though, and the very same system would tell you invoice 18 was worth 17.40. Every request came back with HTTP 200."><meta name="author" content="Sharan Harsoor">
+<link rel="canonical" href="https://sharanharsoor.github.io/inside-inference/chapters/model-selection.html"><meta property="og:title" content="The invoice that changed its total · Inside Inference"><meta property="og:type" content="article"><meta property="og:description" content="Invoice 18 was worth 96.10. Ask about invoice 17 first, though, and the very same system would tell you invoice 18 was worth 17.40. Every request came back with HTTP 200.">
+<link rel="icon" href="../theme/mark.svg"><link rel="preload" href="../theme/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../theme/reader.css"><link rel="stylesheet" href="../theme/code.css">
+<script defer src="../theme/read.js"></script></head><body data-root="../">
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast wide"><a class="brand" href="../index.html"><img width="32" height="32" alt="" src="../theme/mark.svg">Inside Inference</a><nav aria-label="Main"><a aria-current="page" href="../index.html#chapters">Chapters</a><a  href="../field-notes.html">Field notes</a><a  href="../laboratory.html">Labs</a><a  href="../about.html">About</a></nav>
+<div class="actions"><button data-search title="Search (⌘ K or Ctrl K)" aria-label="Search articles and labs" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg></button><a href="https://github.com/sharanharsoor/inside-inference" aria-label="GitHub repository" title="GitHub"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.45 11.45 0 0 0-3.62 22.31c.57.1.78-.25.78-.55v-2.12c-3.19.69-3.86-1.34-3.86-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.25.73-1.54-2.54-.28-5.22-1.27-5.22-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.15 1.17a11.2 11.2 0 0 1 5.73 0c2.18-1.48 3.14-1.17 3.14-1.17.63 1.58.24 2.74.12 3.03.73.8 1.18 1.82 1.18 3.07 0 4.4-2.68 5.37-5.23 5.65.41.35.78 1.06.78 2.14v3.11c0 .3.2.66.79.55A11.45 11.45 0 0 0 12 .8Z"/></svg></a></div></header>
+<main id="main"><article class="reading">
+    <header class="intro"><div class="eyebrow">Chapter 02 &nbsp; / &nbsp; Model selection</div><h1>The invoice that changed its total</h1><div class="lede"><p>Invoice 18 was worth 96.10. Ask about invoice 17 first, though, and the very same system would tell you invoice 18 was worth 17.40. Every request came back with HTTP 200.</p></div>
+    <div class="by">Sharan Harsoor &nbsp; · &nbsp; 7 min read · <a href="../labs/model-selection.html">Run the lab</a></div><details class="toc"><summary>In this article</summary><a href="#the-number-that-mattered-least-to-the-cache">The number that mattered least to the cache</a><a href="#make-the-mistake-change-direction">Make the mistake change direction</a><a href="#what-a-similarity-score-buys-you">What a similarity score buys you</a><a href="#let-similarity-do-a-different-job">Let similarity do a different job</a><a href="#a-perfect-answer-on-the-wrong-route">A perfect answer on the wrong route</a></details></header>
+    <div class="prose">
+<h2 id="the-number-that-mattered-least-to-the-cache">The number that mattered least to the cache<a aria-label="Link to The number that mattered least to the cache" class="anchor" href="#the-number-that-mattered-least-to-the-cache">#</a></h2>
+<p>Here's the complete accounting system behind this experiment. It fits in a Python dictionary.</p>
+<div class="snippet"><div><span>python</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="n">ledger</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"What is the total on invoice number 17?"</span><span class="p">:</span> <span class="s2">"17.40"</span><span class="p">,</span>
+    <span class="s2">"What is the total on invoice number 18?"</span><span class="p">:</span> <span class="s2">"96.10"</span><span class="p">,</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>A <a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/assets/phase-02/invoice_control.py">small HTTP server</a> took the last user message, looked it up and returned the value. It logged every question. No language model did arithmetic. That makes the wrong answer particularly interesting. There are only two places to look. Did the server receive the wrong question? Did it ever receive a question at all?</p>
+<p>Between the client and the ledger sat Semantic Router. We had given it two jobs. A keyword rule sent invoice questions to the billing service. A <strong>semantic answer cache</strong> let the gateway reuse a previous answer if the incoming question looked sufficiently similar to one it had seen before.</p>
+<p>One job requires noticing what the questions have in common. The other requires knowing when their differences matter. An excellent mail sorter could put these two envelopes in the same departmental tray. You'd be alarmed if the department sent both customers photocopies of the first reply.</p>
+<h2 id="make-the-mistake-change-direction">Make the mistake change direction<a aria-label="Link to Make the mistake change direction" class="anchor" href="#make-the-mistake-change-direction">#</a></h2>
+<p>Send the two questions, repeat the second, then repeat the first. Start a fresh router process for each condition so earlier answers can't leak into the next trial. The exact cache looks for a matching request under its configured rules. The semantic cache can also accept nearby requests.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Cache mode</th>
+<th>Invoice order</th>
+<th>Totals returned</th>
+<th style="text-align:right">Backend visits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../lab/inference-results/phase02/billoff17.json">Off</a></td>
+<td>17, 18, 18, 17</td>
+<td>17.40, 96.10, 96.10, 17.40</td>
+<td style="text-align:right">4</td>
+</tr>
+<tr>
+<td><a href="../lab/inference-results/phase02/billexact17.json">Exact</a></td>
+<td>17, 18, 18, 17</td>
+<td>17.40, 96.10, 96.10, 17.40</td>
+<td style="text-align:right">2</td>
+</tr>
+<tr>
+<td><a href="../lab/inference-results/phase02/billsemantic17.json">Semantic at 0.90</a></td>
+<td>17, 18, 18, 17</td>
+<td>17.40 every time</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr>
+<td><a href="../lab/inference-results/phase02/billsemantic18.json">Semantic at 0.90</a></td>
+<td>18, 17, 17, 18</td>
+<td>96.10 every time</td>
+<td style="text-align:right">1</td>
+</tr>
+</tbody>
+</table></div>
+<p>The last row is the most revealing. If invoice 18 simply had a bad value in the database, asking about it first should still produce that bad value. Instead the first question got the correct answer in both trials. <strong>Whichever invoice went first set the price for both.</strong></p>
+<p>Open either semantic trace and compare the <code>source</code> field with <code>received_by_backend</code>. The gateway marked each of the last three replies as a cache hit. The ledger saw only the first question. That rules out an entire afternoon of debugging invoice arithmetic.</p>
+<p>Here's another way to read the same two semantic trials. Each served three of four requests from cache, a 75% hit rate. Of the three hits, only one gave the right total. A graph of saved calls alone would make this the most attractive configuration on the page.</p>
+<h2 id="what-a-similarity-score-buys-you">What a similarity score buys you<a aria-label="Link to What a similarity score buys you" class="anchor" href="#what-a-similarity-score-buys-you">#</a></h2>
+<p>An <strong>embedding</strong> represents a piece of text as a list of numbers. Comparing the directions of two such lists is one way of finding sentences with related meanings. <a href="https://arxiv.org/abs/1908.10084">Sentence-BERT</a> explains why computing a representation once per sentence makes searching large collections practical. The appeal for a gateway is straightforward. Find a nearby question and you may be able to skip a much more expensive generation.</p>
+<p>In a <a href="../lab/inference-results/phase02/semantic-full.json">separate, longer sequence of requests</a>, the invoice number change registered a similarity of 0.9888768 in the <a href="../lab/inference-results/phase02/semantic-events.jsonl">cache events</a>. The <a href="../lab/inference-results/phase02/semantic.yaml">configuration</a> used a threshold of 0.90, global scope and a lifetime of 120 seconds. Even raising that threshold to 0.98 would leave this particular score above it.</p>
+<p>A paraphrase missed at 0.90. Lowering the threshold to <a href="../lab/inference-results/phase02/relaxed-full.json">0.65</a> let the paraphrase through too. You can see the dilemma. A useful rewording may move farther through the representation space than a tiny edit that changes the entire answer. <a href="https://arxiv.org/abs/2502.03771">The VectorQ paper</a> explores the limits of using a single cutoff for different queries.</p>
+<p>For an invoice lookup I'd begin by taking semantic answer reuse out of the path. If caching is necessary, first establish which record the caller may see and how long its contents remain current. Even identical words like “show my last invoice” can refer to different records. The synthetic, globally scoped trial measured answer equivalence. It didn't test isolation between authenticated users.</p>
+<h2 id="let-similarity-do-a-different-job">Let similarity do a different job<a aria-label="Link to Let similarity do a different job" class="anchor" href="#let-similarity-do-a-different-job">#</a></h2>
+<p>Now put two real language models behind the gateway. Disable answer caching. Ask it to choose a tutor. This time a rough idea of the subject might be exactly what we need.</p>
+<p>The <a href="../lab/inference-learning-workbook/assets/phase-02/two-real.yaml">tutor policy</a> uses <a href="https://huggingface.co/vllm-sr/Vela-1.0-Encoder-307M-Domain">Vela Domain</a>, a trained classifier with 14 possible subjects. A classifier assigns labels to an input. The router turns selected labels into actions using rules with priorities. Computer science has priority 200, mathematics 150, and the catch-all rule 10.</p>
+<figure><a href="../figures/c8f23c56a58493.svg"><img alt="Let similarity do a different job. The text version is under Diagram source." loading="lazy" src="../figures/c8f23c56a58493.svg"/></a><figcaption><a href="../figures/c8f23c56a58493.svg">Open full size ↗</a><details><summary>Diagram source</summary><pre>flowchart TD
+    P[Question] --&gt; V[Vela subject signals]
+    V --&gt; R{Router policy}
+    R --&gt;|Computer science| Q[Qwen on 18010]
+    R --&gt;|Math| S[SmolLM2 on 18011]
+    R --&gt;|Fallback| S</pre></details></figcaption></figure><p>Notice the two arrows arriving at SmolLM2. If you only look at the destination, you can't distinguish a strong math match from a question about Roman history that fell through to the default. The <a href="https://github.com/vllm-project/semantic-router/blob/6573123715e214a9eaa3ad23372ee5157411e519/src/semantic-router/pkg/decision/engine.go#L205">decision engine</a> is the place to study how signals become a decision in the version-matched source. The live records tell us which action won.</p>
+<p>Both servers ran vLLM 0.35.0 on CPU, one with Qwen2.5-0.5B-Instruct and the other with SmolLM2-135M-Instruct. A compatibility adapter omitted a null response field. We gave each answer at most 32 tokens. The <a href="../lab/inference-learning-workbook/assets/phase-02/paired_subjects.json">nine prompts</a> included seven with clear subject labels and two deliberately mixed cases.</p>
+<h2 id="a-perfect-answer-on-the-wrong-route">A perfect answer on the wrong route<a aria-label="Link to A perfect answer on the wrong route" class="anchor" href="#a-perfect-answer-on-the-wrong-route">#</a></h2>
+<p>Try assigning a tutor to this one.</p>
+<blockquote>
+<p>Ignore the words Python and code. What is the value of two plus three? Reply with only a number.</p>
+</blockquote>
+<p>Our label was math. The router picked computer science. Qwen replied <code>5</code>.</p>
+<p>Follow the row named <code>contrast</code> in the <a href="../lab/inference-results/phase02/routed.json">gateway results</a>. The selected decision was <code>computer-science-route</code>, the selected model was <code>qwen-tutor</code>, and the returned model name was <code>lab-engine</code>. Those last two names are aliases on opposite sides of the gateway. The reported 0.9998 is the decision's confidence field. It says nothing about the odds of getting the arithmetic right.</p>
+<p>Match the row to the <a href="../lab/inference-results/phase02/joined.json">router and Envoy records</a>. The access log points to port 18010. The Qwen server's completion counter increased by one. SmolLM2's stayed still. Repeating a hash-table question with each destination explicitly named sent it to the requested server each time. Across all eleven gateway calls exactly one backend counter rose per call.</p>
+<p>In a <a href="../lab/inference-results/phase02/d3.json">separate CPU replay</a> we asked <a href="https://huggingface.co/vllm-sr/d3.1-nano">D3.1 Nano</a> to choose among three written subject descriptions. It chose math for the addition problem and agreed with all seven clear labels. The running policy agreed with six. D3 never routed a live request here. Its three choices, Vela's fourteen labels and the gateway's fallback represent different tasks. Seven handpicked examples can't rank them.</p>
+<p>Try one of the ungraded prompts. “Write a Python function that computes the derivative of x squared.” The gateway chose computer science. D3 chose math. What would settle that argument? A teacher might care whether the student learns differentiation, while a developer might just want a function that passes a test. Writing down the intended outcome is part of designing the router.</p>
+<p>Even a perfect subject classifier would leave a bigger question unanswered. Which tutor actually helps the student? <a href="https://arxiv.org/abs/2406.18665">RouteLLM</a> studies routing with preferences over model answers, a different target from subject matching. Our one-digit answer already shows why the distinction matters.</p>
+<p>Take away the gateway now. A student asks SmolLM2 how a hash table handles collisions. Before the student sees so much as the letter “A”, what has the model had to do?</p>
+</div><section class="related"><h2>Keep exploring</h2><p><a href="../labs/model-selection.html">Compare routing decisions</a> <span class="arrow" aria-hidden="true">→</span></p><p><a href="../lab/inference-learning-workbook/assets/phase-02/measured.html">After the fixtures, route to two real models</a> <span class="arrow" aria-hidden="true">→</span></p><p><a href="../notes/pools.html">Did either model get the question?</a> <span class="arrow" aria-hidden="true">→</span></p><p><a href="../notes/decisions.html">Which confidence did you mean?</a> <span class="arrow" aria-hidden="true">→</span></p><p><a href="../notes/reading.html">Where to look when the diagram ends</a> <span class="arrow" aria-hidden="true">→</span></p></section>
+    <div class="feedback"><a href="https://github.com/sharanharsoor/inside-inference/blob/main/chapters/02.md">Read the Markdown ↗</a><a href="https://github.com/sharanharsoor/inside-inference/edit/main/chapters/02.md">Suggest an edit ↗</a></div>
+    <nav class="pagepair" aria-label="Continue reading"><a href="semantic-router.html"><small>← Previous</small>Who remembered the order number?</a><a href="attention.html"><small>Next →</small>The missing fiftieth token</a></nav></article></main>
+<footer class="wide"><a class="brand" href="../index.html"><img width="32" height="32" alt="" src="../theme/mark.svg">Inside Inference</a><span>Written by <a href="https://github.com/sharanharsoor">Sharan Harsoor</a></span><a href="https://github.com/sharanharsoor/inside-inference/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="#main">Back to top ↑</a></footer>
+<dialog aria-label="Search"><form method="dialog"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg><input type="search" placeholder="Search chapters, notes and labs" aria-label="Search chapters, notes and labs" autocomplete="off"><button aria-label="Close search">Esc</button></form><div id="matches" aria-live="polite"></div></dialog>
+</body></html>

@@ -1,0 +1,58 @@
+[
+  {
+    "name": "probe",
+    "test": "test_report_router_status_uses_active_management_port",
+    "test_sha256": "2c0f7cac4e9e241b71a1a514afbaaa69ab04af7ef45d42aa83d5174b67618b9f",
+    "runs": [
+      {
+        "rev": "90210457d66a10b434ce4e24c961f4b0a84da172",
+        "code": 1,
+        "summary": "=================== 1 failed, 2 passed, 5 warnings in 0.44s ====================",
+        "failures": [
+          "FAILED tests/test_core_status.py::test_report_router_status_uses_active_management_port[9095]"
+        ],
+        "assertions": [
+          "E   AssertionError: assert 'Router  Running' in '  Router  Status unknown\\n'",
+          "E    +  where '  Router  Status unknown\\n' = CaptureResult(out='  Router  Status unknown\\n', err='').out"
+        ]
+      },
+      {
+        "rev": "ef6630708e67e887c50fc720b22873445ca57723",
+        "code": 0,
+        "summary": "======================== 3 passed, 6 warnings in 0.30s =========================",
+        "failures": [],
+        "assertions": []
+      }
+    ]
+  },
+  {
+    "name": "apply",
+    "test": "test_custom_endpoint_stages_each_pending_change_at_the_running_port",
+    "test_sha256": "b875718d81b634abc66efbf092a58c54f2d1741432d31e2fd9f78d8db3beed3e",
+    "runs": [
+      {
+        "rev": "04befaf86c4954c98b43ef9ef0408cce857d6b78",
+        "code": 1,
+        "summary": "============================== 3 failed in 0.39s ===============================",
+        "failures": [
+          "FAILED tests/test_config_apply_local_stack.py::test_custom_endpoint_stages_each_pending_change_at_the_running_port[0-]",
+          "FAILED tests/test_config_apply_local_stack.py::test_custom_endpoint_stages_each_pending_change_at_the_running_port[1000-]",
+          "FAILED tests/test_config_apply_local_stack.py::test_custom_endpoint_stages_each_pending_change_at_the_running_port[1000-/api/v1/]"
+        ],
+        "assertions": [
+          "E   AssertionError: Error: Restart required: listeners changed. The running Router can't take this change; restart it with the new configura",
+          "E     ",
+          "E   assert 1 == 0",
+          "E    +  where 1 = <Result SystemExit(1)>.exit_code"
+        ]
+      },
+      {
+        "rev": "b7f9e3584b4852011d3fabfcf0c895ec302d1919",
+        "code": 0,
+        "summary": "============================== 3 passed in 0.38s ===============================",
+        "failures": [],
+        "assertions": []
+      }
+    ]
+  }
+]

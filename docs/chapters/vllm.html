@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The moment vLLM lets someone else in · Inside Inference</title><meta name="description" content="A long answer has barely started when a second question arrives. The newcomer gets all 24 of its tokens and leaves while the first reader is still watching words appear. In a log of 256 steps, a singl"><meta name="author" content="Sharan Harsoor">
+<link rel="canonical" href="https://sharanharsoor.github.io/inside-inference/chapters/vllm.html"><meta property="og:title" content="The moment vLLM lets someone else in · Inside Inference"><meta property="og:type" content="article"><meta property="og:description" content="A long answer has barely started when a second question arrives. The newcomer gets all 24 of its tokens and leaves while the first reader is still watching words appear. In a log of 256 steps, a singl">
+<link rel="icon" href="../theme/mark.svg"><link rel="preload" href="../theme/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../theme/reader.css"><link rel="stylesheet" href="../theme/code.css">
+<script defer src="../theme/read.js"></script></head><body data-root="../">
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast wide"><a class="brand" href="../index.html"><img width="32" height="32" alt="" src="../theme/mark.svg">Inside Inference</a><nav aria-label="Main"><a aria-current="page" href="../index.html#chapters">Chapters</a><a  href="../field-notes.html">Field notes</a><a  href="../laboratory.html">Labs</a><a  href="../about.html">About</a></nav>
+<div class="actions"><button data-search title="Search (⌘ K or Ctrl K)" aria-label="Search articles and labs" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg></button><a href="https://github.com/sharanharsoor/inside-inference" aria-label="GitHub repository" title="GitHub"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.45 11.45 0 0 0-3.62 22.31c.57.1.78-.25.78-.55v-2.12c-3.19.69-3.86-1.34-3.86-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.25.73-1.54-2.54-.28-5.22-1.27-5.22-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.15 1.17a11.2 11.2 0 0 1 5.73 0c2.18-1.48 3.14-1.17 3.14-1.17.63 1.58.24 2.74.12 3.03.73.8 1.18 1.82 1.18 3.07 0 4.4-2.68 5.37-5.23 5.65.41.35.78 1.06.78 2.14v3.11c0 .3.2.66.79.55A11.45 11.45 0 0 0 12 .8Z"/></svg></a></div></header>
+<main id="main"><article class="reading">
+    <header class="intro"><div class="eyebrow">Chapter 04 &nbsp; / &nbsp; vLLM</div><h1>The moment vLLM lets someone else in</h1><div class="lede"><p>A long answer has barely started when a second question arrives. The newcomer gets all 24 of its tokens and leaves while the first reader is still watching words appear. In a log of 256 steps, a single row explains how that became possible.</p></div>
+    <div class="by">Sharan Harsoor &nbsp; · &nbsp; 7 min read · <a href="../labs/vllm.html">Run the lab</a></div><details class="toc"><summary>In this article</summary><a href="#the-problem-with-a-fixed-guest-list">The problem with a fixed guest list</a><a href="#wait-for-the-first-real-text">Wait for the first real text</a><a href="#find-the-decision-in-the-code">Find the decision in the code</a><a href="#a-place-in-every-batch-can-still-mean-a-long-wait">A place in every batch can still mean a long wait</a><a href="#two-clocks-for-a-faster-server">Two clocks for a faster server</a></details></header>
+    <div class="prose">
+<h2 id="the-problem-with-a-fixed-guest-list">The problem with a fixed guest list<a aria-label="Link to The problem with a fixed guest list" class="anchor" href="#the-problem-with-a-fixed-guest-list">#</a></h2>
+<p>Imagine serving a roomful of students with one language model. One student wants a word translated. Another wants a chapter rewritten. Running their requests together lets the machine use the same model weights to work on several sequences at once. That group of sequences is a <strong>batch</strong>.</p>
+<p>Now freeze the membership until the last answer finishes. The translation takes only a few steps. Someone else wants a translation, and there is space where the first translation just finished. Yet the newcomer waits for the chapter. Even an accurate estimate of the first student's answer length would do little to help someone who arrives a second later.</p>
+<p>There is a natural point at which to reconsider the guest list. In ordinary generation a model takes a step, produces a token, and needs that token to predict the next one. When it returns control, take stock. Which sequences ended? Who just arrived? Which inputs fit alongside the unfinished work?</p>
+<p>The <a href="https://www.usenix.org/conference/osdi22/presentation/yu">Orca paper</a> calls this iteration-level scheduling. The behavior people look for in a serving engine today is <strong>continuous batching</strong>. Requests can join and leave between steps. To see it in vLLM, we arranged for the second student to arrive at a very particular time.</p>
+<h2 id="wait-for-the-first-real-text">Wait for the first real text<a aria-label="Link to Wait for the first real text" class="anchor" href="#wait-for-the-first-real-text">#</a></h2>
+<p>We used Qwen2.5-0.5B-Instruct with four-bit weights on Apple silicon, running vLLM 0.35.0 with the Metal plugin and MLX. We allowed four active sequences. The <a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/assets/engine-labs/continuous_batching.py">client</a> gave request A a 256-token answer and B a 24-token answer. For this measurement we suppressed early stopping so the lengths would be predictable.</p>
+<p>Start A. Read its stream. Ignore the event that announces the assistant's role. As soon as a fragment carries actual text, dispatch B on a second connection. That trigger establishes something that a pair of simultaneous submissions cannot. The first request is already producing an answer.</p>
+<p>On the client clock, A's first text appeared at 74.011 milliseconds. B went out at 74.251 and finished at 217.736. A finished at 808.452. These times establish overlap at the client. A server could still alternate between the two jobs, giving each a whole step to itself. We need to open the <a href="../lab/inference-results/phase04/batching.json">engine trace</a>.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>A</th>
+<th>B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Read 38 positions and predict token 1</td>
+<td>Absent</td>
+</tr>
+<tr>
+<td>1 to 4</td>
+<td>Predict tokens 2 through 5</td>
+<td>Absent</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Predict token 6</td>
+<td>Read 20 positions and predict token 1</td>
+</tr>
+<tr>
+<td>6 to 28</td>
+<td>Predict tokens 7 through 29</td>
+<td>Predict tokens 2 through 24</td>
+</tr>
+<tr>
+<td>29 to 255</td>
+<td>Finish the remaining 227 tokens</td>
+<td>Done</td>
+</tr>
+</tbody>
+</table></div>
+<p>Step 5 contains <strong>one prefill and one decode</strong>. Prefill means processing the input. At its final position the model already has the scores it needs to choose the first output token. Decode feeds that choice back to predict the next one. That explains how B gets 24 tokens from a prefill and just 23 subsequent decode steps.</p>
+<p>The logs give counts per step. We inferred the identities from the isolated arrival order and measured lengths. You can check that reconstruction with a few lines of Python from the archive root.</p>
+<div class="snippet"><div><span>python</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="n">run</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="s2">"inference-results/phase04/batching.json"</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">())</span>
+<span class="n">steps</span> <span class="o">=</span> <span class="n">run</span><span class="p">[</span><span class="s2">"engine_steps"</span><span class="p">]</span>
+<span class="n">mixed</span> <span class="o">=</span> <span class="p">[</span><span class="n">s</span><span class="p">[</span><span class="s2">"step"</span><span class="p">]</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">steps</span> <span class="k">if</span> <span class="n">s</span><span class="p">[</span><span class="s2">"prefills"</span><span class="p">]</span> <span class="ow">and</span> <span class="n">s</span><span class="p">[</span><span class="s2">"decodes"</span><span class="p">]]</span>
+<span class="k">assert</span> <span class="n">mixed</span> <span class="o">==</span> <span class="p">[</span><span class="mi">5</span><span class="p">]</span>
+<span class="k">assert</span> <span class="nb">sum</span><span class="p">(</span><span class="n">s</span><span class="p">[</span><span class="s2">"decodes"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">2</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">steps</span><span class="p">)</span> <span class="o">==</span> <span class="mi">23</span>
+<span class="k">assert</span> <span class="nb">sum</span><span class="p">(</span><span class="n">s</span><span class="p">[</span><span class="s2">"decode_positions"</span><span class="p">]</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">steps</span><span class="p">)</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">256</span> <span class="o">+</span> <span class="mi">24</span>
+</code></pre></div>
+<p>A person inspecting only the last 200 log entries would see one lonely decoder. The most informative part of this experiment lasted less than a ninth of the steps.</p>
+<h2 id="find-the-decision-in-the-code">Find the decision in the code<a aria-label="Link to Find the decision in the code" class="anchor" href="#find-the-decision-in-the-code">#</a></h2>
+<p>Where would you put a breakpoint if B never joined? Start with the plan for a single iteration. The <a href="https://vllm.ai/blog/2025-09-05-anatomy-of-vllm">vLLM engine walkthrough</a> gives a map of the components. For precise behavior, follow the version used here.</p>
+<figure><a href="../figures/b44e0da6d86479.svg"><img alt="Find the decision in the code. The text version is under Diagram source." loading="lazy" src="../figures/b44e0da6d86479.svg"/></a><figcaption><a href="../figures/b44e0da6d86479.svg">Open full size ↗</a><details><summary>Diagram source</summary><pre>flowchart LR
+    I[Input IDs] --&gt; W[Waiting requests]
+    W --&gt; S[Scheduler]
+    S --&gt; P[Positions and cache slots]
+    P --&gt; M[Model worker]
+    M --&gt; U[Update each request]
+    U --&gt; S
+    U --&gt; O[Stream results]</pre></details></figcaption></figure><p>A frontend converts the conversation into a sequence of integer token IDs. In the multiprocess path it hands work to an engine core. A message can already have reached the core and still be waiting for admission. The <a href="https://github.com/vllm-project/vllm/blob/v0.35.0/vllm/v1/core/sched/scheduler.py#L735-L761">scheduler's main method</a> asks how many positions each request still needs computed. A has one new position. B has twenty. Seen this way, prefill and decode can appear on the same work order.</p>
+<p>Three limits are easy to confuse. Our server allowed 2,048 positions in one sequence, four active sequences and 512 positions of work in a step. A two-sequence batch can exhaust the last limit with plenty of sequence slots left. The scheduler must also reserve memory for the keys and values that attention will use later. Look for <code>allocate_slots</code> and <code>num_scheduled_tokens</code> in the <a href="https://github.com/vllm-project/vllm/blob/v0.35.0/vllm/v1/core/sched/scheduler.py#L1521-L1656">admission path</a>.</p>
+<p>Read the shorter <a href="https://github.com/vllm-project/vllm/blob/v0.35.0/vllm/v1/engine/core.py#L720-L756">engine step</a> to follow that plan into execution. On this machine a Metal worker delegates model computation to a runner. The computed scores become selected tokens, and the scheduler updates each request. A queued version of the loop can have work in flight. The simple path makes the ownership of each decision easier to see.</p>
+<h2 id="a-place-in-every-batch-can-still-mean-a-long-wait">A place in every batch can still mean a long wait<a aria-label="Link to A place in every batch can still mean a long wait" class="anchor" href="#a-place-in-every-batch-can-still-mean-a-long-wait">#</a></h2>
+<p>Replace B's twenty positions with 1,400. A is counting in words. B has been given a long succession of the word “blue” and asked to name the repeated color. The exercise is deliberately easy to answer and expensive to read.</p>
+<p>With <a href="https://docs.vllm.ai/en/latest/configuration/optimization/#chunked-prefill">chunked prefill</a>, the scheduler can spread the reading over several steps. Give A one position out of 512. B gets 511. Do that again and 378 remain. A advances in each step, yet the worker must now process hundreds of input positions alongside it.</p>
+<p>In the <a href="../lab/inference-results/phase04/chunk512.json">Metal run</a>, we measured the longest pause between A's nonempty text fragments in each of three trials. The median jumped from 3.36 milliseconds alone to 73.17 with B. The client can buffer text, so we cannot assign each gap to an individual operation on the device.</p>
+<p>Would a larger budget help? We compared both sizes on a separate Linux ARM64 CPU setup using BF16 weights, with prefix reuse disabled. Read across these two rows together. The Metal timings belong to a different experiment.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Positions per step</th>
+<th>B's chunks</th>
+<th>A's median longest gap</th>
+<th>B's median first text</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../lab/inference-results/phase04/cpu-512.json">512</a></td>
+<td>511 + 511 + 378</td>
+<td>1,332 ms</td>
+<td>3,547 ms</td>
+</tr>
+<tr>
+<td><a href="../lab/inference-results/phase04/cpu-1024.json">1,024</a></td>
+<td>1,023 + 377</td>
+<td>2,389 ms</td>
+<td>3,513 ms</td>
+</tr>
+</tbody>
+</table></div>
+<p>The larger budget bought B one fewer step. Its first-text measurements overlapped across the three trials at each setting. Meanwhile A's longest pause grew by about a second. The <a href="https://arxiv.org/abs/2403.02310">Sarathi-Serve paper</a> explores this tension between admitting prompt work and keeping streams moving. One useful test for a scheduler change is to record the experience of the reader who was already there.</p>
+<h2 id="two-clocks-for-a-faster-server">Two clocks for a faster server<a aria-label="Link to Two clocks for a faster server" class="anchor" href="#two-clocks-for-a-faster-server">#</a></h2>
+<p>Back on Metal, we ran <a href="../lab/inference-results/phase04/concurrency.json">eight warm requests</a> with one client, then two, then four. Every answer reached 64 tokens. Four clients finished the group in 438 milliseconds against 1,421 with one. The median individual response grew from 168.0 to 216.7 milliseconds.</p>
+<p>Add up the eight request durations at concurrency four and you get 1.742 seconds of waiting inside 0.438 seconds of wall time. Those waits overlap. Dividing the two gives an average of 3.98 outstanding requests. A batch job owner and an interactive reader could reasonably choose different settings after seeing the same result.</p>
+<p>Finally, what happens when a reader leaves? In a <a href="../lab/inference-results/phase04/cancel.json">cancellation test</a>, a full stream took 1,024 iterations. After the client closed early, the interrupted stream stopped at 36. The abort counter stayed at zero. Both queues emptied, the active cache gauge returned to zero, and the server handled another request.</p>
+<p>Just before the close, that gauge implied five blocks of memory in use. What exactly was inside them, and what could the next reader inherit? To answer that, we need to count the bytes in a single token.</p>
+</div><section class="related"><h2>Keep exploring</h2><p><a href="../labs/vllm.html">Serve concurrent requests</a> <span class="arrow" aria-hidden="true">→</span></p><p><a href="../lab/inference-learning-workbook/assets/phase-04/distributed-request.html">When one chat URL serves many machines</a> <span class="arrow" aria-hidden="true">→</span></p><p><a href="../lab/inference-learning-workbook/assets/phase-04/ecosystem-placement-reference.html">Optional ecosystem-placement reference</a> <span class="arrow" aria-hidden="true">→</span></p><p><a href="../lab/inference-learning-workbook/assets/phase-04/first-chat-and-ipc.html">One command, two vLLM processes</a> <span class="arrow" aria-hidden="true">→</span></p><p><a href="../notes/engine.html">Follow a chat call through vLLM</a> <span class="arrow" aria-hidden="true">→</span></p><p><a href="../notes/benchmarks.html">One benchmark, three winners</a> <span class="arrow" aria-hidden="true">→</span></p><p><a href="../notes/reading.html">Where to look when the diagram ends</a> <span class="arrow" aria-hidden="true">→</span></p></section>
+    <div class="feedback"><a href="https://github.com/sharanharsoor/inside-inference/blob/main/chapters/04.md">Read the Markdown ↗</a><a href="https://github.com/sharanharsoor/inside-inference/edit/main/chapters/04.md">Suggest an edit ↗</a></div>
+    <nav class="pagepair" aria-label="Continue reading"><a href="attention.html"><small>← Previous</small>The missing fiftieth token</a><a href="kv-cache.html"><small>Next →</small>What fits in a token?</a></nav></article></main>
+<footer class="wide"><a class="brand" href="../index.html"><img width="32" height="32" alt="" src="../theme/mark.svg">Inside Inference</a><span>Written by <a href="https://github.com/sharanharsoor">Sharan Harsoor</a></span><a href="https://github.com/sharanharsoor/inside-inference/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="#main">Back to top ↑</a></footer>
+<dialog aria-label="Search"><form method="dialog"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg><input type="search" placeholder="Search chapters, notes and labs" aria-label="Search chapters, notes and labs" autocomplete="off"><button aria-label="Close search">Esc</button></form><div id="matches" aria-live="polite"></div></dialog>
+</body></html>

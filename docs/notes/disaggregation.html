@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The price of moving a prompt · Inside Inference</title><meta name="description" content="A decoder becomes available across the network 40 milliseconds before one nearby. Sending it an 8,192-token prompt sounds cheap. Sending it the work already done on that prompt can cost 768 MiB. Is th"><meta name="author" content="Sharan Harsoor">
+<link rel="canonical" href="https://sharanharsoor.github.io/inside-inference/notes/disaggregation.html"><meta property="og:title" content="The price of moving a prompt · Inside Inference"><meta property="og:type" content="article"><meta property="og:description" content="A decoder becomes available across the network 40 milliseconds before one nearby. Sending it an 8,192-token prompt sounds cheap. Sending it the work already done on that prompt can cost 768 MiB. Is th">
+<link rel="icon" href="../theme/mark.svg"><link rel="preload" href="../theme/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../theme/reader.css"><link rel="stylesheet" href="../theme/code.css">
+<script defer src="../theme/read.js"></script></head><body data-root="../">
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast wide"><a class="brand" href="../index.html"><img width="32" height="32" alt="" src="../theme/mark.svg">Inside Inference</a><nav aria-label="Main"><a  href="../index.html#chapters">Chapters</a><a aria-current="page" href="../field-notes.html">Field notes</a><a  href="../laboratory.html">Labs</a><a  href="../about.html">About</a></nav>
+<div class="actions"><button data-search title="Search (⌘ K or Ctrl K)" aria-label="Search articles and labs" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg></button><a href="https://github.com/sharanharsoor/inside-inference" aria-label="GitHub repository" title="GitHub"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.45 11.45 0 0 0-3.62 22.31c.57.1.78-.25.78-.55v-2.12c-3.19.69-3.86-1.34-3.86-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.25.73-1.54-2.54-.28-5.22-1.27-5.22-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.15 1.17a11.2 11.2 0 0 1 5.73 0c2.18-1.48 3.14-1.17 3.14-1.17.63 1.58.24 2.74.12 3.03.73.8 1.18 1.82 1.18 3.07 0 4.4-2.68 5.37-5.23 5.65.41.35.78 1.06.78 2.14v3.11c0 .3.2.66.79.55A11.45 11.45 0 0 0 12 .8Z"/></svg></a></div></header>
+<main id="main"><article class="reading">
+    <header class="intro"><div class="eyebrow">Field note</div><h1>The price of moving a prompt</h1><div class="lede"><p>A decoder becomes available across the network 40 milliseconds before one nearby. Sending it an 8,192-token prompt sounds cheap. Sending it the work already done on that prompt can cost 768 MiB. Is the idle machine still worth using?</p></div>
+    <div class="by">Sharan Harsoor &nbsp; · &nbsp; 8 min read</div><details class="toc"><summary>In this article</summary><a href="#why-split-a-request-in-two">Why split a request in two?</a><a href="#what-crosses-the-boundary">What crosses the boundary?</a><a href="#follow-one-pull-through-nixl">Follow one pull through NIXL</a><a href="#where-lmcache-fits">Where LMCache fits</a><a href="#why-deepseek-counts-different-things-in-each-pool">Why DeepSeek counts different things in each pool</a><a href="#what-we-could-measure-on-a-cpu">What we could measure on a CPU</a><a href="#the-experiment-to-run-before-buying-capacity">The experiment to run before buying capacity</a></details></header>
+    <div class="prose">
+<h2 id="why-split-a-request-in-two">Why split a request in two?<a aria-label="Link to Why split a request in two?" class="anchor" href="#why-split-a-request-in-two">#</a></h2>
+<p>A model streams an explanation steadily until someone else submits a long report. Suddenly the next word takes much longer. Both requests may be healthy.</p>
+<p>During <strong>prefill</strong>, the model processes many input positions together, keeping the accelerator's compute units busy. During <strong>decode</strong>, each active sequence ordinarily contributes one new position per step. At small batch sizes, reading weights and earlier attention state can dominate. A large prefill sharing a step with a decode can stretch that step for everyone.</p>
+<p>One response is to divide the long prompt into chunks and admit some alongside the ongoing decodes. <a href="https://arxiv.org/abs/2403.02310">Sarathi-Serve</a> develops this scheduling approach. It makes a strong baseline for any experiment that proposes buying more machines or moving more data.</p>
+<p>Another response is <strong>prefill and decode disaggregation</strong>. Give each stage a pool of workers, then move the intermediate state between them. <a href="https://arxiv.org/abs/2401.09670">DistServe</a> asks how to allocate GPUs, choose parallelism for each stage and place the groups given the bandwidth between them. The objective is goodput. A useful operational measure is the number of requests per second per GPU that finish successfully and meet both latency targets.</p>
+<p>Time to first token measures the wait before an answer begins. Time per output token describes its subsequent pace. Track the longest inter-token gaps too. A conspicuous pause can disappear into a fine average.</p>
+<h2 id="what-crosses-the-boundary">What crosses the boundary?<a aria-label="Link to What crosses the boundary?" class="anchor" href="#what-crosses-the-boundary">#</a></h2>
+<p>To skip prefill, the decoder needs the earlier keys and values at each relevant attention layer and the positions they represent. Block 17 in one process can occupy a different slot in another.</p>
+<p>Consider a dense, full-attention model with the geometry in the <a href="../lab/inference-results/phase07/transfer.json">worked payload estimate</a>. It uses 24 layers, eight key/value heads per layer, 128 elements per head and two bytes per element. Count the heads that store keys and values. Several query heads may share a single KV head.</p>
+<div class="snippet"><div><span>python</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="n">layers</span><span class="p">,</span> <span class="n">kv_heads</span><span class="p">,</span> <span class="n">width</span><span class="p">,</span> <span class="n">element_bytes</span> <span class="o">=</span> <span class="mi">24</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">128</span><span class="p">,</span> <span class="mi">2</span>
+<span class="n">bytes_per_token</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">layers</span> <span class="o">*</span> <span class="n">kv_heads</span> <span class="o">*</span> <span class="n">width</span> <span class="o">*</span> <span class="n">element_bytes</span>
+<span class="n">state</span> <span class="o">=</span> <span class="mi">8192</span> <span class="o">*</span> <span class="n">bytes_per_token</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">bytes_per_token</span><span class="p">,</span> <span class="n">state</span> <span class="o">/</span> <span class="mi">2</span><span class="o">**</span><span class="mi">20</span><span class="p">)</span>  <span class="c1"># 98304, 768.0</span>
+</code></pre></div>
+<p>The leading two pays for both K and V. That gives 96 KiB per position and 0.75 GiB for this prompt. These are logical tensor bytes. Block rounding, sharding, quantization metadata and previously resident blocks can all change the traffic a link sees. A sliding attention window can also change which positions survive.</p>
+<p>Now assume no overlap, identical service times beyond the transfer and 2 milliseconds of setup. The remote decoder's 40 millisecond head start leaves 38 milliseconds for data. Divide 0.75 GiB by 0.038 seconds. The break-even bandwidth is <strong>about 19.74 GiB/s</strong>.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Effective bandwidth</th>
+<th style="text-align:right">Payload time</th>
+<th style="text-align:right">Time gained after setup</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10 GiB/s</td>
+<td style="text-align:right">75 ms</td>
+<td style="text-align:right">37 ms slower</td>
+</tr>
+<tr>
+<td>25 GiB/s</td>
+<td style="text-align:right">30 ms</td>
+<td style="text-align:right">8 ms faster</td>
+</tr>
+<tr>
+<td>50 GiB/s</td>
+<td style="text-align:right">15 ms</td>
+<td style="text-align:right">23 ms faster</td>
+</tr>
+</tbody>
+</table></div>
+<p>Suppose the remote decoder already has half the required blocks and can skip them. At 10 GiB/s the payload time falls to 37.5 milliseconds. The route now wins by half a millisecond, hardly a robust margin. These are calculated scenarios. A full deployment also changes the queues on both sides, so the 40 millisecond head start itself has to be measured under load.</p>
+<h2 id="follow-one-pull-through-nixl">Follow one pull through NIXL<a aria-label="Link to Follow one pull through NIXL" class="anchor" href="#follow-one-pull-through-nixl">#</a></h2>
+<p><a href="https://llm-d.ai/docs/architecture/disaggregation">llm-d's disaggregation architecture</a> coordinates the two stages. In the pull path described in <a href="https://llm-d.ai/blog/networking-for-distributed-inference-llm-d">its networking walkthrough</a>, the decoder initiates a read of the prefiller's memory. The <a href="https://github.com/ai-dynamo/nixl">NVIDIA Inference Xfer Library</a>, or NIXL, gives applications common operations for registering memory, describing transfers and checking completion across different transports.</p>
+<figure><a href="../figures/54c2705d083eec.svg"><img alt="Follow one pull through NIXL. The text version is under Diagram source." loading="lazy" src="../figures/54c2705d083eec.svg"/></a><figcaption><a href="../figures/54c2705d083eec.svg">Open full size ↗</a><details><summary>Diagram source</summary><pre>sequenceDiagram
+    participant R as Request coordinator
+    participant P as Prefill worker
+    participant D as Decode worker
+    R-&gt;&gt;P: Process prompt
+    P--&gt;&gt;R: Return handoff metadata and retain blocks
+    R-&gt;&gt;D: Continue request using metadata
+    D-&gt;&gt;D: Reserve local blocks and identify misses
+    D-&gt;&gt;P: Initiate reads for missing ranges
+    P--&gt;&gt;D: Transfer KV into local slots
+    D-&gt;&gt;P: Signal completion
+    D--&gt;&gt;R: Return generated output</pre></details></figcaption></figure><p>With one-sided remote direct memory access, or RDMA, network hardware can serve the data read without the remote application packaging each block. New worker pairs may still need to exchange connection information and check layout compatibility on the first request.</p>
+<p>Read vLLM's <a href="https://github.com/vllm-project/vllm/blob/v0.35.0/vllm/distributed/kv_transfer/kv_connector/v1/base.py">connector interface</a> alongside its <a href="https://github.com/vllm-project/vllm/blob/v0.35.0/vllm/distributed/kv_transfer/kv_connector/v1/nixl/connector.py">NIXL implementation</a>. Three transitions explain most of the engineering problem.</p>
+<ol>
+<li><strong>Find the reusable range.</strong> The scheduler asks <code>get_num_new_matched_tokens</code> how much more state is available beyond the locally computed prefix. A positive answer is a promise of work the connector can supply.</li>
+<li><strong>Give the incoming bytes a home.</strong> After allocating local blocks, the scheduler calls <code>update_state_after_alloc</code>. The transfer needs a mapping between the source positions and those local destinations. The worker can begin asynchronous loads with <code>start_load_kv</code>.</li>
+<li><strong>Establish completion.</strong> The worker reports finished operations through <code>get_finished</code>. Track failed loads separately. A decoder cannot safely consume a block still in flight, and a prefiller that recycles a source slot too early risks serving unrelated state.</li>
+</ol>
+<p>The lifetimes matter most when a worker disappears. A lease bounds how long a producer retains blocks for a missing consumer. On the other side, the <a href="https://docs.vllm.ai/en/stable/features/nixl_connector_usage/">vLLM NIXL guide</a> describes both failing a load and recomputing locally. Recompute may rescue the affected request while delaying every other decode sharing the worker. Count it explicitly. A successful answer alone could conceal a completely broken transfer path.</p>
+<h2 id="where-lmcache-fits">Where LMCache fits<a aria-label="Link to Where LMCache fits" class="anchor" href="#where-lmcache-fits">#</a></h2>
+<p>The first question about a report needs a handoff to a decoder. A follow-up minutes later would benefit from finding that state even after GPU eviction. Now we need retention and lookup across requests.</p>
+<p>The <a href="https://arxiv.org/abs/2510.09665">LMCache paper</a> describes both uses and techniques for batching data movement and overlapping it with computation. A concrete example is the <a href="https://docs.lmcache.ai/mp/disaggregated_prefill.html">multiprocess disaggregated prefill guide</a>. In that configuration, vLLM's <code>MultiConnector</code> combines a <code>NixlConnector</code> for the current handoff with an <code>LMCacheMPConnector</code> for each worker's local cache service. The prefiller first looks on its GPU, then in LMCache, then computes missing state. Sharing stored state between those separate services requires additional coordination.</p>
+<p><a href="https://arxiv.org/abs/2407.00079">Mooncake</a> takes a broader view of the same resource problem. Its scheduler considers KV placement across a fleet and when to reject work under overload. That choice matters when the prefill pool can generate new blocks faster than the decoder pool can absorb them. Allowing more prefill work into the system can leave more memory tied up waiting for readers.</p>
+<h2 id="why-deepseek-counts-different-things-in-each-pool">Why DeepSeek counts different things in each pool<a aria-label="Link to Why DeepSeek counts different things in each pool" class="anchor" href="#why-deepseek-counts-different-things-in-each-pool">#</a></h2>
+<p>Two decoders can each serve eight requests while one attends to ten times as much history. The <a href="https://github.com/deepseek-ai/open-infra-index/blob/main/202502OpenSourceWeek/day_6_one_more_thing_deepseekV3R1_inference_system_overview.md">DeepSeek-V3/R1 system overview</a> gives a concrete answer. Its decode balancer watches both request counts and KV occupancy. Its prefill balancer watches input token counts and the work needed for attention. A scheduler that tracks requests alone would miss the discrepancy.</p>
+<p>DeepSeek spreads specialized neural networks called experts across GPUs, a technique known as expert parallelism. Its overview describes 32-way expert parallelism across four nodes for prefill and 144-way across eighteen nodes for decode. Each unit has its own communication to schedule as tokens travel to and from experts. That traffic is separate from the KV handoff between pools.</p>
+<p>Read the <a href="https://github.com/deepseek-ai/profile-data">published profiler notes</a> alongside the overview. They show how computation on one small batch can occupy time while another exchanges data. The decode profile used 128-way expert parallelism and simulated perfectly balanced routing. Use that trace to study overlap. Predicting the tail latency of the 144-way service would require evidence about real load imbalances as well.</p>
+<h2 id="what-we-could-measure-on-a-cpu">What we could measure on a CPU<a aria-label="Link to What we could measure on a CPU" class="anchor" href="#what-we-could-measure-on-a-cpu">#</a></h2>
+<p>Our <a href="../lab/inference-results/phase05-transfer/roundtrip.json">two-process experiment</a> used a different geometry. SmolLM2 stored 37 positions across 30 layers in 60 float32 tensors. The writer exited before the reader opened the file. The reader restored 1,704,960 payload bytes, processed the withheld next input and matched 12 greedy predictions from an independent calculation. It also rejected seven bad inputs, including a changed prefix and a shortened tensor.</p>
+<p>A <a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/assets/phase-05/transfer_benchmark.py">second experiment</a> kept one model loaded and varied the prefix. Each trial either read and checked a warm local file before processing 12 new positions, or processed the entire sequence from scratch. The timer stopped at the first selected output ID. Here is how to calculate the paired saving from the <a href="../lab/inference-results/phase05-transfer/transfer-benchmark.json">recorded trials</a>, starting in the archive's <code>lab</code> directory.</p>
+<div class="snippet"><div><span>python</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">statistics</span><span class="w"> </span><span class="kn">import</span> <span class="n">median</span>
+
+<span class="n">data</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="s2">"inference-results/phase05-transfer/transfer-benchmark.json"</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">())</span>
+<span class="k">for</span> <span class="n">size</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">32</span><span class="p">,</span> <span class="mi">128</span><span class="p">,</span> <span class="mi">512</span><span class="p">):</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="p">[</span><span class="n">r</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">data</span><span class="p">[</span><span class="s2">"trials"</span><span class="p">]</span> <span class="k">if</span> <span class="n">r</span><span class="p">[</span><span class="s2">"prefix_length"</span><span class="p">]</span> <span class="o">==</span> <span class="n">size</span><span class="p">]</span>
+    <span class="n">gains</span> <span class="o">=</span> <span class="p">[</span><span class="n">r</span><span class="p">[</span><span class="s2">"recomputed"</span><span class="p">][</span><span class="s2">"ready_ms"</span><span class="p">]</span> <span class="o">-</span> <span class="n">r</span><span class="p">[</span><span class="s2">"restored"</span><span class="p">][</span><span class="s2">"ready_ms"</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">]</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">size</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">median</span><span class="p">(</span><span class="n">gains</span><span class="p">),</span> <span class="mi">2</span><span class="p">),</span> <span class="nb">sum</span><span class="p">(</span><span class="n">g</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">for</span> <span class="n">g</span> <span class="ow">in</span> <span class="n">gains</span><span class="p">))</span>
+</code></pre></div>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align:right">Saved positions</th>
+<th style="text-align:right">Median paired saving</th>
+<th style="text-align:right">Restore won</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">4</td>
+<td style="text-align:right">−0.47 ms</td>
+<td style="text-align:right">4 of 8</td>
+</tr>
+<tr>
+<td style="text-align:right">32</td>
+<td style="text-align:right">7.12 ms</td>
+<td style="text-align:right">8 of 8</td>
+</tr>
+<tr>
+<td style="text-align:right">128</td>
+<td style="text-align:right">34.75 ms</td>
+<td style="text-align:right">8 of 8</td>
+</tr>
+<tr>
+<td style="text-align:right">512</td>
+<td style="text-align:right">156.56 ms</td>
+<td style="text-align:right">8 of 8</td>
+</tr>
+</tbody>
+</table></div>
+<p>The four-position case is a useful warning. Correct state was available every time, and half the restores still lost. At 512 positions the <a href="../lab/inference-learning-workbook/assets/phase-05/transfer-timing.html">component timings</a> put the median integrity check at 8.13 milliseconds, well above the 1.61 milliseconds spent reading the tensor bytes. The files were warm. These observations establish neither physical disk bandwidth nor remote transfer speed. At 128 positions the first selected token ended the answer immediately, so a client waiting for visible text would have no first-text timestamp.</p>
+<h2 id="the-experiment-to-run-before-buying-capacity">The experiment to run before buying capacity<a aria-label="Link to The experiment to run before buying capacity" class="anchor" href="#the-experiment-to-run-before-buying-capacity">#</a></h2>
+<p>Start with equal accelerator budgets and the same distribution of arrivals, prompt lengths, shared prefixes and output limits. Compare colocated chunked prefill against the split topology. Repeat with new worker pairs and warm ones. Record the first visible token, gaps between tokens, completion, failures and requests meeting both targets. Keep rejected work in the offered load.</p>
+<p>For a sample of individual requests, join the producer's retained blocks, the consumer's local hits, connector bytes, completion notifications and any fallback to recomputation. Interrupt one transfer in an isolated test and check both the client outcome and eventual release of memory. Measure how much of the transfer actually delays the next user-visible token. Work that overlaps another necessary step need only be charged once.</p>
+<p>NIXL, LMCache, RDMA and a split GPU fleet remain unmeasured here. Compare our idle decoder's 40 millisecond lead with the added delay the user actually experiences.</p>
+</div><section class="related"><h2>Keep exploring</h2><p><a href="../chapters/kv-cache.html">What fits in a token?</a> <span class="arrow" aria-hidden="true">→</span></p><p><a href="../chapters/sglang.html">The branch SGLang lets go</a> <span class="arrow" aria-hidden="true">→</span></p><p><a href="../chapters/llm-d.html">The replica that forgot the prompt</a> <span class="arrow" aria-hidden="true">→</span></p><p><a href="reading.html">Where to look when the diagram ends</a> <span class="arrow" aria-hidden="true">→</span></p></section>
+    <div class="feedback"><a href="https://github.com/sharanharsoor/inside-inference/blob/main/notes/disaggregation.md">Read the Markdown ↗</a><a href="https://github.com/sharanharsoor/inside-inference/edit/main/notes/disaggregation.md">Suggest an edit ↗</a></div>
+    <nav class="pagepair" aria-label="Continue reading"><a href="tenfold.html"><small>← Previous</small>What shrank when the cache got smaller?</a><a href="reading.html"><small>Next →</small>Where to look when the diagram ends</a></nav></article></main>
+<footer class="wide"><a class="brand" href="../index.html"><img width="32" height="32" alt="" src="../theme/mark.svg">Inside Inference</a><span>Written by <a href="https://github.com/sharanharsoor">Sharan Harsoor</a></span><a href="https://github.com/sharanharsoor/inside-inference/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="#main">Back to top ↑</a></footer>
+<dialog aria-label="Search"><form method="dialog"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg><input type="search" placeholder="Search chapters, notes and labs" aria-label="Search chapters, notes and labs" autocomplete="off"><button aria-label="Close search">Esc</button></form><div id="matches" aria-live="polite"></div></dialog>
+</body></html>

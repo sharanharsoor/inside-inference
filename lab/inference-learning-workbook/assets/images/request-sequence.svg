@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1100" viewBox="0 0 1600 1100">
+<rect width="100%" height="100%" fill="white"/>
+<text x="50" y="62.68" text-anchor="start" font-family="Arial, sans-serif" font-size="38" fill="#15314b">One chat request through Semantic Router</text>
+<text x="50" y="106.64" text-anchor="start" font-family="Arial, sans-serif" font-size="24" fill="#4d6174">Request path only. Supporting storage omitted. | Phase 1, Lab 2 | 19 November 2026</text>
+<rect x="20" y="140" width="280" height="90" rx="15" fill="#eef5fc" stroke="#bad1e5" stroke-width="2"/>
+<text x="160" y="174.78" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" fill="#15314b">Your client</text>
+<text x="160" y="204.78" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" fill="#15314b">Mac terminal</text>
+<polyline points="160,230 160,992" fill="none" stroke="#b9c9d8" stroke-width="2" stroke-dasharray="9 8"/>
+<rect x="440" y="140" width="280" height="90" rx="15" fill="#eef5fc" stroke="#bad1e5" stroke-width="2"/>
+<text x="580" y="174.78" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" fill="#15314b">Envoy</text>
+<text x="580" y="204.78" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" fill="#15314b">HTTP :8899</text>
+<polyline points="580,230 580,992" fill="none" stroke="#b9c9d8" stroke-width="2" stroke-dasharray="9 8"/>
+<rect x="860" y="140" width="280" height="90" rx="15" fill="#eef5fc" stroke="#bad1e5" stroke-width="2"/>
+<text x="1000" y="174.78" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" fill="#15314b">Semantic Router</text>
+<text x="1000" y="204.78" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" fill="#15314b">ExtProc :50051</text>
+<polyline points="1000,230 1000,992" fill="none" stroke="#b9c9d8" stroke-width="2" stroke-dasharray="9 8"/>
+<rect x="1280" y="140" width="280" height="90" rx="15" fill="#eef5fc" stroke="#bad1e5" stroke-width="2"/>
+<text x="1420" y="174.78" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" fill="#15314b">Google Gemini</text>
+<text x="1420" y="204.78" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" fill="#15314b">HTTPS :443</text>
+<polyline points="1420,230 1420,992" fill="none" stroke="#b9c9d8" stroke-width="2" stroke-dasharray="9 8"/>
+<text x="370.0" y="265.92" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#15314b">1  Chat request</text>
+<text x="370.0" y="294.92" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#15314b">model=auto</text>
+<polyline points="160,310 580,310" fill="none" stroke="#1766a5" stroke-width="3"/>
+<polygon points="580.00,310.00 566.49,316.52 566.49,303.48" fill="#1766a5"/>
+<text x="790.0" y="381.92" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#15314b">2  ExtProc request inspection</text>
+<polyline points="580,402 1000,402" fill="none" stroke="#1766a5" stroke-width="3"/>
+<polygon points="1000.00,402.00 986.49,408.52 986.49,395.48" fill="#1766a5"/>
+<text x="790.0" y="449.92" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#15314b">3  default-route selects</text>
+<text x="790.0" y="478.92" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#15314b">gemini-lab</text>
+<polyline points="1000,494 580,494" fill="none" stroke="#19725a" stroke-width="3" stroke-dasharray="9 8"/>
+<polygon points="580.00,494.00 593.51,487.48 593.51,500.52" fill="#19725a"/>
+<text x="1000.0" y="565.92" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#15314b">4  Google request: model=gemini-2.5-flash-lite</text>
+<polyline points="580,586 1420,586" fill="none" stroke="#1766a5" stroke-width="3"/>
+<polygon points="1420.00,586.00 1406.49,592.52 1406.49,579.48" fill="#1766a5"/>
+<text x="1000.0" y="657.92" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#15314b">5  Generated answer and token usage</text>
+<polyline points="1420,678 580,678" fill="none" stroke="#19725a" stroke-width="3" stroke-dasharray="9 8"/>
+<polygon points="580.00,678.00 593.51,671.48 593.51,684.52" fill="#19725a"/>
+<text x="790.0" y="749.92" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#15314b">6  Process response</text>
+<polyline points="580,770 1000,770" fill="none" stroke="#1766a5" stroke-width="3"/>
+<polygon points="1000.00,770.00 986.49,776.52 986.49,763.48" fill="#1766a5"/>
+<text x="790.0" y="817.92" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#15314b">7  Validate and attach</text>
+<text x="790.0" y="846.92" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#15314b">routing metadata</text>
+<polyline points="1000,862 580,862" fill="none" stroke="#19725a" stroke-width="3" stroke-dasharray="9 8"/>
+<polygon points="580.00,862.00 593.51,855.48 593.51,868.52" fill="#19725a"/>
+<text x="370.0" y="909.92" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#15314b">8  HTTP 200</text>
+<text x="370.0" y="938.92" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#15314b">SR backend connected.</text>
+<polyline points="580,954 160,954" fill="none" stroke="#19725a" stroke-width="3" stroke-dasharray="9 8"/>
+<polygon points="160.00,954.00 173.51,947.48 173.51,960.52" fill="#19725a"/>
+<text x="50" y="1047.2" text-anchor="start" font-family="Arial, sans-serif" font-size="20" fill="#4d6174">Technical illustration reconstructed from learner observations. Not a screenshot.</text>
+</svg>

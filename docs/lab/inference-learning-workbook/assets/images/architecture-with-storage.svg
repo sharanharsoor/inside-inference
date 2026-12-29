@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1240" viewBox="0 0 1600 1240">
+<rect width="100%" height="100%" fill="white"/>
+<text x="45" y="62.68" text-anchor="start" font-family="Arial, sans-serif" font-size="38" fill="#15314b">The request path and supporting storage</text>
+<text x="45" y="106.64" text-anchor="start" font-family="Arial, sans-serif" font-size="24" fill="#4d6174">Observed request hops plus a Redis connection verified by Router startup logs</text>
+<rect x="70" y="225" width="360" height="170" rx="15" fill="#eef5fc" stroke="#bad1e5" stroke-width="2"/>
+<text x="250" y="274.08" text-anchor="middle" font-family="Arial, sans-serif" font-size="28" fill="#15314b">Your client</text>
+<text x="250" y="325.64" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" fill="#4d6174">Mac terminal</text>
+<rect x="610" y="225" width="360" height="170" rx="15" fill="#eef5fc" stroke="#bad1e5" stroke-width="2"/>
+<text x="790" y="274.08" text-anchor="middle" font-family="Arial, sans-serif" font-size="28" fill="#15314b">Envoy</text>
+<text x="790" y="325.64" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" fill="#4d6174">HTTP :8899</text>
+<text x="790" y="356.64" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" fill="#4d6174">App network only</text>
+<rect x="1160" y="225" width="360" height="170" rx="15" fill="#eef5fc" stroke="#bad1e5" stroke-width="2"/>
+<text x="1340" y="274.08" text-anchor="middle" font-family="Arial, sans-serif" font-size="28" fill="#15314b">Google Gemini</text>
+<text x="1340" y="325.64" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" fill="#4d6174">HTTPS :443</text>
+<rect x="610" y="565" width="360" height="170" rx="15" fill="#eef5fc" stroke="#bad1e5" stroke-width="2"/>
+<text x="790" y="614.08" text-anchor="middle" font-family="Arial, sans-serif" font-size="28" fill="#15314b">Semantic Router</text>
+<text x="790" y="665.64" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" fill="#4d6174">ExtProc :50051</text>
+<text x="790" y="696.64" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" fill="#4d6174">App + data networks</text>
+<rect x="1160" y="565" width="360" height="170" rx="15" fill="#fff7eb" stroke="#bad1e5" stroke-width="2"/>
+<text x="1340" y="614.08" text-anchor="middle" font-family="Arial, sans-serif" font-size="28" fill="#15314b">Redis</text>
+<text x="1340" y="665.64" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" fill="#4d6174">Storage :6379</text>
+<text x="1340" y="696.64" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" fill="#4d6174">Data network only</text>
+<polyline points="430,270 610,270" fill="none" stroke="#1766a5" stroke-width="3"/>
+<polygon points="610.00,270.00 596.49,276.52 596.49,263.48" fill="#1766a5"/>
+<polyline points="610,330 430,330" fill="none" stroke="#19725a" stroke-width="3"/>
+<polygon points="430.00,330.00 443.51,323.48 443.51,336.52" fill="#19725a"/>
+<text x="520" y="218.92" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#4d6174">Chat / reply</text>
+<polyline points="970,270 1160,270" fill="none" stroke="#1766a5" stroke-width="3"/>
+<polygon points="1160.00,270.00 1146.49,276.52 1146.49,263.48" fill="#1766a5"/>
+<polyline points="1160,330 970,330" fill="none" stroke="#19725a" stroke-width="3"/>
+<polygon points="970.00,330.00 983.51,323.48 983.51,336.52" fill="#19725a"/>
+<text x="1065" y="198.92" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#4d6174">HTTPS model</text>
+<text x="1065" y="227.92" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#4d6174">request / reply</text>
+<polyline points="735,395 735,565" fill="none" stroke="#1766a5" stroke-width="3"/>
+<polygon points="735.00,565.00 728.48,551.49 741.52,551.49" fill="#1766a5"/>
+<polyline points="845,565 845,395" fill="none" stroke="#19725a" stroke-width="3"/>
+<polygon points="845.00,395.00 851.52,408.51 838.48,408.51" fill="#19725a"/>
+<text x="885" y="458.06" text-anchor="start" font-family="Arial, sans-serif" font-size="21" fill="#4d6174">ExtProc</text>
+<text x="885" y="486.06" text-anchor="start" font-family="Arial, sans-serif" font-size="21" fill="#4d6174">inspection</text>
+<polyline points="970,650 1160,650" fill="none" stroke="#19725a" stroke-width="3" stroke-dasharray="9 8"/>
+<polygon points="1160.00,650.00 1146.49,656.52 1146.49,643.48" fill="#19725a"/>
+<text x="1065" y="779.78" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" fill="#19725a">Responses API storage</text>
+<text x="1065" y="809.78" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" fill="#19725a">Startup connection verified</text>
+<text x="1065" y="839.78" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" fill="#19725a">redis_store_initialized</text>
+<rect x="70" y="890" width="1450" height="100" rx="15" fill="#f8fafc" stroke="#d4dde6" stroke-width="2"/>
+<text x="100" y="928.92" text-anchor="start" font-family="Arial, sans-serif" font-size="22" fill="#15314b">Startup initialized Redis response storage. This does not establish a Redis operation on every chat request.</text>
+<text x="100" y="967.92" text-anchor="start" font-family="Arial, sans-serif" font-size="22" fill="#4d6174">Response cache defaults to memory. Redis storage here is unrelated to an inference engine&#x27;s KV cache.</text>
+<text x="70" y="1039.78" text-anchor="start" font-family="Arial, sans-serif" font-size="23" fill="#4d6174">App network connects Envoy and Semantic Router.</text>
+<text x="70" y="1082.78" text-anchor="start" font-family="Arial, sans-serif" font-size="23" fill="#4d6174">Data network connects Semantic Router and Redis. Exact lab names are in the reproducibility appendix.</text>
+<text x="70" y="1139.78" text-anchor="start" font-family="Arial, sans-serif" font-size="23" fill="#15314b">Three running stack containers: Envoy, Router, and Redis. Dashboard is absent in this minimal stack.</text>
+<text x="45" y="1202.2" text-anchor="start" font-family="Arial, sans-serif" font-size="20" fill="#4d6174">Technical illustration, not a screenshot. Dashed storage link is startup evidence, not a traced per-chat operation.</text>
+</svg>

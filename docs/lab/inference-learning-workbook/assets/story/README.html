@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Connected learning figures · Inside Inference</title><meta name="description" content="These are illustrations for the shared support-assistant story in Phases 0 and They contain generic roles and no credential values. The dated port map uses
+learner-supplied observations; the drawings "><meta name="author" content="Sharan Harsoor">
+<link rel="canonical" href="https://sharanharsoor.github.io/inside-inference/lab/inference-learning-workbook/assets/story/README.html"><meta property="og:title" content="Connected learning figures · Inside Inference"><meta property="og:type" content="article"><meta property="og:description" content="These are illustrations for the shared support-assistant story in Phases 0 and They contain generic roles and no credential values. The dated port map uses
+learner-supplied observations; the drawings ">
+<link rel="icon" href="../../../../theme/mark.svg"><link rel="preload" href="../../../../theme/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../theme/reader.css"><link rel="stylesheet" href="../../../../theme/code.css">
+<script defer src="../../../../theme/read.js"></script></head><body data-root="../../../../">
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast wide"><a class="brand" href="../../../../index.html"><img width="32" height="32" alt="" src="../../../../theme/mark.svg">Inside Inference</a><nav aria-label="Main"><a  href="../../../../index.html#chapters">Chapters</a><a  href="../../../../field-notes.html">Field notes</a><a aria-current="page" href="../../../../laboratory.html">Labs</a><a  href="../../../../about.html">About</a></nav>
+<div class="actions"><button data-search title="Search (⌘ K or Ctrl K)" aria-label="Search articles and labs" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg></button><a href="https://github.com/sharanharsoor/inside-inference" aria-label="GitHub repository" title="GitHub"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.45 11.45 0 0 0-3.62 22.31c.57.1.78-.25.78-.55v-2.12c-3.19.69-3.86-1.34-3.86-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.25.73-1.54-2.54-.28-5.22-1.27-5.22-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.15 1.17a11.2 11.2 0 0 1 5.73 0c2.18-1.48 3.14-1.17 3.14-1.17.63 1.58.24 2.74.12 3.03.73.8 1.18 1.82 1.18 3.07 0 4.4-2.68 5.37-5.23 5.65.41.35.78 1.06.78 2.14v3.11c0 .3.2.66.79.55A11.45 11.45 0 0 0 12 .8Z"/></svg></a></div></header>
+<main id="main"><article class="reading">
+    <header class="intro"><div class="eyebrow">Lab notebook</div><h1>Connected learning figures</h1><div class="lede"></div>
+    <div class="by">Sharan Harsoor &nbsp; · &nbsp; 2 min read</div></header>
+    <div class="prose"><p>These are illustrations for the shared support-assistant story in Phases 0 and</p>
+<ol>
+<li>They contain generic roles and no credential values. The dated port map uses
+learner-supplied observations; the drawings are not screenshots, packet captures
+or new assistant-run service checks.</li>
+</ol>
+<ul>
+<li>
+<p><code>learning-story</code>: the reader moves from a system passport, to one operated
+request, to later routing choices and engine internals. Highlighting the first
+two chapters identifies the starting point, not completed experiments.</p>
+</li>
+<li>
+<p><code>evidence-ladder</code>: every command answers a bounded question. Package presence,
+process state, management health, generation and retention require distinct
+observations. Passing one checkpoint does not prove the next.</p>
+</li>
+<li>
+<p><code>three-question-paths</code>: a synthesis of the legacy Envoy model path, Docker
+startup and separate Router administration. It is most useful after those
+roles have been introduced individually. It does not imply that every request
+traverses the management listener or that the management route must bypass a
+proxy in every deployment.</p>
+</li>
+<li>
+<p><code>current-port-map</code>: the v0.4.0 Envoy lab on 3 December 2026 after management
+moved to 9080 while a real chat still succeeded through 8899. It distinguishes
+host publications, destination listeners and automatically allocated source
+ports. Internal ExtProc uses container DNS, and replies reuse established
+connections/streams. Redis observations precede the latest Router recreation;
+metrics publication is not an HTTP endpoint test. The map omits bootstrap
+downloads and the launcher's direct Gemini preflight.</p>
+</li>
+</ul>
+<p>Each figure has an editable <code>.mmd</code> description plus <code>.svg</code> and <code>.png</code> exports.
+The original generator is <code>build_story_figures.py</code>; the port map's generator is
+<code>build_current_port_map.py</code>, which reuses its drawing utility. They use Pillow
+and the system Arial font, write only sibling artifacts, and perform SVG XML
+and text-bound checks.
+Run it from any directory when authoring figures. It does not operate the lab.</p>
+<p>All four PNGs were visually inspected after generation. The source and exported
+labels avoid unexplained stack names so they can be reused in later articles.</p>
+</div>
+    <div class="feedback"><a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/assets/story/README.md">Read the Markdown ↗</a><a href="https://github.com/sharanharsoor/inside-inference/edit/main/lab/inference-learning-workbook/assets/story/README.md">Suggest an edit ↗</a></div>
+    <nav class="pagepair" aria-label="Continue reading"></nav></article></main>
+<footer class="wide"><a class="brand" href="../../../../index.html"><img width="32" height="32" alt="" src="../../../../theme/mark.svg">Inside Inference</a><span>Written by <a href="https://github.com/sharanharsoor">Sharan Harsoor</a></span><a href="https://github.com/sharanharsoor/inside-inference/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="#main">Back to top ↑</a></footer>
+<dialog aria-label="Search"><form method="dialog"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg><input type="search" placeholder="Search chapters, notes and labs" aria-label="Search chapters, notes and labs" autocomplete="off"><button aria-label="Close search">Esc</button></form><div id="matches" aria-live="polite"></div></dialog>
+</body></html>

@@ -1,0 +1,74 @@
+[
+  {
+    "stage": "baseline",
+    "router_health": 200,
+    "status": 200,
+    "completed": 1.0,
+    "received": "Blue.",
+    "gateway": "[2026-12-29T11:41:23.196Z] \"POST /v1/chat/completions HTTP/1.1\" 200 - 147 658 126 124 \"-\" \"-\" \"3b33d787-7aca-459b-9af5-3c77e583573b\" \"host.docker.internal:18010\" \"0.250.250.254:18010\"",
+    "pool": {
+      "request_id": "3b33d787-7aca-459b-9af5-3c77e583573b",
+      "scores": {
+        "127.0.0.2:18001": 1,
+        "127.0.0.3:18002": 1
+      },
+      "status": 200,
+      "target": "127.0.0.2:18001",
+      "upstream": "127.0.0.2:18001"
+    },
+    "router": {
+      "request_id": "3b33d787-7aca-459b-9af5-3c77e583573b",
+      "original_model": "auto",
+      "decision": "local-default",
+      "selected_model": "local-engine-lab",
+      "routing_latency_ms": 0
+    }
+  },
+  {
+    "stage": "picker stopped",
+    "router_health": 200,
+    "status": 500,
+    "completed": 0.0,
+    "received": "",
+    "gateway": "[2026-12-29T11:41:33.447Z] \"POST /v1/chat/completions HTTP/1.1\" 500 - 147 0 4 3 \"-\" \"-\" \"10f9b8a3-90ec-47f6-95ee-7ddc4ddc6756\" \"host.docker.internal:18010\" \"0.250.250.254:18010\"",
+    "pool": {
+      "request_id": "10f9b8a3-90ec-47f6-95ee-7ddc4ddc6756",
+      "scores": null,
+      "status": 500,
+      "target": null,
+      "upstream": null
+    },
+    "router": {
+      "request_id": "10f9b8a3-90ec-47f6-95ee-7ddc4ddc6756",
+      "original_model": "auto",
+      "decision": "local-default",
+      "selected_model": "local-engine-lab",
+      "routing_latency_ms": 0
+    }
+  },
+  {
+    "stage": "recovered",
+    "router_health": 200,
+    "status": 200,
+    "completed": 1.0,
+    "received": "Blue.",
+    "gateway": "[2026-12-29T11:41:49.502Z] \"POST /v1/chat/completions HTTP/1.1\" 200 - 147 658 140 135 \"-\" \"-\" \"1621db0b-39e1-4711-8d2e-e167913baf36\" \"host.docker.internal:18010\" \"0.250.250.254:18010\"",
+    "pool": {
+      "request_id": "1621db0b-39e1-4711-8d2e-e167913baf36",
+      "scores": {
+        "127.0.0.2:18001": 1,
+        "127.0.0.3:18002": 1
+      },
+      "status": 200,
+      "target": "127.0.0.2:18001",
+      "upstream": "127.0.0.2:18001"
+    },
+    "router": {
+      "request_id": "1621db0b-39e1-4711-8d2e-e167913baf36",
+      "original_model": "auto",
+      "decision": "local-default",
+      "selected_model": "local-engine-lab",
+      "routing_latency_ms": 1
+    }
+  }
+]

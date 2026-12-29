@@ -1,0 +1,74 @@
+{
+  "medians": {
+    "cold": {
+      "off": {
+        "prefix_hits": 0,
+        "computed": 1033,
+        "server_ttft_ms": 2542.3295497894287,
+        "client_first_text_ms": 2544.1873748786747
+      },
+      "on": {
+        "prefix_hits": 0,
+        "computed": 1033,
+        "server_ttft_ms": 2445.2126026153564,
+        "client_first_text_ms": 2447.3217502236366
+      },
+      "server_ms_saved": 97.11694717407227,
+      "server_percent_saved": 3.8199983626086587
+    },
+    "warm": {
+      "off": {
+        "prefix_hits": 0,
+        "computed": 1032,
+        "server_ttft_ms": 2565.592050552368,
+        "client_first_text_ms": 2567.6123341545463
+      },
+      "on": {
+        "prefix_hits": 1024,
+        "computed": 8,
+        "server_ttft_ms": 42.65952110290527,
+        "client_first_text_ms": 44.00070896372199
+      },
+      "server_ms_saved": 2522.932529449463,
+      "server_percent_saved": 98.33724457114214
+    },
+    "early-change": {
+      "off": {
+        "prefix_hits": 0,
+        "computed": 1033,
+        "server_ttft_ms": 2546.0214614868164,
+        "client_first_text_ms": 2548.1245419941843
+      },
+      "on": {
+        "prefix_hits": 0,
+        "computed": 1033,
+        "server_ttft_ms": 2520.205020904541,
+        "client_first_text_ms": 2521.6535828076303
+      },
+      "server_ms_saved": 25.81644058227539,
+      "server_percent_saved": 1.0139914754371002
+    },
+    "unrelated": {
+      "off": {
+        "prefix_hits": 0,
+        "computed": 1032,
+        "server_ttft_ms": 2574.923276901245,
+        "client_first_text_ms": 2576.772457920015
+      },
+      "on": {
+        "prefix_hits": 0,
+        "computed": 1032,
+        "server_ttft_ms": 2423.17533493042,
+        "client_first_text_ms": 2424.6392911300063
+      },
+      "server_ms_saved": 151.7479419708252,
+      "server_percent_saved": 5.893299553120825
+    }
+  },
+  "checks": [],
+  "trials": 5,
+  "version": "0.35.0",
+  "model": "qwen05-hf",
+  "prefix_tokens": 1024,
+  "output_limit": 16
+}

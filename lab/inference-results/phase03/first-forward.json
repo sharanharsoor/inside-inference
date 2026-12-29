@@ -1,0 +1,55 @@
+{
+  "observed_at_utc": "2026-12-15T10:29:04.717040+00:00",
+  "tokenizer_checkpoint_revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+  "torch": "2.12.1",
+  "transformers": "5.17.0",
+  "device": "cpu",
+  "dtype": "torch.float32",
+  "input_ids_shape": [
+    1,
+    38
+  ],
+  "logits_shape": [
+    1,
+    38,
+    49152
+  ],
+  "last_position_logits_shape": [
+    49152
+  ],
+  "vocabulary_size": 49152,
+  "top_next_tokens": [
+    {
+      "id": 49,
+      "text": "A",
+      "probability": 0.5552660822868347
+    },
+    {
+      "id": 37519,
+      "text": "Hash",
+      "probability": 0.18612854182720184
+    },
+    {
+      "id": 788,
+      "text": "In",
+      "probability": 0.16527356207370758
+    },
+    {
+      "id": 2427,
+      "text": "When",
+      "probability": 0.022531941533088684
+    },
+    {
+      "id": 56,
+      "text": "H",
+      "probability": 0.021495945751667023
+    }
+  ],
+  "greedy_next_token": {
+    "id": 49,
+    "text": "A",
+    "probability": 0.5552660822868347
+  },
+  "forward_calls": 1,
+  "use_cache": false
+}

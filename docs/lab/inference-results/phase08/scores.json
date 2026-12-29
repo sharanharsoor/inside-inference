@@ -1,0 +1,50 @@
+[
+  [
+    {
+      "Replica": "A",
+      "Waiting": 1,
+      "Matched": 2,
+      "QueueScore": 0,
+      "PrefixScore": 1
+    },
+    {
+      "Replica": "B",
+      "Waiting": 0,
+      "Matched": 0,
+      "QueueScore": 1,
+      "PrefixScore": 0
+    }
+  ],
+  [
+    {
+      "Replica": "A",
+      "Waiting": 0,
+      "Matched": 1,
+      "QueueScore": 1,
+      "PrefixScore": 0.5
+    },
+    {
+      "Replica": "B",
+      "Waiting": 0,
+      "Matched": 0,
+      "QueueScore": 1,
+      "PrefixScore": 0
+    }
+  ],
+  [
+    {
+      "Replica": "A",
+      "Waiting": 1,
+      "Matched": null,
+      "QueueScore": 1,
+      "PrefixScore": 0
+    },
+    {
+      "Replica": "B",
+      "Waiting": null,
+      "Matched": 2,
+      "QueueScore": null,
+      "PrefixScore": 1
+    }
+  ]
+]

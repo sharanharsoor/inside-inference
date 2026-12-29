@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1420" height="920" viewBox="0 0 1420 920" role="img" aria-labelledby="title desc">
+<title id="title">The same application leads us to deeper questions</title>
+<desc id="desc">Phase 0 makes a system passport, Phase 1 follows and operates a request, Phase 2 adds model choices, and later phases study inference engines. Phases 0 and 1 are the current rewrite focus, not claimed completed work.</desc>
+<rect width="100%" height="100%" fill="white"/>
+<text x="50" y="67.68" font-family="Arial, sans-serif" font-size="38" text-anchor="start" fill="#17344c">The same application leads us to deeper questions</text>
+<text x="50" y="123.22" font-family="Arial, sans-serif" font-size="27" text-anchor="start" fill="#4d6272">We keep one support-assistant use case while changing the question we ask.</text>
+<text x="50" y="203.22" font-family="Arial, sans-serif" font-size="27" text-anchor="start" fill="#1669a4">Begin with these two chapters</text>
+<polyline points="50,225 690,225" fill="none" stroke="#1669a4" stroke-width="3"/>
+<text x="730" y="203.22" font-family="Arial, sans-serif" font-size="27" text-anchor="start" fill="#4d6272">Then deepen the same story</text>
+<polyline points="730,225 1370,225" fill="none" stroke="#c6d2db" stroke-width="2"/>
+<rect x="50" y="285" width="300" height="390" rx="14" fill="#eff6fb" stroke="#c6d2db" stroke-width="2"/>
+<text x="200.0" y="337.36" font-family="Arial, sans-serif" font-size="26" text-anchor="middle" fill="#1669a4">Phase 0</text>
+<text x="200.0" y="403.22" font-family="Arial, sans-serif" font-size="27" text-anchor="middle" fill="#17344c">Know what exists</text>
+<text x="200.0" y="465.64" font-family="Arial, sans-serif" font-size="24" text-anchor="middle" fill="#4d6272">Explain the machine,</text>
+<text x="200.0" y="498.64" font-family="Arial, sans-serif" font-size="24" text-anchor="middle" fill="#4d6272">components and ports.</text>
+<text x="200.0" y="531.64" font-family="Arial, sans-serif" font-size="24" text-anchor="middle" fill="#4d6272"></text>
+<text x="200.0" y="564.64" font-family="Arial, sans-serif" font-size="24" text-anchor="middle" fill="#4d6272">Carry a system passport.</text>
+<rect x="390" y="285" width="300" height="390" rx="14" fill="#eff6fb" stroke="#c6d2db" stroke-width="2"/>
+<text x="540.0" y="337.36" font-family="Arial, sans-serif" font-size="26" text-anchor="middle" fill="#1669a4">Phase 1</text>
+<text x="540.0" y="403.22" font-family="Arial, sans-serif" font-size="27" text-anchor="middle" fill="#17344c">Follow one request</text>
+<text x="540.0" y="465.64" font-family="Arial, sans-serif" font-size="24" text-anchor="middle" fill="#4d6272">Ask a real model.</text>
+<text x="540.0" y="498.64" font-family="Arial, sans-serif" font-size="24" text-anchor="middle" fill="#4d6272">Operate the gateway.</text>
+<text x="540.0" y="531.64" font-family="Arial, sans-serif" font-size="24" text-anchor="middle" fill="#4d6272"></text>
+<text x="540.0" y="564.64" font-family="Arial, sans-serif" font-size="24" text-anchor="middle" fill="#4d6272">Recover one failure.</text>
+<rect x="730" y="285" width="300" height="390" rx="14" fill="#f6f8fa" stroke="#c6d2db" stroke-width="2"/>
+<text x="880.0" y="337.36" font-family="Arial, sans-serif" font-size="26" text-anchor="middle" fill="#4d6272">Phase 2</text>
+<text x="880.0" y="403.22" font-family="Arial, sans-serif" font-size="27" text-anchor="middle" fill="#17344c">Add a choice</text>
+<text x="880.0" y="465.64" font-family="Arial, sans-serif" font-size="24" text-anchor="middle" fill="#4d6272">Predict which model</text>
+<text x="880.0" y="498.64" font-family="Arial, sans-serif" font-size="24" text-anchor="middle" fill="#4d6272">should handle a prompt.</text>
+<text x="880.0" y="531.64" font-family="Arial, sans-serif" font-size="24" text-anchor="middle" fill="#4d6272"></text>
+<text x="880.0" y="564.64" font-family="Arial, sans-serif" font-size="24" text-anchor="middle" fill="#4d6272">Test the routing policy.</text>
+<rect x="1070" y="285" width="300" height="390" rx="14" fill="#f6f8fa" stroke="#c6d2db" stroke-width="2"/>
+<text x="1220.0" y="337.36" font-family="Arial, sans-serif" font-size="26" text-anchor="middle" fill="#4d6272">Phase 3 onward</text>
+<text x="1220.0" y="403.22" font-family="Arial, sans-serif" font-size="27" text-anchor="middle" fill="#17344c">Open the engine</text>
+<text x="1220.0" y="465.64" font-family="Arial, sans-serif" font-size="24" text-anchor="middle" fill="#4d6272">Study tokens and KV,</text>
+<text x="1220.0" y="498.64" font-family="Arial, sans-serif" font-size="24" text-anchor="middle" fill="#4d6272">attention and scheduling.</text>
+<text x="1220.0" y="531.64" font-family="Arial, sans-serif" font-size="24" text-anchor="middle" fill="#4d6272"></text>
+<text x="1220.0" y="564.64" font-family="Arial, sans-serif" font-size="24" text-anchor="middle" fill="#4d6272">Compare engines.</text>
+<polyline points="350,480 390,480" fill="none" stroke="#1669a4" stroke-width="3"/>
+<polygon points="390.00,480.00 376.49,486.52 376.49,473.48" fill="#1669a4"/>
+<polyline points="690,480 730,480" fill="none" stroke="#1669a4" stroke-width="3"/>
+<polygon points="730.00,480.00 716.49,486.52 716.49,473.48" fill="#1669a4"/>
+<polyline points="1030,480 1070,480" fill="none" stroke="#c6d2db" stroke-width="3"/>
+<polygon points="1070.00,480.00 1056.49,486.52 1056.49,473.48" fill="#c6d2db"/>
+<text x="50" y="759.94" font-family="Arial, sans-serif" font-size="29" text-anchor="start" fill="#17344c">Each chapter hands a useful explanation and evidence to the next.</text>
+<text x="50" y="813.22" font-family="Arial, sans-serif" font-size="27" text-anchor="start" fill="#4d6272">Returning after a break means refreshing what may have changed,</text>
+<text x="50" y="853.22" font-family="Arial, sans-serif" font-size="27" text-anchor="start" fill="#4d6272">not discarding what you already understand.</text>
+<text x="50" y="901.78" font-family="Arial, sans-serif" font-size="23" text-anchor="start" fill="#4d6272">Reading order. Highlighted chapters are the starting point, not a completion record.</text>
+</svg>

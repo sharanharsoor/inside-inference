@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 789.9470416666667 311.6" width="789.9470416666667" height="311.6" style="--bg:#fffefa;--fg:#232820;--line:#636758;--accent:#bd381c;background:var(--bg)">
+<style>
+
+  text { font-family: 'Arial', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="1" refY="2.5" orient="auto-start-reverse">
+    <polygon points="8 0, 0 2.5, 8 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="X" data-to="Q" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="434.96999999999997,58.900000000000006 434.96999999999997,75.4 213.22254166666664,75.4 213.22254166666664,91.9" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="X" data-to="K" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="434.96999999999997,58.900000000000006 434.96999999999997,75.4 633.2285416666666,75.4 633.2285416666666,91.9" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Q" data-to="A" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="213.22254166666664,128.8 213.22254166666664,151.3 81.8775,151.3 81.8775,173.8" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Q" data-to="B" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="213.22254166666664,128.8 213.22254166666664,151.3 228.672,151.3 228.672,173.8" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Q" data-to="C" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="213.22254166666664,128.8 213.22254166666664,151.3 376.578,151.3 376.578,173.8" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="K" data-to="D" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="633.2285416666666,128.8 633.2285416666666,151.3 493.36199999999997,151.3 493.36199999999997,173.8" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="K" data-to="E" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="633.2285416666666,128.8 633.2285416666666,151.3 612.7395,151.3 612.7395,173.8" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="K" data-to="F" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="633.2285416666666,128.8 633.2285416666666,151.3 732.117,151.3 732.117,173.8" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="A" data-to="G" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="81.8775,210.70000000000002 81.8775,228.70000000000002 271.61454166666664,228.70000000000002 271.61454166666664,246.70000000000002" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="D" data-to="G" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="493.36199999999997,210.70000000000002 493.36199999999997,228.70000000000002 271.61454166666664,228.70000000000002 271.61454166666664,246.70000000000002" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="B" data-to="H" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="228.672,210.70000000000002 228.672,228.70000000000002 423.22554166666663,228.70000000000002 423.22554166666663,246.70000000000002" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="E" data-to="H" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="612.7395,210.70000000000002 612.7395,228.70000000000002 423.22554166666663,228.70000000000002 423.22554166666663,246.70000000000002" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="C" data-to="I" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="376.578,210.70000000000002 376.578,228.70000000000002 574.8365416666666,228.70000000000002 574.8365416666666,246.70000000000002" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="F" data-to="I" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="732.117,210.70000000000002 732.117,228.70000000000002 574.8365416666666,228.70000000000002 574.8365416666666,246.70000000000002" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<g class="node" data-id="X" data-label="One hidden vector · 576 numbers" data-shape="rectangle">
+  <rect x="316.5535" y="22" width="236.833" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="434.96999999999997" y="40.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">One hidden vector · 576 numbers</text>
+</g>
+<g class="node" data-id="Q" data-label="Nine queries · 64 each" data-shape="rectangle">
+  <rect x="125.55754166666665" y="91.9" width="175.32999999999998" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="213.22254166666664" y="110.35000000000001" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Nine queries · 64 each</text>
+</g>
+<g class="node" data-id="K" data-label="Three keys and three values · 64 each" data-shape="rectangle">
+  <rect x="498.51004166666667" y="91.9" width="269.437" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="633.2285416666666" y="110.35000000000001" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Three keys and three values · 64 each</text>
+</g>
+<g class="node" data-id="A" data-label="Queries 0, 1, 2" data-shape="rectangle">
+  <rect x="22" y="173.8" width="119.75500000000001" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="81.8775" y="192.25" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Queries 0, 1, 2</text>
+</g>
+<g class="node" data-id="B" data-label="Queries 3, 4, 5" data-shape="rectangle">
+  <rect x="166.5715" y="173.8" width="124.20100000000001" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="228.672" y="192.25" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Queries 3, 4, 5</text>
+</g>
+<g class="node" data-id="C" data-label="Queries 6, 7, 8" data-shape="rectangle">
+  <rect x="314.47749999999996" y="173.8" width="124.20100000000001" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="376.578" y="192.25" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Queries 6, 7, 8</text>
+</g>
+<g class="node" data-id="D" data-label="KV 0" data-shape="rectangle">
+  <rect x="458.6785" y="173.8" width="69.36699999999999" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="493.36199999999997" y="192.25" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">KV 0</text>
+</g>
+<g class="node" data-id="E" data-label="KV 1" data-shape="rectangle">
+  <rect x="580.279" y="173.8" width="64.92099999999999" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="612.7395" y="192.25" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">KV 1</text>
+</g>
+<g class="node" data-id="F" data-label="KV 2" data-shape="rectangle">
+  <rect x="697.4335" y="173.8" width="69.36699999999999" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="732.117" y="192.25" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">KV 2</text>
+</g>
+<g class="node" data-id="G" data-label="Three mixtures" data-shape="rectangle">
+  <rect x="205.80904166666664" y="246.70000000000002" width="131.611" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="271.61454166666664" y="265.15000000000003" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Three mixtures</text>
+</g>
+<g class="node" data-id="H" data-label="Three mixtures" data-shape="rectangle">
+  <rect x="357.42004166666663" y="246.70000000000002" width="131.611" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="423.22554166666663" y="265.15000000000003" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Three mixtures</text>
+</g>
+<g class="node" data-id="I" data-label="Three mixtures" data-shape="rectangle">
+  <rect x="509.0310416666666" y="246.70000000000002" width="131.611" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="574.8365416666666" y="265.15000000000003" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Three mixtures</text>
+</g>
+</svg>

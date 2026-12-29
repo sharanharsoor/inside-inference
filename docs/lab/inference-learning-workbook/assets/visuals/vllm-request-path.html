@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One chat request through vLLM | Inside Inference</title>
+<style>html,body{margin:0;background:#faf9f4;color:#20231f}main{padding:clamp(14px,4vw,44px) clamp(12px,4vw,34px)}</style>
+</head>
+<body>
+<main>
+<style>
+.ii-figure {
+  --background:#faf9f4; --foreground:#20231f; --muted-foreground:#5c6059;
+  --line:#cfcec5; --accent:#b33719; --viz-series-1:#b33719;
+  --viz-series-2:#14635e; --viz-series-3:#56488a; --viz-series-4:#956118;
+  color:var(--foreground); background:var(--background);
+  margin:0 auto; width:100%; max-width:58rem;
+  font:400 1rem/1.55 system-ui,-apple-system,sans-serif;
+  text-wrap:pretty; overflow-wrap:break-word; font-variant-numeric:tabular-nums;
+}
+.ii-figure *, .ii-figure *::before, .ii-figure *::after {box-sizing:border-box}
+.ii-figure .ii-tag {
+  border-top:2px solid var(--accent); padding:1rem 0 .35rem;
+  color:var(--accent); font-size:.76rem; font-weight:700; text-transform:uppercase;
+  letter-spacing:.115em;
+}
+.ii-figure h1, .ii-figure h2 {font-family:Georgia,serif; font-weight:400; line-height:1.1; margin:0}
+.ii-figure h1 {font-size:clamp(1.88rem,4vw,2.8rem); letter-spacing:-.025em; margin:.175rem 0 .55rem}
+.ii-figure h2 {font-size:clamp(1.4rem,3vw,1.8rem); margin:0 0 .3rem}
+.ii-figure .text-small {font-size:.905rem}
+.ii-figure .text-muted {color:var(--muted-foreground)}
+.ii-figure .text-end {text-align:end}
+.ii-figure p {margin:0}
+.ii-figure .viz-controls, .ii-figure .viz-row {
+  display:flex; flex-wrap:wrap; align-items:center; gap:.52rem 1rem
+}
+.ii-figure .viz-controls, .ii-figure [role=group] {gap:.45rem; margin:.25rem 0 .5rem}
+.ii-figure .btn {
+  color:var(--foreground); font:600 .9rem/1.25 system-ui,sans-serif;
+  background:transparent; border:1px solid #999b92; border-radius:6px;
+  min-height:44px; padding:.65rem .86rem; cursor:pointer;
+}
+.ii-figure .btn:disabled {color:#747970; border-color:var(--line); cursor:default}
+.ii-figure .btn:hover:enabled {border-color:var(--accent); color:var(--accent)}
+.ii-figure .btn[aria-pressed=true], .ii-figure .btn[aria-pressed=true]:hover {
+  color:var(--background); border-color:var(--accent); background:var(--accent);
+}
+.ii-figure :focus-visible {outline:3px solid var(--viz-series-2); outline-offset:3px}
+.ii-figure hr {border:0;border-top:1px solid var(--line);width:100%;margin:.25rem 0}
+.ii-figure .ii-caption {
+  margin:1.2rem 0 .25rem; padding-top:.9rem; color:var(--muted-foreground);
+  border-top:1px solid var(--line); font-size:.9rem; max-width:86ch;
+}
+.ii-figure [aria-live] {font-variant-numeric:tabular-nums}
+.ii-figure [data-forecast], .ii-figure [data-step] {color:var(--accent);font-weight:650}
+.ii-figure .kv51-stat span {font-weight:600}
+@media(max-width:440px){
+  .ii-figure .btn {font-size:.87rem; padding:.55rem .64rem}
+  .ii-figure .text-small {font-size:.85rem}
+}
+@media print {
+  .ii-figure * {print-color-adjust:exact; -webkit-print-color-adjust:exact}
+}
+</style>
+<section class="ii-figure" aria-label="One chat request through vLLM">
+<div class="ii-tag">01 / Architecture</div>
+<div id="vllm-dec25-path">
+  <h1>One chat request through vLLM</h1>
+  <p class="text-small text-muted">Choose a deployment. Follow the descending request arrows, then trace the returning results.</p>
+  <div class="viz-controls" role="group" aria-label="Deployment">
+    <button type="button" class="btn" data-scene="mac" aria-pressed="false">Mac lab</button>
+    <button type="button" class="btn" data-scene="replicas" aria-pressed="true">Two replicas</button>
+    <button type="button" class="btn" data-scene="remote" aria-pressed="false">Remote engines</button>
+    <button type="button" class="btn" data-scene="split" aria-pressed="false">Split model</button>
+  </div>
+  <svg role="img" aria-label="Request path" width="100%" xmlns="http://www.w3.org/2000/svg"></svg>
+  <div class="text-small" aria-live="polite" id="vllm-dec25-summary"></div>
+</div>
+<style>
+#vllm-dec25-path{--f:var(--foreground);--b:var(--background);--edge:color-mix(in srgb,var(--f) 37%,var(--b));--soft:color-mix(in srgb,var(--f) 14%,var(--b));--tint:color-mix(in srgb,var(--f) 5%,var(--b));--ink:color-mix(in srgb,var(--f) 77%,var(--b));--req:color-mix(in srgb,var(--viz-series-1) 83%,var(--f));--ret:color-mix(in srgb,var(--viz-series-2) 83%,var(--f));display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+#vllm-dec25-path svg{display:block}
+#vllm-dec25-path text{font-family:inherit}
+#vllm-dec25-path #vllm-dec25-summary{text-align:center;color:var(--ink)}
+</style>
+<script>
+(() => {
+  const keyName = "inside-inference.vllm-request-path";
+  function remember(value) {
+    try { sessionStorage.setItem(keyName, value); } catch {}
+  }
+  function recall() {
+    try { return sessionStorage.getItem(keyName) ?? undefined; } catch { return undefined; }
+  }
+ const host=document.getElementById("vllm-dec25-path");
+ const svg=host.querySelector("svg");
+ const info=host.querySelector("#vllm-dec25-summary");
+ const buttons=Array.from(host.querySelectorAll("button[data-scene]"));
+ const details={
+   mac:"Observed on Apple silicon · 37 prompt tokens · 57 generated tokens",
+   replicas:"Example · Two full model copies · The request stays on A",
+   remote:"Example · One frontend · Engine B handles this request",
+   split:"Example · One model copy · Both stages run on every forward pass"
+ };
+ let mode="replicas";
+ function draw(){
+  const available=Math.floor(host.getBoundingClientRect().width);
+  if(available<1)return;
+  const w=Math.max(314,available);
+  const c=w/2, small=w<460, narrow=w<402, col=Math.min((w-16)/2,285);
+  const ax=c-col/2-6,bx=c+col/2+6;
+  const fill="var(--b)",fg="var(--f)",ink="var(--ink)",edge="var(--edge)",line="var(--soft)",tint="var(--tint)";
+  const blue="var(--req)",orange="var(--ret)";
+  const mac=mode==="mac",split=mode==="split",remote=mode==="remote";
+  const h=mac?368:split?442:remote?375:419;
+  let shapes=[];
+  const add=x=>shapes.push(x);
+  const text=(x,y,label,size=13,weight=400,color=fg,align="middle")=>add('<text x="'+x+'" y="'+y+'" fill="'+color+'" font-size="'+size+'" font-weight="'+weight+'" text-anchor="'+align+'">'+label+'</text>');
+  const rect=(x,y,a,b,r=4,bg=fill,stroke=edge)=>add('<rect x="'+x+'" y="'+y+'" width="'+a+'" height="'+b+'" rx="'+r+'" fill="'+bg+'" stroke="'+stroke+'"/>');
+  function path(d,color,marker="",dashed=false,thick=1.5){
+   add('<path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="'+thick+'" stroke-linecap="round" stroke-linejoin="round"'+(marker?' marker-end="url(#vd25-'+marker+')"':'')+(dashed?' stroke-dasharray="4 5"':'')+'/>');
+  }
+  add('<defs>');
+  for(const [id,tone] of [["in",blue],["out",orange]])add('<marker id="vd25-'+id+'" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9" stroke="'+tone+'" fill="none" stroke-width="1.5"/></marker>');
+  add('</defs>');
+  function pair(x,start,end,a,b){
+   path('M'+(x-7)+' '+start+'V'+end,blue,"in");
+   path('M'+(x+7)+' '+end+'V'+start,orange,"out");
+   const yy=(start+end)/2+4;
+   if(a)text(x-20,yy,a,12,400,ink,"end");
+   if(b)text(x+20,yy,b,12,400,ink,"start");
+  }
+  function icon(x,y,kind,tone){
+   add('<g transform="translate('+x+' '+y+')">');
+   if(kind==="chip"){
+    for(let k=4;k<24;k+=5)path('M'+k+' 0v4M'+k+' 20v4M0 '+k+'h4M20 '+k+'h4',edge,"",false,1);
+    rect(3,3,18,18,2,fill,edge);rect(7,7,10,10,1,tone,"none");
+   }else if(kind==="app"){
+    rect(0,2,25,19,3,fill,edge);path("M1 7h23",line);
+    path("M5 11l3 3-3 3M12 17h7",tone);
+   }else if(kind==="switch"){
+    path("M12 2v7M3 19v-7h18v7",tone);rect(8,0,8,5,1,fill,tone);rect(0,18,7,5,1,fill,tone);rect(17,18,7,5,1,fill,tone);
+   }else{
+    for(let r of [2,13]){rect(0,r,25,8,2,fill,edge);path("M4 "+(r+4)+"h3M11 "+(r+4)+"h9",tone);}
+   }
+   add('</g>');
+  }
+  function service(y,title,sub,kind,accent=blue){
+   const d=Math.min(w-10,310);
+   rect(c-d/2,y,d,49,8,fill,line);
+   icon(c-d/2+15,y+12,kind,accent);
+   text(c+13,y+20,title,14,500);text(c+13,y+37,sub,12,400,ink);
+  }
+  icon(c-61,2,"app",blue);text(c+16,19,mac?"curl client":"Chat client",14,500);
+  text(c,40,"“Explain a queue in two sentences.”",13,400,ink);
+  pair(c,51,79,mac?"HTTP · 8010":"HTTPS · 443",mac?"HTTP 200 · JSON":"JSON or stream");
+  if(mac){
+   service(87,"vLLM API · PID 66221","Chat template and tokenizer","server");
+   pair(c,145,193,"Prompt IDs","New token IDs");
+   text(c,214,"ZeroMQ · Unix sockets",12,500,ink);
+   service(225,"EngineCore · PID 66278","Schedule work and allocate KV","server");
+   pair(c,282,307,"Worker call","Results");
+   service(315,"Apple M4 Pro","Metal worker · MLX · GPU","chip",orange);
+  }else if(split){
+   service(87,"Gateway to vLLM API","Chat template and tokenizer","switch");
+   pair(c,144,177,"ZeroMQ · IPC","Token IDs");
+   service(185,"EngineCore","Schedule both stages","server");
+   const span=Math.min((w-(small?68:108)-6)/2,238);
+   const x1=c-span/2-(small?34:54), x2=2*c-x1;
+   path("M"+(c-28)+" 242V251H"+x1+"V292",blue,"in");
+   path("M"+(c+28)+" 242V251H"+(x2-8)+"V292",blue,"in");
+   path("M"+(x2+8)+" 292V240H"+(c+78),orange,"out");
+   text(x1,278,"Work",12,400,ink,"end");
+   text(x2+16,278,"Result",12,400,ink,"start");
+   function stage(x,id,layer){
+    rect(x-span/2,303,span,129,8,tint,line);
+    text(x,324,"Node "+id,13,500);icon(x-12,336,"chip",blue);
+    text(x,381,layer,small?12:14,500);text(x,404,"Local KV",12,400,ink);
+    for(let i=0;i<5;i++)rect(x-30+13*i,412,9,7,1,i<3?blue:fill,edge);
+   }
+   stage(x1,"A","Early layers");stage(x2,"B","Later layers");
+   path("M"+(x1+span/2+6)+" 351H"+(x2-span/2-6),blue,"in");
+   text(c,372,small?"Hidden":"Intermediate",12,400,ink);text(c,387,small?"states":"activations",12,400,ink);
+  }else{
+   service(87,remote?"vLLM API server":"HTTP gateway",remote?"Machine 1 · tokenize and select":"Choose a ready replica",remote?"server":"switch");
+   const left=!remote,active=left?ax:bx,other=left?bx:ax;
+   const sign=left?-1:1;
+   path("M"+(c-34*sign)+" 145V158H"+other+"V198",edge,"",true);
+   path("M"+(c+34*sign)+" 145V155H"+(active+8*sign)+"V198",blue,"in");
+   path("M"+(active-8*sign)+" 198V166H"+(c+18*sign)+"V145",orange,"out");
+   const channel=remote?"ZeroMQ · TCP":"HTTP · 8010";
+   text(active-18*sign,186,channel,narrow?11:12,400,ink,left?"start":"end");
+   text(other+10*sign,186,small?"Available":"Other requests",12,400,ink,left?"end":"start");
+   function machine(x,id,chosen){
+    const tone=chosen?blue:edge;
+    const bg=chosen?"color-mix(in srgb,var(--viz-series-1) 6%,var(--b))":tint;
+    rect(x-col/2,206,col,h-212,9,bg,chosen?blue:line);
+    text(x,228,(remote?"Engine ":"Replica ")+id+(chosen?" · selected":""),narrow?11:13,500);
+    const pad=x-col/2+(narrow?8:14),tx=pad+(narrow?32:37);
+    function part(y,kind,title){icon(pad,y-17,kind,tone);text(tx,y,title,narrow?12:13,500,fg,"start");}
+    if(!remote){
+     part(261,"server","vLLM API");
+     path('M'+(pad+8)+' 276v18',tone,chosen?"in":"",!chosen);
+     path('M'+(pad+17)+' 294v-18',chosen?orange:edge,chosen?"out":"",!chosen);
+     text(tx,289,narrow?"ZeroMQ IPC":"ZeroMQ · IPC",12,400,ink,"start");
+    }
+    const y=remote?265:323;
+    part(y,"server","EngineCore");
+    path('M'+(pad+12)+' '+(y+9)+'v10',tone);
+    part(y+39,"chip",narrow?"GPU · model":"GPU · full model");
+    for(let i=0;i<3;i++)rect(pad+9*i,y+62,6,10,1,chosen?tone:fill,tone);
+    text(tx,y+72,narrow?"Local KV":"Local KV blocks",12,400,ink,"start");
+   }
+   machine(ax,"A",left);machine(bx,"B",!left);
+  }
+  svg.setAttribute("viewBox","0 0 "+w+" "+h);
+  svg.setAttribute("height",Math.round(h * available / w));
+  svg.setAttribute("aria-label",details[mode]);
+  svg.innerHTML=shapes.join("");
+ }
+ function show(value){
+  mode=Object.prototype.hasOwnProperty.call(details,value)?value:"replicas";
+  buttons.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.scene===mode)));
+  info.textContent=details[mode];
+  draw();
+ }
+ buttons.forEach(b=>b.addEventListener("click",()=>{
+  show(b.dataset.scene);
+  remember(mode);
+ }));
+ show(recall());
+ if (typeof ResizeObserver === "function") new ResizeObserver(draw).observe(host);
+ else window.addEventListener("resize",draw);
+})();
+</script>
+<p class="ii-caption">The Mac diagram combines the startup record, the client response and the installed vLLM 0.35.0 source. Process IDs belong to one run. The other three diagrams illustrate possible arrangements, including how a model split across machines passes intermediate activations between stages.</p>
+</section>
+</main>
+</body>
+</html>

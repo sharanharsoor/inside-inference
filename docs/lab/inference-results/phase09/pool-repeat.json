@@ -1,0 +1,684 @@
+{
+  "utc": "2026-12-29T11:40:31.615655+00:00",
+  "runtime": "2 Qwen vLLM CPU replicas, SR v0.4.0, EPP v1.0.0, static discovery",
+  "runs": [
+    {
+      "load": null,
+      "before": {
+        "127.0.0.2:18001": {
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "request_success_total": 0.0,
+          "generation_tokens_total": 0.0
+        },
+        "127.0.0.3:18002": {
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "request_success_total": 0.0,
+          "generation_tokens_total": 0.0
+        }
+      },
+      "queued": {
+        "127.0.0.2:18001": {
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "request_success_total": 0.0,
+          "generation_tokens_total": 0.0
+        },
+        "127.0.0.3:18002": {
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "request_success_total": 0.0,
+          "generation_tokens_total": 0.0
+        }
+      },
+      "after_answer": {
+        "127.0.0.2:18001": {
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "request_success_total": 1.0,
+          "generation_tokens_total": 3.0
+        },
+        "127.0.0.3:18002": {
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "request_success_total": 0.0,
+          "generation_tokens_total": 0.0
+        }
+      },
+      "after": {
+        "127.0.0.2:18001": {
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "request_success_total": 1.0,
+          "generation_tokens_total": 3.0
+        },
+        "127.0.0.3:18002": {
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "request_success_total": 0.0,
+          "generation_tokens_total": 0.0
+        }
+      },
+      "completed": {
+        "127.0.0.2:18001": 1,
+        "127.0.0.3:18002": 0
+      },
+      "background": [],
+      "answer": {
+        "ms": 261.297,
+        "id": "chatcmpl-8793d270-1511-4ae3-a532-aada5bfcee09",
+        "model": "lab-engine",
+        "alias": "local-engine-lab",
+        "decision": "local-default",
+        "path": "upstream",
+        "usage": {
+          "prompt_tokens": 36,
+          "total_tokens": 39,
+          "completion_tokens": 3,
+          "completion_tokens_details": null
+        },
+        "answer": "Blue."
+      },
+      "trace": {
+        "front": "[2026-12-29T11:40:32.144Z] \"POST /v1/chat/completions HTTP/1.1\" 200 - 147 658 255 251 \"-\" \"-\" \"8793d270-1511-4ae3-a532-aada5bfcee09\" \"host.docker.internal:18010\" \"0.250.250.254:18010\"",
+        "router": {
+          "request_id": "8793d270-1511-4ae3-a532-aada5bfcee09",
+          "original_model": "auto",
+          "decision": "local-default",
+          "selected_model": "local-engine-lab",
+          "routing_latency_ms": 0
+        },
+        "picker": {
+          "request_id": "8793d270-1511-4ae3-a532-aada5bfcee09",
+          "scores": {
+            "127.0.0.2:18001": 1,
+            "127.0.0.3:18002": 1
+          },
+          "status": 200,
+          "target": "127.0.0.2:18001",
+          "upstream": "127.0.0.2:18001"
+        }
+      }
+    },
+    {
+      "load": "a",
+      "before": {
+        "127.0.0.2:18001": {
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "request_success_total": 1.0,
+          "generation_tokens_total": 3.0
+        },
+        "127.0.0.3:18002": {
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "request_success_total": 0.0,
+          "generation_tokens_total": 0.0
+        }
+      },
+      "queued": {
+        "127.0.0.2:18001": {
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "request_success_total": 1.0,
+          "generation_tokens_total": 16.0
+        },
+        "127.0.0.3:18002": {
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "request_success_total": 0.0,
+          "generation_tokens_total": 0.0
+        }
+      },
+      "after_answer": {
+        "127.0.0.2:18001": {
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "request_success_total": 1.0,
+          "generation_tokens_total": 25.0
+        },
+        "127.0.0.3:18002": {
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "request_success_total": 1.0,
+          "generation_tokens_total": 3.0
+        }
+      },
+      "after": {
+        "127.0.0.2:18001": {
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "request_success_total": 3.0,
+          "generation_tokens_total": 195.0
+        },
+        "127.0.0.3:18002": {
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "request_success_total": 1.0,
+          "generation_tokens_total": 3.0
+        }
+      },
+      "completed": {
+        "127.0.0.2:18001": 2,
+        "127.0.0.3:18002": 1
+      },
+      "background": [
+        {
+          "code": 200,
+          "usage": {
+            "prompt_tokens": 17,
+            "total_tokens": 113,
+            "completion_tokens": 96,
+            "completion_tokens_details": null
+          },
+          "id": "cmpl-81bff30405eda087"
+        },
+        {
+          "code": 200,
+          "usage": {
+            "prompt_tokens": 17,
+            "total_tokens": 113,
+            "completion_tokens": 96,
+            "completion_tokens_details": null
+          },
+          "id": "cmpl-88e1e4ec1ad11320"
+        }
+      ],
+      "answer": {
+        "ms": 272.25,
+        "id": "chatcmpl-2f4cb3af-b454-4e8e-b183-ab3dfea8b072",
+        "model": "lab-engine",
+        "alias": "local-engine-lab",
+        "decision": "local-default",
+        "path": "upstream",
+        "usage": {
+          "prompt_tokens": 36,
+          "total_tokens": 39,
+          "completion_tokens": 3,
+          "completion_tokens_details": null
+        },
+        "answer": "Blue."
+      },
+      "trace": {
+        "front": "[2026-12-29T11:40:33.782Z] \"POST /v1/chat/completions HTTP/1.1\" 200 - 147 658 270 267 \"-\" \"-\" \"2f4cb3af-b454-4e8e-b183-ab3dfea8b072\" \"host.docker.internal:18010\" \"0.250.250.254:18010\"",
+        "router": {
+          "request_id": "2f4cb3af-b454-4e8e-b183-ab3dfea8b072",
+          "original_model": "auto",
+          "decision": "local-default",
+          "selected_model": "local-engine-lab",
+          "routing_latency_ms": 0
+        },
+        "picker": {
+          "request_id": "2f4cb3af-b454-4e8e-b183-ab3dfea8b072",
+          "scores": {
+            "127.0.0.2:18001": 0,
+            "127.0.0.3:18002": 1
+          },
+          "status": 200,
+          "target": "127.0.0.3:18002",
+          "upstream": "127.0.0.3:18002"
+        }
+      }
+    },
+    {
+      "load": "b",
+      "before": {
+        "127.0.0.2:18001": {
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "request_success_total": 3.0,
+          "generation_tokens_total": 195.0
+        },
+        "127.0.0.3:18002": {
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "request_success_total": 1.0,
+          "generation_tokens_total": 3.0
+        }
+      },
+      "queued": {
+        "127.0.0.2:18001": {
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "request_success_total": 3.0,
+          "generation_tokens_total": 195.0
+        },
+        "127.0.0.3:18002": {
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "request_success_total": 1.0,
+          "generation_tokens_total": 16.0
+        }
+      },
+      "after_answer": {
+        "127.0.0.2:18001": {
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "request_success_total": 4.0,
+          "generation_tokens_total": 198.0
+        },
+        "127.0.0.3:18002": {
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "request_success_total": 1.0,
+          "generation_tokens_total": 22.0
+        }
+      },
+      "after": {
+        "127.0.0.2:18001": {
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "request_success_total": 4.0,
+          "generation_tokens_total": 198.0
+        },
+        "127.0.0.3:18002": {
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "request_success_total": 3.0,
+          "generation_tokens_total": 195.0
+        }
+      },
+      "completed": {
+        "127.0.0.2:18001": 1,
+        "127.0.0.3:18002": 2
+      },
+      "background": [
+        {
+          "code": 200,
+          "usage": {
+            "prompt_tokens": 17,
+            "total_tokens": 113,
+            "completion_tokens": 96,
+            "completion_tokens_details": null
+          },
+          "id": "cmpl-b3b7a7cbb86f5765"
+        },
+        {
+          "code": 200,
+          "usage": {
+            "prompt_tokens": 17,
+            "total_tokens": 113,
+            "completion_tokens": 96,
+            "completion_tokens_details": null
+          },
+          "id": "cmpl-a40e64b1bbc951cd"
+        }
+      ],
+      "answer": {
+        "ms": 184.431,
+        "id": "chatcmpl-bf1897ca-1bdc-4df5-b9ca-9d496897b133",
+        "model": "lab-engine",
+        "alias": "local-engine-lab",
+        "decision": "local-default",
+        "path": "upstream",
+        "usage": {
+          "prompt_tokens": 36,
+          "total_tokens": 39,
+          "completion_tokens": 3,
+          "completion_tokens_details": null
+        },
+        "answer": "Blue."
+      },
+      "trace": {
+        "front": "[2026-12-29T11:40:43.705Z] \"POST /v1/chat/completions HTTP/1.1\" 200 - 147 658 182 180 \"-\" \"-\" \"bf1897ca-1bdc-4df5-b9ca-9d496897b133\" \"host.docker.internal:18010\" \"0.250.250.254:18010\"",
+        "router": {
+          "request_id": "bf1897ca-1bdc-4df5-b9ca-9d496897b133",
+          "original_model": "auto",
+          "decision": "local-default",
+          "selected_model": "local-engine-lab",
+          "routing_latency_ms": 0
+        },
+        "picker": {
+          "request_id": "bf1897ca-1bdc-4df5-b9ca-9d496897b133",
+          "scores": {
+            "127.0.0.2:18001": 1,
+            "127.0.0.3:18002": 0
+          },
+          "status": 200,
+          "target": "127.0.0.2:18001",
+          "upstream": "127.0.0.2:18001"
+        }
+      }
+    },
+    {
+      "load": "a",
+      "before": {
+        "127.0.0.2:18001": {
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "request_success_total": 4.0,
+          "generation_tokens_total": 198.0
+        },
+        "127.0.0.3:18002": {
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "request_success_total": 3.0,
+          "generation_tokens_total": 195.0
+        }
+      },
+      "queued": {
+        "127.0.0.2:18001": {
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "request_success_total": 4.0,
+          "generation_tokens_total": 211.0
+        },
+        "127.0.0.3:18002": {
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "request_success_total": 3.0,
+          "generation_tokens_total": 195.0
+        }
+      },
+      "after_answer": {
+        "127.0.0.2:18001": {
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "request_success_total": 4.0,
+          "generation_tokens_total": 216.0
+        },
+        "127.0.0.3:18002": {
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "request_success_total": 4.0,
+          "generation_tokens_total": 198.0
+        }
+      },
+      "after": {
+        "127.0.0.2:18001": {
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "request_success_total": 6.0,
+          "generation_tokens_total": 390.0
+        },
+        "127.0.0.3:18002": {
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "request_success_total": 4.0,
+          "generation_tokens_total": 198.0
+        }
+      },
+      "completed": {
+        "127.0.0.2:18001": 2,
+        "127.0.0.3:18002": 1
+      },
+      "background": [
+        {
+          "code": 200,
+          "usage": {
+            "prompt_tokens": 17,
+            "total_tokens": 113,
+            "completion_tokens": 96,
+            "completion_tokens_details": null
+          },
+          "id": "cmpl-b784c583faad0bfc"
+        },
+        {
+          "code": 200,
+          "usage": {
+            "prompt_tokens": 17,
+            "total_tokens": 113,
+            "completion_tokens": 96,
+            "completion_tokens_details": null
+          },
+          "id": "cmpl-8479058efb492f1b"
+        }
+      ],
+      "answer": {
+        "ms": 129.982,
+        "id": "chatcmpl-f12895cf-230a-4590-b984-f1e8da042dec",
+        "model": "lab-engine",
+        "alias": "local-engine-lab",
+        "decision": "local-default",
+        "path": "upstream",
+        "usage": {
+          "prompt_tokens": 36,
+          "total_tokens": 39,
+          "completion_tokens": 3,
+          "completion_tokens_details": null
+        },
+        "answer": "Blue."
+      },
+      "trace": {
+        "front": "[2026-12-29T11:40:53.777Z] \"POST /v1/chat/completions HTTP/1.1\" 200 - 147 658 127 124 \"-\" \"-\" \"f12895cf-230a-4590-b984-f1e8da042dec\" \"host.docker.internal:18010\" \"0.250.250.254:18010\"",
+        "router": {
+          "request_id": "f12895cf-230a-4590-b984-f1e8da042dec",
+          "original_model": "auto",
+          "decision": "local-default",
+          "selected_model": "local-engine-lab",
+          "routing_latency_ms": 0
+        },
+        "picker": {
+          "request_id": "f12895cf-230a-4590-b984-f1e8da042dec",
+          "scores": {
+            "127.0.0.2:18001": 0,
+            "127.0.0.3:18002": 1
+          },
+          "status": 200,
+          "target": "127.0.0.3:18002",
+          "upstream": "127.0.0.3:18002"
+        }
+      }
+    },
+    {
+      "load": "b",
+      "before": {
+        "127.0.0.2:18001": {
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "request_success_total": 6.0,
+          "generation_tokens_total": 390.0
+        },
+        "127.0.0.3:18002": {
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "request_success_total": 4.0,
+          "generation_tokens_total": 198.0
+        }
+      },
+      "queued": {
+        "127.0.0.2:18001": {
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "request_success_total": 6.0,
+          "generation_tokens_total": 390.0
+        },
+        "127.0.0.3:18002": {
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "request_success_total": 4.0,
+          "generation_tokens_total": 211.0
+        }
+      },
+      "after_answer": {
+        "127.0.0.2:18001": {
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "request_success_total": 7.0,
+          "generation_tokens_total": 393.0
+        },
+        "127.0.0.3:18002": {
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "request_success_total": 4.0,
+          "generation_tokens_total": 216.0
+        }
+      },
+      "after": {
+        "127.0.0.2:18001": {
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "request_success_total": 7.0,
+          "generation_tokens_total": 393.0
+        },
+        "127.0.0.3:18002": {
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "request_success_total": 6.0,
+          "generation_tokens_total": 390.0
+        }
+      },
+      "completed": {
+        "127.0.0.2:18001": 1,
+        "127.0.0.3:18002": 2
+      },
+      "background": [
+        {
+          "code": 200,
+          "usage": {
+            "prompt_tokens": 17,
+            "total_tokens": 113,
+            "completion_tokens": 96,
+            "completion_tokens_details": null
+          },
+          "id": "cmpl-abb054b1c6175b0b"
+        },
+        {
+          "code": 200,
+          "usage": {
+            "prompt_tokens": 17,
+            "total_tokens": 113,
+            "completion_tokens": 96,
+            "completion_tokens_details": null
+          },
+          "id": "cmpl-a83ef446cbaad01f"
+        }
+      ],
+      "answer": {
+        "ms": 136.359,
+        "id": "chatcmpl-5475745b-e250-4712-85cf-26f3c85b9ba7",
+        "model": "lab-engine",
+        "alias": "local-engine-lab",
+        "decision": "local-default",
+        "path": "upstream",
+        "usage": {
+          "prompt_tokens": 36,
+          "total_tokens": 39,
+          "completion_tokens": 3,
+          "completion_tokens_details": null
+        },
+        "answer": "Blue."
+      },
+      "trace": {
+        "front": "[2026-12-29T11:41:03.449Z] \"POST /v1/chat/completions HTTP/1.1\" 200 - 147 658 134 131 \"-\" \"-\" \"5475745b-e250-4712-85cf-26f3c85b9ba7\" \"host.docker.internal:18010\" \"0.250.250.254:18010\"",
+        "router": {
+          "request_id": "5475745b-e250-4712-85cf-26f3c85b9ba7",
+          "original_model": "auto",
+          "decision": "local-default",
+          "selected_model": "local-engine-lab",
+          "routing_latency_ms": 0
+        },
+        "picker": {
+          "request_id": "5475745b-e250-4712-85cf-26f3c85b9ba7",
+          "scores": {
+            "127.0.0.2:18001": 1,
+            "127.0.0.3:18002": 0
+          },
+          "status": 200,
+          "target": "127.0.0.2:18001",
+          "upstream": "127.0.0.2:18001"
+        }
+      }
+    },
+    {
+      "load": null,
+      "before": {
+        "127.0.0.2:18001": {
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "request_success_total": 7.0,
+          "generation_tokens_total": 393.0
+        },
+        "127.0.0.3:18002": {
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "request_success_total": 6.0,
+          "generation_tokens_total": 390.0
+        }
+      },
+      "queued": {
+        "127.0.0.2:18001": {
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "request_success_total": 7.0,
+          "generation_tokens_total": 393.0
+        },
+        "127.0.0.3:18002": {
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "request_success_total": 6.0,
+          "generation_tokens_total": 390.0
+        }
+      },
+      "after_answer": {
+        "127.0.0.2:18001": {
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "request_success_total": 7.0,
+          "generation_tokens_total": 393.0
+        },
+        "127.0.0.3:18002": {
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "request_success_total": 7.0,
+          "generation_tokens_total": 393.0
+        }
+      },
+      "after": {
+        "127.0.0.2:18001": {
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "request_success_total": 7.0,
+          "generation_tokens_total": 393.0
+        },
+        "127.0.0.3:18002": {
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "request_success_total": 7.0,
+          "generation_tokens_total": 393.0
+        }
+      },
+      "completed": {
+        "127.0.0.2:18001": 0,
+        "127.0.0.3:18002": 1
+      },
+      "background": [],
+      "answer": {
+        "ms": 125.41,
+        "id": "chatcmpl-47017ff6-7803-4608-89eb-35a49877255f",
+        "model": "lab-engine",
+        "alias": "local-engine-lab",
+        "decision": "local-default",
+        "path": "upstream",
+        "usage": {
+          "prompt_tokens": 36,
+          "total_tokens": 39,
+          "completion_tokens": 3,
+          "completion_tokens_details": null
+        },
+        "answer": "Blue."
+      },
+      "trace": {
+        "front": "[2026-12-29T11:41:13.283Z] \"POST /v1/chat/completions HTTP/1.1\" 200 - 147 658 123 121 \"-\" \"-\" \"47017ff6-7803-4608-89eb-35a49877255f\" \"host.docker.internal:18010\" \"0.250.250.254:18010\"",
+        "router": {
+          "request_id": "47017ff6-7803-4608-89eb-35a49877255f",
+          "original_model": "auto",
+          "decision": "local-default",
+          "selected_model": "local-engine-lab",
+          "routing_latency_ms": 0
+        },
+        "picker": {
+          "request_id": "47017ff6-7803-4608-89eb-35a49877255f",
+          "scores": {
+            "127.0.0.2:18001": 1,
+            "127.0.0.3:18002": 1
+          },
+          "status": 200,
+          "target": "127.0.0.3:18002",
+          "upstream": "127.0.0.3:18002"
+        }
+      }
+    }
+  ]
+}

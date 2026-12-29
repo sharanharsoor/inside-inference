@@ -1,0 +1,282 @@
+{
+  "sglang": {
+    "metadata": {
+      "observed_utc": "2026-12-29T09:50:32.730730+00:00",
+      "engine": "sglang",
+      "model": "lab-engine",
+      "control": false,
+      "version": "1.0.1",
+      "device": "cpu",
+      "dtype": "bfloat16",
+      "max_total_tokens": 4096,
+      "max_running_requests": 4,
+      "page_size": 1,
+      "chunked_prefill_size": 512,
+      "attention_backend": "torch_native",
+      "context_length": 2048,
+      "grammar_backend": "llguidance",
+      "disable_radix_cache": false,
+      "enable_cache_report": true,
+      "mlx_enable_sampling": false,
+      "tokenizer_sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+      "prompt_plan_sha256": "551010927749f898dcdc07c5604ad81cb5e20e5d2d0308fc171e1c30e3c0e5b4"
+    },
+    "prefix_medians": {
+      "cold": {
+        "prompt": 1033,
+        "cached": 0,
+        "first_ms": 7868.496,
+        "total_ms": 8143.681,
+        "server_ttft_ms": 7866.425
+      },
+      "warm": {
+        "prompt": 1032,
+        "cached": 1024,
+        "first_ms": 1873.328,
+        "total_ms": 2150.862,
+        "server_ttft_ms": 1871.245
+      },
+      "early-change": {
+        "prompt": 1033,
+        "cached": 0,
+        "first_ms": 7727.762,
+        "total_ms": 7995.69,
+        "server_ttft_ms": 7725.924
+      },
+      "unrelated": {
+        "prompt": 1032,
+        "cached": 0,
+        "first_ms": 7692.675,
+        "total_ms": 7955.898,
+        "server_ttft_ms": 7690.692
+      }
+    },
+    "without_cached_token_counter": [
+      "01-cold"
+    ],
+    "total_streams": 72,
+    "total_generated": 1152,
+    "cached_per_workload_request": {
+      "1032": 72
+    },
+    "medians_of_three_trials": {
+      "1": {
+        "success": 8,
+        "wall_s": 17.927,
+        "first_ms": 1926.59,
+        "total_ms": 2243.345,
+        "tokens_per_s": 7.14
+      },
+      "2": {
+        "success": 8,
+        "wall_s": 16.903,
+        "first_ms": 3718.127,
+        "total_ms": 4210.582,
+        "tokens_per_s": 7.57
+      },
+      "4": {
+        "success": 8,
+        "wall_s": 16.451,
+        "first_ms": 7337.594,
+        "total_ms": 8225.156,
+        "tokens_per_s": 7.78
+      }
+    }
+  },
+  "control": {
+    "metadata": {
+      "observed_utc": "2026-12-29T09:56:15.704719+00:00",
+      "engine": "sglang",
+      "model": "lab-engine",
+      "control": true,
+      "version": "1.0.1",
+      "device": "cpu",
+      "dtype": "bfloat16",
+      "max_total_tokens": 4096,
+      "max_running_requests": 4,
+      "page_size": 1,
+      "chunked_prefill_size": 512,
+      "attention_backend": "torch_native",
+      "context_length": 2048,
+      "grammar_backend": "llguidance",
+      "disable_radix_cache": true,
+      "enable_cache_report": true,
+      "mlx_enable_sampling": false,
+      "tokenizer_sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+      "prompt_plan_sha256": "551010927749f898dcdc07c5604ad81cb5e20e5d2d0308fc171e1c30e3c0e5b4"
+    },
+    "prefix_medians": {
+      "cold": {
+        "prompt": 1033,
+        "cached": 0,
+        "first_ms": 8045.608,
+        "total_ms": 8331.536,
+        "server_ttft_ms": 8042.724
+      },
+      "warm": {
+        "prompt": 1032,
+        "cached": 0,
+        "first_ms": 7889.881,
+        "total_ms": 8168.456,
+        "server_ttft_ms": 7887.947
+      },
+      "early-change": {
+        "prompt": 1033,
+        "cached": 0,
+        "first_ms": 7973.729,
+        "total_ms": 8251.113,
+        "server_ttft_ms": 7972.043
+      },
+      "unrelated": {
+        "prompt": 1032,
+        "cached": 0,
+        "first_ms": 7905.587,
+        "total_ms": 8180.433,
+        "server_ttft_ms": 7903.872
+      }
+    },
+    "without_cached_token_counter": [
+      "01-cold",
+      "01-warm",
+      "01-early-change",
+      "01-unrelated",
+      "02-cold",
+      "02-warm",
+      "02-early-change",
+      "02-unrelated",
+      "03-cold",
+      "03-warm",
+      "03-early-change",
+      "03-unrelated",
+      "04-cold",
+      "04-warm",
+      "04-early-change",
+      "04-unrelated",
+      "05-cold",
+      "05-warm",
+      "05-early-change",
+      "05-unrelated"
+    ]
+  },
+  "vllm": {
+    "metadata": {
+      "observed_utc": "2026-12-29T09:47:59.670571+00:00",
+      "engine": "vllm",
+      "model": "lab-engine",
+      "control": false,
+      "version": "0.35.0",
+      "tokenizer_sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+      "prompt_plan_sha256": "551010927749f898dcdc07c5604ad81cb5e20e5d2d0308fc171e1c30e3c0e5b4"
+    },
+    "prefix_medians": {
+      "cold": {
+        "prompt": 1033,
+        "cached": 0,
+        "first_ms": 2608.962,
+        "total_ms": 3279.97
+      },
+      "warm": {
+        "prompt": 1032,
+        "cached": 1024,
+        "first_ms": 44.84,
+        "total_ms": 597.025
+      },
+      "early-change": {
+        "prompt": 1033,
+        "cached": 0,
+        "first_ms": 2821.917,
+        "total_ms": 3392.976
+      },
+      "unrelated": {
+        "prompt": 1032,
+        "cached": 0,
+        "first_ms": 2668.64,
+        "total_ms": 3383.052
+      }
+    },
+    "total_streams": 72,
+    "total_generated": 1152,
+    "cached_per_workload_request": {
+      "1024": 72
+    },
+    "medians_of_three_trials": {
+      "1": {
+        "success": 8,
+        "wall_s": 5.383,
+        "first_ms": 59.365,
+        "total_ms": 566.661,
+        "tokens_per_s": 23.78
+      },
+      "2": {
+        "success": 8,
+        "wall_s": 3.026,
+        "first_ms": 116.264,
+        "total_ms": 741.97,
+        "tokens_per_s": 42.3
+      },
+      "4": {
+        "success": 8,
+        "wall_s": 2.008,
+        "first_ms": 177.163,
+        "total_ms": 980.545,
+        "tokens_per_s": 63.75
+      }
+    }
+  },
+  "structure": [
+    {
+      "schema": false,
+      "trial": 1,
+      "text": "```json\n{\n  \"city\": \"Paris\",\n  \"country\": \"France\"\n}\n```",
+      "valid": false,
+      "structured_counter_delta": 0,
+      "correct": false,
+      "finish": "stop"
+    },
+    {
+      "schema": false,
+      "trial": 2,
+      "text": "```json\n{\n  \"city\": \"Paris\",\n  \"country\": \"France\"\n}\n```",
+      "valid": false,
+      "structured_counter_delta": 0,
+      "correct": false,
+      "finish": "stop"
+    },
+    {
+      "schema": false,
+      "trial": 3,
+      "text": "```json\n{\n  \"city\": \"Paris\",\n  \"country\": \"France\"\n}\n```",
+      "valid": false,
+      "structured_counter_delta": 0,
+      "correct": false,
+      "finish": "stop"
+    },
+    {
+      "schema": true,
+      "trial": 1,
+      "text": "{\n  \"city\": \"Paris\",\n  \"country\": \"France\"\n}",
+      "valid": true,
+      "structured_counter_delta": 1.0,
+      "correct": true,
+      "finish": "stop"
+    },
+    {
+      "schema": true,
+      "trial": 2,
+      "text": "{\n  \"city\": \"Paris\",\n  \"country\": \"France\"\n}",
+      "valid": true,
+      "structured_counter_delta": 1.0,
+      "correct": true,
+      "finish": "stop"
+    },
+    {
+      "schema": true,
+      "trial": 3,
+      "text": "{\n  \"city\": \"Paris\",\n  \"country\": \"France\"\n}",
+      "valid": true,
+      "structured_counter_delta": 1.0,
+      "correct": true,
+      "finish": "stop"
+    }
+  ]
+}

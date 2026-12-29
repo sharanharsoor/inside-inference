@@ -1,0 +1,115 @@
+{
+  "scope": "SGLang TorchNativeAttnBackend on synthetic CPU float32 tensors",
+  "sglang": "1.0.1",
+  "torch": "2.13.0",
+  "examples": [
+    {
+      "prefix": 0,
+      "fresh": 8,
+      "input": [
+        8,
+        2,
+        16
+      ],
+      "sdpa": {
+        "query": [
+          1,
+          2,
+          8,
+          16
+        ],
+        "key": [
+          1,
+          2,
+          8,
+          16
+        ],
+        "value": [
+          1,
+          2,
+          8,
+          16
+        ],
+        "causal": true
+      },
+      "returned": [
+        8,
+        2,
+        16
+      ],
+      "max_abs_error": 1.1920928955078125e-07
+    },
+    {
+      "prefix": 1024,
+      "fresh": 8,
+      "input": [
+        8,
+        2,
+        16
+      ],
+      "sdpa": {
+        "query": [
+          1,
+          2,
+          1032,
+          16
+        ],
+        "key": [
+          1,
+          2,
+          1032,
+          16
+        ],
+        "value": [
+          1,
+          2,
+          1032,
+          16
+        ],
+        "causal": true
+      },
+      "returned": [
+        8,
+        2,
+        16
+      ],
+      "max_abs_error": 2.4586915969848633e-07
+    },
+    {
+      "prefix": 1032,
+      "fresh": 1,
+      "input": [
+        1,
+        2,
+        16
+      ],
+      "sdpa": {
+        "query": [
+          1,
+          2,
+          1033,
+          16
+        ],
+        "key": [
+          1,
+          2,
+          1033,
+          16
+        ],
+        "value": [
+          1,
+          2,
+          1033,
+          16
+        ],
+        "causal": true
+      },
+      "returned": [
+        1,
+        2,
+        16
+      ],
+      "max_abs_error": 7.450580596923828e-08
+    }
+  ]
+}

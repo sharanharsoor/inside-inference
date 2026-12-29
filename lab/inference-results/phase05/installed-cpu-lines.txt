@@ -1,0 +1,8 @@
+0.35.0+cpu
+core/block_pool 164 self.null_block = self.free_block_queue.popleft()
+core/block_pool 945 total_gpu_blocks = self.num_gpu_blocks - 1
+core/sched/scheduler 944 preempted_req = self.running[-1]
+core/sched/scheduler 1877 def _preempt_request(
+core/sched/scheduler 1900 request.num_computed_tokens = 0
+core/sched/scheduler 1918 self._num_preempted_reqs += 1
+core/sched/scheduler 4042 request.num_computed_tokens = 0

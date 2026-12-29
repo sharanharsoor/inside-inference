@@ -1,0 +1,30 @@
+{
+  "cold": {
+    "prompt": 1033,
+    "cached": 0,
+    "first_ms": 8045.608,
+    "total_ms": 8331.536,
+    "server_ttft_ms": 8042.724
+  },
+  "warm": {
+    "prompt": 1032,
+    "cached": 0,
+    "first_ms": 7889.881,
+    "total_ms": 8168.456,
+    "server_ttft_ms": 7887.947
+  },
+  "early-change": {
+    "prompt": 1033,
+    "cached": 0,
+    "first_ms": 7973.729,
+    "total_ms": 8251.113,
+    "server_ttft_ms": 7972.043
+  },
+  "unrelated": {
+    "prompt": 1032,
+    "cached": 0,
+    "first_ms": 7905.587,
+    "total_ms": 8180.433,
+    "server_ttft_ms": 7903.872
+  }
+}

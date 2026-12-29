@@ -1,0 +1,63 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: replica
+  namespace: inference-bridge
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: replica
+  template:
+    metadata:
+      labels:
+        app: replica
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: simulator
+          image: LOCAL_SIM_IMAGE
+          imagePullPolicy: Never
+          command: ["/simulator-linux"]
+          args:
+            - --model=phase8-synthetic-workbook-only
+            - --mode=echo
+            - --enable-request-id-headers
+            - --enable-kvcache
+            - --hash-seed=42
+            - --block-size=8
+            - --kv-cache-size=2
+            - --zmq-endpoint=
+          env:
+            - name: POD_IP
+              valueFrom:
+                fieldRef:
+                  fieldPath: status.podIP
+            - name: POD_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
+          readinessProbe:
+            httpGet:
+              path: /ready
+              port: 8000
+            periodSeconds: 2
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 10001
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: replica
+  namespace: inference-bridge
+spec:
+  selector:
+    app: replica
+  ports:
+    - port: 8000
+      targetPort: 8000

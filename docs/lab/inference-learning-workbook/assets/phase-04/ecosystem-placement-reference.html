@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Optional ecosystem-placement reference · Inside Inference</title><meta name="description" content="The main lab introduces vLLM on its own. Here we place it next to the other services in a deployment. 4.1a: What vLLM does in our application # The inventory showed an arm64 MacBook Pro,
+Apple M4 Pro,"><meta name="author" content="Sharan Harsoor">
+<link rel="canonical" href="https://sharanharsoor.github.io/inside-inference/lab/inference-learning-workbook/assets/phase-04/ecosystem-placement-reference.html"><meta property="og:title" content="Optional ecosystem-placement reference · Inside Inference"><meta property="og:type" content="article"><meta property="og:description" content="The main lab introduces vLLM on its own. Here we place it next to the other services in a deployment. 4.1a: What vLLM does in our application # The inventory showed an arm64 MacBook Pro,
+Apple M4 Pro,">
+<link rel="icon" href="../../../../theme/mark.svg"><link rel="preload" href="../../../../theme/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../theme/reader.css"><link rel="stylesheet" href="../../../../theme/code.css">
+<script defer src="../../../../theme/read.js"></script></head><body data-root="../../../../">
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast wide"><a class="brand" href="../../../../index.html"><img width="32" height="32" alt="" src="../../../../theme/mark.svg">Inside Inference</a><nav aria-label="Main"><a  href="../../../../index.html#chapters">Chapters</a><a  href="../../../../field-notes.html">Field notes</a><a aria-current="page" href="../../../../laboratory.html">Labs</a><a  href="../../../../about.html">About</a></nav>
+<div class="actions"><button data-search title="Search (⌘ K or Ctrl K)" aria-label="Search articles and labs" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg></button><a href="https://github.com/sharanharsoor/inside-inference" aria-label="GitHub repository" title="GitHub"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.45 11.45 0 0 0-3.62 22.31c.57.1.78-.25.78-.55v-2.12c-3.19.69-3.86-1.34-3.86-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.25.73-1.54-2.54-.28-5.22-1.27-5.22-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.15 1.17a11.2 11.2 0 0 1 5.73 0c2.18-1.48 3.14-1.17 3.14-1.17.63 1.58.24 2.74.12 3.03.73.8 1.18 1.82 1.18 3.07 0 4.4-2.68 5.37-5.23 5.65.41.35.78 1.06.78 2.14v3.11c0 .3.2.66.79.55A11.45 11.45 0 0 0 12 .8Z"/></svg></a></div></header>
+<main id="main"><article class="reading">
+    <header class="intro"><div class="eyebrow">Lab notebook</div><h1>Optional ecosystem-placement reference</h1><div class="lede"></div>
+    <div class="by">Sharan Harsoor &nbsp; · &nbsp; 5 min read</div></header>
+    <div class="prose"><p>The main lab introduces vLLM on its own. Here we place it next to the other services in a deployment.</p>
+<h2 id="41a-what-vllm-does-in-our-application">4.1a: What vLLM does in our application<a aria-label="Link to 4.1a: What vLLM does in our application" class="anchor" href="#41a-what-vllm-does-in-our-application">#</a></h2>
+<p>The inventory showed an arm64 MacBook Pro,
+Apple M4 Pro, macOS 26.7.1, 48 GB RAM and 318 GiB free at the reported check.
+The two repository checkouts were at core vLLM
+57fde4f96e41f5f6139b168a713f55d8b842bb1a and Metal plugin
+a83db87d6868f71cd8db1282f0856088c62f3781. These establish source snapshots,
+not an installed runtime or working engine generation.</p>
+<h3 id="connect-the-layers-before-installing-anything">Connect the layers before installing anything<a aria-label="Link to Connect the layers before installing anything" class="anchor" href="#connect-the-layers-before-installing-anything">#</a></h3>
+<p>Our application accepts a question and needs an answer. A trained model supplies
+the learned parameters. An inference runtime executes those parameters to make
+next-token predictions. vLLM is an inference and serving engine that supplies
+that execution system, including request handling, scheduling, KV management
+and output generation. It is one runtime option; Phase 3 already demonstrated
+real inference directly through Transformers.</p>
+<p>In the Envoy-based Semantic Router deployment studied earlier, the conceptual
+path is shown below. This is a responsibility map, not today's running-container
+inventory or a requirement for every Semantic Router deployment.</p>
+<figure><a href="../../../../figures/f56a3f444b1ad8.svg"><img alt="Connect the layers before installing anything. The text version is under Diagram source." loading="lazy" src="../../../../figures/f56a3f444b1ad8.svg"/></a><figcaption><a href="../../../../figures/f56a3f444b1ad8.svg">Open full size ↗</a><details><summary>Diagram source</summary><pre>flowchart TD
+    A[Application] &lt;--&gt;|request and response| E[Envoy proxy]
+    E -. routing request .-&gt; S[Semantic Router]
+    S -. model and endpoint choice .-&gt; E
+    E &lt;--&gt;|generation request and tokens| V[vLLM API]
+    subgraph Backend[Model-serving endpoint]
+        V &lt;--&gt; Q[Engine scheduling and KV management]
+        Q &lt;--&gt; M[Model workers: loaded weights and hardware execution]
+    end</pre></details></figcaption></figure><p>Semantic Router chooses which answering destination fits the routing policy.
+Envoy forwards the actual generation request to that destination. Inside a
+vLLM destination, the engine runs the selected model and returns generated
+output. The model's weights live in its managed worker processes; the diagram
+is not adding another mandatory model HTTP service behind the engine.
+A deployment may have multiple worker processes or devices.</p>
+<p>The application can also call vLLM directly when it does not need semantic
+routing. Semantic Router is an optional layer above the inference endpoint.
+An answering destination can be another compatible runtime or a hosted model
+API. In Phase 1 we used Gemini's hosted API, so the provider operated the serving
+system. We did not host Gemini weights in a local vLLM instance. In Phase 3 our
+own Transformers scripts performed the model calls. Phase 4 studies the engine
+that can take responsibility for those operations in a serving application.</p>
+<h3 id="why-add-an-inference-engine-after-our-working-python-loop">Why add an inference engine after our working Python loop?<a aria-label="Link to Why add an inference engine after our working Python loop?" class="anchor" href="#why-add-an-inference-engine-after-our-working-python-loop">#</a></h3>
+<p>Our loop made the computation visible for one request. A service must manage
+requests that arrive at different times, have different lengths, and finish at
+different times. Some wait, some need prompt processing, and some need another
+decode token. Loaded weights can serve those requests while the system tracks
+their logical state and memory budgets. An engine saves us from implementing
+all that request orchestration around a basic model call ourselves.</p>
+<p>vLLM provides several relevant mechanisms:</p>
+<ul>
+<li>A serving API and output handling, including streaming.</li>
+<li>Iteration scheduling and continuous batching: selecting work from eligible
+requests as requests arrive and finish, within configured token/memory limits.</li>
+<li>KV memory allocation and block management, with caching features depending
+on the selected backend and configuration.</li>
+<li>Model workers, model loading, hardware-specific execution and optimized kernels.</li>
+<li>Token selection and stopping behaviour integrated with request output.</li>
+</ul>
+<p>The scheduler's decision is different from Semantic Router's decision. Semantic
+Router chooses an answering backend/model according to policy. The engine
+scheduler chooses which admitted requests' token work and KV allocations to
+execute next inside that serving system. Multiple engines can be destinations
+behind one router. Continuous batching concerns concurrent request execution;
+it does not require another learned semantic classifier.</p>
+<p>These responsibilities are supported by the <a href="https://docs.vllm.ai/en/latest/">vLLM overview</a>
+and the pinned source checked below. vLLM also has an offline Python interface;
+its HTTP server is one way to expose the engine, not the only way to use it.
+Model weights supply learned behaviour; the serving engine supplies execution
+and resource management. Switching engines alone does not train new knowledge
+into a model or establish an accuracy improvement.</p>
+<h3 id="why-did-we-clone-vllm-metal-too">Why did we clone vllm-metal too?<a aria-label="Link to Why did we clone vllm-metal too?" class="anchor" href="#why-did-we-clone-vllm-metal-too">#</a></h3>
+<p>The core project supplies the serving system and scheduling abstractions. For
+our Mac lane, the community Metal plugin supplies an Apple execution path,
+using MLX as its primary compute backend. Its worker/runner load and execute
+the configured model while core engine components still handle serving and
+request scheduling. Here hardware backend means execution software such as
+MLX/Metal; a Semantic Router backend means the answering endpoint. Keep those
+two uses of the word backend clear. <a href="https://github.com/vllm-project/vllm-metal#architecture">Metal architecture</a>.</p>
+<p>We will first run one engine directly and trace one request, then add competing
+requests to observe scheduling and memory behaviour. Reconnecting Semantic
+Router can follow after that backend is understood. CUDA-specific implementation
+and performance claims require their own hardware evidence; Mac success does
+not establish them.</p>
+<h3 id="source-anchors-for-the-next-code-walk">Source anchors for the next code walk<a aria-label="Link to Source anchors for the next code walk" class="anchor" href="#source-anchors-for-the-next-code-walk">#</a></h3>
+<p>At the recorded core SHA:</p>
+<ul>
+<li>vllm/entrypoints/launchers/api_server/entry.py, line 94: constructs AsyncLLM.</li>
+<li>vllm/entrypoints/openai/chat_completion/api_router.py, line 41: chat route.</li>
+<li>vllm/v1/engine/core.py, line 706: iteration scheduling, execution, sampling and update.</li>
+<li>vllm/v1/core/kv_cache_manager.py, line 504: request KV slot allocation.</li>
+</ul>
+<p>At the recorded Metal SHA:</p>
+<ul>
+<li>vllm_metal/platform.py, line 694: default worker selection.</li>
+<li>vllm_metal/v1/worker.py, line 211: runner selection and model loading.</li>
+</ul>
+<p>The old vllm/entrypoints/openai/api_server.py is a compatibility shim at this
+snapshot. Source paths identify mechanisms to inspect, not proof that a future
+installed wheel will use precisely that revision or execution path. No model,
+engine, installer or benchmark was executed while preparing this explanation.</p>
+</div>
+    <div class="feedback"><a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/assets/phase-04/ecosystem-placement-reference.md">Read the Markdown ↗</a><a href="https://github.com/sharanharsoor/inside-inference/edit/main/lab/inference-learning-workbook/assets/phase-04/ecosystem-placement-reference.md">Suggest an edit ↗</a></div>
+    <nav class="pagepair" aria-label="Continue reading"></nav></article></main>
+<footer class="wide"><a class="brand" href="../../../../index.html"><img width="32" height="32" alt="" src="../../../../theme/mark.svg">Inside Inference</a><span>Written by <a href="https://github.com/sharanharsoor">Sharan Harsoor</a></span><a href="https://github.com/sharanharsoor/inside-inference/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="#main">Back to top ↑</a></footer>
+<dialog aria-label="Search"><form method="dialog"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg><input type="search" placeholder="Search chapters, notes and labs" aria-label="Search chapters, notes and labs" autocomplete="off"><button aria-label="Close search">Esc</button></form><div id="matches" aria-live="polite"></div></dialog>
+</body></html>

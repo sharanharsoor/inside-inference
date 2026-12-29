@@ -1,0 +1,14 @@
+[
+  [
+    {"Replica": "A", "Waiting": 1, "Matched": 2},
+    {"Replica": "B", "Waiting": 0, "Matched": 0}
+  ],
+  [
+    {"Replica": "A", "Waiting": 0, "Matched": 1},
+    {"Replica": "B", "Waiting": 0, "Matched": 0}
+  ],
+  [
+    {"Replica": "A", "Waiting": 1, "Matched": null},
+    {"Replica": "B", "Waiting": null, "Matched": 2}
+  ]
+]

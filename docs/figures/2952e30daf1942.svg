@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 445.4415 376.20000000000005" width="445.4415" height="376.20000000000005" style="--bg:#fffefa;--fg:#232820;--line:#636758;--accent:#bd381c;background:var(--bg)">
+<style>
+
+  text { font-family: 'Arial', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="1" refY="2.5" orient="auto-start-reverse">
+    <polygon points="8 0, 0 2.5, 8 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="Client" data-to="Proxy" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="229.7835,58.900000000000006 229.7835,88.9" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Proxy" data-to="Router" data-style="solid" data-arrow-start="true" data-arrow-end="true" data-label="Inspect and select" points="209.66299999999998,125.80000000000001 209.66299999999998,137.80000000000007 92.9925,137.80000000000007 92.9925,203.10000000000002" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" marker-start="url(#arrowhead-start)" />
+<polyline class="edge" data-from="Proxy" data-to="A" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Billing keyword" points="229.7835,125.80000000000001 229.7835,203.10000000000002" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Proxy" data-to="B" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Fallback" points="249.904,125.80000000000001 249.904,137.8 345.8265,137.8 345.8265,203.10000000000002" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Router" data-to="Cache" data-style="dotted" data-arrow-start="false" data-arrow-end="true" data-label="Optional answer lookup" points="92.9925,240.00000000000003 92.9925,317.30000000000007" fill="none" stroke="var(--_line)" stroke-width="1" stroke-dasharray="4 4" marker-end="url(#arrowhead)" />
+<g class="edge-label" data-from="Proxy" data-to="Router" data-label="Inspect and select">
+  <rect x="41.992500000000014" y="144.80000000000007" width="101.99800000000003" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="92.99150000000003" y="159.95000000000007" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Inspect and select</text>
+</g>
+<g class="edge-label" data-from="Proxy" data-to="A" data-label="Billing keyword">
+  <rect x="184.7835" y="150.8" width="89.524" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="229.5455" y="165.95000000000002" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Billing keyword</text>
+</g>
+<g class="edge-label" data-from="Proxy" data-to="B" data-label="Fallback">
+  <rect x="315.8265" y="144.8" width="59.230000000000004" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="345.4415" y="159.95000000000002" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Fallback</text>
+</g>
+<g class="edge-label" data-from="Router" data-to="Cache" data-label="Optional answer lookup">
+  <rect x="29.492500000000007" y="262.00000000000006" width="126.946" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="92.9655" y="277.15000000000003" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Optional answer lookup</text>
+</g>
+<g class="node" data-id="Client" data-label="Client" data-shape="rectangle">
+  <rect x="192.5065" y="22" width="74.554" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="229.7835" y="40.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Client</text>
+</g>
+<g class="node" data-id="Proxy" data-label="Envoy" data-shape="rectangle">
+  <rect x="189.5425" y="88.9" width="80.482" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="229.7835" y="107.35000000000001" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Envoy</text>
+</g>
+<g class="node" data-id="Router" data-label="Semantic Router" data-shape="rectangle">
+  <rect x="24.223000000000013" y="203.10000000000002" width="137.539" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="92.9925" y="221.55" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Semantic Router</text>
+</g>
+<g class="node" data-id="A" data-label="Fixture A" data-shape="rectangle">
+  <rect x="181.762" y="203.10000000000002" width="96.04299999999999" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="229.7835" y="221.55" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Fixture A</text>
+</g>
+<g class="node" data-id="B" data-label="Fixture B" data-shape="rectangle">
+  <rect x="297.805" y="203.10000000000002" width="96.04299999999999" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="345.8265" y="221.55" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Fixture B</text>
+</g>
+<g class="node" data-id="Cache" data-label="Response cache" data-shape="rectangle">
+  <rect x="22" y="317.30000000000007" width="141.985" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="92.9925" y="335.75000000000006" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Response cache</text>
+</g>
+</svg>

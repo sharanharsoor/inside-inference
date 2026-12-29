@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5.5B. What if both customers are still typing? · Inside Inference</title><meta name="description" content="First, separate two kinds of pressure. In the previous experiment a completed request left reusable blocks behind. The engine could discard those without interrupting a client. This time both requests"><meta name="author" content="Sharan Harsoor">
+<link rel="canonical" href="https://sharanharsoor.github.io/inside-inference/lab/inference-learning-workbook/assets/phase-05/active-pressure.html"><meta property="og:title" content="5.5B. What if both customers are still typing? · Inside Inference"><meta property="og:type" content="article"><meta property="og:description" content="First, separate two kinds of pressure. In the previous experiment a completed request left reusable blocks behind. The engine could discard those without interrupting a client. This time both requests">
+<link rel="icon" href="../../../../theme/mark.svg"><link rel="preload" href="../../../../theme/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../theme/reader.css"><link rel="stylesheet" href="../../../../theme/code.css">
+<script defer src="../../../../theme/read.js"></script></head><body data-root="../../../../">
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast wide"><a class="brand" href="../../../../index.html"><img width="32" height="32" alt="" src="../../../../theme/mark.svg">Inside Inference</a><nav aria-label="Main"><a  href="../../../../index.html#chapters">Chapters</a><a  href="../../../../field-notes.html">Field notes</a><a aria-current="page" href="../../../../laboratory.html">Labs</a><a  href="../../../../about.html">About</a></nav>
+<div class="actions"><button data-search title="Search (⌘ K or Ctrl K)" aria-label="Search articles and labs" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg></button><a href="https://github.com/sharanharsoor/inside-inference" aria-label="GitHub repository" title="GitHub"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.45 11.45 0 0 0-3.62 22.31c.57.1.78-.25.78-.55v-2.12c-3.19.69-3.86-1.34-3.86-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.25.73-1.54-2.54-.28-5.22-1.27-5.22-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.15 1.17a11.2 11.2 0 0 1 5.73 0c2.18-1.48 3.14-1.17 3.14-1.17.63 1.58.24 2.74.12 3.03.73.8 1.18 1.82 1.18 3.07 0 4.4-2.68 5.37-5.23 5.65.41.35.78 1.06.78 2.14v3.11c0 .3.2.66.79.55A11.45 11.45 0 0 0 12 .8Z"/></svg></a></div></header>
+<main id="main"><article class="reading">
+    <header class="intro"><div class="eyebrow">Lab notebook</div><h1>5.5B. What if both customers are still typing?</h1><div class="lede"></div>
+    <div class="by">Sharan Harsoor &nbsp; · &nbsp; 4 min read</div></header>
+    <div class="prose"><p>First, separate two kinds of pressure. In the previous experiment a completed request left reusable blocks behind. The engine could discard those without interrupting a client. This time both requests still need their state. Losing a block here can interrupt work in progress.</p>
+<p><strong>Predict the failure point.</strong> Two prompts each start with 1,280 positions, or 40 blocks of 32. The first position differs across requests so they cannot share the first block. The CPU model uses 12 KiB per position, giving a 384 KiB block. Dividing 32 MiB by 384 KiB gives 85 whole blocks. <a href="../../../inference-results/phase05/installed-cpu-lines.txt">The installed code</a> reserves a null block. The 84 remaining blocks explain why 82 in use gives 97.62%, even though the configuration reports 85.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Per stream</th>
+<th style="text-align:right">Last forward has processed</th>
+<th style="text-align:right">Blocks per stream</th>
+<th style="text-align:right">Two streams near the end</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Prompt only</td>
+<td style="text-align:right">1,280</td>
+<td style="text-align:right">40</td>
+<td style="text-align:right">80</td>
+</tr>
+<tr>
+<td>16 outputs</td>
+<td style="text-align:right">1,295</td>
+<td style="text-align:right">41</td>
+<td style="text-align:right">82</td>
+</tr>
+<tr>
+<td>128 outputs</td>
+<td style="text-align:right">1,407</td>
+<td style="text-align:right">44</td>
+<td style="text-align:right">up to 88</td>
+</tr>
+</tbody>
+</table></div>
+<p>The last output was selected but has yet to be fed back, as in Phase 3. The two requests start slightly apart. The table predicts demand if they progress together. A 48 MiB pool has 128 whole blocks and 127 usable. The prompts and sampling settings stay fixed across the two runs.</p>
+<p><strong>Read a real interruption.</strong> In the <a href="../../../inference-results/phase05/iterations32.json">32 MiB timeline</a>, each array holds iteration, context tokens processed, number of generating requests and active KV percentage. The first short pair ends at iteration 20. The first long pair then looks like this.</p>
+<div class="snippet"><div><span>text</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code> 21 to 26    admit both prompts and start generating
+ 27 to 87    generate together, filling the pool
+ 87          two generating, 100% active KV
+ 88          one generating, 51.2% active KV
+150          one finishes, 0% active KV
+151          process 62 context positions, 50% active KV
+152 to 216   finish the second response
+</code></pre></div>
+<p>A drop to zero could mean everything finished. Here the next iteration shows unfinished work returning. The preemption counter increased once for this pair. Both clients received all 128 requested tokens. We did not trace the identities of individual block slots, so we cannot tell which exact pages survived from these counts alone.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Measured outcome</th>
+<th style="text-align:right">32 MiB</th>
+<th style="text-align:right">48 MiB</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Short pairs, before and after</td>
+<td style="text-align:right">0 preemptions</td>
+<td style="text-align:right">0 preemptions</td>
+</tr>
+<tr>
+<td>Three long pairs</td>
+<td style="text-align:right">1, 1, 1 preemptions</td>
+<td style="text-align:right">0, 0, 0</td>
+</tr>
+<tr>
+<td>Context positions in iteration logs</td>
+<td style="text-align:right">12,986</td>
+<td style="text-align:right">12,800</td>
+</tr>
+<tr>
+<td>Engine iterations for the ten requests</td>
+<td style="text-align:right">630</td>
+<td style="text-align:right">441</td>
+</tr>
+<tr>
+<td>Requests completed</td>
+<td style="text-align:right">10/10</td>
+<td style="text-align:right">10/10</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Why the accounting differs.</strong> Ten fresh prompts explain 12,800 positions. The extra 186 are three 62-position steps at 151, 347 and 543. The request-level prefill sum still reported 2,560 for each pair. A dashboard limited to original input sizes would miss the extra work. At 48 MiB the <a href="../../../inference-results/phase05/iterations48.json">iteration log</a> contains no such steps. The smaller pool also spent more iterations generating one stream at a time.</p>
+<p><strong>Read the source with the trace.</strong> In the installed CPU package, <code>vllm/v1/core/sched/scheduler.py</code> handles an unsuccessful allocation and chooses a victim according to policy. Follow <code>_preempt_request</code> through freeing local state, resetting computed progress and returning work to the queue. Look at <code>vllm/v1/core/block_pool.py</code> for the reserved block and usage denominator. Re-admission can discover reusable prefixes, so resetting progress alone cannot tell us how much computation will actually repeat.</p>
+<p><strong>Timings need a separate experiment.</strong> The 48 MiB run used fewer iterations but did not consistently finish sooner on this shared Mac. The host ran other CPU labs, the two pools ran in a fixed order and we did not control thermal or system load. This test measures capacity, scheduling and recovery. An isolated counterbalanced trial would be needed for a speed claim.</p>
+<h4 id="replay-the-experiment">Replay the experiment<a aria-label="Link to Replay the experiment" class="anchor" href="#replay-the-experiment">#</a></h4>
+<p>Use the dedicated CPU model directory from 5.4. Set <code>BOOK</code> to the workbook root, <code>CPU_MODEL</code> to the full Hugging Face Qwen directory, and <code>RUN</code> to a fresh evidence directory. Start with <code>pressure</code> in Terminal A. Do not share this server with other clients. In Terminal B run the probe after startup. Both terminals need their own variables.</p>
+<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="c1"># A</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">PHASE54_PORT</span><span class="o">=</span><span class="m">18010</span>
+sh<span class="w"> </span><span class="s2">"</span><span class="nv">$BOOK</span><span class="s2">/assets/engine-labs/cpu_engine.sh"</span><span class="w"> </span>pressure<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>tee<span class="w"> </span><span class="s2">"</span><span class="nv">$RUN</span><span class="s2">/32.log"</span>
+</code></pre></div>
+<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="c1"># B</span>
+curl<span class="w"> </span>-fsS<span class="w"> </span>http://127.0.0.1:18010/health<span class="w"> </span><span class="o">&amp;&amp;</span>
+python3<span class="w"> </span><span class="s2">"</span><span class="nv">$BOOK</span><span class="s2">/assets/engine-labs/active_pressure.py"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$RUN</span><span class="s2">/preempt32.json"</span>
+</code></pre></div>
+<p>Stop A with Control-C and wait for its container to exit. Repeat with <code>roomy</code>, <code>48.log</code> and <code>preempt48.json</code>. End that server as well. The <a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/assets/engine-labs/active_pressure.py">probe</a> samples every 75 ms plus scrape overhead. It requires a fresh server. Each pair starts behind a two-thread barrier. Compare <a href="../../../inference-results/phase05/preempt32.json">raw small-pool samples</a> and <a href="../../../inference-results/phase05/preempt48.json">raw large-pool samples</a>. Peak waiting alone is ambiguous because arrival and admission can also cause waiting. Use the counter, iteration log and completions together.</p>
+<p>Now the next question has a reason. When local capacity runs out, could another process restore the state more cheaply than rebuilding it?</p>
+</div>
+    <div class="feedback"><a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/assets/phase-05/active-pressure.md">Read the Markdown ↗</a><a href="https://github.com/sharanharsoor/inside-inference/edit/main/lab/inference-learning-workbook/assets/phase-05/active-pressure.md">Suggest an edit ↗</a></div>
+    <nav class="pagepair" aria-label="Continue reading"></nav></article></main>
+<footer class="wide"><a class="brand" href="../../../../index.html"><img width="32" height="32" alt="" src="../../../../theme/mark.svg">Inside Inference</a><span>Written by <a href="https://github.com/sharanharsoor">Sharan Harsoor</a></span><a href="https://github.com/sharanharsoor/inside-inference/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="#main">Back to top ↑</a></footer>
+<dialog aria-label="Search"><form method="dialog"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg><input type="search" placeholder="Search chapters, notes and labs" aria-label="Search chapters, notes and labs" autocomplete="off"><button aria-label="Close search">Esc</button></form><div id="matches" aria-live="polite"></div></dialog>
+</body></html>

@@ -1,0 +1,18 @@
+%% Archived conceptual view prepared before the preview.
+%% See configuration-lifecycle.mmd for the current, simpler primary figure.
+flowchart TD
+    S[Source YAML]
+    C[CLI serve materializes runtime document]
+    P[Persisted runtime YAML mounted in container]
+    R[Router starts from the document]
+    A[Serving process: management bound on 8080]
+    N[Separate candidate YAML: proposed management port 9080]
+    Q[config plan compares proposed and current configuration]
+    X[Possible later apply and restart]
+    F[Future serving process uses the activated port]
+    S --> C --> P --> R --> A
+    S -->|copy and edit a candidate| N
+    N --> Q
+    P -->|persisted configuration view| Q
+    Q -.->|planning alone does not activate the port| X
+    X -.-> F

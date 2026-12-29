@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 678.594 204.35" width="678.594" height="204.35" style="--bg:#fffefa;--fg:#232820;--line:#636758;--accent:#bd381c;background:var(--bg)">
+<style>
+
+  text { font-family: 'Arial', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="1" refY="2.5" orient="auto-start-reverse">
+    <polygon points="8 0, 0 2.5, 8 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="C" data-to="P" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="250.71100000000004,137.05 262.711,137.05 262.711,97.525 283.4755,97.525" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="P" data-to="E" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Ask for an endpoint" points="363.95750000000004,82.15 373.19300000000004,82.15 373.19300000000004,68.375 496.5370000000001,68.375 496.5370000000001,84.61 520.537,84.61" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="E" data-to="P" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Choose B" points="520.537,91.99 496.5370000000001,91.99 496.5370000000001,101.67500000000001 417.14900000000006,101.67500000000001 417.14900000000006,94.45 363.95750000000004,94.45" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="A" data-to="E" data-style="dotted" data-arrow-start="false" data-arrow-end="true" data-label="Queue metrics" points="381.0005,145.2 508.5370000000001,145.2 508.5370000000001,99.37 520.537,99.37" fill="none" stroke="var(--_line)" stroke-width="1" stroke-dasharray="4 4" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="B" data-to="E" data-style="dotted" data-arrow-start="false" data-arrow-end="true" data-label="Queue metrics" points="119.525,48.150000000000006 148.21700000000004,48.150000000000006 148.21700000000004,33 508.5370000000001,33 508.5370000000001,77.22999999999999 520.537,77.22999999999999" fill="none" stroke="var(--_line)" stroke-width="1" stroke-dasharray="4 4" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="P" data-to="B" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Send the prompt" points="283.4755,79.07499999999999 262.711,79.07499999999999 262.711,55 148.21700000000004,55 148.21700000000004,57.375 119.525,57.375" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="B" data-to="P" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Return the answer" points="119.525,66.6 137.525,66.6 137.525,88.3 283.4755,88.3" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<g class="edge-label" data-from="P" data-to="E" data-label="Ask for an endpoint">
+  <rect x="381.19300000000004" y="52.37500000000001" width="107.34400000000002" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="434.86500000000007" y="67.525" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Ask for an endpoint</text>
+</g>
+<g class="edge-label" data-from="E" data-to="P" data-label="Choose B">
+  <rect x="425.14900000000006" y="85.67500000000001" width="63.388000000000005" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="456.8430000000001" y="100.82500000000002" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Choose B</text>
+</g>
+<g class="edge-label" data-from="A" data-to="E" data-label="Queue metrics">
+  <rect x="415.76500000000004" y="129.2" width="84.77200000000002" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="458.15100000000007" y="144.35" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Queue metrics</text>
+</g>
+<g class="edge-label" data-from="B" data-to="E" data-label="Queue metrics">
+  <rect x="415.76500000000004" y="17" width="84.77200000000002" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="458.15100000000007" y="32.15" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Queue metrics</text>
+</g>
+<g class="edge-label" data-from="P" data-to="B" data-label="Send the prompt">
+  <rect x="156.21700000000004" y="39" width="92.49400000000001" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="202.46400000000006" y="54.15" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Send the prompt</text>
+</g>
+<g class="edge-label" data-from="B" data-to="P" data-label="Return the answer">
+  <rect x="145.525" y="72.3" width="103.18600000000004" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="197.11800000000002" y="87.45" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Return the answer</text>
+</g>
+<g class="node" data-id="C" data-label="Client" data-shape="rectangle">
+  <rect x="176.15700000000004" y="118.6" width="74.554" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="213.43400000000003" y="137.05" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Client</text>
+</g>
+<g class="node" data-id="P" data-label="Envoy" data-shape="rectangle">
+  <rect x="283.4755" y="69.85" width="80.482" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="323.7165" y="88.3" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Envoy</text>
+</g>
+<g class="node" data-id="E" data-label="Endpoint Picker" data-shape="rectangle">
+  <rect x="520.537" y="69.85" width="136.05700000000002" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="588.5655" y="88.3" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Endpoint Picker</text>
+</g>
+<g class="node" data-id="A" data-label="Replica A" data-shape="rectangle">
+  <rect x="283.4755" y="126.75" width="97.525" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="332.238" y="145.2" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Replica A</text>
+</g>
+<g class="node" data-id="B" data-label="Replica B" data-shape="rectangle">
+  <rect x="22" y="38.925" width="97.525" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="70.7625" y="57.375" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Replica B</text>
+</g>
+</svg>

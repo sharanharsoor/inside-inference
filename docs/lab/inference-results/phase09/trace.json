@@ -1,0 +1,117 @@
+[
+  {
+    "code": 502,
+    "local_destination": true,
+    "events": [
+      {
+        "event": "routing_decision",
+        "selected_model": "local-engine-lab",
+        "decision": "local-default"
+      },
+      {
+        "event": "neutral_response_decode_failed",
+        "cause": "field \"choices\": element 0: unknown field \"weight_versions\""
+      }
+    ]
+  },
+  {
+    "code": 502,
+    "local_destination": true,
+    "events": [
+      {
+        "event": "routing_decision",
+        "selected_model": "local-engine-lab",
+        "decision": "local-default"
+      },
+      {
+        "event": "neutral_response_decode_failed",
+        "cause": "field \"choices\": element 0: unknown field \"weight_versions\""
+      }
+    ]
+  },
+  {
+    "code": 502,
+    "local_destination": true,
+    "events": [
+      {
+        "event": "routing_decision",
+        "selected_model": "local-engine-lab",
+        "decision": "local-default"
+      },
+      {
+        "event": "neutral_response_decode_failed",
+        "cause": "field \"choices\": element 0: unknown field \"weight_versions\""
+      }
+    ]
+  },
+  {
+    "code": 200,
+    "local_destination": true,
+    "events": [
+      {
+        "event": "routing_decision",
+        "selected_model": "local-engine-lab",
+        "decision": "local-default"
+      }
+    ]
+  },
+  {
+    "code": 200,
+    "local_destination": true,
+    "events": [
+      {
+        "event": "routing_decision",
+        "selected_model": "local-engine-lab",
+        "decision": "local-default"
+      }
+    ]
+  },
+  {
+    "code": 200,
+    "local_destination": true,
+    "events": [
+      {
+        "event": "routing_decision",
+        "selected_model": "local-engine-lab",
+        "decision": "local-default"
+      }
+    ]
+  },
+  {
+    "code": 503,
+    "local_destination": true,
+    "events": [
+      {
+        "event": "routing_decision",
+        "selected_model": "local-engine-lab",
+        "decision": "local-default"
+      }
+    ]
+  },
+  {
+    "code": 502,
+    "local_destination": true,
+    "events": [
+      {
+        "event": "routing_decision",
+        "selected_model": "local-engine-lab",
+        "decision": "local-default"
+      },
+      {
+        "event": "neutral_response_decode_failed",
+        "cause": "field \"choices\": element 0: unknown field \"weight_versions\""
+      }
+    ]
+  },
+  {
+    "code": 200,
+    "local_destination": true,
+    "events": [
+      {
+        "event": "routing_decision",
+        "selected_model": "local-engine-lab",
+        "decision": "local-default"
+      }
+    ]
+  }
+]

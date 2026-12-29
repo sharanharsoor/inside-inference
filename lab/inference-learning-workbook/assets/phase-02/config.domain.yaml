@@ -1,0 +1,85 @@
+version: v0.3
+listeners:
+  - name: routing-lab
+    address: 127.0.0.1
+    port: 8899
+    timeout: 30s
+providers:
+  defaults:
+    model: fixture-b
+  models:
+    - name: fixture-a
+      api_format: openai
+      backend_refs:
+        - name: local-a
+          provider: vllm
+          endpoint: host.docker.internal:18001
+          protocol: http
+          weight: 100
+    - name: fixture-b
+      api_format: openai
+      backend_refs:
+        - name: local-b
+          provider: vllm
+          endpoint: host.docker.internal:18002
+          protocol: http
+          weight: 100
+routing:
+  modelCards:
+    - name: fixture-a
+    - name: fixture-b
+  signals:
+    domains:
+      - name: computer science
+        description: Computer science and software engineering requests.
+        mmlu_categories: [computer science]
+  decisions:
+    - name: computer-science-route
+      priority: 200
+      rules:
+        operator: AND
+        conditions:
+          - type: domain
+            name: computer science
+      modelRefs:
+        - model: fixture-a
+          use_reasoning: false
+      plugins:
+        - type: response_cache
+          configuration:
+            enabled: false
+    - name: fallback-route
+      priority: 10
+      rules:
+        operator: AND
+        conditions: []
+      modelRefs:
+        - model: fixture-b
+          use_reasoning: false
+      plugins:
+        - type: response_cache
+          configuration:
+            enabled: false
+global:
+  services:
+    response_api:
+      enabled: false
+  stores:
+    response_cache:
+      enabled: false
+      backend_type: memory
+  model_catalog:
+    system:
+      domain_classifier: models/Vela-1.0-Encoder-307M-Domain
+    modules:
+      classifier:
+        domain:
+          enabled: true
+          model_ref: domain_classifier
+          model_id: models/Vela-1.0-Encoder-307M-Domain
+          variant: mmbert32k
+          use_cpu: true
+          max_sequence_length: 512
+          threshold: 0.5
+          category_mapping_path: models/Vela-1.0-Encoder-307M-Domain/category_mapping.json
+          fallback_category: other

@@ -1,0 +1,13 @@
+{
+  "text": " Paris. It is the largest city in Europe and the second largest city in the",
+  "usage": {
+    "prompt_tokens": 5,
+    "completion_tokens": 16,
+    "cached_tokens": 0,
+    "finish_reason": {
+      "type": "length",
+      "length": 16,
+      "ignored_stop": null
+    }
+  }
+}

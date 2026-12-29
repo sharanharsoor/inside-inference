@@ -1,0 +1,68 @@
+{
+  "kind": "arithmetic teaching model, not model quality or kernel speed",
+  "assumptions": "one symmetric scale; excludes scales, zero points, packing and alignment overhead",
+  "original": [
+    -1.0,
+    -0.73,
+    -0.11,
+    0.0,
+    0.08,
+    0.39,
+    0.66,
+    1.0
+  ],
+  "rows": [
+    {
+      "bits": 4,
+      "packed_payload_bytes": 4,
+      "scale": 0.14285714285714285,
+      "integers": [
+        -7,
+        -5,
+        -1,
+        0,
+        1,
+        3,
+        5,
+        7
+      ],
+      "restored": [
+        -1.0,
+        -0.7142857142857142,
+        -0.14285714285714285,
+        0.0,
+        0.14285714285714285,
+        0.42857142857142855,
+        0.7142857142857142,
+        1.0
+      ],
+      "mean_squared_error": 0.001214030612244896
+    },
+    {
+      "bits": 8,
+      "packed_payload_bytes": 8,
+      "scale": 0.007874015748031496,
+      "integers": [
+        -127,
+        -93,
+        -14,
+        0,
+        10,
+        50,
+        84,
+        127
+      ],
+      "restored": [
+        -1.0,
+        -0.7322834645669292,
+        -0.11023622047244094,
+        0.0,
+        0.07874015748031496,
+        0.39370078740157477,
+        0.6614173228346456,
+        1.0
+      ],
+      "mean_squared_error": 2.8202306404612326e-06
+    }
+  ]
+}

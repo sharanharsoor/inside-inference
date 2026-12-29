@@ -1,0 +1,110 @@
+{
+  "scope": "SGLang RadixCache.create_simulated with CPU integer slots and a recording allocator",
+  "sglang": "1.0.1",
+  "torch": "2.13.0",
+  "A": [
+    10,
+    20,
+    30,
+    40,
+    50
+  ],
+  "B": [
+    10,
+    20,
+    30,
+    60,
+    70
+  ],
+  "events": [
+    {
+      "action": "insert A",
+      "indexed": 5,
+      "protected": 0,
+      "evictable": 5,
+      "hit": 0
+    },
+    {
+      "action": "look up B",
+      "indexed": 5,
+      "protected": 0,
+      "evictable": 5,
+      "hit": 3,
+      "slots": [
+        101,
+        102,
+        103
+      ]
+    },
+    {
+      "action": "insert B tail",
+      "indexed": 7,
+      "protected": 0,
+      "evictable": 7,
+      "new_slots": [
+        106,
+        107
+      ]
+    },
+    {
+      "action": "negative controls",
+      "indexed": 7,
+      "protected": 0,
+      "evictable": 7,
+      "early_change": 0,
+      "other_namespace": 0
+    },
+    {
+      "action": "pin A",
+      "indexed": 7,
+      "protected": 5,
+      "evictable": 2
+    },
+    {
+      "action": "request one slot",
+      "indexed": 5,
+      "protected": 5,
+      "evictable": 0,
+      "freed": [
+        106,
+        107
+      ]
+    },
+    {
+      "action": "look up both again",
+      "indexed": 5,
+      "protected": 5,
+      "evictable": 0,
+      "hit_A": 5,
+      "hit_B": 3
+    },
+    {
+      "action": "release A",
+      "indexed": 5,
+      "protected": 0,
+      "evictable": 5
+    },
+    {
+      "action": "evict remaining slots",
+      "indexed": 0,
+      "protected": 0,
+      "evictable": 0,
+      "freed": [
+        [
+          104,
+          105
+        ],
+        [
+          101,
+          102,
+          103
+        ]
+      ]
+    }
+  ],
+  "prefix_hits_by_page_size": {
+    "1": 3,
+    "2": 2,
+    "4": 0
+  }
+}

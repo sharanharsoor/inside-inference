@@ -1,0 +1,11 @@
+flowchart TD
+    U[Client request] --> E[Envoy]
+    subgraph SR[Semantic Router: proposed local classifier setup]
+        C[Vela domain classifier: trained weights on CPU]
+        P[Configured routing policy]
+        C -->|Predicted subject and score| P
+    end
+    E -->|Request content over ExtProc| C
+    P -->|Selected provider alias| E
+    E -->|fixture-a selected| A[A: synthetic answer server]
+    E -->|fixture-b selected| B[B: synthetic answer server]

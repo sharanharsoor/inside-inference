@@ -1,0 +1,6 @@
+urllib.error.URLError: <urlopen error timed out>
+command terminated with exit code 1
+during {"request_failed": true, "command_exit": 1}
+healed [{"id": "healed1", "pod": "replica-7fdf58d7d8-rzn2q", "echo": true, "status": 200}]
+afterrollout [{"id": "afterrollout1", "pod": "replica-d877956cf-fg5n9", "echo": true, "status": 200}]
+cleaned_up true

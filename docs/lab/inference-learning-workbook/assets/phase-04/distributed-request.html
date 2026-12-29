@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When one chat URL serves many machines · Inside Inference</title><meta name="description" content="Phase 4.5 follow-up, 25 December 2026. Start with the local queue request .
+The Mac measurements came from the recorded run. The cluster examples are
+architecture diagrams. We have not deployed them o"><meta name="author" content="Sharan Harsoor">
+<link rel="canonical" href="https://sharanharsoor.github.io/inside-inference/lab/inference-learning-workbook/assets/phase-04/distributed-request.html"><meta property="og:title" content="When one chat URL serves many machines · Inside Inference"><meta property="og:type" content="article"><meta property="og:description" content="Phase 4.5 follow-up, 25 December 2026. Start with the local queue request .
+The Mac measurements came from the recorded run. The cluster examples are
+architecture diagrams. We have not deployed them o">
+<link rel="icon" href="../../../../theme/mark.svg"><link rel="preload" href="../../../../theme/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../theme/reader.css"><link rel="stylesheet" href="../../../../theme/code.css">
+<script defer src="../../../../theme/read.js"></script></head><body data-root="../../../../">
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast wide"><a class="brand" href="../../../../index.html"><img width="32" height="32" alt="" src="../../../../theme/mark.svg">Inside Inference</a><nav aria-label="Main"><a  href="../../../../index.html#chapters">Chapters</a><a  href="../../../../field-notes.html">Field notes</a><a aria-current="page" href="../../../../laboratory.html">Labs</a><a  href="../../../../about.html">About</a></nav>
+<div class="actions"><button data-search title="Search (⌘ K or Ctrl K)" aria-label="Search articles and labs" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg></button><a href="https://github.com/sharanharsoor/inside-inference" aria-label="GitHub repository" title="GitHub"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.45 11.45 0 0 0-3.62 22.31c.57.1.78-.25.78-.55v-2.12c-3.19.69-3.86-1.34-3.86-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.25.73-1.54-2.54-.28-5.22-1.27-5.22-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.15 1.17a11.2 11.2 0 0 1 5.73 0c2.18-1.48 3.14-1.17 3.14-1.17.63 1.58.24 2.74.12 3.03.73.8 1.18 1.82 1.18 3.07 0 4.4-2.68 5.37-5.23 5.65.41.35.78 1.06.78 2.14v3.11c0 .3.2.66.79.55A11.45 11.45 0 0 0 12 .8Z"/></svg></a></div></header>
+<main id="main"><article class="reading">
+    <header class="intro"><div class="eyebrow">Lab notebook</div><h1>When one chat URL serves many machines</h1><div class="lede"></div>
+    <div class="by">Sharan Harsoor &nbsp; · &nbsp; 5 min read</div><details class="toc"><summary>In this article</summary><a href="#what-the-mac-already-taught-us">What the Mac already taught us</a><a href="#the-same-model-on-two-machines">The same model on two machines</a><a href="#what-if-the-api-and-enginecore-are-on-different-hosts">What if the API and EngineCore are on different hosts?</a><a href="#what-if-one-copy-needs-both-machines">What if one copy needs both machines?</a><a href="#check-your-understanding">Check your understanding</a><a href="#further-reading">Further reading</a></details></header>
+    <div class="prose"><p>Phase 4.5 follow-up, 25 December 2026. Start with <a href="first-chat-and-ipc.html">the local queue request</a>.
+The Mac measurements came from the recorded run. The cluster examples are
+architecture diagrams. We have not deployed them or measured their latency.</p>
+<h2 id="what-the-mac-already-taught-us">What the Mac already taught us<a aria-label="Link to What the Mac already taught us" class="anchor" href="#what-the-mac-already-taught-us">#</a></h2>
+<p>The application asked “Explain a queue in two sentences.” The API process
+held the TCP listener on <code>127.0.0.1:8010</code>. We matched API descriptors
+42 and 44 to engine descriptors 95 and 107 in the Unix socket listing.
+Those numbers belong to that run. The two connections link long-lived
+processes and can carry work for many users. The listing does not disclose
+individual requests or the direction of either channel.</p>
+<p>Imagine another user asking the same service to explain a stack. The two
+questions can share an API server and even a GPU batch. They still have
+separate request IDs, generated sequences and logical KV state. There is
+no requirement to start a new EngineCore per user.</p>
+<h2 id="the-same-model-on-two-machines">The same model on two machines<a aria-label="Link to The same model on two machines" class="anchor" href="#the-same-model-on-two-machines">#</a></h2>
+<p>Start with a model small enough to fit on one GPU, like the Qwen model in
+the lab. Deploy two independent vLLM instances, each with a full copy of
+the weights. A gateway can offer one URL and forward each request to a
+ready instance. These ports illustrate one possible setup.</p>
+<figure><a href="../../../../figures/6b03ffefcac1fd.svg"><img alt="The same model on two machines. The text version is under Diagram source." loading="lazy" src="../../../../figures/6b03ffefcac1fd.svg"/></a><figcaption><a href="../../../../figures/6b03ffefcac1fd.svg">Open full size ↗</a><details><summary>Diagram source</summary><pre>flowchart TB
+    U["User 1 asks about a queue"] --&gt;|HTTPS 443| G["HTTP gateway"]
+    V["User 2 asks about a stack"] --&gt;|HTTPS 443| G
+    G --&gt;|Queue question over HTTP| A
+    G --&gt;|Stack question over HTTP| B
+    subgraph One["Machine A"]
+      A["vLLM API at 10.0.0.11 port 8010"] &lt;--&gt;|ZeroMQ over Unix sockets| CA["EngineCore A"]
+      CA &lt;--&gt; WA["GPU A · full model · local KV"]
+    end
+    subgraph Two["Machine B"]
+      B["vLLM API at 10.0.0.12 port 8010"] &lt;--&gt;|ZeroMQ over Unix sockets| CB["EngineCore B"]
+      CB &lt;--&gt; WB["GPU B · full model · local KV"]
+    end</pre></details></figcaption></figure><p>The different IP addresses allow both replicas to use port 8010. A remote
+gateway needs a reachable private endpoint. The Mac listener bound only to
+loopback would be unreachable from another host.</p>
+<h3 id="follow-the-queue-question">Follow the queue question<a aria-label="Link to Follow the queue question" class="anchor" href="#follow-the-queue-question">#</a></h3>
+<ol>
+<li><strong>Before traffic arrives</strong>, each replica loads its weights and prepares
+KV storage. With Kubernetes readiness checks, a warming replica can stay
+out of the ready endpoint pool. Recall the delay before your Mac served
+its first successful request.</li>
+<li><strong>The client</strong> resolves the service hostname and sends its chat JSON to
+the gateway. In this example the gateway terminates TLS, checks access
+and selects A. Routing could be round-robin or account for queued work
+and prefix reuse if the gateway has that information.</li>
+<li><strong>The API process on A</strong> validates the request, applies the chat template,
+tokenizes the prompt and tracks the request ID. It passes model inputs
+and sampling parameters to its local EngineCore through ZeroMQ.</li>
+<li><strong>EngineCore A</strong> decides when this request runs alongside other requests.
+It manages logical KV blocks. The worker executes the model and writes
+the actual keys and values into the allocated memory.</li>
+<li><strong>The worker</strong> performs prefill for the prompt positions that need
+computation. The prompt's last position can produce the first output
+token. During ordinary autoregressive decode the next step uses the
+latest token and earlier KV state. The scheduler can change the batch
+between steps. The request remains assigned to A.</li>
+<li><strong>The API process</strong> receives generated token IDs and completion metadata,
+matches them to the request and converts the IDs to text. With
+<code>stream: false</code> it returns one JSON response through the gateway. With
+streaming it can send server-sent events over the same HTTP response.
+One event can contain more than one token.</li>
+<li><strong>At completion</strong> the request releases its references to KV blocks.
+Eligible blocks can remain available locally for prefix reuse until
+eviction. A later HTTP turn may land on B. Conversation history can
+travel with the application request even if B has no cached prefix.</li>
+</ol>
+<p>If A fails during generation, B can still take new requests. A normal
+load balancer cannot resume A's partially generated answer on B. The
+client might have received some text already. Retrying can repeat that
+text or produce a different continuation.</p>
+<h2 id="what-if-the-api-and-enginecore-are-on-different-hosts">What if the API and EngineCore are on different hosts?<a aria-label="Link to What if the API and EngineCore are on different hosts?" class="anchor" href="#what-if-the-api-and-enginecore-are-on-different-hosts">#</a></h2>
+<p>A shared vLLM frontend can select among engines in an internally balanced
+data-parallel deployment. Here the API prepares the input before the
+engine is selected. A remote engine cannot open a Unix socket on the API
+host. In the installed vLLM 0.35.0 code, the frontend can use ZeroMQ over
+TCP for this link. The public chat endpoint remains HTTP.</p>
+<figure><a href="../../../../figures/ea1ed8b864a62b.svg"><img alt="What if the API and EngineCore are on different hosts?. The text version is under Diagram source." loading="lazy" src="../../../../figures/ea1ed8b864a62b.svg"/></a><figcaption><a href="../../../../figures/ea1ed8b864a62b.svg">Open full size ↗</a><details><summary>Diagram source</summary><pre>sequenceDiagram
+    participant C as Client
+    participant A as vLLM frontend
+    participant E as Remote EngineCore B
+    participant W as Worker on B
+    C-&gt;&gt;A: Chat JSON over HTTP
+    A-&gt;&gt;A: Format, tokenize and select an engine
+    A-&gt;&gt;E: ZeroMQ over TCP with request ID, token IDs and settings
+    loop Until a stopping condition
+        E-&gt;&gt;W: Scheduled work
+        W--&gt;&gt;E: Execution and sampling results
+        E--&gt;&gt;A: Available output for the request
+    end
+    A--&gt;&gt;C: One JSON response for the nonstreaming case</pre></details></figcaption></figure><p>Read <code>v1/engine/utils.py</code> in the installed package. In
+<code>get_engine_zmq_bind_addresses</code>, follow <code>client_local_only</code> to
+<code>get_open_zmq_ipc_path()</code> or <code>get_tcp_uri(host, 0)</code>. The latter is a
+placeholder for a port assigned at bind time. These internal sockets
+serve a different purpose from the client-facing port. The two independent
+servers in the first example do not need to enable a vLLM data-parallel flag.</p>
+<h2 id="what-if-one-copy-needs-both-machines">What if one copy needs both machines?<a aria-label="Link to What if one copy needs both machines?" class="anchor" href="#what-if-one-copy-needs-both-machines">#</a></h2>
+<p>Suppose a larger model has 32 transformer layers. A possible pipeline
+places layers 1 to 16 on node A and layers 17 to 32 on node B. Each stage
+keeps the KV state for its own layers. The diagram follows one ordinary
+decode step after prefill.</p>
+<figure><a href="../../../../figures/2ba5631107db27.svg"><img alt="What if one copy needs both machines?. The text version is under Diagram source." loading="lazy" src="../../../../figures/2ba5631107db27.svg"/></a><figcaption><a href="../../../../figures/2ba5631107db27.svg">Open full size ↗</a><details><summary>Diagram source</summary><pre>flowchart LR
+   E["One EngineCore"] --&gt;|Schedule| A["Node A · layers 1 to 16"]
+   E --&gt;|Schedule| B["Node B · layers 17 to 32"]
+   A --&gt;|Intermediate activations| B
+   B --&gt;|Output via executor| E
+   E --&gt;|Generated IDs| F["API frontend"]</pre></details></figcaption></figure><p>The next token depends on all layers. A and B therefore work on the
+same question during each forward pass. The boundary carries intermediate
+tensors. With <strong>tensor parallelism</strong>, workers instead split operations
+within layers and exchange partial results. These worker exchanges are
+separate from the frontend's ZeroMQ messages. A production replica can
+itself be a group of cooperating GPUs.</p>
+<p>One further design assigns prefill and decode to different instances.
+It needs a connector to make the prompt KV state available to the decode
+instance. This differs from pipeline stages exchanging hidden states.
+We will return to KV ownership in <a href="../../../../labs/kv-cache.html">Phase 5</a>
+and replica placement in <a href="../../../../labs/llm-d.html">Phase 8</a>.</p>
+<h2 id="check-your-understanding">Check your understanding<a aria-label="Link to Check your understanding" class="anchor" href="#check-your-understanding">#</a></h2>
+<p>If machine B fails, can machine A finish the request it started processing?
+With two independent replicas, A can finish
+its own work. With the illustrated two-stage pipeline, A needs B to run
+the later layers. Count complete model copies before counting machines.</p>
+<h2 id="further-reading">Further reading<a aria-label="Link to Further reading" class="anchor" href="#further-reading">#</a></h2>
+<ul>
+<li><a href="https://docs.vllm.ai/en/latest/design/arch_overview/">vLLM process architecture</a></li>
+<li><a href="https://docs.vllm.ai/en/latest/serving/data_parallel_deployment/">vLLM data parallel deployment</a></li>
+<li><a href="https://docs.vllm.ai/en/latest/serving/parallelism_scaling/">vLLM tensor and pipeline parallelism</a></li>
+<li><a href="https://libzmq.readthedocs.io/en/latest/zmq_tcp.html">ZeroMQ TCP transport</a></li>
+<li><a href="https://kubernetes.io/docs/concepts/workloads/pods/probes/">Kubernetes readiness probes</a></li>
+<li><a href="https://docs.vllm.ai/en/latest/features/disagg_prefill/">vLLM disaggregated prefilling</a></li>
+</ul>
+</div>
+    <div class="feedback"><a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/assets/phase-04/distributed-request.md">Read the Markdown ↗</a><a href="https://github.com/sharanharsoor/inside-inference/edit/main/lab/inference-learning-workbook/assets/phase-04/distributed-request.md">Suggest an edit ↗</a></div>
+    <nav class="pagepair" aria-label="Continue reading"></nav></article></main>
+<footer class="wide"><a class="brand" href="../../../../index.html"><img width="32" height="32" alt="" src="../../../../theme/mark.svg">Inside Inference</a><span>Written by <a href="https://github.com/sharanharsoor">Sharan Harsoor</a></span><a href="https://github.com/sharanharsoor/inside-inference/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="#main">Back to top ↑</a></footer>
+<dialog aria-label="Search"><form method="dialog"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg><input type="search" placeholder="Search chapters, notes and labs" aria-label="Search chapters, notes and labs" autocomplete="off"><button aria-label="Close search">Esc</button></form><div id="matches" aria-live="polite"></div></dialog>
+</body></html>

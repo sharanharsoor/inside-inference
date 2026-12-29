@@ -1,0 +1,7 @@
+flowchart LR
+    A[1. Running now: management port 8080; health HTTP 200; published port unchanged]
+    B[2. Separate proposed file: port 9080; validate valid; plan valid=true and changed=true; preview only]
+    C[3. Future activation: activate configuration and recreate or restart; then verify listener and published port; not done]
+    A -->|Inspect only; live service unchanged| B
+    B -.->|Future action, not executed| C
+    N[validate checks the blueprint; plan previews its effect; activation changes the running system]

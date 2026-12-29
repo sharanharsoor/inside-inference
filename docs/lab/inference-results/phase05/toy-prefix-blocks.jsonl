@@ -1,0 +1,5 @@
+{"case": "cold", "tenant": "alice", "tokens_in_toy": 13, "reused_prefix_tokens_in_toy": 0, "unreused_tokens_in_toy": 13, "tail_slack_in_toy": 3, "resident_blocks": 3, "evicted_blocks_this_request": 0}
+{"case": "same-prefix-new-suffix", "tenant": "alice", "tokens_in_toy": 13, "reused_prefix_tokens_in_toy": 12, "unreused_tokens_in_toy": 1, "tail_slack_in_toy": 3, "resident_blocks": 3, "evicted_blocks_this_request": 0}
+{"case": "first-token-changed", "tenant": "alice", "tokens_in_toy": 13, "reused_prefix_tokens_in_toy": 0, "unreused_tokens_in_toy": 13, "tail_slack_in_toy": 3, "resident_blocks": 6, "evicted_blocks_this_request": 0}
+{"case": "other-tenant", "tenant": "bob", "tokens_in_toy": 13, "reused_prefix_tokens_in_toy": 0, "unreused_tokens_in_toy": 13, "tail_slack_in_toy": 3, "resident_blocks": 8, "evicted_blocks_this_request": 1}
+{"case": "original-after-pressure", "tenant": "alice", "tokens_in_toy": 13, "reused_prefix_tokens_in_toy": 0, "unreused_tokens_in_toy": 13, "tail_slack_in_toy": 3, "resident_blocks": 8, "evicted_blocks_this_request": 3}

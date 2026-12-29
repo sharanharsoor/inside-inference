@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How two prompts share seven slots | Phase 6</title>
+<style>
+:root{--ink:#142d3c;--quiet:#486273;--paper:#fcfcf9;--line:#c8d6d7;--teal:#006b5e;--mint:#daf4ec;--gold:#814408;--sun:#fff0c8;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}
+body{margin:0;background:#f0f4f3;color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:840px;margin:0 auto;padding:clamp(16px,4vw,42px)}
+h1,h2,p{margin:.35rem 0 .65rem}
+h1,h2{font:normal clamp(29px,5vw,45px)/1.1 var(--serif);letter-spacing:-.025em}
+h2{font-size:clamp(23px,4vw,30px)}
+.tag,small,code,b,output{font:600 13px/1.45 ui-monospace,SFMono-Regular,monospace}
+.tag{color:var(--teal);letter-spacing:.09em;text-transform:uppercase;font-size:.74rem}
+header p{max-width:65ch;color:var(--quiet)}
+section{border:1px solid var(--line);border-radius:18px;background:var(--paper);padding:clamp(12px,3vw,25px);margin:20px 0}
+.prompts,.controls,.metrics,.row,.pages,.bench{display:flex;align-items:center;gap:12px}
+.prompts,.metrics,.controls{justify-content:space-between}
+.prompts{flex-wrap:wrap;color:var(--quiet);gap:4px}
+.prompts b{font-size:14px;white-space:pre}
+.diagram{display:grid;grid-template-columns:54fr 9fr 37fr;align-items:center;margin:16px 0;background:radial-gradient(#d9e2e3 .75px,transparent .9px) center / 10px 10px;padding:6px 0}
+.branch{display:grid;gap:15px}
+.connector{position:relative;height:50%;border:2px solid var(--quiet);border-right:0;margin-left:42%;border-radius:10px 0 0 10px}
+.connector:before{content:"";position:absolute;top:calc(50% - 1px);left:-78%;width:78%;border-top:2px solid var(--quiet)}
+.node{padding:8px;border-radius:12px;border:1px solid var(--teal);color:var(--teal);background:var(--mint)}
+.node strong{font-size:13px;display:block;line-height:1.15;margin-bottom:5px}
+.node.locked{color:var(--gold);background:var(--sun);border-color:#aa7020}
+.node.out{color:#5c6b72;background:#f1f3f3;border:1px dashed #90a2a9}
+.row{gap:4px;text-align:center}
+.row b{background:#ffffffdf;border:1px solid #d3e0e0;border-radius:6px;flex:1;font-size:clamp(14px,2.5vw,21px);padding:.2rem 0}
+.row small{font-size:12px;display:block;font-weight:400;color:var(--quiet)}
+.key{font-size:13px;color:var(--quiet)}
+.metrics{border-block:1px solid var(--line);padding:10px 0;margin:15px 0;gap:3px}
+.metrics div{flex:1;text-align:center;color:var(--quiet);font-size:14px}
+output{display:block;color:var(--ink);font-size:22px}
+.controls{margin-top:14px}
+button{color:var(--ink);background:#fff;border:1px solid var(--line);padding:9px 15px;font:bold 15px system-ui,sans-serif;border-radius:9px;cursor:pointer;min-height:42px}
+button:disabled{opacity:.45;cursor:default}
+button:enabled:hover{box-shadow:0 0 0 2px var(--ink)}
+#next,button[aria-pressed=true]{background:var(--teal);color:white}
+button:focus-visible,input:focus-visible{outline:3px solid #cc7900;outline-offset:3px}
+input{flex:1;min-width:54px;width:100%;accent-color:var(--teal)}
+#detail{min-height:4.5em}
+.bench{margin:16px 0;gap:5px}
+.bench b{font-size:18px;flex:1;padding:7px 0;text-align:center;border-radius:7px;background:#e7ecec;color:var(--quiet)}
+.bench .hit{color:white;background:var(--teal)}
+.bench .remainder{color:var(--gold);background:var(--sun)}
+#receipt{color:var(--teal)}
+details pre{overflow:auto;background:#edf2f2;padding:10px;border-radius:8px}
+summary{cursor:pointer;font-size:14px;color:var(--quiet)}
+footer{font-size:13px;color:var(--quiet)}
+@media(max-width:490px){.prompts{justify-content:center}.node{padding:5px}.metrics div,.node strong{font-size:12px}.controls button{padding-inline:9px}.pages{gap:6px}.pages button{padding-inline:11px}.row small{font-size:11px}.diagram{grid-template-columns:53fr 8fr 39fr}.key{font-size:12px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="tag">Inference lab &nbsp; / &nbsp; Phase 6.3</div>
+<h1>Two prompts, seven slots</h1>
+<p>Both prompts are five tokens long. They agree on three positions. Follow the cache as it splits a path, protects a live request and tries to free one slot.</p>
+</header>
+<noscript>This recorded replay needs JavaScript. The full table is also in section 6.3 of the workbook.</noscript>
+<section aria-label="Recorded events">
+<div class="prompts"><b>A   10  20  30  40  50</b><b>B   10  20  30  60  70</b></div>
+<div class="diagram" aria-label="Prefix and suffix slot diagram">
+<div id="shared" class="node"></div>
+<div class="connector"></div>
+<div class="branch"><div id="a" class="node"></div><div id="b" class="node"></div></div>
+</div>
+<p class="key">Top number = token ID. Bottom number = slot ID. A dashed box is outside the cache. The diagram keeps the same layout before and after the split.</p>
+<div class="metrics"><div><output id="total"></output>Indexed</div><div><output id="protected"></output>Protected</div><div><output id="free"></output>Evictable</div></div>
+<div aria-live="polite" aria-atomic="true"><span class="tag" id="count"></span>
+<h2 id="title"></h2><p id="detail"></p></div>
+<div class="controls"><button id="back" type="button">Back</button><input id="slider" aria-label="Choose an event" type="range" min="1" max="9" value="1"><button id="next" type="button">Next</button></div>
+<details style="margin-top:16px"><summary>See the recorded event</summary><pre id="raw"></pre></details>
+</section>
+<section aria-label="Independent page size test">
+<div class="tag">Separate experiment</div>
+<h2>What if we match whole pages?</h2>
+<p>Start with A cached and look up B again. Choose how many positions must agree to reuse a page.</p>
+<div class="pages" role="group" aria-label="Positions per page"><button data-page="1">1</button><button data-page="2">2</button><button data-page="4">4</button><small>positions per page</small></div>
+<div id="bench" class="bench" aria-label="B tokens"></div>
+<div aria-live="polite"><strong id="receipt"></strong><p id="why"></p></div>
+</section>
+<footer>Recorded from SGLang 1.0.1 using RadixCache.create_simulated and synthetic slot IDs. This replay requires no model, network or live server. Reproduce it with radix_walk.py in the workbook.</footer>
+</main>
+<script>
+'use strict'
+const trace = {"scope":"SGLang RadixCache.create_simulated with CPU integer slots and a recording allocator","sglang":"1.0.1","torch":"2.13.0","A":[10,20,30,40,50],"B":[10,20,30,60,70],"events":[{"action":"insert A","indexed":5,"protected":0,"evictable":5,"hit":0},{"action":"look up B","indexed":5,"protected":0,"evictable":5,"hit":3,"slots":[101,102,103]},{"action":"insert B tail","indexed":7,"protected":0,"evictable":7,"new_slots":[106,107]},{"action":"negative controls","indexed":7,"protected":0,"evictable":7,"early_change":0,"other_namespace":0},{"action":"pin A","indexed":7,"protected":5,"evictable":2},{"action":"request one slot","indexed":5,"protected":5,"evictable":0,"freed":[106,107]},{"action":"look up both again","indexed":5,"protected":5,"evictable":0,"hit_A":5,"hit_B":3},{"action":"release A","indexed":5,"protected":0,"evictable":5},{"action":"evict remaining slots","indexed":0,"protected":0,"evictable":0,"freed":[[104,105],[101,102,103]]}],"prefix_hits_by_page_size":{"1":3,"2":2,"4":0}}
+const events = [
+  ["Insert A","The first lookup missed. One edge now holds all five positions, shown here in two groups so you can see where B will branch. Nothing is locked yet."],
+  ["Look up B","IDs 10, 20 and 30 match. The tree splits the long edge at the first difference. B finds slots 101 to 103. No extra slots are needed for the split."],
+  ["Store the new tail","Only the last two positions of B are new. Both prompts can now use the first three slots. Count them once and the total is seven."],
+  ["Change the context","We tried replacing the first ID with 11, then tried the original A in a different cache namespace. Both lookups found zero reusable positions. The original branches are intact."],
+  ["Protect A","A live request pins its complete path, including the common prefix. Two positions remain eligible for eviction. Predict what leaves if we ask for one slot."],
+  ["Ask for one free slot","The only eligible leaf holds both 106 and 107. Evicting the entire leaf frees two slots, even though the request was for one. The protected prefix stays."],
+  ["Look up A and B again","A still finds five positions. B finds three because A kept their common prefix alive. B would have to compute its last two positions again."],
+  ["Release A","The request is done. Its five slots can now be evicted. Until another operation removes them, every one of those positions is still indexed."],
+  ["Empty the tree","The allocator received 104 and 105 first. Their parent was now a leaf too, so 101, 102 and 103 followed. The cache has no indexed slots left."]
+]
+const id = name => document.getElementById(name)
+const set = (name,value) => id(name).textContent=value
+function node(name,label,ids,slots,state) {
+  const box = id(name)
+  box.className='node '+state
+  const heading=document.createElement('strong')
+  heading.textContent=label+' · '+({'out':'absent','locked':'pinned','live':'eligible'}[state])
+  const row = document.createElement('div')
+  row.className='row'
+  ids.forEach((t,i)=>{
+    const pair=document.createElement('b')
+    pair.textContent=t
+    const pos=document.createElement('small')
+    pos.textContent=state==='out'?'×':slots[i]
+    pair.append(pos)
+    row.append(pair)
+  })
+  box.replaceChildren(heading,row)
+}
+function view(i) {
+  const e=trace.events[i]
+  const state=e.protected?'locked':e.indexed?'live':'out'
+  node('shared','Prefix',trace.A.slice(0,3),trace.events[1].slots,state)
+  node('a','A',trace.A.slice(3),[104,105],state)
+  node('b','B',trace.B.slice(3),trace.events[2].new_slots,e.indexed===7?'live':'out')
+  set('total',e.indexed)
+  set('protected',e.protected)
+  set('free',e.evictable)
+  set('title',events[i][0])
+  set('detail',events[i][1])
+  set('count','Event '+(i+1)+' of '+events.length)
+  set('raw',JSON.stringify(e,null,2))
+  id('slider').value=i+1
+  id('slider').setAttribute('aria-valuetext',(i+1)+' of 9, '+events[i][0])
+  id('back').disabled=i===0
+  set('next',i===events.length-1?'Replay':'Next')
+}
+const pages=document.querySelectorAll('button[data-page]')
+function page(size) {
+  const hits=trace.prefix_hits_by_page_size[size]
+  const row=id('bench')
+  row.replaceChildren()
+  trace.B.forEach((t,i)=>{
+    const slot=document.createElement('b')
+    slot.textContent=t
+    slot.className=i<hits?'hit':i<3?'remainder':''
+    if(i && i%size===0)slot.style.marginLeft='8px'
+    row.append(slot)
+  })
+  pages.forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.page)===size)))
+  set('receipt',hits+' of 5 positions reused')
+  set('why',({1:'Three single-position pages match. The last two IDs are different.',2:'The first pair matches. ID 30 agrees, but 60 differs from 40 in the same page. Only the first pair can be reused.',4:'Even the first page differs at its fourth position. The three matching IDs cannot form a complete page.'})[size])
+}
+id('slider').oninput=e=>view(Number(e.target.value)-1)
+id('back').onclick=()=>view(Math.max(0,Number(id('slider').value)-2))
+id('next').onclick=()=>view(Number(id('slider').value)%events.length)
+pages.forEach(b=>b.onclick=()=>page(Number(b.dataset.page)))
+view(0)
+page(1)
+</script>
+</body>
+</html>

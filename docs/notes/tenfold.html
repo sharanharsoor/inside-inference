@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What shrank when the cache got smaller? · Inside Inference</title><meta name="description" content="Two engineers walk into the same review. One has cut the memory for a prompt by almost ten times. The other has cut the time before the first token by sixty times. Which change will let the service ac"><meta name="author" content="Sharan Harsoor">
+<link rel="canonical" href="https://sharanharsoor.github.io/inside-inference/notes/tenfold.html"><meta property="og:title" content="What shrank when the cache got smaller? · Inside Inference"><meta property="og:type" content="article"><meta property="og:description" content="Two engineers walk into the same review. One has cut the memory for a prompt by almost ten times. The other has cut the time before the first token by sixty times. Which change will let the service ac">
+<link rel="icon" href="../theme/mark.svg"><link rel="preload" href="../theme/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../theme/reader.css"><link rel="stylesheet" href="../theme/code.css">
+<script defer src="../theme/read.js"></script></head><body data-root="../">
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast wide"><a class="brand" href="../index.html"><img width="32" height="32" alt="" src="../theme/mark.svg">Inside Inference</a><nav aria-label="Main"><a  href="../index.html#chapters">Chapters</a><a aria-current="page" href="../field-notes.html">Field notes</a><a  href="../laboratory.html">Labs</a><a  href="../about.html">About</a></nav>
+<div class="actions"><button data-search title="Search (⌘ K or Ctrl K)" aria-label="Search articles and labs" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg></button><a href="https://github.com/sharanharsoor/inside-inference" aria-label="GitHub repository" title="GitHub"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.45 11.45 0 0 0-3.62 22.31c.57.1.78-.25.78-.55v-2.12c-3.19.69-3.86-1.34-3.86-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.25.73-1.54-2.54-.28-5.22-1.27-5.22-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.15 1.17a11.2 11.2 0 0 1 5.73 0c2.18-1.48 3.14-1.17 3.14-1.17.63 1.58.24 2.74.12 3.03.73.8 1.18 1.82 1.18 3.07 0 4.4-2.68 5.37-5.23 5.65.41.35.78 1.06.78 2.14v3.11c0 .3.2.66.79.55A11.45 11.45 0 0 0 12 .8Z"/></svg></a></div></header>
+<main id="main"><article class="reading">
+    <header class="intro"><div class="eyebrow">Field note</div><h1>What shrank when the cache got smaller?</h1><div class="lede"><p>Two engineers walk into the same review. One has cut the memory for a prompt by almost ten times. The other has cut the time before the first token by sixty times. Which change will let the service accept more users tonight?</p></div>
+    <div class="by">Sharan Harsoor &nbsp; · &nbsp; 6 min read</div><details class="toc"><summary>In this article</summary><a href="#put-units-back-into-the-headline">Put units back into the headline</a><a href="#four-levers-and-a-change-of-address">Four levers and a change of address</a><a href="#does-a-page-make-a-number-smaller">Does a page make a number smaller?</a><a href="#a-sixtyfold-improvement-with-the-same-numbers-in-memory">A sixtyfold improvement with the same numbers in memory</a><a href="#make-the-result-falsifiable">Make the result falsifiable</a></details></header>
+    <div class="prose">
+<p>Probably the most useful thing either engineer could bring is a drawing of what remained in memory at the busiest instant.</p>
+<h2 id="put-units-back-into-the-headline">Put units back into the headline<a aria-label="Link to Put units back into the headline" class="anchor" href="#put-units-back-into-the-headline">#</a></h2>
+<p>A <a href="https://x.com/Zefan_Cai/status/2136583129792159988">research announcement</a> reported a drop from 36 GiB to 3.75 GiB at 128K context. A <a href="https://x.com/hanwenjiang1/status/2136764247548055990">public response</a> questioned how broadly to interpret it. By the time the story reached <a href="https://www.linkedin.com/posts/sivasurend_a-phd-student-just-claimed-on-x-that-he-has-share-7542898272487796736-WOyD/">a wider audience</a>, the word <em>performance</em> had acquired a more specific interpretation, accuracy. Which evaluation would support that reading?</p>
+<p>Here is what we can recover from the <a href="https://digg.com/ai/4b26rkjq">numbers in the announcement</a>. Divide 36 by 3.75 to get 9.6. That is a 32.25 GiB saving on the stated quantity. We have no matched run of this method in our lab. The figures alone leave the model, baseline, memory tier, peak allocation and evaluation procedure unresolved. Keep those fields blank. We can still do something useful with the claim.</p>
+<p>Suppose 128K means 131,072 positions in one sequence. Each position then accounts for 288 KiB before and 30 KiB afterward. Write a budget for ordinary full attention and see how many different ways you can get there.</p>
+<div class="snippet"><div><span>python</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="k">def</span><span class="w"> </span><span class="nf">payload</span><span class="p">(</span><span class="n">positions</span><span class="p">,</span> <span class="n">layers</span><span class="p">,</span> <span class="n">heads</span><span class="p">,</span> <span class="n">width</span><span class="p">,</span> <span class="n">byte_width</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">positions</span> <span class="o">*</span> <span class="n">layers</span> <span class="o">*</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">heads</span> <span class="o">*</span> <span class="n">width</span> <span class="o">*</span> <span class="n">byte_width</span>
+
+<span class="n">gib</span> <span class="o">=</span> <span class="mi">1024</span><span class="o">**</span><span class="mi">3</span>
+<span class="n">size</span> <span class="o">=</span> <span class="n">payload</span><span class="p">(</span><span class="mi">2</span><span class="o">**</span><span class="mi">17</span><span class="p">,</span> <span class="mi">36</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">128</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">size</span> <span class="o">/</span> <span class="n">gib</span><span class="p">)</span>                        <span class="c1"># 36.0</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">payload</span><span class="p">(</span><span class="mi">2</span><span class="o">**</span><span class="mi">17</span><span class="p">,</span> <span class="mi">72</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">128</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span> <span class="o">/</span> <span class="n">gib</span><span class="p">)</span>  <span class="c1"># 36.0</span>
+<span class="nb">print</span><span class="p">(</span><span class="mi">36</span> <span class="o">/</span> <span class="mf">3.75</span><span class="p">)</span>                         <span class="c1"># 9.6</span>
+</code></pre></div>
+<p>Those two hypothetical models have different depths and the same KV footprint. Even a perfect reconstruction of the number cannot identify the architecture. Count <strong>KV heads</strong>, which supply keys and values. Counting query heads here would silently overcharge a grouped-query model.</p>
+<h2 id="four-levers-and-a-change-of-address">Four levers and a change of address<a aria-label="Link to Four levers and a change of address" class="anchor" href="#four-levers-and-a-change-of-address">#</a></h2>
+<p>Take a single large tensor. Which dimension would you make smaller?</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Change</th>
+<th>What gets smaller?</th>
+<th>What to check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Share KV heads</td>
+<td>Distinct key and value vectors at each layer</td>
+<td>Query groups, quality after training</td>
+</tr>
+<tr>
+<td>Share across layers</td>
+<td>Layers holding independent state</td>
+<td>Which layers read another layer’s states</td>
+</tr>
+<tr>
+<td>Quantize</td>
+<td>Bits per stored number</td>
+<td>Scales, retained high-precision regions, kernel support</td>
+</tr>
+<tr>
+<td>Retain selected positions</td>
+<td>Amount of history still available</td>
+<td>Which questions need the discarded part</td>
+</tr>
+<tr>
+<td>Offload</td>
+<td>State on the expensive device</td>
+<td>Host memory, I/O and transfer delay</td>
+</tr>
+</tbody>
+</table></div>
+<p>The <a href="https://arxiv.org/abs/2305.13245">GQA paper</a> studies grouping query heads around shared keys and values. <a href="https://arxiv.org/abs/2405.12981">Cross-layer attention</a> asks a different question about sharing across depth. Look at the two middle factors of the formula. These two research directions can be understood before reading a line of kernel code.</p>
+<p>Now try the precision lever alone. Starting with 16 bits, a 9.6-fold reduction at a fixed element count gives a budget of about <strong>1.67 bits per original element</strong>, including all the overhead you decide to count. Even perfectly packed two-bit numbers would take 4.5 GiB here. So a label such as “two-bit KV” needs more detail to explain 3.75 GiB. This is a constraint on a hypothetical explanation. It says nothing about which technique the authors chose.</p>
+<p>Read <a href="https://arxiv.org/abs/2402.02750">KIVI</a> for an example of why the arrays deserve different treatment. It groups keys per channel and values per token and keeps a recent high-precision region. <a href="https://research.google/blog/turboquant-redefining-ai-efficiency-with-extreme-compression/">TurboQuant</a> offers a different route through vector quantization. For an engineer, the next stop is the <a href="https://docs.vllm.ai/en/stable/features/quantization/quantized_kvcache/">vLLM quantized cache guide</a>. Check what precision your hardware actually reads, what scales it expects and whether the implementation spends time converting values before attention.</p>
+<h2 id="does-a-page-make-a-number-smaller">Does a page make a number smaller?<a aria-label="Link to Does a page make a number smaller?" class="anchor" href="#does-a-page-make-a-number-smaller">#</a></h2>
+<p>Imagine a notebook with sixteen spaces per page. A writer occupies 65 spaces on five pages. Fifteen spaces are unused. The next writer can borrow an entirely free page from another part of the notebook. Nothing forces the two writers to have consecutive pages. That flexibility lets us pack more work into a fixed pool. Each of the 65 entries still costs the same number of bytes.</p>
+<p>Our <a href="../lab/inference-results/phase05/geometry.json">recorded allocation</a> used 24 layers, two KV heads, width 64 and a two-byte element assumption. One position cost 12 KiB. A sixteen-position block cost 192 KiB. A 256 MiB budget held 1,365 whole blocks with 64 KiB left. The allocator reserved one block. This is why a 4-bit <strong>weight</strong> download, the 2-byte <strong>cache</strong> element in our calculation and a percentage of an allocated <strong>pool</strong> can all appear in one perfectly consistent account.</p>
+<p>There are also two quite different things people mean by eviction. Our <a href="../lab/inference-learning-workbook/assets/phase-05/active-pressure.html">pressure experiment</a> shows an engine managing capacity. If the old prefix is gone, the engine can process the supplied input again. <a href="https://arxiv.org/abs/2309.17453">StreamingLLM</a> deliberately limits the history available to attention while preserving some early positions. A later question about a discarded middle passage may be impossible to answer from that state alone. <a href="https://arxiv.org/abs/2406.10774">Quest</a> gives us a third quantity to measure, the pages a given query actually needs to <strong>read</strong>.</p>
+<h2 id="a-sixtyfold-improvement-with-the-same-numbers-in-memory">A sixtyfold improvement with the same numbers in memory<a aria-label="Link to A sixtyfold improvement with the same numbers in memory" class="anchor" href="#a-sixtyfold-improvement-with-the-same-numbers-in-memory">#</a></h2>
+<p>Return to the other engineer. On the <a href="../lab/inference-results/phase05/comparison.json">warm shared document</a> in our CPU lab, median server time to first token went from 2,565.59 ms to 42.66 ms. That ratio is about 60.1. The second question reused 1,024 computed positions and only needed eight fresh ones. The model still used the old keys and values. We gained time by keeping them around.</p>
+<figure><a href="../art/prefix.svg"><img alt="Only one case had a reusable prefix. The wait for first output fell most in that case." loading="lazy" src="../art/prefix.svg"/></a><figcaption>Only one case had a reusable prefix. The wait for first output fell most in that case.</figcaption></figure>
+<p>Try changing just the first token. The answer to the question might still be obvious to a human. The exact-prefix match disappears, and the server takes about 2.52 seconds again. The other two cold controls keep us honest about smaller timing differences.</p>
+<p>The first engineer might free space while doing more work per token. The second might spend spare memory to avoid work. A service can benefit from both. You need the arrival pattern, the number of distinct live contexts and the time spent transferring state to decide.</p>
+<h2 id="make-the-result-falsifiable">Make the result falsifiable<a aria-label="Link to Make the result falsifiable" class="anchor" href="#make-the-result-falsifiable">#</a></h2>
+<p>For a serious comparison, hold the model revision, token IDs, context lengths and output budget fixed. If the method requires a different model, give it its own comparison and report what changed. Run a single long sequence, a group of unrelated sequences and a burst sharing a prefix. Include three kinds of evidence in each report.</p>
+<ol>
+<li>Logical KV payload, allocated device pool, peak memory for the whole process, host memory and any spill to disk. Include scales and the recent full-precision window.</li>
+<li>Time to first token, gaps during generation, total throughput and answers that meet a fixed deadline. Record cold and warm runs separately.</li>
+<li>Quality on the same prompts. Move a required fact from the beginning to the middle to the end. Add a question that needs two far-apart facts and a question whose answer is absent. Keep the outputs that failed.</li>
+</ol>
+<p>The placement test follows the observation in <a href="https://arxiv.org/abs/2307.03172">Lost in the Middle</a> that where the evidence appears can matter. <a href="https://arxiv.org/abs/2404.06654">RULER</a> takes retrieval further with tasks such as tracing variables and aggregating information. A system can accept 128K tokens and still struggle to use them.</p>
+<p>That leaves us with a better question for the review. At our busiest hour, how many independent conversations still meet the deadline and answer correctly, on the hardware we can actually afford?</p>
+</div><section class="related"><h2>Keep exploring</h2><p><a href="../chapters/kv-cache.html">What fits in a token?</a> <span class="arrow" aria-hidden="true">→</span></p><p><a href="../chapters/speculative-decoding.html">When guessing costs more than thinking</a> <span class="arrow" aria-hidden="true">→</span></p><p><a href="reading.html">Where to look when the diagram ends</a> <span class="arrow" aria-hidden="true">→</span></p></section>
+    <div class="feedback"><a href="https://github.com/sharanharsoor/inside-inference/blob/main/notes/tenfold.md">Read the Markdown ↗</a><a href="https://github.com/sharanharsoor/inside-inference/edit/main/notes/tenfold.md">Suggest an edit ↗</a></div>
+    <nav class="pagepair" aria-label="Continue reading"><a href="benchmarks.html"><small>← Previous</small>One benchmark, three winners</a><a href="disaggregation.html"><small>Next →</small>The price of moving a prompt</a></nav></article></main>
+<footer class="wide"><a class="brand" href="../index.html"><img width="32" height="32" alt="" src="../theme/mark.svg">Inside Inference</a><span>Written by <a href="https://github.com/sharanharsoor">Sharan Harsoor</a></span><a href="https://github.com/sharanharsoor/inside-inference/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="#main">Back to top ↑</a></footer>
+<dialog aria-label="Search"><form method="dialog"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg><input type="search" placeholder="Search chapters, notes and labs" aria-label="Search chapters, notes and labs" autocomplete="off"><button aria-label="Close search">Esc</button></form><div id="matches" aria-live="polite"></div></dialog>
+</body></html>

@@ -1,0 +1,36 @@
+=== RUN   TestQueueScorer
+=== RUN   TestQueueScorer/Different_queue_sizes
+=== RUN   TestQueueScorer/Same_queue_sizes
+=== RUN   TestQueueScorer/Zero_queue_sizes
+--- PASS: TestQueueScorer (0.00s)
+    --- PASS: TestQueueScorer/Different_queue_sizes (0.00s)
+    --- PASS: TestQueueScorer/Same_queue_sizes (0.00s)
+    --- PASS: TestQueueScorer/Zero_queue_sizes (0.00s)
+=== RUN   TestQueueScorerOmitsNeverScraped
+=== RUN   TestQueueScorerOmitsNeverScraped/never-scraped_endpoint_is_unscored_and_ignored_in_normalization
+=== RUN   TestQueueScorerOmitsNeverScraped/equal_observed_queues_stay_neutral_when_a_never-scraped_endpoint_is_present
+=== RUN   TestQueueScorerOmitsNeverScraped/nil_metrics_are_unscored
+--- PASS: TestQueueScorerOmitsNeverScraped (0.00s)
+    --- PASS: TestQueueScorerOmitsNeverScraped/never-scraped_endpoint_is_unscored_and_ignored_in_normalization (0.00s)
+    --- PASS: TestQueueScorerOmitsNeverScraped/equal_observed_queues_stay_neutral_when_a_never-scraped_endpoint_is_present (0.00s)
+    --- PASS: TestQueueScorerOmitsNeverScraped/nil_metrics_are_unscored (0.00s)
+PASS
+ok  	github.com/llm-d/llm-d-router/pkg/epp/framework/plugins/scheduling/scorer/queuedepth	0.728s
+=== RUN   TestPrefixPluginScoreEmitsMultimodalAttributes
+=== RUN   TestPrefixPluginScoreEmitsMultimodalAttributes/text-only_request_omits_mm.hit
+=== RUN   TestPrefixPluginScoreEmitsMultimodalAttributes/multimodal_miss_reports_false
+=== RUN   TestPrefixPluginScoreEmitsMultimodalAttributes/multimodal_hit_reports_true
+--- PASS: TestPrefixPluginScoreEmitsMultimodalAttributes (0.00s)
+    --- PASS: TestPrefixPluginScoreEmitsMultimodalAttributes/text-only_request_omits_mm.hit (0.00s)
+    --- PASS: TestPrefixPluginScoreEmitsMultimodalAttributes/multimodal_miss_reports_false (0.00s)
+    --- PASS: TestPrefixPluginScoreEmitsMultimodalAttributes/multimodal_hit_reports_true (0.00s)
+=== RUN   TestPrefixPluginScore
+--- PASS: TestPrefixPluginScore (0.00s)
+=== RUN   TestPrefixPluginScoreAggregatesMissingMatchInfo
+--- PASS: TestPrefixPluginScoreAggregatesMissingMatchInfo (0.00s)
+=== RUN   TestPrefixPluginScoreMixedMissingMatchInfo
+--- PASS: TestPrefixPluginScoreMixedMissingMatchInfo (0.00s)
+=== RUN   TestPrefixPluginScoreWithWeights
+--- PASS: TestPrefixPluginScoreWithWeights (0.00s)
+PASS
+ok  	github.com/llm-d/llm-d-router/pkg/epp/framework/plugins/scheduling/scorer/prefix	1.218s

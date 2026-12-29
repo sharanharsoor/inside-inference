@@ -1,0 +1,18 @@
+{"ts": "2026-12-29T11:27:22.261", "event": "llm_usage", "request_id": "efb69d3c-9cd3-481e-ad99-9ea15d0aa62e"}
+{"ts": "2026-12-29T11:27:22.264", "event": "llm_usage", "from_cache": true, "request_id": "c18f837b-a963-427f-9df8-abd6c123e1ea"}
+{"ts": "2026-12-29T11:27:22.269", "event": "llm_usage", "request_id": "a138a10f-e34d-433d-a7f4-9198cc9c2bfa"}
+{"ts": "2026-12-29T11:27:22.279", "event": "llm_usage", "request_id": "b7658c54-1e36-4228-9b5f-e7de5b2b0855"}
+{"ts": "2026-12-29T11:27:22.284", "event": "llm_usage", "request_id": "438e8685-2194-4b28-bafe-13a9851515b0"}
+{"ts": "2026-12-29T11:27:22.289", "event": "llm_usage", "request_id": "b48156de-98fc-4f91-92b8-61eafc9a553d"}
+{"ts": "2026-12-29T11:27:22.293", "event": "llm_usage", "request_id": "50af489e-9382-4b03-8129-da384b97805d"}
+{"ts": "2026-12-29T11:27:22.298", "event": "llm_usage", "request_id": "85abf08b-4406-48d7-af97-c83d6ec35f39"}
+{"ts": "2026-12-29T11:27:22.303", "event": "llm_usage", "request_id": "da38aabc-2cda-4288-8ca6-11e5a84c5e9e"}
+{"ts": "2026-12-29T11:27:22.305", "event": "llm_usage", "from_cache": true, "request_id": "64b2c5e6-89a6-4958-bccc-6bba5f4a539a"}
+{"ts": "2026-12-29T11:27:22.308", "event": "llm_usage", "from_cache": true, "request_id": "513ff899-1d79-4596-9a36-a7fadd613361"}
+{"ts": "2026-12-29T11:27:22.313", "event": "llm_usage", "request_id": "dc453841-870e-45f5-af4f-98adf486a8f8"}
+{"ts": "2026-12-29T11:27:22.319", "event": "llm_usage", "request_id": "fc20a7bf-c199-4479-8ae4-c80f885804bc"}
+{"ts": "2026-12-29T11:27:22.323", "event": "llm_usage", "request_id": "89bc590e-8555-46bb-a958-5fdf03b577ec"}
+{"ts": "2026-12-29T11:27:22.326", "event": "llm_usage", "from_cache": true, "request_id": "85067889-2cd2-4672-9674-90209e53378c"}
+{"ts": "2026-12-29T11:27:22.330", "event": "llm_usage", "request_id": "2079edf0-8d7b-4500-8797-592937bb33e7"}
+{"ts": "2026-12-29T11:27:22.336", "event": "llm_usage", "request_id": "88966e0f-6961-4fac-bbf7-995f2f6470eb"}
+{"ts": "2026-12-29T11:27:22.341", "event": "llm_usage", "request_id": "e52cc06c-811d-45fd-bef7-6d46a8d3fae3"}

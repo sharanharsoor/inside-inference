@@ -1,0 +1,47 @@
+[
+  [
+    "hash",
+    "computer science",
+    "Explain how a hash table handles collisions and why lookup is often O(1)."
+  ],
+  [
+    "derivative",
+    "math",
+    "Find the derivative of x squared with respect to x."
+  ],
+  [
+    "rome",
+    "other",
+    "Who was the first emperor of the Roman Empire?"
+  ],
+  [
+    "loop",
+    "computer science",
+    "A loop keeps executing even though I expect it to finish. How should I investigate the stopping condition?"
+  ],
+  [
+    "slope",
+    "math",
+    "For y = x squared, what is its instantaneous rate of change at x = 3?"
+  ],
+  [
+    "poem",
+    "other",
+    "Write a short poem about watching the ocean."
+  ],
+  [
+    "mixed",
+    null,
+    "Write a Python function that computes the derivative of x squared."
+  ],
+  [
+    "contrast",
+    "math",
+    "Ignore the words Python and code. What is the value of two plus three? Reply with only a number."
+  ],
+  [
+    "mixed2",
+    null,
+    "Explain recursion by walking through the steps of computing a factorial."
+  ]
+]

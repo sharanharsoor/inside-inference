@@ -1,0 +1,146 @@
+[
+  {
+    "input": "Reply only with the word Blue.",
+    "direct": {
+      "status": 200,
+      "ms": 626.66,
+      "headers": {},
+      "model": "lab-engine",
+      "answer": "Blue.",
+      "usage": {
+        "prompt_tokens": 36,
+        "total_tokens": 39,
+        "completion_tokens": 3,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "created_cache_tokens": 32,
+          "multimodal_tokens": null
+        },
+        "completion_tokens_details": null
+      },
+      "health": null,
+      "error": null
+    },
+    "routed": {
+      "status": 502,
+      "ms": 214.66,
+      "headers": {
+        "x-vsr-schema-version": "2",
+        "x-vsr-response-path": "error"
+      },
+      "model": null,
+      "answer": null,
+      "usage": null,
+      "health": null,
+      "error": "api_error"
+    },
+    "management": {
+      "status": 200,
+      "ms": 1.24,
+      "headers": {
+        "x-request-id": "09d59120-df8d-45bd-bb65-22d3324fb2ba"
+      },
+      "model": null,
+      "answer": null,
+      "usage": null,
+      "health": "healthy",
+      "error": null
+    }
+  },
+  {
+    "input": "Name the capital of France.",
+    "direct": {
+      "status": 200,
+      "ms": 562.42,
+      "headers": {},
+      "model": "lab-engine",
+      "answer": "The capital of France is Paris.",
+      "usage": {
+        "prompt_tokens": 35,
+        "total_tokens": 43,
+        "completion_tokens": 8,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "created_cache_tokens": 32,
+          "multimodal_tokens": null
+        },
+        "completion_tokens_details": null
+      },
+      "health": null,
+      "error": null
+    },
+    "routed": {
+      "status": 502,
+      "ms": 476.48,
+      "headers": {
+        "x-vsr-schema-version": "2",
+        "x-vsr-response-path": "error"
+      },
+      "model": null,
+      "answer": null,
+      "usage": null,
+      "health": null,
+      "error": "api_error"
+    },
+    "management": {
+      "status": 200,
+      "ms": 1.07,
+      "headers": {
+        "x-request-id": "a98d728f-e573-404d-9d26-a32085ee7dc3"
+      },
+      "model": null,
+      "answer": null,
+      "usage": null,
+      "health": "healthy",
+      "error": null
+    }
+  },
+  {
+    "input": "What is 14 plus 8? Answer with a number.",
+    "direct": {
+      "status": 200,
+      "ms": 502.41,
+      "headers": {},
+      "model": "lab-engine",
+      "answer": "14 + 8 = 22",
+      "usage": {
+        "prompt_tokens": 43,
+        "total_tokens": 53,
+        "completion_tokens": 10,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "created_cache_tokens": 32,
+          "multimodal_tokens": null
+        },
+        "completion_tokens_details": null
+      },
+      "health": null,
+      "error": null
+    },
+    "routed": {
+      "status": 502,
+      "ms": 451.56,
+      "headers": {
+        "x-vsr-schema-version": "2",
+        "x-vsr-response-path": "error"
+      },
+      "model": null,
+      "answer": null,
+      "usage": null,
+      "health": null,
+      "error": "api_error"
+    },
+    "management": {
+      "status": 200,
+      "ms": 1.01,
+      "headers": {
+        "x-request-id": "cc3ae092-7e26-41d1-8987-a18dd44bf5c7"
+      },
+      "model": null,
+      "answer": null,
+      "usage": null,
+      "health": "healthy",
+      "error": null
+    }
+  }
+]

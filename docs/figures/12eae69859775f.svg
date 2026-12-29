@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 761.2489999999999 560" width="761.2489999999999" height="560" style="--bg:#fffefa;--fg:#232820;--line:#636758;--accent:#bd381c;background:var(--bg)">
+<style>
+
+  text { font-family: 'Arial', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="seq-arrow" markerWidth="8" markerHeight="5" refX="8" refY="2.5" orient="auto-start-reverse">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" />
+  </marker>
+  <marker id="seq-arrow-open" markerWidth="8" markerHeight="5" refX="8" refY="2.5" orient="auto-start-reverse">
+    <polyline points="0 0, 8 2.5, 0 5" fill="none" stroke="var(--_arrow)" stroke-width="1" />
+  </marker>
+</defs>
+<line class="lifeline" data-actor="C" x1="70" y1="70" x2="70" y2="530" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<line class="lifeline" data-actor="R" x1="277.38399999999996" y1="70" x2="277.38399999999996" y2="530" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<line class="lifeline" data-actor="S" x1="508.7964999999999" y1="70" x2="508.7964999999999" y2="530" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<line class="lifeline" data-actor="M" x1="672.0369999999999" y1="70" x2="672.0369999999999" y2="530" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" />
+<g class="message" data-from="C" data-to="R" data-label="First input, store=true" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="70" y1="90" x2="277.38399999999996" y2="90" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="173.69199999999998" y="80" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">First input, store=true</text>
+</g>
+<g class="message" data-from="R" data-to="M" data-label="Generate first answer" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="277.38399999999996" y1="130" x2="672.0369999999999" y2="130" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="474.7104999999999" y="120" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Generate first answer</text>
+</g>
+<g class="message" data-from="M" data-to="R" data-label="Answer A" data-line-style="dashed" data-arrow-head="filled" data-self="false">
+  <line x1="672.0369999999999" y1="170" x2="277.38399999999996" y2="170" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
+  <text x="474.7104999999999" y="160" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Answer A</text>
+</g>
+<g class="message" data-from="R" data-to="S" data-label="Retain input, output, metadata under ID A" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="277.38399999999996" y1="210" x2="508.7964999999999" y2="210" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="393.09024999999997" y="200" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Retain input, output, metadata under ID A</text>
+</g>
+<g class="message" data-from="R" data-to="C" data-label="Response ID A and answer" data-line-style="dashed" data-arrow-head="filled" data-self="false">
+  <line x1="277.38399999999996" y1="250" x2="70" y2="250" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
+  <text x="173.69199999999998" y="240" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Response ID A and answer</text>
+</g>
+<g class="message" data-from="C" data-to="R" data-label="New input, previous_response_id=A" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="70" y1="290" x2="277.38399999999996" y2="290" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="173.69199999999998" y="280" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">New input, previous_response_id=A</text>
+</g>
+<g class="message" data-from="R" data-to="S" data-label="Load retained context A" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="277.38399999999996" y1="330" x2="508.7964999999999" y2="330" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="393.09024999999997" y="320" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Load retained context A</text>
+</g>
+<g class="message" data-from="S" data-to="R" data-label="Earlier input and output" data-line-style="dashed" data-arrow-head="filled" data-self="false">
+  <line x1="508.7964999999999" y1="370" x2="277.38399999999996" y2="370" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
+  <text x="393.09024999999997" y="360" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Earlier input and output</text>
+</g>
+<g class="message" data-from="R" data-to="M" data-label="Earlier context plus new question" data-line-style="solid" data-arrow-head="filled" data-self="false">
+  <line x1="277.38399999999996" y1="410" x2="672.0369999999999" y2="410" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" />
+  <text x="474.7104999999999" y="400" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Earlier context plus new question</text>
+</g>
+<g class="message" data-from="M" data-to="R" data-label="Newly generated answer B" data-line-style="dashed" data-arrow-head="filled" data-self="false">
+  <line x1="672.0369999999999" y1="450" x2="277.38399999999996" y2="450" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
+  <text x="474.7104999999999" y="440" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Newly generated answer B</text>
+</g>
+<g class="message" data-from="R" data-to="C" data-label="Response ID B and answer" data-line-style="dashed" data-arrow-head="filled" data-self="false">
+  <line x1="277.38399999999996" y1="490" x2="70" y2="490" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" />
+  <text x="173.69199999999998" y="480" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">Response ID B and answer</text>
+</g>
+<g class="actor" data-id="C" data-label="Client" data-type="participant">
+  <rect x="30" y="30" width="80" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="70" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">Client</text>
+</g>
+<g class="actor" data-id="R" data-label="Gateway (Envoy and Semantic Router)" data-type="participant">
+  <rect x="150" y="30" width="254.76799999999994" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="277.38399999999996" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">Gateway (Envoy and Semantic Router)</text>
+</g>
+<g class="actor" data-id="S" data-label="Response store" data-type="participant">
+  <rect x="444.7679999999999" y="30" width="128.05700000000002" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="508.7964999999999" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">Response store</text>
+</g>
+<g class="actor" data-id="M" data-label="Model service" data-type="participant">
+  <rect x="612.8249999999999" y="30" width="118.424" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="672.0369999999999" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">Model service</text>
+</g>
+</svg>

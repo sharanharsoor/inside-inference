@@ -1,0 +1,27 @@
+{
+  "kind": "full-attention uncompressed KV payload estimate, not a transfer benchmark",
+  "assumptions": {
+    "layers": 24,
+    "kv_heads": 8,
+    "head_dim": 128,
+    "bytes_per_element": 2,
+    "tokens": 8192,
+    "excludes": "padding, transport headers, coordination, copies, queuing and topology"
+  },
+  "bytes": 805306368,
+  "gib": 0.75,
+  "ideal_transfer_seconds": [
+    {
+      "effective_gib_per_second": 1,
+      "seconds": 0.75
+    },
+    {
+      "effective_gib_per_second": 10,
+      "seconds": 0.075
+    },
+    {
+      "effective_gib_per_second": 50,
+      "seconds": 0.015
+    }
+  ]
+}

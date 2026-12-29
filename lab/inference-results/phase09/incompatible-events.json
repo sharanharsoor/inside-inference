@@ -1,0 +1,44 @@
+[
+  {
+    "request_id": "d6b4c065-03cb-4b63-9762-9111b34569f2",
+    "event": "routing_decision",
+    "selected_model": "local-engine-lab",
+    "decision": "local-default",
+    "cause": null
+  },
+  {
+    "request_id": "d6b4c065-03cb-4b63-9762-9111b34569f2",
+    "event": "neutral_response_decode_failed",
+    "selected_model": null,
+    "decision": null,
+    "cause": "field \"choices\": element 0: unknown field \"weight_versions\""
+  },
+  {
+    "request_id": "56bc3c3e-5a42-4d77-b315-ddaa8c08c83d",
+    "event": "routing_decision",
+    "selected_model": "local-engine-lab",
+    "decision": "local-default",
+    "cause": null
+  },
+  {
+    "request_id": "56bc3c3e-5a42-4d77-b315-ddaa8c08c83d",
+    "event": "neutral_response_decode_failed",
+    "selected_model": null,
+    "decision": null,
+    "cause": "field \"choices\": element 0: unknown field \"weight_versions\""
+  },
+  {
+    "request_id": "16316631-87bd-4f7c-a31a-5ff2e4dab855",
+    "event": "routing_decision",
+    "selected_model": "local-engine-lab",
+    "decision": "local-default",
+    "cause": null
+  },
+  {
+    "request_id": "16316631-87bd-4f7c-a31a-5ff2e4dab855",
+    "event": "neutral_response_decode_failed",
+    "selected_model": null,
+    "decision": null,
+    "cause": "field \"choices\": element 0: unknown field \"weight_versions\""
+  }
+]

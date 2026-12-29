@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="540" viewBox="0 0 1080 540" role="img" aria-labelledby="title desc">
+<title id="title">Where the same ten requests land</title>
+<desc id="desc">Each row shows replica A or B. Teal means the simulator reused sixteen prefix tokens. Orange means it reused zero.</desc>
+<rect width="1080" height="540" fill="#f8f7f2" rx="16"/>
+<g font-family="Inter, Arial, sans-serif">
+<text x="34" y="49" font-size="34" fill="#142a38" font-weight="700" text-anchor="start">Same prompts, different placement</text>
+<text x="34" y="86" font-size="22" fill="#142a38" font-weight="450" text-anchor="start">Read left to right. Each replica holds two blocks, just enough for one complete prefix.</text>
+<text x="34" y="146" font-size="16" fill="#4e6468" font-weight="700" text-anchor="start">REQUEST</text>
+<text x="34" y="182" font-size="16" fill="#4e6468" font-weight="700" text-anchor="start">PREFIX</text>
+<text x="262" y="146" font-size="18" fill="#4e6468" font-weight="500" text-anchor="middle">1</text>
+<text x="262" y="182" font-size="24" fill="#102938" font-weight="700" text-anchor="middle">X</text>
+<text x="345" y="146" font-size="18" fill="#4e6468" font-weight="500" text-anchor="middle">2</text>
+<text x="345" y="182" font-size="24" fill="#102938" font-weight="700" text-anchor="middle">X</text>
+<text x="428" y="146" font-size="18" fill="#4e6468" font-weight="500" text-anchor="middle">3</text>
+<text x="428" y="182" font-size="24" fill="#102938" font-weight="700" text-anchor="middle">Y</text>
+<text x="511" y="146" font-size="18" fill="#4e6468" font-weight="500" text-anchor="middle">4</text>
+<text x="511" y="182" font-size="24" fill="#102938" font-weight="700" text-anchor="middle">Y</text>
+<text x="594" y="146" font-size="18" fill="#4e6468" font-weight="500" text-anchor="middle">5</text>
+<text x="594" y="182" font-size="24" fill="#102938" font-weight="700" text-anchor="middle">X</text>
+<text x="677" y="146" font-size="18" fill="#4e6468" font-weight="500" text-anchor="middle">6</text>
+<text x="677" y="182" font-size="24" fill="#102938" font-weight="700" text-anchor="middle">X</text>
+<text x="760" y="146" font-size="18" fill="#4e6468" font-weight="500" text-anchor="middle">7</text>
+<text x="760" y="182" font-size="24" fill="#102938" font-weight="700" text-anchor="middle">Y</text>
+<text x="843" y="146" font-size="18" fill="#4e6468" font-weight="500" text-anchor="middle">8</text>
+<text x="843" y="182" font-size="24" fill="#102938" font-weight="700" text-anchor="middle">Y</text>
+<text x="926" y="146" font-size="18" fill="#4e6468" font-weight="500" text-anchor="middle">9</text>
+<text x="926" y="182" font-size="24" fill="#102938" font-weight="700" text-anchor="middle">X</text>
+<text x="1009" y="146" font-size="18" fill="#4e6468" font-weight="500" text-anchor="middle">10</text>
+<text x="1009" y="182" font-size="24" fill="#102938" font-weight="700" text-anchor="middle">Y</text>
+<text x="34" y="243" font-size="22" fill="#112738" font-weight="700" text-anchor="start">Round robin</text>
+<text x="34" y="275" font-size="18" fill="#395466" font-weight="450" text-anchor="start">16 / 170 tokens</text>
+<rect x="226" y="207" width="72" height="90" rx="9" fill="#f9dac7"/>
+<text x="262" y="243" font-size="25" fill="#6a2c0b" font-weight="750" text-anchor="middle">A</text>
+<text x="262" y="275" font-size="21" fill="#6a2c0b" font-weight="500" text-anchor="middle">0</text>
+<rect x="309" y="207" width="72" height="90" rx="9" fill="#f9dac7"/>
+<text x="345" y="243" font-size="25" fill="#6a2c0b" font-weight="750" text-anchor="middle">B</text>
+<text x="345" y="275" font-size="21" fill="#6a2c0b" font-weight="500" text-anchor="middle">0</text>
+<rect x="392" y="207" width="72" height="90" rx="9" fill="#f9dac7"/>
+<text x="428" y="243" font-size="25" fill="#6a2c0b" font-weight="750" text-anchor="middle">A</text>
+<text x="428" y="275" font-size="21" fill="#6a2c0b" font-weight="500" text-anchor="middle">0</text>
+<rect x="475" y="207" width="72" height="90" rx="9" fill="#f9dac7"/>
+<text x="511" y="243" font-size="25" fill="#6a2c0b" font-weight="750" text-anchor="middle">B</text>
+<text x="511" y="275" font-size="21" fill="#6a2c0b" font-weight="500" text-anchor="middle">0</text>
+<rect x="558" y="207" width="72" height="90" rx="9" fill="#f9dac7"/>
+<text x="594" y="243" font-size="25" fill="#6a2c0b" font-weight="750" text-anchor="middle">A</text>
+<text x="594" y="275" font-size="21" fill="#6a2c0b" font-weight="500" text-anchor="middle">0</text>
+<rect x="641" y="207" width="72" height="90" rx="9" fill="#f9dac7"/>
+<text x="677" y="243" font-size="25" fill="#6a2c0b" font-weight="750" text-anchor="middle">B</text>
+<text x="677" y="275" font-size="21" fill="#6a2c0b" font-weight="500" text-anchor="middle">0</text>
+<rect x="724" y="207" width="72" height="90" rx="9" fill="#f9dac7"/>
+<text x="760" y="243" font-size="25" fill="#6a2c0b" font-weight="750" text-anchor="middle">A</text>
+<text x="760" y="275" font-size="21" fill="#6a2c0b" font-weight="500" text-anchor="middle">0</text>
+<rect x="807" y="207" width="72" height="90" rx="9" fill="#f9dac7"/>
+<text x="843" y="243" font-size="25" fill="#6a2c0b" font-weight="750" text-anchor="middle">B</text>
+<text x="843" y="275" font-size="21" fill="#6a2c0b" font-weight="500" text-anchor="middle">0</text>
+<rect x="890" y="207" width="72" height="90" rx="9" fill="#f9dac7"/>
+<text x="926" y="243" font-size="25" fill="#6a2c0b" font-weight="750" text-anchor="middle">A</text>
+<text x="926" y="275" font-size="21" fill="#6a2c0b" font-weight="500" text-anchor="middle">0</text>
+<rect x="973" y="207" width="72" height="90" rx="9" fill="#0b695d"/>
+<text x="1009" y="243" font-size="25" fill="#ffffff" font-weight="750" text-anchor="middle">B</text>
+<text x="1009" y="275" font-size="21" fill="#ffffff" font-weight="500" text-anchor="middle">16</text>
+<text x="34" y="363" font-size="22" fill="#112738" font-weight="700" text-anchor="start">Prefix affinity</text>
+<text x="34" y="395" font-size="18" fill="#395466" font-weight="450" text-anchor="start">128 / 170 tokens</text>
+<rect x="226" y="327" width="72" height="90" rx="9" fill="#f9dac7"/>
+<text x="262" y="363" font-size="25" fill="#6a2c0b" font-weight="750" text-anchor="middle">A</text>
+<text x="262" y="395" font-size="21" fill="#6a2c0b" font-weight="500" text-anchor="middle">0</text>
+<rect x="309" y="327" width="72" height="90" rx="9" fill="#0b695d"/>
+<text x="345" y="363" font-size="25" fill="#ffffff" font-weight="750" text-anchor="middle">A</text>
+<text x="345" y="395" font-size="21" fill="#ffffff" font-weight="500" text-anchor="middle">16</text>
+<rect x="392" y="327" width="72" height="90" rx="9" fill="#f9dac7"/>
+<text x="428" y="363" font-size="25" fill="#6a2c0b" font-weight="750" text-anchor="middle">B</text>
+<text x="428" y="395" font-size="21" fill="#6a2c0b" font-weight="500" text-anchor="middle">0</text>
+<rect x="475" y="327" width="72" height="90" rx="9" fill="#0b695d"/>
+<text x="511" y="363" font-size="25" fill="#ffffff" font-weight="750" text-anchor="middle">B</text>
+<text x="511" y="395" font-size="21" fill="#ffffff" font-weight="500" text-anchor="middle">16</text>
+<rect x="558" y="327" width="72" height="90" rx="9" fill="#0b695d"/>
+<text x="594" y="363" font-size="25" fill="#ffffff" font-weight="750" text-anchor="middle">A</text>
+<text x="594" y="395" font-size="21" fill="#ffffff" font-weight="500" text-anchor="middle">16</text>
+<rect x="641" y="327" width="72" height="90" rx="9" fill="#0b695d"/>
+<text x="677" y="363" font-size="25" fill="#ffffff" font-weight="750" text-anchor="middle">A</text>
+<text x="677" y="395" font-size="21" fill="#ffffff" font-weight="500" text-anchor="middle">16</text>
+<rect x="724" y="327" width="72" height="90" rx="9" fill="#0b695d"/>
+<text x="760" y="363" font-size="25" fill="#ffffff" font-weight="750" text-anchor="middle">B</text>
+<text x="760" y="395" font-size="21" fill="#ffffff" font-weight="500" text-anchor="middle">16</text>
+<rect x="807" y="327" width="72" height="90" rx="9" fill="#0b695d"/>
+<text x="843" y="363" font-size="25" fill="#ffffff" font-weight="750" text-anchor="middle">B</text>
+<text x="843" y="395" font-size="21" fill="#ffffff" font-weight="500" text-anchor="middle">16</text>
+<rect x="890" y="327" width="72" height="90" rx="9" fill="#0b695d"/>
+<text x="926" y="363" font-size="25" fill="#ffffff" font-weight="750" text-anchor="middle">A</text>
+<text x="926" y="395" font-size="21" fill="#ffffff" font-weight="500" text-anchor="middle">16</text>
+<rect x="973" y="327" width="72" height="90" rx="9" fill="#0b695d"/>
+<text x="1009" y="363" font-size="25" fill="#ffffff" font-weight="750" text-anchor="middle">B</text>
+<text x="1009" y="395" font-size="21" fill="#ffffff" font-weight="500" text-anchor="middle">16</text>
+<text x="34" y="471" font-size="21" fill="#142a38" font-weight="650" text-anchor="start">Each cell shows the replica and the number of reused tokens.</text>
+<text x="34" y="507" font-size="19" fill="#465867" font-weight="450" text-anchor="start">Two local llm-d simulator processes. Placement rules belong to this lab.</text>
+</g></svg>

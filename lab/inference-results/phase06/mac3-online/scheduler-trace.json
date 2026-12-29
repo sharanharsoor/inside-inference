@@ -1,0 +1,372 @@
+[
+  {
+    "label": "warmup",
+    "chunks": [
+      {
+        "new": 512,
+        "cached": 0,
+        "pending": 520
+      },
+      {
+        "new": 512,
+        "cached": 0,
+        "pending": 8
+      },
+      {
+        "new": 8,
+        "cached": 0,
+        "pending": 0
+      }
+    ]
+  },
+  {
+    "label": "01-cold",
+    "chunks": [
+      {
+        "new": 512,
+        "cached": 0,
+        "pending": 521
+      },
+      {
+        "new": 512,
+        "cached": 0,
+        "pending": 9
+      },
+      {
+        "new": 9,
+        "cached": 0,
+        "pending": 0
+      }
+    ]
+  },
+  {
+    "label": "01-warm",
+    "chunks": [
+      {
+        "new": 8,
+        "cached": 1024,
+        "pending": 0
+      }
+    ]
+  },
+  {
+    "label": "01-early-change",
+    "chunks": [
+      {
+        "new": 512,
+        "cached": 0,
+        "pending": 521
+      },
+      {
+        "new": 512,
+        "cached": 0,
+        "pending": 9
+      },
+      {
+        "new": 9,
+        "cached": 0,
+        "pending": 0
+      }
+    ]
+  },
+  {
+    "label": "01-unrelated",
+    "chunks": [
+      {
+        "new": 512,
+        "cached": 0,
+        "pending": 520
+      },
+      {
+        "new": 512,
+        "cached": 0,
+        "pending": 8
+      },
+      {
+        "new": 8,
+        "cached": 0,
+        "pending": 0
+      }
+    ]
+  },
+  {
+    "label": "02-cold",
+    "chunks": [
+      {
+        "new": 512,
+        "cached": 0,
+        "pending": 521
+      },
+      {
+        "new": 512,
+        "cached": 0,
+        "pending": 9
+      },
+      {
+        "new": 9,
+        "cached": 0,
+        "pending": 0
+      }
+    ]
+  },
+  {
+    "label": "02-warm",
+    "chunks": [
+      {
+        "new": 8,
+        "cached": 1024,
+        "pending": 0
+      }
+    ]
+  },
+  {
+    "label": "02-early-change",
+    "chunks": [
+      {
+        "new": 512,
+        "cached": 0,
+        "pending": 521
+      },
+      {
+        "new": 512,
+        "cached": 0,
+        "pending": 9
+      },
+      {
+        "new": 9,
+        "cached": 0,
+        "pending": 0
+      }
+    ]
+  },
+  {
+    "label": "02-unrelated",
+    "chunks": [
+      {
+        "new": 512,
+        "cached": 0,
+        "pending": 520
+      },
+      {
+        "new": 512,
+        "cached": 0,
+        "pending": 8
+      },
+      {
+        "new": 8,
+        "cached": 0,
+        "pending": 0
+      }
+    ]
+  },
+  {
+    "label": "03-cold",
+    "chunks": [
+      {
+        "new": 512,
+        "cached": 0,
+        "pending": 521
+      },
+      {
+        "new": 512,
+        "cached": 0,
+        "pending": 9
+      },
+      {
+        "new": 9,
+        "cached": 0,
+        "pending": 0
+      }
+    ]
+  },
+  {
+    "label": "03-warm",
+    "chunks": [
+      {
+        "new": 8,
+        "cached": 1024,
+        "pending": 0
+      }
+    ]
+  },
+  {
+    "label": "03-early-change",
+    "chunks": [
+      {
+        "new": 512,
+        "cached": 0,
+        "pending": 521
+      },
+      {
+        "new": 512,
+        "cached": 0,
+        "pending": 9
+      },
+      {
+        "new": 9,
+        "cached": 0,
+        "pending": 0
+      }
+    ]
+  },
+  {
+    "label": "03-unrelated",
+    "chunks": [
+      {
+        "new": 512,
+        "cached": 0,
+        "pending": 520
+      },
+      {
+        "new": 512,
+        "cached": 0,
+        "pending": 8
+      },
+      {
+        "new": 8,
+        "cached": 0,
+        "pending": 0
+      }
+    ]
+  },
+  {
+    "label": "04-cold",
+    "chunks": [
+      {
+        "new": 512,
+        "cached": 0,
+        "pending": 521
+      },
+      {
+        "new": 512,
+        "cached": 0,
+        "pending": 9
+      },
+      {
+        "new": 9,
+        "cached": 0,
+        "pending": 0
+      }
+    ]
+  },
+  {
+    "label": "04-warm",
+    "chunks": [
+      {
+        "new": 8,
+        "cached": 1024,
+        "pending": 0
+      }
+    ]
+  },
+  {
+    "label": "04-early-change",
+    "chunks": [
+      {
+        "new": 512,
+        "cached": 0,
+        "pending": 521
+      },
+      {
+        "new": 512,
+        "cached": 0,
+        "pending": 9
+      },
+      {
+        "new": 9,
+        "cached": 0,
+        "pending": 0
+      }
+    ]
+  },
+  {
+    "label": "04-unrelated",
+    "chunks": [
+      {
+        "new": 512,
+        "cached": 0,
+        "pending": 520
+      },
+      {
+        "new": 512,
+        "cached": 0,
+        "pending": 8
+      },
+      {
+        "new": 8,
+        "cached": 0,
+        "pending": 0
+      }
+    ]
+  },
+  {
+    "label": "05-cold",
+    "chunks": [
+      {
+        "new": 512,
+        "cached": 0,
+        "pending": 521
+      },
+      {
+        "new": 512,
+        "cached": 0,
+        "pending": 9
+      },
+      {
+        "new": 9,
+        "cached": 0,
+        "pending": 0
+      }
+    ]
+  },
+  {
+    "label": "05-warm",
+    "chunks": [
+      {
+        "new": 8,
+        "cached": 1024,
+        "pending": 0
+      }
+    ]
+  },
+  {
+    "label": "05-early-change",
+    "chunks": [
+      {
+        "new": 512,
+        "cached": 0,
+        "pending": 521
+      },
+      {
+        "new": 512,
+        "cached": 0,
+        "pending": 9
+      },
+      {
+        "new": 9,
+        "cached": 0,
+        "pending": 0
+      }
+    ]
+  },
+  {
+    "label": "05-unrelated",
+    "chunks": [
+      {
+        "new": 512,
+        "cached": 0,
+        "pending": 520
+      },
+      {
+        "new": 512,
+        "cached": 0,
+        "pending": 8
+      },
+      {
+        "new": 8,
+        "cached": 0,
+        "pending": 0
+      }
+    ]
+  }
+]

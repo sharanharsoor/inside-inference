@@ -1,0 +1,14 @@
+test_bonus (__main__.VerificationTests) ... ok
+test_bounded_output (__main__.VerificationTests) ... ok
+test_early_stop (__main__.VerificationTests) ... ok
+test_first_mismatch_discards_later_match (__main__.VerificationTests) ... ok
+test_incomplete_verification (__main__.VerificationTests) ... ok
+test_limit (__main__.VerificationTests) ... ok
+test_no_match (__main__.VerificationTests) ... ok
+test_partial_match (__main__.VerificationTests) ... ok
+test_sampling (__main__.VerificationTests) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.001s
+
+OK

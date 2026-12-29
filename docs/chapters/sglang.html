@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The branch SGLang lets go · Inside Inference</title><meta name="description" content="A cache has 64 empty slots. A new prompt needs 96. The engine frees 96 more, although it was only 32 short. To predict which question will be slow when someone asks it again, draw the tree."><meta name="author" content="Sharan Harsoor">
+<link rel="canonical" href="https://sharanharsoor.github.io/inside-inference/chapters/sglang.html"><meta property="og:title" content="The branch SGLang lets go · Inside Inference"><meta property="og:type" content="article"><meta property="og:description" content="A cache has 64 empty slots. A new prompt needs 96. The engine frees 96 more, although it was only 32 short. To predict which question will be slow when someone asks it again, draw the tree.">
+<link rel="icon" href="../theme/mark.svg"><link rel="preload" href="../theme/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../theme/reader.css"><link rel="stylesheet" href="../theme/code.css">
+<script defer src="../theme/read.js"></script></head><body data-root="../">
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast wide"><a class="brand" href="../index.html"><img width="32" height="32" alt="" src="../theme/mark.svg">Inside Inference</a><nav aria-label="Main"><a aria-current="page" href="../index.html#chapters">Chapters</a><a  href="../field-notes.html">Field notes</a><a  href="../laboratory.html">Labs</a><a  href="../about.html">About</a></nav>
+<div class="actions"><button data-search title="Search (⌘ K or Ctrl K)" aria-label="Search articles and labs" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg></button><a href="https://github.com/sharanharsoor/inside-inference" aria-label="GitHub repository" title="GitHub"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.45 11.45 0 0 0-3.62 22.31c.57.1.78-.25.78-.55v-2.12c-3.19.69-3.86-1.34-3.86-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.25.73-1.54-2.54-.28-5.22-1.27-5.22-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.15 1.17a11.2 11.2 0 0 1 5.73 0c2.18-1.48 3.14-1.17 3.14-1.17.63 1.58.24 2.74.12 3.03.73.8 1.18 1.82 1.18 3.07 0 4.4-2.68 5.37-5.23 5.65.41.35.78 1.06.78 2.14v3.11c0 .3.2.66.79.55A11.45 11.45 0 0 0 12 .8Z"/></svg></a></div></header>
+<main id="main"><article class="reading">
+    <header class="intro"><div class="eyebrow">Chapter 06 &nbsp; / &nbsp; SGLang</div><h1>The branch SGLang lets go</h1><div class="lede"><p>A cache has 64 empty slots. A new prompt needs 96. The engine frees 96 more, although it was only 32 short. To predict which question will be slow when someone asks it again, draw the tree.</p></div>
+    <div class="by">Sharan Harsoor &nbsp; · &nbsp; 7 min read · <a href="../labs/sglang.html">Run the lab</a></div><details class="toc"><summary>In this article</summary><a href="#how-a-conversation-branches">How a conversation branches</a><a href="#watch-a-lookup-change-the-tree">Watch a lookup change the tree</a><a href="#find-the-missing-document-on-a-live-server">Find the missing document on a live server</a><a href="#eight-fresh-positions-nearly-two-seconds">Eight fresh positions, nearly two seconds</a><a href="#decide-what-counts-as-success">Decide what counts as success</a></details></header>
+    <div class="prose">
+<h2 id="how-a-conversation-branches">How a conversation branches<a aria-label="Link to How a conversation branches" class="anchor" href="#how-a-conversation-branches">#</a></h2>
+<p>Imagine asking a model to read a bug report and suggest three possible causes. You pursue the first cause for a few turns, return to the original report and investigate the second. Each conversation has its own ending. Both have the same beginning. A server that stores only your most recent conversation will do needless work every time you go back.</p>
+<p>The <a href="https://arxiv.org/abs/2312.07104">SGLang paper</a> treats this pattern as a feature of programs that call language models repeatedly. Its runtime uses <strong>RadixAttention</strong> to find saved keys and values along common paths. The <a href="https://www.lmsys.org/blog/2024-01-17-sglang/">designers' illustrated account</a> follows several conversations as the index changes.</p>
+<p>A radix tree is a compact way to store sequences with shared beginnings. Think of a dictionary in which “bookcase” and “bookmark” share one entry for “book”, followed by two endings. You can follow four letters in a single hop. In SGLang the letters are token IDs. The tree also carries references to the memory slots where the corresponding keys and values live.</p>
+<p>That gives us two sets of numbers to keep straight. A <strong>token ID</strong> tells the model what appeared in the text. A <strong>slot ID</strong> tells the runtime where it put the state for that occurrence. The same word in two different contexts can have the same token ID and need different slots.</p>
+<h2 id="watch-a-lookup-change-the-tree">Watch a lookup change the tree<a aria-label="Link to Watch a lookup change the tree" class="anchor" href="#watch-a-lookup-change-the-tree">#</a></h2>
+<p>We used the <a href="https://github.com/sgl-project/sglang/blob/v1.0.1/python/sglang/srt/mem_cache/radix_cache.py#L406-L450">simulation constructor</a> in SGLang 1.0.1. The tree code was real. A small recorder stood in for the memory allocator, so we could watch what the tree gave back without loading any model weights.</p>
+<p>Insert A, a sequence of five IDs, and let it occupy slots 101 through 105. Now look up B. It begins with the same three IDs and then takes a different turn. The lookup splits the existing edge after ID 30. Inserting B's two new positions produces this tree.</p>
+<figure><a href="../figures/69e2d53fcc2ef9.svg"><img alt="Watch a lookup change the tree. The text version is under Diagram source." loading="lazy" src="../figures/69e2d53fcc2ef9.svg"/></a><figcaption><a href="../figures/69e2d53fcc2ef9.svg">Open full size ↗</a><details><summary>Diagram source</summary><pre>flowchart TD
+    R[Root] --&gt; S["IDs 10 20 30 · slots 101 102 103"]
+    S --&gt; A["A · IDs 40 50 · slots 104 105"]
+    S --&gt; B["B · IDs 60 70 · slots 106 107"]</pre></details></figcaption></figure><p>Seven slots now support two five-position paths. Changing the first token gave zero matches. So did requesting the same IDs under a different cache namespace, a label that keeps otherwise identical entries separate.</p>
+<p>Pin A, meaning that a running request needs its path to remain available. Five slots become protected, including the three shared ones. Ask the tree to free one. Here is the essential check using the helpers in the <a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/assets/phase-06/radix_walk.py">tree exercise</a>.</p>
+<div class="snippet"><div><span>python</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="n">end_a</span> <span class="o">=</span> <span class="n">lookup</span><span class="p">(</span><span class="n">tree</span><span class="p">,</span> <span class="n">a</span><span class="p">)</span><span class="o">.</span><span class="n">last_device_node</span>
+<span class="n">tree</span><span class="o">.</span><span class="n">inc_lock_ref</span><span class="p">(</span><span class="n">end_a</span><span class="p">)</span>
+<span class="k">try</span><span class="p">:</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="n">tree</span><span class="o">.</span><span class="n">evict</span><span class="p">(</span><span class="n">EvictParams</span><span class="p">(</span><span class="n">num_tokens</span><span class="o">=</span><span class="mi">1</span><span class="p">))</span>
+    <span class="k">assert</span> <span class="n">result</span><span class="o">.</span><span class="n">num_tokens_evicted</span> <span class="o">==</span> <span class="mi">2</span>
+    <span class="k">assert</span> <span class="n">lookup</span><span class="p">(</span><span class="n">tree</span><span class="p">,</span> <span class="n">a</span><span class="p">)</span><span class="o">.</span><span class="n">device_prefix_len</span> <span class="o">==</span> <span class="mi">5</span>
+    <span class="k">assert</span> <span class="n">lookup</span><span class="p">(</span><span class="n">tree</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">device_prefix_len</span> <span class="o">==</span> <span class="mi">3</span>
+<span class="k">finally</span><span class="p">:</span>
+    <span class="n">tree</span><span class="o">.</span><span class="n">dec_lock_ref</span><span class="p">(</span><span class="n">end_a</span><span class="p">)</span>
+</code></pre></div>
+<p>The <a href="https://github.com/sgl-project/sglang/blob/v1.0.1/python/sglang/srt/mem_cache/radix_cache.py#L642-L691">eviction loop</a> removes eligible leaves, the ends of branches. Only B's private ending qualifies. It holds two slots, so both go. The <a href="../lab/inference-results/phase06/radix.json">recorded events</a> identify them as 106 and 107. B can still use the shared beginning.</p>
+<p>Try the <a href="../lab/inference-learning-workbook/assets/phase-06/radix-lab.html">interactive replay</a> with larger pages. Three common tokens yield three usable positions on one-token pages, two on two-token pages and zero on four-token pages. The memory layout limits how finely the index can share work.</p>
+<h2 id="find-the-missing-document-on-a-live-server">Find the missing document on a live server<a aria-label="Link to Find the missing document on a live server" class="anchor" href="#find-the-missing-document-on-a-live-server">#</a></h2>
+<p>Would a working server behave like that tiny tree? We used an adapted macOS CPU build of SGLang with Qwen2.5-0.5B-Instruct, eager PyTorch execution and one-token pages. The <a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/assets/phase-06/darwin-single-cpu.patch">local adaptation</a> matters when interpreting these measurements. The pressure test used a dedicated instance with two CPU threads, one active request and a deliberately cramped 256-slot pool.</p>
+<p>Give A, B and C separate 96-position prompts. Let A and B finish. Touch A again, then introduce C. The <a href="../lab/inference-results/phase06/pressure/pressure-summary.json">pressure trace</a> puts the scheduler's inventory next to the work reported for each request.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Request</th>
+<th>Free at selection</th>
+<th>Evictable</th>
+<th>Reused</th>
+<th>Fresh</th>
+<th>Reclaimed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>256</td>
+<td>0</td>
+<td>0</td>
+<td>96</td>
+<td>None observed</td>
+</tr>
+<tr>
+<td>B</td>
+<td>160</td>
+<td>96</td>
+<td>0</td>
+<td>96</td>
+<td>None observed</td>
+</tr>
+<tr>
+<td>A again</td>
+<td>64</td>
+<td>97</td>
+<td>95</td>
+<td>1</td>
+<td>None observed</td>
+</tr>
+<tr>
+<td>C</td>
+<td>64</td>
+<td>192</td>
+<td>0</td>
+<td>96</td>
+<td>96</td>
+</tr>
+<tr>
+<td>A again</td>
+<td>64</td>
+<td>97</td>
+<td>95</td>
+<td>1</td>
+<td>None observed</td>
+</tr>
+<tr>
+<td>B again</td>
+<td>64</td>
+<td>192</td>
+<td>0</td>
+<td>96</td>
+<td>96</td>
+</tr>
+<tr>
+<td>B once more</td>
+<td>64</td>
+<td>97</td>
+<td>95</td>
+<td>1</td>
+<td>None observed</td>
+</tr>
+</tbody>
+</table></div>
+<p>Look closely at the third row. Where are the missing 95 slots? Subtract the free and evictable counts from 256. The remainder is precisely the part of A protected while it runs. SGLang's <a href="https://github.com/sgl-project/sglang/blob/v1.0.1/python/sglang/srt/managers/req.py#L1233-L1255">prefix length calculation</a> leaves a final input position to compute the scores that start the answer. Hence 95 hits even for an exact repeat.</p>
+<p>By the time C arrives, all 192 occupied slots are eligible again. B is older under the least-recently-used policy. Its entire 96-position leaf can leave together. The counter tells us the amount reclaimed. We infer the victim from the next two requests. A still gets 95. B gets zero.</p>
+<p>Reverse the extra touch and B survives while A misses. Double the pool to 512 and both survive in either order. These controls let us separate the effect of recent access from the fact that A happened to arrive first.</p>
+<h2 id="eight-fresh-positions-nearly-two-seconds">Eight fresh positions, nearly two seconds<a aria-label="Link to Eight fresh positions, nearly two seconds" class="anchor" href="#eight-fresh-positions-nearly-two-seconds">#</a></h2>
+<p>Return to the inventory of red boxes and blue tokens. On a six-thread server with 4,096 slots, the first question took three prefill batches of 512, 512 and nine positions. The next question shared the first 1,024 positions. It took a single batch with eight fresh positions. Response usage, the cache counter increase and the <a href="../lab/inference-results/phase06/mac3-online/scheduler-trace.json">scheduler log analysis</a> agreed.</p>
+<p>Across five trials the median server time to first token was <a href="../lab/inference-results/phase06/mac3-online/prefix-summary.json">1,871 milliseconds with reuse</a> and <a href="../lab/inference-results/phase06/mac3-control/prefix-summary.json">7,888 without</a> for that same second question. A substantial saving. Still, why would eight new positions take nearly two seconds?</p>
+<p>Open the <a href="https://github.com/sgl-project/sglang/blob/v1.0.1/python/sglang/srt/layers/attention/torch_native_backend.py#L103-L171">native PyTorch attention routine</a>. Each new query must see its prefix and only the new positions up to itself. Picture a square grid with queries down the side and keys across the top. A triangular mask hides all cells to the right of each row's diagonal. Put the eight queries in the first eight rows and the first query sees just one key. It needs 1,025.</p>
+<p>This routine puts the eight queries at the <strong>bottom</strong> of a 1,032-row array. It calls PyTorch's scaled dot product attention with that full shape, then keeps the last eight output rows.</p>
+<p>A <a href="../lab/inference-results/phase06/attention-shape.json">separate probe</a> passed synthetic floating-point arrays through the actual extension routine. It recorded 1,032 query rows going into attention and eight coming back to the caller. The returned values agreed with a direct masked calculation to within a millionth. That is a plausible source of extra work. Only profiling the live request could tell us how much time it explains.</p>
+<h2 id="decide-what-counts-as-success">Decide what counts as success<a aria-label="Link to Decide what counts as success" class="anchor" href="#decide-what-counts-as-success">#</a></h2>
+<p>An application often has a narrower definition of success than the engine does. We asked for the capital of France and its country as JSON. In <a href="../lab/inference-results/phase06/schema/summary.json">six timed pairs</a>, every plain response surrounded the object with Markdown fences. A human saw the correct answer. A JSON parser failed on every raw reply.</p>
+<p>With a <a href="https://docs.sglang.io/docs/advanced_features/structured_outputs">schema constraint</a>, the decoder could choose only continuations that fit the requested structure. All six raw objects parsed and contained the expected values. Then we deliberately restricted the permitted strings to Rome and Italy. The <a href="../lab/inference-results/phase06/schema/events.jsonl">last test</a> produced a perfectly valid wrong answer.</p>
+<p>A similar trap awaits anyone comparing cache counters. On a repeated 1,033-position prompt, <a href="../lab/inference-results/phase06/comparison.json">two CPU services</a> reported 1,032 reusable positions in SGLang and 1,024 in vLLM. The latter used 32-position blocks. The two systems differed in operating environment, kernels and memory configuration. Their hit counts explain page boundaries. They cannot rank the engines.</p>
+<p>For a change to this code, keep three tests close together. Check the slots the index returns, the arrays the model actually processes and the answer the application can use. Next we'll apply those tests to a tempting shortcut. What if the engine could guess several words ahead and check them all at once?</p>
+</div><section class="related"><h2>Keep exploring</h2><p><a href="../labs/sglang.html">Trace a radix cache</a> <span class="arrow" aria-hidden="true">→</span></p><p><a href="../notes/benchmarks.html">One benchmark, three winners</a> <span class="arrow" aria-hidden="true">→</span></p><p><a href="../notes/disaggregation.html">The price of moving a prompt</a> <span class="arrow" aria-hidden="true">→</span></p><p><a href="../notes/reading.html">Where to look when the diagram ends</a> <span class="arrow" aria-hidden="true">→</span></p></section>
+    <div class="feedback"><a href="https://github.com/sharanharsoor/inside-inference/blob/main/chapters/06.md">Read the Markdown ↗</a><a href="https://github.com/sharanharsoor/inside-inference/edit/main/chapters/06.md">Suggest an edit ↗</a></div>
+    <nav class="pagepair" aria-label="Continue reading"><a href="kv-cache.html"><small>← Previous</small>What fits in a token?</a><a href="speculative-decoding.html"><small>Next →</small>When guessing costs more than thinking</a></nav></article></main>
+<footer class="wide"><a class="brand" href="../index.html"><img width="32" height="32" alt="" src="../theme/mark.svg">Inside Inference</a><span>Written by <a href="https://github.com/sharanharsoor">Sharan Harsoor</a></span><a href="https://github.com/sharanharsoor/inside-inference/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="#main">Back to top ↑</a></footer>
+<dialog aria-label="Search"><form method="dialog"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg><input type="search" placeholder="Search chapters, notes and labs" aria-label="Search chapters, notes and labs" autocomplete="off"><button aria-label="Close search">Esc</button></form><div id="matches" aria-live="polite"></div></dialog>
+</body></html>

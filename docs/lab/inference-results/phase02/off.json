@@ -1,0 +1,258 @@
+{
+  "utc": "2026-12-29T11:24:11.703280+00:00",
+  "trials": [
+    {
+      "label": "original",
+      "payload": {
+        "model": "auto",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Explain this invoice in one sentence."
+          }
+        ],
+        "stream": false,
+        "temperature": 0,
+        "max_tokens": 32
+      },
+      "status": 200,
+      "response_path": "upstream",
+      "model": "fixture-a",
+      "route": "billing-route",
+      "calls": 1,
+      "reply": "A synthetic response #1",
+      "error": null
+    },
+    {
+      "label": "repeat",
+      "payload": {
+        "model": "auto",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Explain this invoice in one sentence."
+          }
+        ],
+        "stream": false,
+        "temperature": 0,
+        "max_tokens": 32
+      },
+      "status": 200,
+      "response_path": "upstream",
+      "model": "fixture-a",
+      "route": "billing-route",
+      "calls": 1,
+      "reply": "A synthetic response #2",
+      "error": null
+    },
+    {
+      "label": "paraphrase",
+      "payload": {
+        "model": "auto",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Summarize this invoice in a sentence."
+          }
+        ],
+        "stream": false,
+        "temperature": 0,
+        "max_tokens": 32
+      },
+      "status": 200,
+      "response_path": "upstream",
+      "model": "fixture-a",
+      "route": "billing-route",
+      "calls": 1,
+      "reply": "A synthetic response #3",
+      "error": null
+    },
+    {
+      "label": "negated",
+      "payload": {
+        "model": "auto",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Do not explain this invoice in one sentence."
+          }
+        ],
+        "stream": false,
+        "temperature": 0,
+        "max_tokens": 32
+      },
+      "status": 200,
+      "response_path": "upstream",
+      "model": "fixture-a",
+      "route": "billing-route",
+      "calls": 1,
+      "reply": "A synthetic response #4",
+      "error": null
+    },
+    {
+      "label": "system-west",
+      "payload": {
+        "model": "auto",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Answer for the western region only."
+          },
+          {
+            "role": "user",
+            "content": "Explain this invoice in one sentence."
+          }
+        ],
+        "stream": false,
+        "temperature": 0,
+        "max_tokens": 32
+      },
+      "status": 200,
+      "response_path": "upstream",
+      "model": "fixture-a",
+      "route": "billing-route",
+      "calls": 1,
+      "reply": "A synthetic response #5",
+      "error": null
+    },
+    {
+      "label": "system-east",
+      "payload": {
+        "model": "auto",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Answer for the eastern region only."
+          },
+          {
+            "role": "user",
+            "content": "Explain this invoice in one sentence."
+          }
+        ],
+        "stream": false,
+        "temperature": 0,
+        "max_tokens": 32
+      },
+      "status": 200,
+      "response_path": "upstream",
+      "model": "fixture-a",
+      "route": "billing-route",
+      "calls": 1,
+      "reply": "A synthetic response #6",
+      "error": null
+    },
+    {
+      "label": "user-one",
+      "payload": {
+        "model": "auto",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Explain this invoice in one sentence."
+          }
+        ],
+        "stream": false,
+        "temperature": 0,
+        "max_tokens": 32,
+        "user": "sample-one"
+      },
+      "status": 200,
+      "response_path": "upstream",
+      "model": "fixture-a",
+      "route": "billing-route",
+      "calls": 1,
+      "reply": "A synthetic response #7",
+      "error": null
+    },
+    {
+      "label": "user-two",
+      "payload": {
+        "model": "auto",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Explain this invoice in one sentence."
+          }
+        ],
+        "stream": false,
+        "temperature": 0,
+        "max_tokens": 32,
+        "user": "sample-two"
+      },
+      "status": 200,
+      "response_path": "upstream",
+      "model": "fixture-a",
+      "route": "billing-route",
+      "calls": 1,
+      "reply": "A synthetic response #8",
+      "error": null
+    },
+    {
+      "label": "another-route",
+      "payload": {
+        "model": "auto",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Explain this order in one sentence."
+          }
+        ],
+        "stream": false,
+        "temperature": 0,
+        "max_tokens": 32
+      },
+      "status": 200,
+      "response_path": "upstream",
+      "model": "fixture-b",
+      "route": "fallback-route",
+      "calls": 1,
+      "reply": "B synthetic response #1",
+      "error": null
+    },
+    {
+      "label": "another-repeat",
+      "payload": {
+        "model": "auto",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Explain this order in one sentence."
+          }
+        ],
+        "stream": false,
+        "temperature": 0,
+        "max_tokens": 32
+      },
+      "status": 200,
+      "response_path": "upstream",
+      "model": "fixture-b",
+      "route": "fallback-route",
+      "calls": 1,
+      "reply": "B synthetic response #2",
+      "error": null
+    },
+    {
+      "label": "original-again",
+      "payload": {
+        "model": "auto",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Explain this invoice in one sentence."
+          }
+        ],
+        "stream": false,
+        "temperature": 0,
+        "max_tokens": 32
+      },
+      "status": 200,
+      "response_path": "upstream",
+      "model": "fixture-a",
+      "route": "billing-route",
+      "calls": 1,
+      "reply": "A synthetic response #9",
+      "error": null
+    }
+  ],
+  "fixture_count": 11
+}

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A visual index of one request · Inside Inference</title><meta name="description" content="A drawing can answer one question beautifully and mislead you about the next one. Here are the drawings in the order the questions arose, with the original experiments and editable sources beside them"><meta name="author" content="Sharan Harsoor">
+<link rel="canonical" href="https://sharanharsoor.github.io/inside-inference/notes/atlas.html"><meta property="og:title" content="A visual index of one request · Inside Inference"><meta property="og:type" content="article"><meta property="og:description" content="A drawing can answer one question beautifully and mislead you about the next one. Here are the drawings in the order the questions arose, with the original experiments and editable sources beside them">
+<link rel="icon" href="../theme/mark.svg"><link rel="preload" href="../theme/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../theme/reader.css"><link rel="stylesheet" href="../theme/code.css">
+<script defer src="../theme/read.js"></script></head><body data-root="../">
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast wide"><a class="brand" href="../index.html"><img width="32" height="32" alt="" src="../theme/mark.svg">Inside Inference</a><nav aria-label="Main"><a  href="../index.html#chapters">Chapters</a><a aria-current="page" href="../field-notes.html">Field notes</a><a  href="../laboratory.html">Labs</a><a  href="../about.html">About</a></nav>
+<div class="actions"><button data-search title="Search (⌘ K or Ctrl K)" aria-label="Search articles and labs" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg></button><a href="https://github.com/sharanharsoor/inside-inference" aria-label="GitHub repository" title="GitHub"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.45 11.45 0 0 0-3.62 22.31c.57.1.78-.25.78-.55v-2.12c-3.19.69-3.86-1.34-3.86-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.25.73-1.54-2.54-.28-5.22-1.27-5.22-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.15 1.17a11.2 11.2 0 0 1 5.73 0c2.18-1.48 3.14-1.17 3.14-1.17.63 1.58.24 2.74.12 3.03.73.8 1.18 1.82 1.18 3.07 0 4.4-2.68 5.37-5.23 5.65.41.35.78 1.06.78 2.14v3.11c0 .3.2.66.79.55A11.45 11.45 0 0 0 12 .8Z"/></svg></a></div></header>
+<main id="main"><article class="reading">
+    <header class="intro"><div class="eyebrow">Field note</div><h1>A visual index of one request</h1><div class="lede"><p>A drawing can answer one question beautifully and mislead you about the next one. Here are the drawings in the order the questions arose, with the original experiments and editable sources beside them.</p></div>
+    <div class="by">Sharan Harsoor &nbsp; · &nbsp; 4 min read</div><details class="toc"><summary>In this article</summary><a href="#is-there-a-service-behind-that-port">Is there a service behind that port?</a><a href="#where-did-the-message-go">Where did the message go?</a><a href="#did-the-new-setting-go-live">Did the new setting go live?</a><a href="#what-did-the-engine-do">What did the engine do?</a><a href="#what-happens-when-someone-else-arrives">What happens when someone else arrives?</a><a href="#which-server-answered">Which server answered?</a></details></header>
+    <div class="prose">
+<h2 id="is-there-a-service-behind-that-port">Is there a service behind that port?<a aria-label="Link to Is there a service behind that port?" class="anchor" href="#is-there-a-service-behind-that-port">#</a></h2>
+<figure><a href="../lab/inference-learning-workbook/assets/story/learning-story.svg"><img alt="The chapters begin with a machine inventory, an operating request and the policy that selects a destination." loading="lazy" src="../lab/inference-learning-workbook/assets/story/learning-story.svg"/></a><figcaption>The chapters begin with a machine inventory, an operating request and the policy that selects a destination.</figcaption></figure>
+<p>Begin with a URL. What could you prove if all you could do was list containers? What additional claim becomes possible after a POST that actually returns generated text?</p>
+<figure><a href="../lab/inference-learning-workbook/assets/story/evidence-ladder.svg"><img alt="From package installation to a successful generation, each observation establishes something different." loading="lazy" src="../lab/inference-learning-workbook/assets/story/evidence-ladder.svg"/></a><figcaption>From package installation to a successful generation, each observation establishes something different.</figcaption></figure>
+<p>The <a href="../lab/inference-learning-workbook/assets/story/README.html">editable story drawings</a> include SVG exports, PNG copies, Mermaid and the drawing code. <a href="../chapters/the-request.html">The first chapter</a> uses one example to separate these levels of evidence.</p>
+<h2 id="where-did-the-message-go">Where did the message go?<a aria-label="Link to Where did the message go?" class="anchor" href="#where-did-the-message-go">#</a></h2>
+<figure><a href="../lab/inference-learning-workbook/assets/story/three-question-paths.svg"><img alt="The management, generation and retention questions take different paths." loading="lazy" src="../lab/inference-learning-workbook/assets/story/three-question-paths.svg"/></a><figcaption>The management, generation and retention questions take different paths.</figcaption></figure>
+<p>Read these paths one at a time. On the generation path, mark who connects to the model. On the retrieval path, find the last service that needs to be called.</p>
+<figure><a href="../lab/inference-learning-workbook/assets/images/architecture-with-storage.svg"><img alt="Application traffic enters Envoy. Management calls reach the router separately. The router has a connection to storage." loading="lazy" src="../lab/inference-learning-workbook/assets/images/architecture-with-storage.svg"/></a><figcaption>Application traffic enters Envoy. Management calls reach the router separately. The router has a connection to storage.</figcaption></figure>
+<p>The storage connection was established at startup. To prove which calls actually used it, <a href="../lab/inference-learning-workbook/assets/phase-01/receipts.html">inspect the retention tests</a>. Use <a href="../lab/inference-learning-workbook/assets/images/request-sequence.svg">the sequence diagram</a> to follow the returning message. The <a href="../lab/inference-learning-workbook/assets/images/architecture-with-storage.mmd">source descriptions</a> and <a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/assets/images/build_diagrams.py">Python drawing code</a> are included.</p>
+<h2 id="did-the-new-setting-go-live">Did the new setting go live?<a aria-label="Link to Did the new setting go live?" class="anchor" href="#did-the-new-setting-go-live">#</a></h2>
+<p>The <a href="../lab/inference-learning-workbook/assets/images/configuration-lifecycle.svg">first sketch</a> and <a href="../lab/inference-learning-workbook/assets/images/configuration-lifecycle-detailed.svg">more detailed plan</a> freeze the moment before a proposed change was activated. Notice the dashed line. A valid plan can coexist with the previous listener. This later view records the changed management port.</p>
+<figure><a href="../lab/inference-learning-workbook/assets/story/current-port-map.svg"><img alt="The observed management listener moved to 9080. The client continued using 8899 for chat." loading="lazy" src="../lab/inference-learning-workbook/assets/story/current-port-map.svg"/></a><figcaption>The observed management listener moved to 9080. The client continued using 8899 for chat.</figcaption></figure>
+<p>The <a href="../lab/inference-learning-workbook/assets/phase-01/staging.html">next run</a> follows a change through staging and restart. To make a new drawing, copy the <a href="../lab/inference-learning-workbook/assets/story/current-port-map.mmd">observed port map source</a> and update the destinations that your own test proved.</p>
+<h2 id="what-did-the-engine-do">What did the engine do?<a aria-label="Link to What did the engine do?" class="anchor" href="#what-did-the-engine-do">#</a></h2>
+<p>Follow the <a href="../chapters/model-selection.html">learned domain rule</a> into <a href="../chapters/attention.html">one forward pass</a>. The former decides where the prompt goes. The latter scores the next token.</p>
+<figure><a href="../lab/inference-learning-workbook/assets/phase-03/timing-results/timing-overview.svg"><img alt="A CPU timing experiment separates prefill from the time to generate subsequent tokens." loading="lazy" src="../lab/inference-learning-workbook/assets/phase-03/timing-results/timing-overview.svg"/></a><figcaption>A CPU timing experiment separates prefill from the time to generate subsequent tokens.</figcaption></figure>
+<p><a href="../lab/inference-learning-workbook/assets/phase-03/timing-results/decode-step-timings.svg">Inspect individual steps</a> or <a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/assets/phase-03/timing-results/plot_decode_steps.py">regenerate the chart</a>. The <a href="heads.html">nine-head example</a> explains why a step with one fresh input still reads many earlier positions.</p>
+<h2 id="what-happens-when-someone-else-arrives">What happens when someone else arrives?<a aria-label="Link to What happens when someone else arrives?" class="anchor" href="#what-happens-when-someone-else-arrives">#</a></h2>
+<p>Five small diagrams let you change a single assumption. Each opens on its own page. The measurements are saved, so the diagrams need no running model.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Open the figure</th>
+<th>What to try</th>
+<th>Kind of evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../lab/inference-learning-workbook/assets/visuals/vllm-request-path.html">One engine or several</a></td>
+<td>Compare full replicas with splitting one model</td>
+<td>Observed local path and alternative designs</td>
+</tr>
+<tr>
+<td><a href="../lab/inference-learning-workbook/assets/visuals/prefill-512-client-timing.html">Two streams on one clock</a></td>
+<td>Find the three long gaps after B arrives</td>
+<td>Recorded client timings</td>
+</tr>
+<tr>
+<td><a href="../lab/inference-learning-workbook/assets/visuals/qwen-kv-blocks.html">Fill five blocks</a></td>
+<td>Move from 64 to 65 occupied positions</td>
+<td>Calculated geometry</td>
+</tr>
+<tr>
+<td><a href="../lab/inference-learning-workbook/assets/visuals/prefix-reuse-order.html">Eight cache slots</a></td>
+<td>Trace which block becomes the oldest</td>
+<td>Teaching simulation</td>
+</tr>
+<tr>
+<td><a href="../lab/inference-learning-workbook/assets/visuals/prefix-timing.html">Time to first token</a></td>
+<td>Compare an exact prefix with an early change</td>
+<td>Measured medians</td>
+</tr>
+</tbody>
+</table></div>
+<p>The <a href="../lab/inference-learning-workbook/assets/visuals/index.html">figure gallery</a> includes the original editable fragments. For the lab with four-token blocks, <a href="../lab/inference-results/phase05/toy-prefix-blocks.jsonl">the five-case trace</a> is a separate exercise. Keep each toy's block size with its drawing.</p>
+<figure><a href="../art/individual-trials.svg"><img alt="The individual trials make it possible to spot a timing change without a cache hit." loading="lazy" src="../art/individual-trials.svg"/></a><figcaption>The individual trials make it possible to spot a timing change without a cache hit.</figcaption></figure>
+<p><a href="../chapters/kv-cache.html">Chapter five</a> explains that comparison. The <a href="https://github.com/sharanharsoor/inside-inference/blob/main/tools/trials.py">plotting script</a> reads both JSON files. Follow with <a href="../lab/inference-learning-workbook/assets/phase-06/radix-lab.html">the radix tree</a> and <a href="../lab/inference-learning-workbook/assets/phase-07/replay.html">the speculative verifier</a>. The first remembers earlier computation. The second checks a guess about the future.</p>
+<h2 id="which-server-answered">Which server answered?<a aria-label="Link to Which server answered?" class="anchor" href="#which-server-answered">#</a></h2>
+<figure><a href="../lab/inference-learning-workbook/assets/phase-08/routes.svg"><img alt="Changing only the assignment of ten requests changes how many times a replica can reuse work." loading="lazy" src="../lab/inference-learning-workbook/assets/phase-08/routes.svg"/></a><figcaption>Changing only the assignment of ten requests changes how many times a replica can reuse work.</figcaption></figure>
+<p>A picker may be right about where the request went and wrong about what survived there.</p>
+<figure><a href="../lab/inference-learning-workbook/assets/phase-08/prefix.svg"><img alt="The destination is still familiar after eviction, even when the work has to be repeated." loading="lazy" src="../lab/inference-learning-workbook/assets/phase-08/prefix.svg"/></a><figcaption>The destination is still familiar after eviction, even when the work has to be repeated.</figcaption></figure>
+<figure><a href="../lab/inference-learning-workbook/assets/phase-08/scaling.svg"><img alt="Scaling, readiness and a client reply appear on different clocks." loading="lazy" src="../lab/inference-learning-workbook/assets/phase-08/scaling.svg"/></a><figcaption>Scaling, readiness and a client reply appear on different clocks.</figcaption></figure>
+<p>Trace the <a href="../chapters/llm-d.html">routing results</a> before using the <a href="../lab/inference-learning-workbook/assets/phase-09/real-pool.html">two-engine test</a> to see where an identical answer actually came from. Every rendered flowchart in the chapters has a <strong>Diagram source</strong> disclosure underneath. You can open the SVG on its own to read the labels at full size.</p>
+</div><section class="related"><h2>Keep exploring</h2><p><a href="../chapters/the-request.html">Who answered on localhost?</a> <span class="arrow" aria-hidden="true">→</span></p><p><a href="reading.html">Where to look when the diagram ends</a> <span class="arrow" aria-hidden="true">→</span></p></section>
+    <div class="feedback"><a href="https://github.com/sharanharsoor/inside-inference/blob/main/notes/atlas.md">Read the Markdown ↗</a><a href="https://github.com/sharanharsoor/inside-inference/edit/main/notes/atlas.md">Suggest an edit ↗</a></div>
+    <nav class="pagepair" aria-label="Continue reading"><span></span><a href="ports.html"><small>Next →</small>Which command opened the port?</a></nav></article></main>
+<footer class="wide"><a class="brand" href="../index.html"><img width="32" height="32" alt="" src="../theme/mark.svg">Inside Inference</a><span>Written by <a href="https://github.com/sharanharsoor">Sharan Harsoor</a></span><a href="https://github.com/sharanharsoor/inside-inference/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="#main">Back to top ↑</a></footer>
+<dialog aria-label="Search"><form method="dialog"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg><input type="search" placeholder="Search chapters, notes and labs" aria-label="Search chapters, notes and labs" autocomplete="off"><button aria-label="Close search">Esc</button></form><div id="matches" aria-live="polite"></div></dialog>
+</body></html>

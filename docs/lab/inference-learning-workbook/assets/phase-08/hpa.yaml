@@ -1,0 +1,25 @@
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: queue-lab
+  namespace: inference-bridge
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: replica
+  minReplicas: 1
+  maxReplicas: 2
+  behavior:
+    scaleDown:
+      stabilizationWindowSeconds: 15
+    scaleUp:
+      stabilizationWindowSeconds: 0
+  metrics:
+    - type: External
+      external:
+        metric:
+          name: sim_outstanding
+        target:
+          type: AverageValue
+          averageValue: "2"

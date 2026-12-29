@@ -1,0 +1,3 @@
+Read-only uv pip check: 182 packages checked, 1 incompatibility.
+vllm requires torch==2.14.0 on Darwin; torch2.16.0.dev20261130 is installed.
+Installed Metal requirements explicitly pin the nightly override. Runtime impact remains untested.

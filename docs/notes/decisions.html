@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which confidence did you mean? · Inside Inference</title><meta name="description" content="“Send the request straight through if the model is at least 95% confident.” Two engineers could implement that instruction against the same nine saved decisions. One would accept eight requests. The o"><meta name="author" content="Sharan Harsoor">
+<link rel="canonical" href="https://sharanharsoor.github.io/inside-inference/notes/decisions.html"><meta property="og:title" content="Which confidence did you mean? · Inside Inference"><meta property="og:type" content="article"><meta property="og:description" content="“Send the request straight through if the model is at least 95% confident.” Two engineers could implement that instruction against the same nine saved decisions. One would accept eight requests. The o">
+<link rel="icon" href="../theme/mark.svg"><link rel="preload" href="../theme/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../theme/reader.css"><link rel="stylesheet" href="../theme/code.css">
+<script defer src="../theme/read.js"></script></head><body data-root="../">
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast wide"><a class="brand" href="../index.html"><img width="32" height="32" alt="" src="../theme/mark.svg">Inside Inference</a><nav aria-label="Main"><a  href="../index.html#chapters">Chapters</a><a aria-current="page" href="../field-notes.html">Field notes</a><a  href="../laboratory.html">Labs</a><a  href="../about.html">About</a></nav>
+<div class="actions"><button data-search title="Search (⌘ K or Ctrl K)" aria-label="Search articles and labs" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg></button><a href="https://github.com/sharanharsoor/inside-inference" aria-label="GitHub repository" title="GitHub"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.45 11.45 0 0 0-3.62 22.31c.57.1.78-.25.78-.55v-2.12c-3.19.69-3.86-1.34-3.86-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.25.73-1.54-2.54-.28-5.22-1.27-5.22-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.15 1.17a11.2 11.2 0 0 1 5.73 0c2.18-1.48 3.14-1.17 3.14-1.17.63 1.58.24 2.74.12 3.03.73.8 1.18 1.82 1.18 3.07 0 4.4-2.68 5.37-5.23 5.65.41.35.78 1.06.78 2.14v3.11c0 .3.2.66.79.55A11.45 11.45 0 0 0 12 .8Z"/></svg></a></div></header>
+<main id="main"><article class="reading">
+    <header class="intro"><div class="eyebrow">Field note</div><h1>Which confidence did you mean?</h1><div class="lede"><p>“Send the request straight through if the model is at least 95% confident.” Two engineers could implement that instruction against the same nine saved decisions. One would accept eight requests. The other would accept six.</p></div>
+    <div class="by">Sharan Harsoor &nbsp; · &nbsp; 7 min read</div><details class="toc"><summary>In this article</summary><a href="#a-python-question-with-two-good-answers">A Python question with two good answers</a><a href="#two-numbers-from-one-distribution">Two numbers from one distribution</a><a href="#how-much-work-hides-behind-one-call">How much work hides behind one call?</a><a href="#three-ways-to-read-a-benchmark">Three ways to read a benchmark</a><a href="#give-the-student-a-vote">Give the student a vote</a></details></header>
+    <div class="prose">
+<h2 id="a-python-question-with-two-good-answers">A Python question with two good answers<a aria-label="Link to A Python question with two good answers" class="anchor" href="#a-python-question-with-two-good-answers">#</a></h2>
+<p>A student asks for a Python function that computes the derivative of x squared. You have a programming tutor and a math tutor. Which should get the question?</p>
+<p>We sent that sentence through a live gateway using <a href="https://huggingface.co/vllm-sr/Vela-1.0-Encoder-307M-Domain">Vela Domain</a>, a classifier trained to recognize 14 subjects. The <a href="../lab/inference-learning-workbook/assets/phase-02/two-real.yaml">gateway policy</a> chose computer science and sent the request to Qwen. In a separate experiment we gave the same sentence to D3.1 Nano and asked it to choose the primary subject from three descriptions. It chose math.</p>
+<p>The difference is quite reasonable. A programming teacher can ask whether the function works for negative numbers. A calculus teacher can ask whether the student knows why the derivative is 2x. We had deliberately left that prompt ungraded. What surprised us was how decisively the three-way model seemed to favor math, until we read one field farther down.</p>
+<p>Here are the <a href="../lab/inference-results/phase02/d3.json">recorded D3.1 Nano results</a> for three requests, rounded for display.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Request</th>
+<th>Winning choice</th>
+<th style="text-align:right">Winning probability</th>
+<th style="text-align:right">Confidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Differentiate x squared</td>
+<td>Math</td>
+<td style="text-align:right">0.9980</td>
+<td style="text-align:right">0.9854</td>
+</tr>
+<tr>
+<td>Write the derivative function</td>
+<td>Math</td>
+<td style="text-align:right">0.9621</td>
+<td style="text-align:right">0.8444</td>
+</tr>
+<tr>
+<td>Explain recursion through factorial</td>
+<td>Computer science</td>
+<td style="text-align:right">0.7853</td>
+<td style="text-align:right">0.5027</td>
+</tr>
+</tbody>
+</table></div>
+<p>Why does the second row put 96% of its probability on math while reporting confidence below 85%?</p>
+<h2 id="two-numbers-from-one-distribution">Two numbers from one distribution<a aria-label="Link to Two numbers from one distribution" class="anchor" href="#two-numbers-from-one-distribution">#</a></h2>
+<p>A <strong>decision model</strong> takes a situation and a question with a defined answer format. We gave D3.1 Nano the student's words as the situation, called <code>state</code> in its interface. The question included a short explanation of what counts as computer science, math or other. The <a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/assets/phase-02/decision-model/paired.py">experiment code</a> calls <code>system_one</code> and saves the resulting distribution, a probability for each option. The program never asks D3 to write the function.</p>
+<p>The winning probability is the largest of those three numbers. To understand the other field, look for <code>_confidence</code> in the <a href="https://huggingface.co/vllm-sr/d3.1-nano/blob/main/d3_runtime.py">published D3.1 runtime</a>. For these choices it uses <strong>Shannon entropy</strong>, a measure of how spread out the probabilities are. A three-way tie has the greatest possible entropy, log(3). Put all the weight on one choice and entropy falls to zero. Divide by that maximum, then subtract from one, and you get a measure of concentration.</p>
+<p>You can check the arithmetic without installing a model. From the lab directory, run this against the archived records.</p>
+<div class="snippet"><div><span>python</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="n">isclose</span><span class="p">,</span> <span class="n">log</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="n">rows</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="s2">"inference-results/phase02/d3.json"</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">())[</span><span class="s2">"rows"</span><span class="p">]</span>
+<span class="n">by_top</span> <span class="o">=</span> <span class="n">by_confidence</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">:</span>
+    <span class="n">answer</span> <span class="o">=</span> <span class="n">row</span><span class="p">[</span><span class="s2">"response"</span><span class="p">]</span>
+    <span class="n">p</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">answer</span><span class="p">[</span><span class="s2">"probabilities"</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
+    <span class="n">entropy</span> <span class="o">=</span> <span class="o">-</span><span class="nb">sum</span><span class="p">(</span><span class="n">x</span> <span class="o">*</span> <span class="n">log</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">p</span> <span class="k">if</span> <span class="n">x</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span>
+    <span class="n">confidence</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">entropy</span> <span class="o">/</span> <span class="n">log</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">p</span><span class="p">))</span>
+    <span class="k">assert</span> <span class="n">isclose</span><span class="p">(</span><span class="n">confidence</span><span class="p">,</span> <span class="n">answer</span><span class="p">[</span><span class="s2">"confidence"</span><span class="p">],</span> <span class="n">abs_tol</span><span class="o">=</span><span class="mf">1e-12</span><span class="p">)</span>
+    <span class="n">by_top</span> <span class="o">+=</span> <span class="nb">max</span><span class="p">(</span><span class="n">p</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mf">0.95</span>
+    <span class="n">by_confidence</span> <span class="o">+=</span> <span class="n">confidence</span> <span class="o">&gt;=</span> <span class="mf">0.95</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">by_top</span><span class="p">,</span> <span class="n">by_confidence</span><span class="p">)</span>
+</code></pre></div>
+<p>All nine values matched within rounding error. The output was <code>8 6</code>. The imagined rules disagree on the derivative function and on an addition problem that mentions Python. We applied those cutoffs after the fact. Neither controlled the live gateway.</p>
+<p>Even a very concentrated prediction can be wrong. <strong>Calibration</strong> asks whether expressed probabilities match observed frequencies over many comparable cases. If we collect predictions near 0.9, do roughly nine out of ten come true? <a href="https://proceedings.mlr.press/v70/guo17a.html">Guo and colleagues</a> explain why a classifier's accuracy and calibration deserve separate checks. Here we would also have to specify the event. Agreement with a subject label and a student's success with the answer are two different events.</p>
+<h2 id="how-much-work-hides-behind-one-call">How much work hides behind one call?<a aria-label="Link to How much work hides behind one call?" class="anchor" href="#how-much-work-hides-behind-one-call">#</a></h2>
+<p>Try splitting the derivative problem into two yes-or-no questions. Does the user want executable code? Does answering require calculus? Both can be true. The application could ask a programming tutor to implement the function and check its behavior against an independently computed result. That's a proposed policy. Our original three-way question couldn't express both needs at once.</p>
+<p>The <a href="https://huggingface.co/vllm-sr/d3.1-nano">D3.1 Nano model card</a> describes choices, binary judgments and ratings on a supplied scale. Several questions can travel in one call. The card describes a separate forward pass over the input for each question. A forward pass is one evaluation of the model's learned computations. Grouping requests at the interface tells us little about how much work is shared inside.</p>
+<p><a href="https://huggingface.co/vllm-sr/mobius-1#how-it-works">MOBIUS-1</a> takes a different approach. Its core reads the input in both directions. Each question can attend to that shared input and its own words, while the other questions remain hidden from it. A dedicated output position for each question supplies its answer. Extensions such as field extraction and checking an answer against a source use a second pass.</p>
+<figure><a href="../figures/0dad0390ea3177.svg"><img alt="How much work hides behind one call?. The text version is under Diagram source." loading="lazy" src="../figures/0dad0390ea3177.svg"/></a><figcaption><a href="../figures/0dad0390ea3177.svg">Open full size ↗</a><details><summary>Diagram source</summary><pre>flowchart TD
+    S[Shared input representation] --&gt; A[Does the user need code?]
+    S --&gt; B[Does the answer involve calculus?]
+    A --&gt; C[Code decision]
+    B --&gt; D[Math decision]
+    C --&gt; P[Application policy]
+    D --&gt; P</pre></details></figcaption></figure><p>Imagine asking twenty questions about one long document. The ability to share the document computation could matter a great deal. Now imagine a single binary question about a short chat. There's much less repeated work available to share. I'd time both workloads, then vary the number of questions at a fixed document length. We ran the D3.1 Nano subject experiment on a CPU. We didn't run MOBIUS or measure this comparison.</p>
+<h2 id="three-ways-to-read-a-benchmark">Three ways to read a benchmark<a aria-label="Link to Three ways to read a benchmark" class="anchor" href="#three-ways-to-read-a-benchmark">#</a></h2>
+<p>A search for “JevBench” can lead to quite different experiments. Before copying a number, find the score definition and the edition that produced it.</p>
+<p><strong>JevBench by Benchmark Heaven</strong> evaluates typed decisions, including their accuracy, calibration, speed and cost. In <a href="https://benchmarkheaven.com/jev-models/v1.6.1">the archived v1.6.1 release</a>, the open-weights ranking used the average of its Intelligence and Calibration scores, subject to cost and latency limits. A separate composite incorporated speed and cost directly. A faster implementation could change eligibility even if every answer stayed identical.</p>
+<p><strong>The <a href="https://jevbench.github.io/">JevBench coherence tests</a></strong> ask what happens when you transform a question while leaving its subject matter alone. If the probabilities for a statement and its exact negation add to 1.4, something has gone wrong. You can spot that inconsistency without knowing the true answer. A model can also be consistently wrong.</p>
+<p><strong>The <a href="https://github.com/apolinario/decision-index">Jev Decision Index</a></strong> is the benchmark named on the D3.1 and MOBIUS cards. Its public suite combines 37 benchmarks across five areas, adjusts for chance and accounts for unanswered requests. An index of 63 does not mean 63 correct answers out of 100. In text edition 0.4 the Full score uses private tests entirely, with 60% for related skills and 40% for new domains. The public run still has to be submitted.</p>
+<p>The small print changes the comparison again. The <a href="https://huggingface.co/vllm-sr/d3.1-nano#evaluation">D3.1 Nano evaluation</a> reports 62.96 on the public 0.3 text suite. Its benchmark engine evaluates choice options in both orders and averages corresponding probabilities. The ordinary model interface used in our experiment reads one order. <a href="https://huggingface.co/vllm-sr/mobius-1#results">MOBIUS-1's results</a> report 74.02 on a held-back half of that public suite. These are publisher measurements with different evaluation procedures. Subtracting the numbers would tell us little about the benefit of switching our tutor.</p>
+<h2 id="give-the-student-a-vote">Give the student a vote<a aria-label="Link to Give the student a vote" class="anchor" href="#give-the-student-a-vote">#</a></h2>
+<p>I'd start the next experiment with a fixed set of student questions and get an answer from <strong>both</strong> tutors for each. Hide their names. Check the code with tests and grade the explanation with a rubric agreed before reading it. Allow both answers to pass or both to fail. If we only inspect the chosen tutor's work, the cost of choosing the other one stays invisible.</p>
+<p>Then replay each proposed routing policy against those paired results. Include the simplest alternatives, always using one tutor or always using the other. Count successful answers, the share sent for review, errors among automatically accepted requests, and the time and cost of making each decision. Keep a fresh set of questions aside until the thresholds are fixed.</p>
+<p>For our original student, even that careful experiment needs one more detail. When they close the chat, do they need to run a working function or explain why it works?</p>
+</div><section class="related"><h2>Keep exploring</h2><p><a href="../chapters/model-selection.html">The invoice that changed its total</a> <span class="arrow" aria-hidden="true">→</span></p><p><a href="reading.html">Where to look when the diagram ends</a> <span class="arrow" aria-hidden="true">→</span></p></section>
+    <div class="feedback"><a href="https://github.com/sharanharsoor/inside-inference/blob/main/notes/decisions.md">Read the Markdown ↗</a><a href="https://github.com/sharanharsoor/inside-inference/edit/main/notes/decisions.md">Suggest an edit ↗</a></div>
+    <nav class="pagepair" aria-label="Continue reading"><a href="pools.html"><small>← Previous</small>Did either model get the question?</a><a href="heads.html"><small>Next →</small>Nine readers, three sets of notes</a></nav></article></main>
+<footer class="wide"><a class="brand" href="../index.html"><img width="32" height="32" alt="" src="../theme/mark.svg">Inside Inference</a><span>Written by <a href="https://github.com/sharanharsoor">Sharan Harsoor</a></span><a href="https://github.com/sharanharsoor/inside-inference/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="#main">Back to top ↑</a></footer>
+<dialog aria-label="Search"><form method="dialog"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg><input type="search" placeholder="Search chapters, notes and labs" aria-label="Search chapters, notes and labs" autocomplete="off"><button aria-label="Close search">Esc</button></form><div id="matches" aria-live="polite"></div></dialog>
+</body></html>

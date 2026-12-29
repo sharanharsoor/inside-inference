@@ -1,0 +1,61 @@
+{
+  "scope": "One safetensors file. Header and file size checked. No tensor data or timing read.",
+  "file_bytes": 278064920,
+  "file_components": {
+    "other_parameters": 143104,
+    "scales": 15436288,
+    "packed_weights": 246980608,
+    "group_biases": 15436288,
+    "header_and_length": 68632
+  },
+  "tensors": 628,
+  "bits": 4,
+  "group_size": 64,
+  "packed_weight_count": 493961216,
+  "bits_per_packed_weight_with_group_metadata": 4.5,
+  "first_query_weight": {
+    "data_offsets": [
+      189233152,
+      189634560
+    ],
+    "dtype": "U32",
+    "shape": [
+      896,
+      112
+    ]
+  },
+  "kv_assumptions": {
+    "layers": 24,
+    "kv_heads": 2,
+    "head_dim": 64,
+    "bytes_per_element": 2,
+    "bytes_per_token": 12288,
+    "layout": "Dense K and V, no padding or sharing, 10 GiB/s assumed"
+  },
+  "ideal_transfer": [
+    {
+      "positions": 64,
+      "payload_bytes": 786432,
+      "payload_MiB": 0.75,
+      "payload_ms": 0.0732421875
+    },
+    {
+      "positions": 65,
+      "payload_bytes": 798720,
+      "payload_MiB": 0.76171875,
+      "payload_ms": 0.0743865966796875
+    },
+    {
+      "positions": 1024,
+      "payload_bytes": 12582912,
+      "payload_MiB": 12.0,
+      "payload_ms": 1.171875
+    },
+    {
+      "positions": 2048,
+      "payload_bytes": 25165824,
+      "payload_MiB": 24.0,
+      "payload_ms": 2.34375
+    }
+  ]
+}

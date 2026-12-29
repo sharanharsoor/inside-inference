@@ -1,0 +1,26 @@
+%% CLI/Router v0.4.0 legacy Envoy design, learner observations dated 3 December 2026.
+flowchart TB
+    subgraph HOST[On the Mac]
+        C[Client: automatic source port e]
+        O[Administration client: automatic source port e]
+        P8899[127.0.0.1:8899 publication]
+        P9080[127.0.0.1:9080 publication]
+        P50051[127.0.0.1:50051 publication]
+        P9190[127.0.0.1:9190 publication, endpoint not probed]
+        P6379[Earlier publication only: 127.0.0.1:6379]
+    end
+    subgraph CONTAINERS[Container listeners]
+        E[Envoy: listener 8899, outgoing source e]
+        R[Router: management9080, ExtProc50051, metrics9190, outgoing source e]
+        D[Redis: listener6379, earlier storage check]
+    end
+    G[Gemini: HTTPS listener443]
+    C --> P8899 -->|host8899 to container8899| E
+    O --> P9080 -->|host9080 to container9080| R
+    P50051 -->|host50051 to container50051| R
+    P9190 -->|host9190 to container9190| R
+    E -->|source e to destination50051 via container DNS| R
+    E -->|source e to destination443| G
+    R -.->|source e to destination6379, Responses storage only| D
+    P6379 -.->|earlier publication, not a fresh connectivity test| D
+    NOTE[Arrows show initiation. Replies reuse established connections. e is a generic source-port placeholder; different connections can use different values. Actual source ports were not measured.]

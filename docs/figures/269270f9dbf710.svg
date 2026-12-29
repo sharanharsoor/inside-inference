@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 672.4203333333334 549.1999999999999" width="672.4203333333334" height="549.1999999999999" style="--bg:#fffefa;--fg:#232820;--line:#636758;--accent:#bd381c;background:var(--bg)">
+<style>
+
+  text { font-family: 'Arial', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="1" refY="2.5" orient="auto-start-reverse">
+    <polygon points="8 0, 0 2.5, 8 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="A" data-to="B" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="516.8133333333333,58.900000000000006 516.8133333333333,97.19999999999999" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="B" data-to="C" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="516.8133333333333,134.1 516.8133333333334,164.1" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="C" data-to="D" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="516.8133333333334,201 516.8133333333334,231" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="D" data-to="E" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="516.8133333333334,267.9 516.8133333333334,289.6" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="E" data-to="F" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="516.8133333333334,326.5 516.8133333333334,344.5 480.174,344.5 480.174,356.5" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="F" data-to="G" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="439.34333333333336,393.4 439.34333333333336,423.4" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="G" data-to="H" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="439.34333333333336,460.29999999999995 439.34333333333336,478.29999999999995 291.063,478.29999999999995 291.063,490.29999999999995" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="H" data-to="I" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="218.04666666666668,490.29999999999995 218.04666666666668,478.29999999999995 64.39333333333335,478.29999999999995 64.39333333333335,344.5 110.08333333333334,344.5 110.08333333333334,134.1" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="I" data-to="J" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="198.16666666666666,134.1 198.16666666666666,160.39999999999998 233.01183333333336,160.39999999999998 233.01183333333336,164.1" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="J" data-to="K" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="233.01183333333336,201 233.01183333333333,231" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="K" data-to="F" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Unfinished work" points="271.743,267.9 271.743,294.2 337.86375,294.2 337.86375,344.5 398.51266666666663,344.5 398.51266666666663,356.5" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="K" data-to="L" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Available results" points="194.28066666666666,267.9 194.28066666666666,294.2 183.43583333333333,294.2 183.43583333333333,356.5" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<g class="edge-label" data-from="K" data-to="F" data-label="Unfinished work">
+  <rect x="290.86375" y="301.2" width="93.08800000000002" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="337.40774999999996" y="316.34999999999997" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Unfinished work</text>
+</g>
+<g class="edge-label" data-from="K" data-to="L" data-label="Available results">
+  <rect x="134.93583333333333" y="301.2" width="96.65200000000002" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="183.26183333333336" y="316.34999999999997" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Available results</text>
+</g>
+<g class="node" data-id="A" data-label="ZeroMQ ADD" data-shape="rectangle">
+  <rect x="456.56533333333334" y="22" width="120.49599999999998" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="516.8133333333333" y="40.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">ZeroMQ ADD</text>
+</g>
+<g class="node" data-id="B" data-label="Receiver thread decodes the message" data-shape="rectangle">
+  <rect x="383.2063333333333" y="97.19999999999999" width="267.214" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="516.8133333333333" y="115.64999999999999" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Receiver thread decodes the message</text>
+</g>
+<g class="node" data-id="C" data-label="EngineCore input queue" data-shape="rectangle">
+  <rect x="425.4433333333334" y="164.1" width="182.73999999999998" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="516.8133333333334" y="182.55" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">EngineCore input queue</text>
+</g>
+<g class="node" data-id="D" data-label="Engine loop dispatches ADD" data-shape="rectangle">
+  <rect x="413.2168333333334" y="231" width="207.19299999999998" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="516.8133333333334" y="249.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Engine loop dispatches ADD</text>
+</g>
+<g class="node" data-id="E" data-label="Scheduler waiting queue" data-shape="rectangle">
+  <rect x="423.96133333333336" y="289.6" width="185.70399999999998" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="516.8133333333334" y="308.05" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Scheduler waiting queue</text>
+</g>
+<g class="node" data-id="F" data-label="Choose requests and token counts" data-shape="rectangle">
+  <rect x="316.85133333333334" y="356.5" width="244.98399999999995" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="439.3433333333333" y="374.95" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Choose requests and token counts</text>
+</g>
+<g class="node" data-id="G" data-label="Reserve KV slots and form SchedulerOutput" data-shape="rectangle">
+  <rect x="290.54583333333335" y="423.4" width="297.59499999999997" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="439.34333333333336" y="441.84999999999997" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Reserve KV slots and form SchedulerOutput</text>
+</g>
+<g class="node" data-id="H" data-label="Executor and worker wrapper" data-shape="rectangle">
+  <rect x="145.03033333333332" y="490.29999999999995" width="219.049" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="254.5548333333333" y="508.74999999999994" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Executor and worker wrapper</text>
+</g>
+<g class="node" data-id="I" data-label="MetalWorker calls MetalModelRunner" data-shape="rectangle">
+  <rect x="22" y="97.19999999999999" width="264.25" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="154.125" y="115.64999999999999" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">MetalWorker calls MetalModelRunner</text>
+</g>
+<g class="node" data-id="J" data-label="Forward pass and sampling" data-shape="rectangle">
+  <rect x="130.89733333333336" y="164.1" width="204.22899999999996" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="233.01183333333336" y="182.55" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Forward pass and sampling</text>
+</g>
+<g class="node" data-id="K" data-label="Scheduler updates request state" data-shape="rectangle">
+  <rect x="116.81833333333336" y="231" width="232.38699999999994" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="233.01183333333333" y="249.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Scheduler updates request state</text>
+</g>
+<g class="node" data-id="L" data-label="Output queue to ZeroMQ client" data-shape="rectangle">
+  <rect x="75.39333333333335" y="356.5" width="216.08499999999998" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="183.43583333333333" y="374.95" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Output queue to ZeroMQ client</text>
+</g>
+</svg>

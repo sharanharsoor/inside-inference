@@ -1,0 +1,59 @@
+# Where to look when the diagram ends
+
+You have a trace, a question and a source tree containing thousands of files. Pick the smallest observation you can explain on paper. Then look for the line of code that would have to change to make your prediction wrong.
+
+## I have an HTTP response. Who produced it?
+
+Begin with the [diagram of the application, proxy, router and storage](../lab/inference-learning-workbook/assets/images/architecture-with-storage.svg). Cover the bottom half. Can a health check travel through the picture without going anywhere near a model?
+
+Open the [Envoy external processing manual](https://www.envoyproxy.io/docs/envoy/latest/configuration/http/http_filters/ext_proc_filter.html) beside [the request sequence](../lab/inference-learning-workbook/assets/images/request-sequence.svg). Mark callbacks where a processor can see the returning response. This extra walk back is the missing piece in [two apparently contradictory 502s](pools.md). A model can answer and the client can still get an error.
+
+If you're setting up the lab, [which command opened the port?](ports.md) comes first. For a system that already works, go straight to [the seven-call storage test](../lab/inference-learning-workbook/assets/phase-01/receipts.md). Write down the number of backend visits you expect before you uncover the results.
+
+## I want to understand model routing
+
+Take a [routing recipe](https://recipes.vllm-sr.ai/). Circle the part that extracts a signal. Underline the rule that acts on it. Draw a box around the destinations. If you removed the model names, would the rule still describe something useful about the traffic? Compare the recipe with [the version used for the lab](https://github.com/vllm-project/semantic-router/tree/6573123715e214a9eaa3ad23372ee5157411e519). The project has evolved. Check the configuration schema before transplanting an example.
+
+The [MOBIUS collection](https://huggingface.co/collections/vllm-sr/mobius-10) is a good way to discover newer decision models. Compare the interface on a model card with [D3.1 Nano](https://huggingface.co/vllm-sr/d3.1-nano). Take one ambiguous prompt, a short list of possible choices and a measurable downstream outcome. [Which confidence did you mean?](decisions.md) gives a nine-example exercise you can check without downloading either model.
+
+## I need to see the numbers move
+
+Jay Alammar's [Illustrated Transformer](https://jalammar.github.io/illustrated-transformer/) shows what a head contributes. The [original paper](https://arxiv.org/abs/1706.03762) includes an encoder and a decoder. Our small generative model concentrates attention on the decoder side. Follow the causal mask, then [calculate one mixture yourself](heads.md).
+
+Try [Brendan Bycroft's visualization](https://bbycroft.net/llm) for a spatial sense of how much parallel work an array represents. Then strip the picture back to a loop in [Karpathy's C implementation](https://github.com/karpathy/llama2.c/blob/master/run.c). Search for `forward(`, `key_cache` and `softmax`. Watch the position index advance. What earlier values are still available when it reaches the next position?
+
+For a different view of the same computation, [Arun Taneja's GPU walkthrough](https://medium.com/%40ar.taneja/llm-inference-on-a-gpu-explained-from-scratch-b8a478924687) starts from the hardware. Put it beside the [Transformer inference chapter of the scaling book](https://jax-ml.github.io/scaling-book/inference/). Keep separate columns for arithmetic, memory traffic and device-to-device communication. That turns “more tokens” into three different predictions.
+
+## Can I use the same calculation for another model?
+
+Look up a dense model and a mixture-of-experts model in [Sebastian Raschka's architecture gallery](https://sebastianraschka.com/llm-architecture-gallery/). Find the attention block and the feed-forward block in both. Which one changed? Now choose a model that mixes global and limited-context layers. The elegant KV formula in [chapter five](../chapters/05.md) assumed every layer kept the same number of positions. Try summing per-layer costs instead.
+
+If a package advertises faster attention, ask whether it changes the work, reorders it or moves it somewhere else. [The two warnings before a correct answer](kernels.md) separates a causal convolution from a recurrent update. For a backend-level comparison read [vLLM's Triton implementation guide](https://vllm.ai/blog/2026-03-04-vllm-triton-backend-deep-dive). The [versioned paged-attention page](https://docs.vllm.ai/en/v0.35.0/design/paged_attention/) flags an important historical detail about where to look for today's kernels. A paper, a tutorial kernel and the backend executing your request can describe three different revisions.
+
+## I want to follow a running engine
+
+[Inside vLLM](https://vllm.ai/blog/2025-09-05-anatomy-of-vllm) explains the relationship between the engine, scheduler and model runner. Our [line-by-line walk](engine.md) follows one release and one device. At each arrow ask which object owns the next decision, then ask whether the call crosses a process boundary. You should get different answers to those two questions.
+
+[Continuous batching from first principles](https://huggingface.co/blog/continuous_batching) explains why a batch can change between steps. [The follow-up on asynchronicity](https://huggingface.co/blog/continuous_async) asks which CPU work can overlap the device. Go back to [the step at which a request joined](../chapters/04.md). A mixed batch proves co-scheduling. To establish hardware overlap you would need a timeline with host and device events.
+
+For a second implementation, read the [SGLang authors’ introduction](https://www.lmsys.org/blog/2024-01-17-sglang/) before opening [the radix tree implementation](https://github.com/sgl-project/sglang/blob/v1.0.1/python/sglang/srt/mem_cache/radix_cache.py#L406-L450). Sketch an edge holding five IDs. Change the fourth ID and predict where the split goes. [Try the local tree exercise](../lab/inference-learning-workbook/assets/phase-06/radix-lab.html) and then [read the measured result](../chapters/06.md).
+
+## My decoder is getting faster. What stayed the same?
+
+Before comparing generation speeds, read [assisted generation](https://huggingface.co/blog/assisted-generation). Write two sentences that share an opening but differ immediately after a comma. Now look at the [actual speculative replay](../lab/inference-learning-workbook/assets/phase-07/replay.html). Which draft tokens were scored against a history that ended up being rejected?
+
+When the two models use different tokenizers, [universal assisted generation](https://huggingface.co/blog/universal_assisted_generation) adds another conversion step. Keep proposed tokens, accepted tokens and target forward calls in separate columns. This makes it much easier to spot a fast proposal that still costs more than the saved work.
+
+## Should we buy another replica?
+
+Start with [the Gateway API Inference Extension introduction](https://kubernetes.io/blog/2025/06/05/introducing-gateway-api-inference-extension/) and follow the [InferencePool specification](https://github.com/kubernetes-sigs/gateway-api-inference-extension/blob/main/site-src/api-types/inferencepool.md). Draw two identical servers and give only one a warm prefix. Can a routing decision know that the prefix survived since the last request? Compare your answer with the [live endpoint picker observation](../lab/inference-results/phase08/live-prefix.json).
+
+For a larger deployment, read [DeepSeek's inference system account](https://github.com/deepseek-ai/open-infra-index/blob/main/202502OpenSourceWeek/day_6_one_more_thing_deepseekV3R1_inference_system_overview.md). Look carefully at which prefill tokens were counted in throughput. Then [follow a prompt between workers](disaggregation.md) and estimate the transfer size before estimating the time.
+
+Try specifying the traffic with [inference-perf's conversation replay](https://github.com/kubernetes-sigs/inference-perf/blob/main/docs/conversation_replay.md). For a cluster-level benchmark see the [llm-d tooling](https://github.com/llm-d/llm-d-benchmark). Before interpreting a winner, set an explicit deadline for an individual answer and see [how three winners can emerge from the same dataset](benchmarks.md).
+
+## I found a difference. Does it deserve a pull request?
+
+Reproduce it with a tiny input on the release you actually deployed. Check a recent source revision with the same input. In [the protocol example](../lab/inference-learning-workbook/assets/phase-09/codec.md), an old release rejected a particular response and later code accepted it. One more test preserved the rejection of a malformed response. Those two observations saved us from proposing a duplicate fix.
+
+For a useful first contribution, pick a claim here and try to disprove it with a smaller example. Include the input, what you expected, what happened and the first component that behaved differently. The [contribution guide](https://github.com/sharanharsoor/inside-inference/blob/main/CONTRIBUTING.md) explains where to put that evidence.

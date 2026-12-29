@@ -1,0 +1,21 @@
+{
+  "observed_utc": "2026-12-29T09:50:32.730730+00:00",
+  "engine": "sglang",
+  "model": "lab-engine",
+  "control": false,
+  "version": "1.0.1",
+  "device": "cpu",
+  "dtype": "bfloat16",
+  "max_total_tokens": 4096,
+  "max_running_requests": 4,
+  "page_size": 1,
+  "chunked_prefill_size": 512,
+  "attention_backend": "torch_native",
+  "context_length": 2048,
+  "grammar_backend": "llguidance",
+  "disable_radix_cache": false,
+  "enable_cache_report": true,
+  "mlx_enable_sampling": false,
+  "tokenizer_sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+  "prompt_plan_sha256": "551010927749f898dcdc07c5604ad81cb5e20e5d2d0308fc171e1c30e3c0e5b4"
+}
