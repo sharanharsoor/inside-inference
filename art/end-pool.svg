@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="502" viewBox="0 0 600 502" role="img" aria-labelledby="title desc">
+<title id="title">Two questions on the way to Qwen</title>
+<desc id="desc">The first proxy asks Semantic Router which model. The pool proxy asks the Endpoint Picker which replica and sends the chat to B.</desc>
+<rect width="600" height="502" fill="#fffefa"/>
+<text x="30" y="33" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">THE POOL   /   A HAS A QUEUE</text>
+<rect x="31" y="55" width="220" height="56" rx="7" fill="#fffefa" stroke="#1c302f" stroke-width="1.5"/>
+<text x="141.0" y="90.0" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">Client on host</text>
+<path d="M143 112 V151 m-6 -10 l6 10 l6 -10" fill="none" stroke="#1c302f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<text x="166" y="138" fill="#1c302f" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="17" text-anchor="start">9199</text>
+<rect x="31" y="154" width="220" height="69" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="141.0" y="185.5" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">Front Envoy</text>
+<text x="141.0" y="209.5" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">Send to the pool</text>
+<rect x="357" y="154" width="213" height="69" rx="7" fill="#f5ebd6" stroke="#1c302f" stroke-width="1.5"/>
+<text x="463.5" y="185.5" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">Semantic Router</text>
+<text x="463.5" y="209.5" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">Which model?</text>
+<path d="M251 172 H357" fill="none" stroke="#495956" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" stroke-dasharray="7 6"/>
+<path d="M347 166 L357 172 l-10 6" fill="none" stroke="#495956" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M357 205 H251" fill="none" stroke="#495956" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" stroke-dasharray="7 6"/>
+<path d="M261 199 L251 205 l10 6" fill="none" stroke="#495956" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<text x="304" y="194" fill="#495956" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="16" text-anchor="middle">50051</text>
+<path d="M143 224 V300 m-6 -10 l6 10 l6 -10" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<text x="166" y="253" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="start">18010 on host</text>
+<rect x="15" y="267" width="570" height="221" rx="9" fill="none" stroke="#c6cdc7" stroke-width="1.5"/>
+<text x="166" y="289" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="start">18899 inside the shared network namespace</text>
+<rect x="31" y="303" width="220" height="68" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="141.0" y="334.0" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">Pool Envoy</text>
+<text x="141.0" y="358.0" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">Forward to B</text>
+<rect x="357" y="303" width="213" height="68" rx="7" fill="#f5ebd6" stroke="#1c302f" stroke-width="1.5"/>
+<text x="463.5" y="334.0" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">Endpoint Picker</text>
+<text x="463.5" y="358.0" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">Which replica?</text>
+<path d="M251 319 H357" fill="none" stroke="#495956" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" stroke-dasharray="7 6"/>
+<path d="M347 313 L357 319 l-10 6" fill="none" stroke="#495956" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M357 355 H251" fill="none" stroke="#495956" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" stroke-dasharray="7 6"/>
+<path d="M261 349 L251 355 l10 6" fill="none" stroke="#495956" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<text x="304" y="343" fill="#495956" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="16" text-anchor="middle">9002</text>
+<path d="M143 372 V406 m-6 -10 l6 10 l6 -10" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<rect x="31" y="409" width="220" height="66" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="141.0" y="439.0" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">B  ·  18002</text>
+<text x="141.0" y="463.0" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">One chat</text>
+<rect x="357" y="409" width="213" height="66" rx="7" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="463.5" y="439.0" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">A  ·  18001</text>
+<text x="463.5" y="463.0" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">Two direct jobs</text>
+<text x="304" y="444" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">Qwen</text>
+</svg>

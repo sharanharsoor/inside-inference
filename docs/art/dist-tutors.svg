@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="304" viewBox="0 0 600 304" role="img" aria-labelledby="title desc">
+<title id="title">Two copies of a tutor</title>
+<desc id="desc">Each tutor can answer independently. A has a prefix cached but a queue of work. B is idle but has never read X.</desc>
+<rect width="600" height="304" fill="#fffefa"/>
+<text x="27" y="32" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">A NEW QUESTION ABOUT CHAPTER X</text>
+<rect x="277" y="52" width="48" height="32" rx="3" fill="#e1f1eb" stroke="#09665e" stroke-width="2"/>
+<path d="M278 82 l17 -15 m12 0 l17 15" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+<path d="M277 54 l24 18 l24 -18" fill="#e1f1eb" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<path d="M301 85 v14 H159 v15 M301 99 H441 v15" fill="none" stroke="#1c302f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<rect x="28" y="115" width="262" height="65" rx="7" fill="#fffefa" stroke="#1c302f" stroke-width="1.5"/>
+<text x="159.0" y="144.5" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">Replica A</text>
+<text x="159.0" y="168.5" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">same weights</text>
+<text x="40" y="218" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">Prefix X</text>
+<text x="40" y="267" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">Waiting</text>
+<rect x="140" y="194" width="58" height="34" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="169" y="217" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="middle">X1</text>
+<rect x="145" y="242" width="48" height="32" rx="3" fill="#fbe9df" stroke="#a8361b" stroke-width="2"/>
+<path d="M146 272 l17 -15 m12 0 l17 15" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+<path d="M145 244 l24 18 l24 -18" fill="#fbe9df" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<rect x="204" y="194" width="58" height="34" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="233" y="217" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="middle">X2</text>
+<rect x="209" y="242" width="48" height="32" rx="3" fill="#fbe9df" stroke="#a8361b" stroke-width="2"/>
+<path d="M210 272 l17 -15 m12 0 l17 15" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+<path d="M209 244 l24 18 l24 -18" fill="#fbe9df" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<rect x="310" y="115" width="262" height="65" rx="7" fill="#fffefa" stroke="#1c302f" stroke-width="1.5"/>
+<text x="441.0" y="144.5" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">Replica B</text>
+<text x="441.0" y="168.5" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">same weights</text>
+<text x="322" y="218" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">Prefix X</text>
+<text x="322" y="267" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">Waiting</text>
+<rect x="422" y="194" width="58" height="34" rx="7" fill="#fffefa" stroke="#c6cdc7" stroke-width="1.5"/>
+<text x="451" y="217" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="middle">-</text>
+<rect x="486" y="194" width="58" height="34" rx="7" fill="#fffefa" stroke="#c6cdc7" stroke-width="1.5"/>
+<text x="515" y="217" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="middle">-</text>
+<text x="481" y="267" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="19" text-anchor="middle">empty</text>
+</svg>

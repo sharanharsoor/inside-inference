@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="305" viewBox="0 0 600 305" role="img" aria-labelledby="title desc">
+<title id="title">A smaller file and a full-size working cache</title>
+<desc id="desc">Each int8 vector is accompanied by a scale. The working vector is reconstructed as float32.</desc>
+<rect width="600" height="305" fill="#fffefa"/>
+<text x="30" y="36" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">ONE KEY VECTOR    /    64 COORDINATES</text>
+<text x="32" y="87" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="start">Original</text>
+<rect x="154" y="61" width="307.2" height="39" rx="3" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="564" y="87" fill="#1c302f" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="18" text-anchor="end">256 B</text>
+<text x="32" y="150" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="start">On disk</text>
+<rect x="154" y="124" width="81.6" height="39" rx="3" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<rect x="230.8" y="124" width="4.8" height="39" rx="0" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="564" y="150" fill="#1c302f" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="18" text-anchor="end">68 B</text>
+<text x="32" y="213" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="start">Restored</text>
+<rect x="154" y="187" width="307.2" height="39" rx="3" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="564" y="213" fill="#1c302f" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="18" text-anchor="end">256 B</text>
+<text x="30" y="278" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" text-anchor="start">The 68 bytes include one four-byte scale.</text>
+</svg>

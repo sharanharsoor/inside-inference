@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="420" viewBox="0 0 600 420" role="img" aria-labelledby="title desc">
+<title id="title">The second conversation with the router</title>
+<desc id="desc">Envoy takes the request to vLLM. A consultation on the return path ends in a 502 when the router reads a reply field.</desc>
+<rect width="600" height="420" fill="#fffefa"/>
+<text x="30" y="34" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">ONE ROUTED REQUEST   /   TIME GOES DOWN</text>
+<text x="59" y="77" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="20" text-anchor="middle">Client</text>
+<path d="M59 91 V395" fill="none" stroke="#c6cdc7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" stroke-dasharray="4 6"/>
+<text x="217" y="77" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="20" text-anchor="middle">Envoy</text>
+<path d="M217 91 V395" fill="none" stroke="#c6cdc7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" stroke-dasharray="4 6"/>
+<text x="380" y="77" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="20" text-anchor="middle">Router</text>
+<path d="M380 91 V395" fill="none" stroke="#c6cdc7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" stroke-dasharray="4 6"/>
+<text x="536" y="77" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="20" text-anchor="middle">vLLM</text>
+<path d="M536 91 V395" fill="none" stroke="#c6cdc7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" stroke-dasharray="4 6"/>
+<path d="M59 120 H217" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M207 114 L217 120 l-10 6" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<text x="138.0" y="111" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">Chat</text>
+<path d="M217 159 H380" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M370 153 L380 159 l-10 6" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<text x="298.5" y="150" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">Pick a model</text>
+<path d="M380 198 H217" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M227 192 L217 198 l10 6" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<text x="298.5" y="189" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">Use the alias</text>
+<path d="M217 237 H536" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M526 231 L536 237 l-10 6" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<text x="376.5" y="228" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">Forward the question</text>
+<path d="M536 276 H217" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M227 270 L217 276 l10 6" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<text x="376.5" y="267" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">Reply with choices</text>
+<path d="M217 315 H380" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M370 309 L380 315 l-10 6" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<text x="298.5" y="306" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">Read reply</text>
+<path d="M380 354 H217" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M227 348 L217 354 l10 6" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<text x="298.5" y="345" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17" text-anchor="middle">Reject field</text>
+<path d="M217 393 H59" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M69 387 L59 393 l10 6" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<text x="138.0" y="384" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17" text-anchor="middle">HTTP 502</text>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="305" viewBox="0 0 600 305" role="img" aria-labelledby="title desc">
+<title id="title">Two good Pods, no destinations</title>
+<desc id="desc">When the selector matches the labels, the Service has two destinations. The broken selector matches neither Pod.</desc>
+<rect width="600" height="305" fill="#fffefa"/>
+<text x="27" y="32" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">MATCH</text>
+<rect x="26" y="56" width="138" height="68" rx="7" fill="#fffefa" stroke="#1c302f" stroke-width="1.5"/>
+<text x="95.0" y="87.0" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">Service</text>
+<text x="95.0" y="111.0" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">:80</text>
+<text x="281" y="62" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">Selector</text>
+<path d="M174 79 H384" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M374 73 L384 79 l-10 6" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<text x="281" y="112" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="middle">2 ready</text>
+<rect x="408" y="19" width="162" height="44" rx="7" fill="#fffefa" stroke="#1c302f" stroke-width="1.5"/>
+<text x="489" y="48" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" text-anchor="middle">Pod 1   :8080</text>
+<rect x="408" y="79" width="162" height="44" rx="7" fill="#fffefa" stroke="#1c302f" stroke-width="1.5"/>
+<text x="489" y="108" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" text-anchor="middle">Pod 2   :8080</text>
+<path d="M390 79 V41 H405 M390 79 V101 H405" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<path d="M16 148 H584" fill="none" stroke="#c6cdc7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"/>
+<text x="27" y="183" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">NO MATCH</text>
+<rect x="26" y="207" width="138" height="68" rx="7" fill="#fffefa" stroke="#1c302f" stroke-width="1.5"/>
+<text x="95.0" y="238.0" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">Service</text>
+<text x="95.0" y="262.0" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">:80</text>
+<text x="281" y="213" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">Selector</text>
+<path d="M174 230 H278" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M268 224 L278 230 l-10 6" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<text x="281" y="263" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="middle">0 ready</text>
+<rect x="408" y="170" width="162" height="44" rx="7" fill="#fffefa" stroke="#1c302f" stroke-width="1.5"/>
+<text x="489" y="199" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" text-anchor="middle">Pod 1   :8080</text>
+<rect x="408" y="230" width="162" height="44" rx="7" fill="#fffefa" stroke="#1c302f" stroke-width="1.5"/>
+<text x="489" y="259" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" text-anchor="middle">Pod 2   :8080</text>
+<path d="M303 220 l20 20 m0 -20 l-20 20" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+</svg>

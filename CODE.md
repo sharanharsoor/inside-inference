@@ -39,6 +39,11 @@ python3 -B tools/inspect_sglang.py attention
 python3 -B tools/inspect_sglang.py comparison
 python3 -B tools/inspect_sglang.py streams
 python3 -B tools/inspect_sglang.py schema
+python3 -B tools/inspect_draft.py all
+python3 -B tools/draft_repair.py read
+python3 -B tools/draft_horizon.py
+python3 -B tools/inspect_distributed.py all
+python3 -B tools/inspect_capstone.py all
 ```
 
 ## Find the matching files

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="325" viewBox="0 0 600 325" role="img" aria-labelledby="title desc">
+<title id="title">One decision at two link speeds</title>
+<desc id="desc">Moving 24 MiB plus setup can be cheaper or more expensive than waiting six milliseconds.</desc>
+<rect width="600" height="325" fill="#fffefa"/>
+<text x="30" y="35" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">WAIT HERE OR MOVE 24 MiB?</text>
+<text x="31" y="93" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">Wait</text>
+<rect x="121" y="63" width="150" height="44" rx="0" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="566" y="91" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17" text-anchor="end">6.00 ms</text>
+<text x="31" y="159" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">10 GiB/s</text>
+<rect x="121" y="129" width="50" height="44" rx="0" fill="#f5ebd6" stroke="#495956" stroke-width="1.5"/>
+<rect x="171" y="129" width="58.59375" height="44" rx="0" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="566" y="157" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17" text-anchor="end">4.34 ms</text>
+<text x="31" y="225" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">2 GiB/s</text>
+<rect x="121" y="195" width="50" height="44" rx="0" fill="#f5ebd6" stroke="#495956" stroke-width="1.5"/>
+<rect x="171" y="195" width="292.96875" height="44" rx="0" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="566" y="223" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17" text-anchor="end">13.72 ms</text>
+<path d="M271 56 V251" fill="none" stroke="#1c302f" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" stroke-dasharray="4 4"/>
+<text x="30" y="287" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="start">Gold adds 2 ms of setup. The dashed line marks 6 ms.</text>
+</svg>

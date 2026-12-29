@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="306" viewBox="0 0 600 306" role="img" aria-labelledby="title desc">
+<title id="title">Nine chats and nine green checks</title>
+<desc id="desc">The management endpoint answered 200 at each stage. Four chats failed during decoding and one while the model was down.</desc>
+<rect width="600" height="306" fill="#fffefa"/>
+<text x="30" y="32" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">NINE CHATS, IN ORDER</text>
+<path d="M53 88 h154" fill="none" stroke="#495956" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+<text x="130.0" y="77" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">Original</text>
+<path d="M215 88 h154" fill="none" stroke="#495956" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+<text x="292.0" y="77" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">Adapter</text>
+<path d="M377 88 h46" fill="none" stroke="#495956" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+<text x="400.0" y="77" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">Off</text>
+<path d="M431 88 h112" fill="none" stroke="#495956" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+<text x="487.0" y="77" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">Controls</text>
+<text x="30" y="120" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17" text-anchor="start">Chat</text>
+<rect x="52" y="135" width="47" height="42" rx="4" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="75.5" y="162" fill="#a8361b" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="18" text-anchor="middle">502</text>
+<rect x="106" y="135" width="47" height="42" rx="4" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="129.5" y="162" fill="#a8361b" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="18" text-anchor="middle">502</text>
+<rect x="160" y="135" width="47" height="42" rx="4" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="183.5" y="162" fill="#a8361b" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="18" text-anchor="middle">502</text>
+<rect x="214" y="135" width="47" height="42" rx="4" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="237.5" y="162" fill="#09665e" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="18" text-anchor="middle">200</text>
+<rect x="268" y="135" width="47" height="42" rx="4" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="291.5" y="162" fill="#09665e" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="18" text-anchor="middle">200</text>
+<rect x="322" y="135" width="47" height="42" rx="4" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="345.5" y="162" fill="#09665e" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="18" text-anchor="middle">200</text>
+<rect x="376" y="135" width="47" height="42" rx="4" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="399.5" y="162" fill="#a8361b" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="18" text-anchor="middle">503</text>
+<rect x="430" y="135" width="47" height="42" rx="4" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="453.5" y="162" fill="#a8361b" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="18" text-anchor="middle">502</text>
+<rect x="484" y="135" width="47" height="42" rx="4" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="507.5" y="162" fill="#09665e" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="18" text-anchor="middle">200</text>
+<text x="30" y="206" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17" text-anchor="start">Health</text>
+<rect x="52" y="221" width="47" height="42" rx="4" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="75.5" y="248" fill="#09665e" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="18" text-anchor="middle">200</text>
+<rect x="106" y="221" width="47" height="42" rx="4" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="129.5" y="248" fill="#09665e" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="18" text-anchor="middle">200</text>
+<rect x="160" y="221" width="47" height="42" rx="4" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="183.5" y="248" fill="#09665e" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="18" text-anchor="middle">200</text>
+<rect x="214" y="221" width="47" height="42" rx="4" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="237.5" y="248" fill="#09665e" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="18" text-anchor="middle">200</text>
+<rect x="268" y="221" width="47" height="42" rx="4" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="291.5" y="248" fill="#09665e" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="18" text-anchor="middle">200</text>
+<rect x="322" y="221" width="47" height="42" rx="4" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="345.5" y="248" fill="#09665e" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="18" text-anchor="middle">200</text>
+<rect x="376" y="221" width="47" height="42" rx="4" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="399.5" y="248" fill="#09665e" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="18" text-anchor="middle">200</text>
+<rect x="430" y="221" width="47" height="42" rx="4" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="453.5" y="248" fill="#09665e" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="18" text-anchor="middle">200</text>
+<rect x="484" y="221" width="47" height="42" rx="4" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="507.5" y="248" fill="#09665e" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="18" text-anchor="middle">200</text>
+<text x="300" y="290" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">Off = engine stopped. Controls = adapter off, then on.</text>
+</svg>

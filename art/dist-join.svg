@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="269" viewBox="0 0 600 269" role="img" aria-labelledby="title desc">
+<title id="title">One ID, three witnesses</title>
+<desc id="desc">For e0f33dbd the picker scored B highest. The Envoy target matched its upstream. The simulator received 129 tokens without a hit.</desc>
+<rect width="600" height="269" fill="#fffefa"/>
+<text x="26" y="32" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">ONE REQUEST</text>
+<text x="567" y="33" fill="#09665e" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="19" text-anchor="end">e0f33dbd</text>
+<path d="M47 77 V214" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<circle cx="47" cy="77" r="14" fill="#09665e" stroke="none" stroke-width="2"/>
+<text x="47" y="83" fill="#fffefa" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17" text-anchor="middle">1</text>
+<text x="85" y="84" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="start">Picker</text>
+<text x="201" y="84" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" text-anchor="start">A scores 0, B scores 1</text>
+<path d="M85 109 H564" fill="none" stroke="#c6cdc7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+<circle cx="47" cy="145" r="14" fill="#09665e" stroke="none" stroke-width="2"/>
+<text x="47" y="151" fill="#fffefa" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17" text-anchor="middle">2</text>
+<text x="85" y="152" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="start">Envoy</text>
+<text x="201" y="152" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" text-anchor="start">127.0.0.3:18002 matches target</text>
+<path d="M85 177 H564" fill="none" stroke="#c6cdc7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+<circle cx="47" cy="213" r="14" fill="#09665e" stroke="none" stroke-width="2"/>
+<text x="47" y="219" fill="#fffefa" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17" text-anchor="middle">3</text>
+<text x="85" y="220" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="start">B</text>
+<text x="201" y="220" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" text-anchor="start">129 tokens queried, zero hits</text>
+</svg>

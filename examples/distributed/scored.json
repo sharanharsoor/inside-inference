@@ -1,0 +1,87 @@
+[
+  [
+    {
+      "Replica": "A",
+      "Waiting": 1,
+      "Matched": 1,
+      "QueueScore": 0,
+      "PrefixScore": 0.5
+    },
+    {
+      "Replica": "B",
+      "Waiting": 0,
+      "Matched": 0,
+      "QueueScore": 1,
+      "PrefixScore": 0
+    }
+  ],
+  [
+    {
+      "Replica": "A",
+      "Waiting": 1,
+      "Matched": 1,
+      "QueueScore": 0.5,
+      "PrefixScore": 0.5
+    },
+    {
+      "Replica": "B",
+      "Waiting": 0,
+      "Matched": 0,
+      "QueueScore": 1,
+      "PrefixScore": 0
+    },
+    {
+      "Replica": "C",
+      "Waiting": 2,
+      "Matched": 0,
+      "QueueScore": 0,
+      "PrefixScore": 0
+    }
+  ],
+  [
+    {
+      "Replica": "A",
+      "Waiting": 1,
+      "Matched": 1,
+      "QueueScore": 0.75,
+      "PrefixScore": 0.5
+    },
+    {
+      "Replica": "B",
+      "Waiting": 0,
+      "Matched": 0,
+      "QueueScore": 1,
+      "PrefixScore": 0
+    },
+    {
+      "Replica": "C",
+      "Waiting": 4,
+      "Matched": 0,
+      "QueueScore": 0,
+      "PrefixScore": 0
+    }
+  ],
+  [
+    {
+      "Replica": "A",
+      "Waiting": 1,
+      "Matched": 1,
+      "QueueScore": 0,
+      "PrefixScore": 0.5
+    },
+    {
+      "Replica": "B",
+      "Waiting": 0,
+      "Matched": 0,
+      "QueueScore": 1,
+      "PrefixScore": 0
+    },
+    {
+      "Replica": "C",
+      "Waiting": null,
+      "Matched": 0,
+      "QueueScore": null,
+      "PrefixScore": 0
+    }
+  ]
+]

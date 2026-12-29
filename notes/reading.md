@@ -62,6 +62,10 @@ Before comparing generation speeds, read [assisted generation](https://huggingfa
 
 When the two models use different tokenizers, [universal assisted generation](https://huggingface.co/blog/universal_assisted_generation) adds another conversion step. Keep proposed tokens, accepted tokens and target forward calls in separate columns. This makes it much easier to spot a fast proposal that still costs more than the saved work.
 
+Take the [two timed prompts](../chapters/07.md#put-the-clock-where-the-reader-is-waiting) and imagine the service batches them together. Would you draft the same number of words on each? Compare [CurveK, Figure 2](https://arxiv.org/html/2612.05252v1) with [SGLang's account of DSpark](https://www.lmsys.org/blog/2026-07-06-dspark-sglang/). Mark the point where each method has to make a decision, and the evidence it has by then.
+
+If the verifier has to reject a guess, [the original sampling argument](https://proceedings.mlr.press/v202/leviathan23a.html) tells us what a replacement should look like. Try [the ten tickets](../chapters/07.md#what-if-the-reader-wants-variety) first. What would happen if we drew a new token straight from the target on every rejection?
+
 ## Should we buy another replica?
 
 Start with [the Gateway API Inference Extension introduction](https://kubernetes.io/blog/2025/06/05/introducing-gateway-api-inference-extension/) and follow the [InferencePool specification](https://github.com/kubernetes-sigs/gateway-api-inference-extension/blob/main/site-src/api-types/inferencepool.md). Draw two identical servers and give only one a warm prefix. Can a routing decision know that the prefix survived since the last request? Compare your answer with the [live endpoint picker observation](../lab/inference-results/phase08/live-prefix.json).
@@ -70,8 +74,12 @@ For a larger deployment, read [DeepSeek's inference system account](https://gith
 
 Try specifying the traffic with [inference-perf's conversation replay](https://github.com/kubernetes-sigs/inference-perf/blob/main/docs/conversation_replay.md). For a cluster-level benchmark see the [llm-d tooling](https://github.com/llm-d/llm-d-benchmark). Before interpreting a winner, set an explicit deadline for an individual answer and see [how three winners can emerge from the same dataset](benchmarks.md).
 
+Look at Table II of the [ServiceDebt preprint](https://arxiv.org/html/2612.15521v2). Both rows have the same 8,208 cached tokens. The new arrival waits much longer in one row. Compare this with [the third server in our experiment](../chapters/08.md#the-replica-that-changes-the-winner). In one case the work on a server changed. In the other, the way we scored two unchanged servers changed.
+
 ## I found a difference. Does it deserve a pull request?
 
 Reproduce it with a tiny input on the release you actually deployed. Check a recent source revision with the same input. In [the protocol example](../lab/inference-learning-workbook/assets/phase-09/codec.md), an old release rejected a particular response and later code accepted it. One more test preserved the rejection of a malformed response. Those two observations saved us from proposing a duplicate fix.
+
+When the answer could have come from either engine, try [joining the two logs](../chapters/09.md#eight-tokens-on-the-wrong-server). What would you add to detect a delay inside an engine? Compare your list with [StriaTrace](https://www.usenix.org/conference/osdi26/presentation/wu-haonan). To decide which experiments to keep after a fix, [Gretz and colleagues](https://arxiv.org/abs/2611.25905) compare which parts of the code run for different kinds of traffic.
 
 For a useful first contribution, pick a claim here and try to disprove it with a smaller example. Include the input, what you expected, what happened and the first component that behaved differently. The [contribution guide](https://github.com/sharanharsoor/inside-inference/blob/main/CONTRIBUTING.md) explains where to put that evidence.

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="350" viewBox="0 0 600 350" role="img" aria-labelledby="title desc">
+<title id="title">The pending comma</title>
+<desc id="desc">The call starts at forty positions, extends to forty-four, and drops the three guesses. The comma joins the cache on the next call.</desc>
+<rect width="600" height="350" fill="#fffefa"/>
+<text x="30" y="34" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">THE LAST FIVE SLOTS OF THIS WINDOW</text>
+<text x="175" y="67" fill="#495956" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="16" text-anchor="middle">40</text>
+<text x="262" y="67" fill="#495956" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="16" text-anchor="middle">41</text>
+<text x="349" y="67" fill="#495956" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="16" text-anchor="middle">42</text>
+<text x="436" y="67" fill="#495956" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="16" text-anchor="middle">43</text>
+<text x="523" y="67" fill="#495956" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="16" text-anchor="middle">44</text>
+<text x="28" y="107" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">Before</text>
+<rect x="134" y="79" width="82" height="42" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="175" y="106" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="middle">hash</text>
+<rect x="221" y="79" width="82" height="42" rx="7" fill="#fffefa" stroke="#c6cdc7" stroke-width="1.5"/>
+<rect x="308" y="79" width="82" height="42" rx="7" fill="#fffefa" stroke="#c6cdc7" stroke-width="1.5"/>
+<rect x="395" y="79" width="82" height="42" rx="7" fill="#fffefa" stroke="#c6cdc7" stroke-width="1.5"/>
+<rect x="482" y="79" width="82" height="42" rx="7" fill="#fffefa" stroke="#c6cdc7" stroke-width="1.5"/>
+<text x="28" y="161" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">Scored</text>
+<rect x="134" y="133" width="82" height="42" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="175" y="160" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="middle">hash</text>
+<rect x="221" y="133" width="82" height="42" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="262" y="160" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="middle">table</text>
+<rect x="308" y="133" width="82" height="42" rx="7" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="349" y="160" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="middle">handles</text>
+<rect x="395" y="133" width="82" height="42" rx="7" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="436" y="160" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="15" text-anchor="middle">collisions</text>
+<rect x="482" y="133" width="82" height="42" rx="7" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="523" y="160" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="middle">.</text>
+<text x="28" y="215" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">Cropped</text>
+<rect x="134" y="187" width="82" height="42" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="175" y="214" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="middle">hash</text>
+<rect x="221" y="187" width="82" height="42" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="262" y="214" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="middle">table</text>
+<rect x="308" y="187" width="82" height="42" rx="7" fill="#fffefa" stroke="#c6cdc7" stroke-width="1.5"/>
+<rect x="395" y="187" width="82" height="42" rx="7" fill="#fffefa" stroke="#c6cdc7" stroke-width="1.5"/>
+<rect x="482" y="187" width="82" height="42" rx="7" fill="#fffefa" stroke="#c6cdc7" stroke-width="1.5"/>
+<text x="28" y="269" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">Next call</text>
+<rect x="134" y="241" width="82" height="42" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="175" y="268" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="middle">hash</text>
+<rect x="221" y="241" width="82" height="42" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="262" y="268" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="middle">table</text>
+<rect x="308" y="241" width="82" height="42" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="349" y="268" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="middle">,</text>
+<rect x="395" y="241" width="82" height="42" rx="7" fill="#fffefa" stroke="#c6cdc7" stroke-width="1.5"/>
+<rect x="482" y="241" width="82" height="42" rx="7" fill="#fffefa" stroke="#c6cdc7" stroke-width="1.5"/>
+<text x="29" y="325" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" text-anchor="start">Slot 42 changes from a guess to the correction.</text>
+</svg>

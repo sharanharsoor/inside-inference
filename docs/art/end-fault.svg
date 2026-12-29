@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="352" viewBox="0 0 600 352" role="img" aria-labelledby="title desc">
+<title id="title">Locate the last successful step</title>
+<desc id="desc">A policy decision appears in all three incidents. A missing picker, a rejected reply and a stopped model leave different evidence.</desc>
+<rect width="600" height="352" fill="#fffefa"/>
+<text x="30" y="33" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">THE LAST THING WE CAN VERIFY</text>
+<rect x="30" y="54" width="75" height="76" rx="7" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="67" y="100" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="23" text-anchor="middle">500</text>
+<text x="129" y="82" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="start">Model picked</text>
+<path d="M130 103 H302" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+<path d="M313 97 l12 12 M325 97 l-12 12" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+<text x="348" y="82" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="start">Missing picker</text>
+<text x="348" y="110" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" text-anchor="start">No pool target</text>
+<rect x="30" y="151" width="75" height="76" rx="7" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="67" y="197" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="23" text-anchor="middle">502</text>
+<text x="129" y="179" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="start">Reply inspected</text>
+<path d="M130 200 H302" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+<path d="M313 194 l12 12 M325 194 l-12 12" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+<text x="348" y="179" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="start">Unknown field</text>
+<text x="348" y="207" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" text-anchor="start">Reply refused</text>
+<rect x="30" y="248" width="75" height="76" rx="7" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="67" y="294" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="23" text-anchor="middle">503</text>
+<text x="129" y="276" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="start">Model picked</text>
+<path d="M130 297 H302" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+<path d="M313 291 l12 12 M325 291 l-12 12" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+<text x="348" y="276" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="start">Engine stopped</text>
+<text x="348" y="304" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" text-anchor="start">Direct TCP refused</text>
+</svg>

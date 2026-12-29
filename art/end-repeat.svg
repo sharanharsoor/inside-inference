@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="289" viewBox="0 0 600 289" role="img" aria-labelledby="title desc">
+<title id="title">Which replica served each chat?</title>
+<desc id="desc">Eight busy trials went to the idle endpoint. The final equal-score choice changed on a fresh run.</desc>
+<rect width="600" height="289" fill="#fffefa"/>
+<text x="30" y="33" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">SIX CALLS, THEN A FRESH START</text>
+<text x="33" y="81" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" text-anchor="start">Call</text>
+<text x="166" y="81" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">1</text>
+<text x="240" y="81" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">2</text>
+<text x="314" y="81" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">3</text>
+<text x="388" y="81" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">4</text>
+<text x="462" y="81" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">5</text>
+<text x="536" y="81" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">6</text>
+<text x="33" y="130" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" text-anchor="start">Busy</text>
+<rect x="137" y="104" width="58" height="40" rx="4" fill="#fbe9df" stroke="#c6cdc7" stroke-width="1.5"/>
+<text x="166" y="130" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">-</text>
+<rect x="211" y="104" width="58" height="40" rx="4" fill="#fbe9df" stroke="#c6cdc7" stroke-width="1.5"/>
+<text x="240" y="130" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">A</text>
+<rect x="285" y="104" width="58" height="40" rx="4" fill="#fbe9df" stroke="#c6cdc7" stroke-width="1.5"/>
+<text x="314" y="130" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">B</text>
+<rect x="359" y="104" width="58" height="40" rx="4" fill="#fbe9df" stroke="#c6cdc7" stroke-width="1.5"/>
+<text x="388" y="130" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">A</text>
+<rect x="433" y="104" width="58" height="40" rx="4" fill="#fbe9df" stroke="#c6cdc7" stroke-width="1.5"/>
+<text x="462" y="130" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">B</text>
+<rect x="507" y="104" width="58" height="40" rx="4" fill="#fbe9df" stroke="#c6cdc7" stroke-width="1.5"/>
+<text x="536" y="130" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">-</text>
+<text x="33" y="179" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="start">First</text>
+<rect x="137" y="153" width="58" height="40" rx="4" fill="#f5ebd6" stroke="#c6cdc7" stroke-width="1.5"/>
+<text x="166" y="179" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">A</text>
+<rect x="211" y="153" width="58" height="40" rx="4" fill="#e1f1eb" stroke="#c6cdc7" stroke-width="1.5"/>
+<text x="240" y="179" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">B</text>
+<rect x="285" y="153" width="58" height="40" rx="4" fill="#e1f1eb" stroke="#c6cdc7" stroke-width="1.5"/>
+<text x="314" y="179" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">A</text>
+<rect x="359" y="153" width="58" height="40" rx="4" fill="#e1f1eb" stroke="#c6cdc7" stroke-width="1.5"/>
+<text x="388" y="179" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">B</text>
+<rect x="433" y="153" width="58" height="40" rx="4" fill="#e1f1eb" stroke="#c6cdc7" stroke-width="1.5"/>
+<text x="462" y="179" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">A</text>
+<rect x="507" y="153" width="58" height="40" rx="4" fill="#f5ebd6" stroke="#c6cdc7" stroke-width="1.5"/>
+<text x="536" y="179" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">A</text>
+<text x="33" y="228" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="start">Repeat</text>
+<rect x="137" y="202" width="58" height="40" rx="4" fill="#f5ebd6" stroke="#c6cdc7" stroke-width="1.5"/>
+<text x="166" y="228" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">A</text>
+<rect x="211" y="202" width="58" height="40" rx="4" fill="#e1f1eb" stroke="#c6cdc7" stroke-width="1.5"/>
+<text x="240" y="228" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">B</text>
+<rect x="285" y="202" width="58" height="40" rx="4" fill="#e1f1eb" stroke="#c6cdc7" stroke-width="1.5"/>
+<text x="314" y="228" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">A</text>
+<rect x="359" y="202" width="58" height="40" rx="4" fill="#e1f1eb" stroke="#c6cdc7" stroke-width="1.5"/>
+<text x="388" y="228" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">B</text>
+<rect x="433" y="202" width="58" height="40" rx="4" fill="#e1f1eb" stroke="#c6cdc7" stroke-width="1.5"/>
+<text x="462" y="228" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">A</text>
+<rect x="507" y="202" width="58" height="40" rx="4" fill="#f5ebd6" stroke="#c6cdc7" stroke-width="1.5"/>
+<text x="536" y="228" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">B</text>
+<text x="300" y="275" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">The first and last columns have two top scores.</text>
+</svg>

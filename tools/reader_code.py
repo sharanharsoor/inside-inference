@@ -5,28 +5,34 @@ from html import escape
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
+import example_capstone
+import example_distributed
+import example_draft
 import example_engine
 import example_kv
-import example_later
 import example_opening
 import example_sglang
 import example_tokens
 
 MAP = (
     example_opening.MAP
-    | example_later.MAP
     | example_tokens.MAP
     | example_engine.MAP
     | example_kv.MAP
     | example_sglang.MAP
+    | example_draft.MAP
+    | example_distributed.MAP
+    | example_capstone.MAP
 )
 TITLES = (
     example_opening.TITLES
-    | example_later.TITLES
     | example_tokens.TITLES
     | example_engine.TITLES
     | example_kv.TITLES
     | example_sglang.TITLES
+    | example_draft.TITLES
+    | example_distributed.TITLES
+    | example_capstone.TITLES
 )
 BUNDLE = "inside-inference-code.zip"
 EXT = {"bash": "sh", "python": "py", "yaml": "yaml", "json": "json", "go": "go"}
@@ -218,8 +224,6 @@ class SourceLibrary:
         if here in self.entries:
             ch, _, name, label, title, back, resources = self.entries[here]
             hint = HINT[label]
-            if label == "Offline check" and ch == 9:
-                hint = "Run this Python example from the lab folder inside the unpacked book. It reads saved data from inference-results/."
             if ch == 0 and name.endswith("01.sh"):
                 hint = "This command asks the local router for its health. If you have no listener on port 8080 yet, use both setup links below before trying it."
             if ch == 3 and label == "Live lab":
@@ -237,6 +241,8 @@ class SourceLibrary:
                     caption = Path(file).name
                     if ch == 6 and file.startswith("lab/inference-results/phase06/"):
                         caption = file.split("phase06/", 1)[1]
+                    if ch == 7 and file.startswith("examples/draft/repeat/"):
+                        caption = "repeat/" + caption
                     if ch == 6 and file.startswith("examples/sglang/schema-repeat/"):
                         caption = "schema-repeat/" + caption
                     items.append(a(full_page(file), caption))

@@ -1,0 +1,21 @@
+[
+  [
+    {"Replica":"A","Waiting":1,"Matched":1},
+    {"Replica":"B","Waiting":0,"Matched":0}
+  ],
+  [
+    {"Replica":"A","Waiting":1,"Matched":1},
+    {"Replica":"B","Waiting":0,"Matched":0},
+    {"Replica":"C","Waiting":2,"Matched":0}
+  ],
+  [
+    {"Replica":"A","Waiting":1,"Matched":1},
+    {"Replica":"B","Waiting":0,"Matched":0},
+    {"Replica":"C","Waiting":4,"Matched":0}
+  ],
+  [
+    {"Replica":"A","Waiting":1,"Matched":1},
+    {"Replica":"B","Waiting":0,"Matched":0},
+    {"Replica":"C","Waiting":null,"Matched":0}
+  ]
+]

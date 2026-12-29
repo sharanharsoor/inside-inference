@@ -80,14 +80,32 @@ The [figure gallery](../lab/inference-learning-workbook/assets/visuals/index.htm
 
 Start with [the five-slot split](../art/sg-split.svg) and the [original tree sketch](../art/sketches/sg-radix.mmd). In [Chapter 6](../chapters/06.md#change-a-question-in-the-past), draw the rightmost segment first. Stop as soon as 32 positions have been released. Then [check both investigators](../art/sg-fork.svg) and see why each of two identical totals can hide different events. The [drawing program](../tools/sglang_figures.py) reads the [paired runs](../examples/sglang/cuts.json) and the original lab data. [The causal mask](../art/sg-mask.svg) and [the 144 replies](../art/sg-deadlines.svg) follow the reader's wait all the way to an answer.
 
+## What survives the verifier?
+
+[Chapter 7](../chapters/07.md#why-one-comma-erases-three-guesses) starts at the edge of the page. [Write four guesses in pencil](../art/draft-pencil.svg) and [cover the future](../art/draft-mask.svg). Now try the hash table instead. Stop after the word “table”. Where do the keys for “handles” go when the model chooses a comma?
+
+![Two caches with the same number of positions predict different words after the same next input.](../art/draft-stale.svg)
+
+Follow [the rejected branch](../art/draft-fork.svg), [the crop](../art/draft-crop.svg) and [the wrong answer at the right length](../chapters/07.md#can-a-cache-be-the-right-length-and-still-be-wrong). The [original sketch](../art/sketches/draft-repair.mmd) fits on a sheet of paper. Compare [the call counts](../art/draft-calls.svg) with [the clock](../art/draft-times.svg) before [changing the number of guesses](../art/draft-depth.svg).
+
+If you're after the arithmetic, start with [sampling from ten tickets](../art/draft-sampling.svg). Then [pack the weights](../art/draft-group.svg), [check the first prediction](../art/draft-winner.svg) and [shrink a key](../art/draft-store.svg). [Attention in tiles](../art/draft-tile.svg), [a projection split three ways](../art/draft-sum.svg) and [a transfer budget](../art/draft-move.svg) share a [drawing program](../tools/draft_figures.py).
+
 ## Which server answered?
 
-![Changing only the assignment of ten requests changes how many times a replica can reuse work.](../lab/inference-learning-workbook/assets/phase-08/routes.svg)
+Give the [two tutors](../art/dist-tutors.svg) ten students. [Keep score by hand](../art/dist-ledger.svg) and [switch books halfway](../art/dist-partial.svg). Then compare [the picker's map](../art/dist-path.svg) with [the original sketch](../art/sketches/dist-picker.mmd). Which calls can slip past the picker?
 
-A picker may be right about where the request went and wrong about what survived there.
+![On call four the score suggests the book is there. The server counts no hits.](../art/dist-memory.svg)
 
-![The destination is still familiar after eviction, even when the work has to be repeated.](../lab/inference-learning-workbook/assets/phase-08/prefix.svg)
+Read [the records for one student](../chapters/08.md#when-the-score-stays-high-and-the-hits-disappear) beside [the three records that identify B](../art/dist-join.svg). Now [withdraw B](../art/dist-membership.svg), [give A a queue](../art/dist-queue.svg) or [add a third server](../art/dist-third.svg). Why would the [third server change the winner](../chapters/08.md#the-replica-that-changes-the-winner) even when nobody chooses it?
 
-![Scaling, readiness and a client reply appear on different clocks.](../lab/inference-learning-workbook/assets/phase-08/scaling.svg)
+Follow [the selector](../art/dist-selector.svg) and [the traffic after scaling](../art/dist-traffic.svg). Put a ruler through [the first reply from B](../art/dist-cut.svg). Decide which students to count before comparing waits. [Break the measurement path](../art/dist-scale.svg) and [find the missing part of the curve](../art/dist-silence.svg). The [drawing program](../tools/distributed_figures.py) reads the experiment files.
 
-Trace the [routing results](../chapters/08.md) before using the [two-engine test](../lab/inference-learning-workbook/assets/phase-09/real-pool.md) to see where an identical answer actually came from. Every rendered flowchart in the chapters has a **Diagram source** disclosure underneath. You can open the SVG on its own to read the labels at full size.
+## Did the answer get back?
+
+Start with [three checks](../art/end-answers.svg), [three names for one model](../art/end-names.svg) and [a reply on its way back](../art/end-return.svg). Try to predict which of [three representations](../art/end-field.svg) a reader will accept. Check that prediction against [the sequence of nine calls](../art/end-switch.svg).
+
+![Two proxies ask different questions. Only the lower proxy can tell us which engine it contacted.](../art/end-pool.svg)
+
+Trace [one small reply](../chapters/09.md#who-answered-blue) through [the original sketch](../art/sketches/end-pool.mmd). Which engine was busier [while we waited](../art/end-window.svg)? Which one finished a request? [Match the IDs](../art/end-join.svg) and [repeat with a fresh start](../art/end-repeat.svg).
+
+Work back from [three failures](../art/end-fault.svg) to [two checkouts](../art/end-fixtures.svg). Read [the field that came back](../chapters/09.md#the-field-that-came-back) alongside [the two letters](../art/end-envelope.svg). The [last picture](../art/end-close.svg) asks the same question as [the first page](../chapters/00.md). The [drawing program](../tools/capstone_figures.py) and the [original two-engine experiment](../lab/inference-learning-workbook/assets/phase-09/real-pool.md) let you check how we got there.

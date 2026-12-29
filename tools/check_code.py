@@ -11,6 +11,63 @@ from reader_code import MAP, TITLES
 MARKDOWN = MarkdownIt("commonmark", {"html": False}).enable(["table", "strikethrough"])
 TOKEN_VIEWS = ("pieces", "first", "steps", "heads", "timing", "sampling")
 READERS = {
+    9: [
+        ("inspect_capstone.py", name)
+        for name in (
+            "three",
+            "boundary",
+            "switch",
+            "route",
+            "counters",
+            "joins",
+            "repeat",
+            "fault",
+            "codec",
+            "fields",
+            "fixtures",
+        )
+    ],
+    8: [
+        ("inspect_distributed.py", name)
+        for name in (
+            "placement",
+            "eviction",
+            "prefix",
+            "join",
+            "queue",
+            "members",
+            "scores",
+            "third",
+            "weights",
+            "discovery",
+            "rollout",
+            "scale",
+            "clients",
+            "missing",
+        )
+    ],
+    7: [
+        *(
+            ("inspect_draft.py", name)
+            for name in (
+                "answers",
+                "copy",
+                "comma",
+                "crop",
+                "work",
+                "pairs",
+                "costs",
+                "sampling",
+                "weight",
+                "rounding",
+                "storage",
+                "tiles",
+                "shards",
+            )
+        ),
+        ("draft_repair.py", "read"),
+        ("draft_horizon.py",),
+    ],
     6: [
         *(
             ("inspect_sglang.py", name)

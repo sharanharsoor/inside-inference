@@ -132,10 +132,9 @@ for chapter, slug in enumerate(slugs):
         fail("Missing chapter", slug)
         continue
     soup = chapter_pages[page]
-    if chapter <= 6:
-        for image in soup.select("figure img"):
-            if not (image.get("width") and image.get("height")):
-                fail("Missing diagram dimensions", slug, image.get("src"))
+    for image in soup.select("figure img"):
+        if not (image.get("width") and image.get("height") and image.get("alt")):
+            fail("Missing diagram dimensions or description", slug, image.get("src"))
     snippets = chapter_examples(page, soup, chapter, code_pages, fail)
     check_transcripts(chapter, snippets, fail)
     if chapter == 2:

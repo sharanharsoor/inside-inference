@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="322" viewBox="0 0 600 322" role="img" aria-labelledby="title desc">
+<title id="title">Right length, wrong history</title>
+<desc id="desc">Both caches get the same next input. The resulting distributions favor different tokens.</desc>
+<rect width="600" height="322" fill="#fffefa"/>
+<text x="32" y="36" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">SLOT 42</text>
+<text x="230" y="36" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">SLOT 43</text>
+<text x="399" y="36" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">NEXT CHOICE</text>
+<rect x="32" y="61" width="141" height="66" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="102.5" y="91.0" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">comma</text>
+<text x="102.5" y="115.0" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">corrected</text>
+<path d="M180 94 H213" fill="none" stroke="#1c302f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M203 88 L213 94 l-10 6" fill="none" stroke="#1c302f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<rect x="220" y="61" width="126" height="66" rx="7" fill="#f5ebd6" stroke="#1c302f" stroke-width="1.5"/>
+<text x="283.0" y="91.0" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">also</text>
+<text x="283.0" y="115.0" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">forced</text>
+<path d="M352 94 H386" fill="none" stroke="#1c302f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M376 88 L386 94 l-10 6" fill="none" stroke="#1c302f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<rect x="394" y="61" width="175" height="66" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="481.5" y="91.0" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">known</text>
+<text x="481.5" y="115.0" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">99.65%</text>
+<rect x="32" y="172" width="141" height="66" rx="7" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="102.5" y="202.0" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">handles</text>
+<text x="102.5" y="226.0" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">stale</text>
+<path d="M180 205 H213" fill="none" stroke="#1c302f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M203 199 L213 205 l-10 6" fill="none" stroke="#1c302f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<rect x="220" y="172" width="126" height="66" rx="7" fill="#f5ebd6" stroke="#1c302f" stroke-width="1.5"/>
+<text x="283.0" y="202.0" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">also</text>
+<text x="283.0" y="226.0" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">forced</text>
+<path d="M352 205 H386" fill="none" stroke="#1c302f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M376 199 L386 205 l-10 6" fill="none" stroke="#1c302f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<rect x="394" y="172" width="175" height="66" rx="7" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="481.5" y="202.0" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">collisions</text>
+<text x="481.5" y="226.0" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">86.50%</text>
+<path d="M16 257 H584" fill="none" stroke="#c6cdc7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"/>
+<text x="300" y="294" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="20" text-anchor="middle">43 cached positions in both histories</text>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="322" viewBox="0 0 600 322" role="img" aria-labelledby="title desc">
+<title id="title">Take the network out</title>
+<desc id="desc">The same fixed answers enter two revisions. The well-formed version label changes outcome. The malformed message fails both.</desc>
+<rect width="600" height="322" fill="#fffefa"/>
+<text x="30" y="34" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">TWO CHECKOUTS, THE SAME INPUT</text>
+<rect x="160" y="54" width="280" height="61" rx="7" fill="#f5ebd6" stroke="#1c302f" stroke-width="1.5"/>
+<text x="300.0" y="81.5" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">One JSON fixture</text>
+<text x="300.0" y="105.5" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">Chat in, Chat out</text>
+<path d="M300 115 V140 H161 M300 140 H439" fill="none" stroke="#495956" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<path d="M161 140 V162 m-6 -10 l6 10 l6 -10" fill="none" stroke="#495956" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<rect x="33" y="165" width="256" height="138" rx="7" fill="#fffefa" stroke="#c6cdc7" stroke-width="1.5"/>
+<text x="161" y="193" fill="#1c302f" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="19" text-anchor="middle">6573123</text>
+<text x="51" y="220" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="start">Plain</text>
+<text x="269" y="220" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17" text-anchor="end">Accept</text>
+<text x="51" y="252" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="start">Spans</text>
+<text x="269" y="252" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17" text-anchor="end">Reject</text>
+<text x="51" y="284" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="start">Number</text>
+<text x="269" y="284" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17" text-anchor="end">Reject</text>
+<path d="M439 140 V162 m-6 -10 l6 10 l6 -10" fill="none" stroke="#495956" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<rect x="311" y="165" width="256" height="138" rx="7" fill="#fffefa" stroke="#c6cdc7" stroke-width="1.5"/>
+<text x="439" y="193" fill="#1c302f" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="19" text-anchor="middle">5b37ea2</text>
+<text x="329" y="220" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="start">Plain</text>
+<text x="547" y="220" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17" text-anchor="end">Accept</text>
+<text x="329" y="252" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="start">Spans</text>
+<text x="547" y="252" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17" text-anchor="end">Omit field</text>
+<text x="329" y="284" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="start">Number</text>
+<text x="547" y="284" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17" text-anchor="end">Reject</text>
+</svg>

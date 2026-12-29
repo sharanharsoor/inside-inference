@@ -44,7 +44,7 @@ python3 -B lab/inference-learning-workbook/validate_workbook.py
 
 ## Read offline or contribute
 
-Open [docs/index.html](docs/index.html) in a browser after cloning or extracting the repository. To preview the GitHub Pages edition locally, run the following command from the repository root and open [localhost](http://127.0.0.1:8000/).
+For a copy that works without a connection, [download the entire book](https://github.com/sharanharsoor/inside-inference/archive/refs/heads/main.zip), extract it and open [docs/index.html](docs/index.html) in a browser. The articles, diagrams, search and local source pages travel with it. External papers, model downloads and upstream repositories still need a connection. To preview the GitHub Pages edition locally, run the following command from the repository root and open [localhost](http://127.0.0.1:8000/).
 
 ```sh
 python3 -m http.server 8000 --bind 127.0.0.1 --directory docs

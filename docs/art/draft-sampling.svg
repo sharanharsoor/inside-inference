@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="328" viewBox="0 0 600 328" role="img" aria-labelledby="title desc">
+<title id="title">Return four rejected tickets</title>
+<desc id="desc">In units of one tenth, keep two As, three Bs and a C. Move the remaining four units to A and C in a three to one ratio.</desc>
+<rect width="600" height="328" fill="#fffefa"/>
+<text x="31" y="34" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">EXPECTED MASS IN TENTHS</text>
+<text x="32" y="87" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">Draft</text>
+<rect x="119" y="60" width="39" height="42" rx="4" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="138.5" y="88" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">A</text>
+<rect x="164" y="60" width="39" height="42" rx="4" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="183.5" y="88" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">A</text>
+<rect x="209" y="60" width="39" height="42" rx="4" fill="#f5ebd6" stroke="#1c302f" stroke-width="1.5"/>
+<text x="228.5" y="88" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">B</text>
+<rect x="254" y="60" width="39" height="42" rx="4" fill="#f5ebd6" stroke="#1c302f" stroke-width="1.5"/>
+<text x="273.5" y="88" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">B</text>
+<rect x="299" y="60" width="39" height="42" rx="4" fill="#f5ebd6" stroke="#1c302f" stroke-width="1.5"/>
+<text x="318.5" y="88" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">B</text>
+<rect x="344" y="60" width="39" height="42" rx="4" fill="#f5ebd6" stroke="#1c302f" stroke-width="1.5"/>
+<text x="363.5" y="88" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">B</text>
+<rect x="389" y="60" width="39" height="42" rx="4" fill="#f5ebd6" stroke="#1c302f" stroke-width="1.5"/>
+<text x="408.5" y="88" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">B</text>
+<rect x="434" y="60" width="39" height="42" rx="4" fill="#f5ebd6" stroke="#1c302f" stroke-width="1.5"/>
+<text x="453.5" y="88" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">B</text>
+<rect x="479" y="60" width="39" height="42" rx="4" fill="#f5ebd6" stroke="#1c302f" stroke-width="1.5"/>
+<text x="498.5" y="88" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">B</text>
+<rect x="524" y="60" width="39" height="42" rx="4" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="543.5" y="88" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">C</text>
+<text x="32" y="175" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">Keep</text>
+<rect x="119" y="148" width="39" height="42" rx="4" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="138.5" y="176" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">A</text>
+<rect x="164" y="148" width="39" height="42" rx="4" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="183.5" y="176" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">A</text>
+<rect x="209" y="148" width="39" height="42" rx="4" fill="#f5ebd6" stroke="#1c302f" stroke-width="1.5"/>
+<text x="228.5" y="176" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">B</text>
+<rect x="254" y="148" width="39" height="42" rx="4" fill="#f5ebd6" stroke="#1c302f" stroke-width="1.5"/>
+<text x="273.5" y="176" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">B</text>
+<rect x="299" y="148" width="39" height="42" rx="4" fill="#f5ebd6" stroke="#1c302f" stroke-width="1.5"/>
+<text x="318.5" y="176" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">B</text>
+<rect x="344" y="148" width="39" height="42" rx="4" fill="#fffefa" stroke="#495956" stroke-width="1.5"/>
+<text x="363.5" y="176" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">?</text>
+<rect x="389" y="148" width="39" height="42" rx="4" fill="#fffefa" stroke="#495956" stroke-width="1.5"/>
+<text x="408.5" y="176" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">?</text>
+<rect x="434" y="148" width="39" height="42" rx="4" fill="#fffefa" stroke="#495956" stroke-width="1.5"/>
+<text x="453.5" y="176" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">?</text>
+<rect x="479" y="148" width="39" height="42" rx="4" fill="#fffefa" stroke="#495956" stroke-width="1.5"/>
+<text x="498.5" y="176" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">?</text>
+<rect x="524" y="148" width="39" height="42" rx="4" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="543.5" y="176" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">C</text>
+<text x="32" y="263" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">Final</text>
+<rect x="119" y="236" width="39" height="42" rx="4" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="138.5" y="264" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">A</text>
+<rect x="164" y="236" width="39" height="42" rx="4" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="183.5" y="264" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">A</text>
+<rect x="209" y="236" width="39" height="42" rx="4" fill="#f5ebd6" stroke="#1c302f" stroke-width="1.5"/>
+<text x="228.5" y="264" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">B</text>
+<rect x="254" y="236" width="39" height="42" rx="4" fill="#f5ebd6" stroke="#1c302f" stroke-width="1.5"/>
+<text x="273.5" y="264" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">B</text>
+<rect x="299" y="236" width="39" height="42" rx="4" fill="#f5ebd6" stroke="#1c302f" stroke-width="1.5"/>
+<text x="318.5" y="264" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">B</text>
+<rect x="344" y="236" width="39" height="42" rx="4" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="363.5" y="264" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">A</text>
+<rect x="389" y="236" width="39" height="42" rx="4" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="408.5" y="264" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">A</text>
+<rect x="434" y="236" width="39" height="42" rx="4" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="453.5" y="264" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">A</text>
+<rect x="479" y="236" width="39" height="42" rx="4" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="498.5" y="264" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">C</text>
+<rect x="524" y="236" width="39" height="42" rx="4" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="543.5" y="264" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">C</text>
+<path d="M363 108 V141 m-6 -10 l6 10 l6 -10" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M363 197 V229 m-6 -10 l6 10 l6 -10" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M408 108 V141 m-6 -10 l6 10 l6 -10" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M408 197 V229 m-6 -10 l6 10 l6 -10" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M453 108 V141 m-6 -10 l6 10 l6 -10" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M453 197 V229 m-6 -10 l6 10 l6 -10" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M498 108 V141 m-6 -10 l6 10 l6 -10" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M498 197 V229 m-6 -10 l6 10 l6 -10" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<text x="32" y="307" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="start">Of the four replacements, A gets three and C gets one.</text>
+</svg>

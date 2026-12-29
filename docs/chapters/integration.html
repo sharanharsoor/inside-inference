@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The answer that never came back · Inside Inference</title><meta name="description" content="Ask the model for one word and it replies Blue. Ask through the gateway and you get HTTP 502. The router reports healthy. Somewhere between the model choosing a period and the client receiving its ans"><meta name="author" content="Sharan Harsoor">
-<link rel="canonical" href="https://sharanharsoor.github.io/inside-inference/chapters/integration.html"><meta property="og:title" content="The answer that never came back · Inside Inference"><meta property="og:type" content="article"><meta property="og:description" content="Ask the model for one word and it replies Blue. Ask through the gateway and you get HTTP 502. The router reports healthy. Somewhere between the model choosing a period and the client receiving its ans">
+<title>The answer that never came back · Inside Inference</title><meta name="description" content="I asked the model directly and got Blue. I asked through the gateway and got a 502. Later, with two servers behind the gateway, both generated tokens while I waited for that one word. The busier one d"><meta name="author" content="Sharan Harsoor">
+<link rel="canonical" href="https://sharanharsoor.github.io/inside-inference/chapters/integration.html"><meta property="og:title" content="The answer that never came back · Inside Inference"><meta property="og:type" content="article"><meta property="og:description" content="I asked the model directly and got Blue. I asked through the gateway and got a 502. Later, with two servers behind the gateway, both generated tokens while I waited for that one word. The busier one d">
 <link rel="icon" href="../theme/mark.svg"><link rel="preload" href="../theme/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../theme/reader.css"><link rel="stylesheet" href="../theme/code.css">
 <script defer src="../theme/read.js"></script></head><body data-root="../">
@@ -9,110 +9,391 @@
 <header class="mast wide"><a class="brand" href="../index.html"><img width="32" height="32" alt="" src="../theme/mark.svg">Inside Inference</a><nav aria-label="Main"><a aria-current="page" href="../index.html#chapters">Chapters</a><a  href="../field-notes.html">Field notes</a><a  href="../laboratory.html">Labs</a><a  href="../about.html">About</a></nav>
 <div class="actions"><button data-search title="Search (⌘ K or Ctrl K)" aria-label="Search articles and labs" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg></button><a href="https://github.com/sharanharsoor/inside-inference" aria-label="GitHub repository" title="GitHub"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.45 11.45 0 0 0-3.62 22.31c.57.1.78-.25.78-.55v-2.12c-3.19.69-3.86-1.34-3.86-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.25.73-1.54-2.54-.28-5.22-1.27-5.22-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.15 1.17a11.2 11.2 0 0 1 5.73 0c2.18-1.48 3.14-1.17 3.14-1.17.63 1.58.24 2.74.12 3.03.73.8 1.18 1.82 1.18 3.07 0 4.4-2.68 5.37-5.23 5.65.41.35.78 1.06.78 2.14v3.11c0 .3.2.66.79.55A11.45 11.45 0 0 0 12 .8Z"/></svg></a></div></header>
 <main id="main"><article class="reading">
-    <header class="intro"><div class="eyebrow">Chapter 09 &nbsp; / &nbsp; Integration</div><h1>The answer that never came back</h1><div class="lede"><p>Ask the model for one word and it replies <code>Blue.</code> Ask through the gateway and you get HTTP 502. The router reports healthy. Somewhere between the model choosing a period and the client receiving its answer, a perfectly ordinary chat completion has become an error.</p></div>
-    <div class="by">Sharan Harsoor &nbsp; · &nbsp; 7 min read · <a href="../labs/integration.html">Run the lab</a> · <a href="../inside-inference-code.zip" download>Code &amp; data (ZIP)</a></div><details class="toc"><summary>In this article</summary><a href="#start-with-the-trip-home">Start with the trip home</a><a href="#can-one-null-change-the-outcome">Can one null change the outcome?</a><a href="#make-two-servers-say-the-same-thing">Make two servers say the same thing</a><a href="#remove-the-component-in-the-middle">Remove the component in the middle</a><a href="#how-a-useful-bug-report-gets-smaller">How a useful bug report gets smaller</a></details></header>
+    <header class="intro"><div class="eyebrow">Chapter 09 &nbsp; / &nbsp; Integration</div><h1>The answer that never came back</h1><div class="lede"><p>I asked the model directly and got <code>Blue.</code> I asked through the gateway and got a 502. Later, with two servers behind the gateway, both generated tokens while I waited for that one word. The busier one didn't answer my question.</p></div>
+    <div class="by">Sharan Harsoor &nbsp; · &nbsp; 37 min read · <a href="#run-the-experiments-yourself">Run the lab</a> · <a href="../inside-inference-code.zip" download>Code &amp; data (ZIP)</a></div><details class="toc"><summary>In this article</summary><a href="#one-minute-before-opening">One minute before opening</a><a href="#two-chats-that-sound-like-one">Two chats that sound like one</a><a href="#the-second-time-envoy-asks-for-help">The second time Envoy asks for help</a><a href="#change-the-smallest-thing-you-can-see">Change the smallest thing you can see</a><a href="#who-answered-blue">Who answered Blue?</a><a href="#eight-tokens-on-the-wrong-server">Eight tokens on the wrong server</a><a href="#run-the-same-six-questions-from-a-fresh-start">Run the same six questions from a fresh start</a><a href="#both-models-are-up-nobody-answers">Both models are up. Nobody answers.</a><a href="#turn-an-incident-into-a-question-a-maintainer-can-answer">Turn an incident into a question a maintainer can answer</a><a href="#the-field-that-came-back">The field that came back</a><a href="#the-issue-we-decided-to-leave-closed">The issue we decided to leave closed</a><a href="#run-the-experiments-yourself">Run the experiments yourself</a><a href="#back-at-the-shop">Back at the shop</a></details></header>
     <div class="prose">
-<h2 id="start-with-the-trip-home">Start with the trip home<a aria-label="Link to Start with the trip home" class="anchor" href="#start-with-the-trip-home">#</a></h2>
-<p>The smallest useful setup has one model server and one gateway. Our server ran Qwen2.5-0.5B-Instruct under vLLM 0.35.0 on a CPU. Envoy handled HTTP and consulted Semantic Router v0.4.0 using its <a href="https://www.envoyproxy.io/docs/envoy/v1.35.3/api-v3/extensions/filters/http/ext_proc/v3/ext_proc.proto">external processing filter</a>. An external processor can examine traffic on the way back, too. Keep that return journey in mind.</p>
-<p>Read the <a href="../code/files/lab/inference-learning-workbook/assets/phase-09/route.yaml.html">route configuration</a> from the outside in. The client asks for <code>auto</code>. The single rule, <code>local-default</code>, picks the logical model <code>local-engine-lab</code>. Its provider maps that name to <code>lab-engine</code>, the alias the model server recognizes. We can bypass the gateway and ask for that alias directly.</p>
-<p>The <a href="../code/files/lab/inference-results/phase09/original-incompatible.json.html">first three probes</a> asked for a color, a capital and a sum. The direct replies were <code>Blue.</code>, <code>The capital of France is Paris.</code> and <code>14 + 8 = 22</code>. Every routed call failed. Each management probe returned HTTP 200. The period and the extra arithmetic illustrate a separate concern. Even the successful calls didn't always follow the requested format.</p>
-<p>The direct calls and the routed calls are separate requests. To find out what happened to a <em>routed</em> call, follow its ID through the <a href="../code/files/lab/inference-results/phase09/incompatible-events.json.html">router events</a>. First comes a routing decision selecting the expected model. Then the same ID appears beside <code>neutral_response_decode_failed</code>.</p>
-<div class="snippet" id="example-01"><div><span>Recorded output</span><a aria-label="Source for this result. Remove null weight versions" href="../code/09/02.html">Source</a></div><pre tabindex="0"><code>field "choices": element 0: unknown field "weight_versions"
+<h2 id="one-minute-before-opening">One minute before opening<a aria-label="Link to One minute before opening" class="anchor" href="#one-minute-before-opening">#</a></h2>
+<p>You're back at <a href="the-request.html#would-you-let-the-customer-in">the shop from Chapter 0</a>. A new version of the software went in last night. The person opening the shop has a phone in one hand and a key in the other. “Can I turn the chat on?”</p>
+<p>On your screen the router says <code>healthy</code>.</p>
+<p>By now you know what to do with that little green light. Leave it on. Open another terminal and give the chat a question.</p>
+<blockquote>
+<p>Reply only with the word Blue.</p>
+</blockquote>
+<p>Why pick something so small? If this comes back wrong, I want to see the whole answer and the evidence for it on the same screen. If it comes back right, we still have <a href="llm-d.html#the-answer-on-the-page">Chapter 8's question</a>. Two copies of a model can produce the same text. <strong>How do you prove which one answered?</strong></p>
+<p>It took two experiments to get there. For the first, I took out the second copy altogether. One language model, one way through the gateway, one way around it. In the second we'll give the two copies real work and take the endpoint picker away while the models are still up.</p>
+<p>The engines in these experiments ran <a href="https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/tree/7ae557604adf67be50417f59c2c2f167def9a775">Qwen2.5-0.5B-Instruct</a> under vLLM 0.35.0 on a CPU. This time the text is generated. The small requests we give the engines are invented. There's no customer data to collect and no hosted model account to pay for.</p>
+<figure><a href="../art/end-answers.svg"><img alt="The direct chat, the routed chat and the management check went to different listeners. We made all three calls for each question." height="306" loading="lazy" src="../art/end-answers.svg" width="600"/></a><figcaption>The direct chat, the routed chat and the management check went to different listeners. We made all three calls for each question.</figcaption></figure>
+<p><a href="../inside-inference-code.zip">Download the code and measurements</a> and open a terminal in the unpacked directory containing <code>tools</code>, <code>lab</code> and <code>examples</code>. The short checks throughout the story use Python 3.9 or later with its standard library. Each <strong>View code</strong> opens a command with the files behind it. <strong>Source</strong> beside a result takes you back there. You can check the case with your Wi-Fi off. <a href="#run-the-experiments-yourself">Fresh runs</a> come later, including a small experiment you can do with Go alone.</p>
+<h2 id="two-chats-that-sound-like-one">Two chats that sound like one<a aria-label="Link to Two chats that sound like one" class="anchor" href="#two-chats-that-sound-like-one">#</a></h2>
+<p>Let's read the <a href="../code/files/lab/inference-results/phase09/original-incompatible.json.html">first three probes</a>. For each question the <a href="../code/files/lab/inference-learning-workbook/assets/phase-09/capstone.py.html">client</a> sends two separate chats. Both use temperature zero, a 40-token limit and <code>stream: false</code> so that the whole reply arrives in one document. Then it asks the management service how it's doing.</p>
+<p>Suppose the model ignored us and wrote a whole sentence. Where in this table would you expect to see the problem?</p>
+<a class="view-code" href="../code/09/01.html" id="example-01">View code <span>Compare two chats with the management reply</span></a>
+<div class="snippet" id="example-02"><div><span>Offline output</span><a aria-label="Source for this result. Compare two chats with the management reply" href="../code/09/01.html">Source</a></div><pre tabindex="0"><code>Direct   Chat   Health   Direct text
+   200    502      200   Blue.
+   200    502      200   The capital of France is Paris.
+   200    502      200   14 + 8 = 22
+First direct   36 in + 3 out = 39 tokens
+First routed   x-vsr-response-path = error
 </code></pre></div>
-<p>Here <strong>decode</strong> means interpreting a response document. The router was reading JSON. Searching for a failure in the model's token generation loop would have taken us to the wrong code.</p>
-<h2 id="can-one-null-change-the-outcome">Can one null change the outcome?<a aria-label="Link to Can one null change the outcome?" class="anchor" href="#can-one-null-change-the-outcome">#</a></h2>
-<p>A choice is one candidate answer in a chat response. The <a href="https://github.com/vllm-project/vllm/blob/v0.35.0/vllm/entrypoints/openai/chat_completion/protocol.py">vLLM protocol</a> can identify which version of the weights produced each range of output tokens. Our server included <code>"weight_versions": null</code> on a choice. A strict reader can reject an unfamiliar field as soon as it sees the name, even when the field has no value. Two documents can both be valid JSON while only one fits the reader's expected structure.</p>
-<p>The <a href="../code/files/lab/inference-learning-workbook/assets/phase-09/compat.py.html">lab adapter</a> ran inside the server's HTTP process. It buffered successful JSON replies on the chat endpoint and removed <code>weight_versions</code> from each choice only when its value was null.</p>
-<a class="view-code" href="../code/09/02.html" id="example-02">View code <span>Remove null weight versions</span></a>
-<p>An absent field stays absent. A null field disappears. A populated field survives. That last case matters because a populated value can carry information. The surrounding code rebuilds the response so its length reflects the edited body. This workaround was limited to small, non-streaming text responses. It gives us no evidence about compressed bodies, tool calls or streaming.</p>
-<p>With the <a href="../code/files/lab/inference-learning-workbook/assets/phase-09/serve.sh.html">adapter enabled at launch</a>, <a href="../code/files/lab/inference-results/phase09/healthy.json.html">all three routed prompts</a> worked. There was a catch. The first successful launch also omitted optional instrumentation flags. Which change mattered? We held the flags fixed, <a href="../code/files/lab/inference-results/phase09/no-adapter.json.html">removed the adapter</a> and got the 502 back. <a href="../code/files/lab/inference-results/phase09/restored.json.html">Restoring it</a> restored the answer. Later we'll isolate the field even further by taking the whole network out of the experiment.</p>
-<p>For comparison, <a href="../labs/integration.html#repeat-the-working-request">the recovery drill</a> included <a href="../code/files/lab/inference-results/phase09/down.json.html">stopping the engine</a>. That produced a refused direct connection and a routed 503. Management health still returned 200. The <a href="../code/files/lab/inference-results/phase09/trace.json.html">joined timeline</a> includes a successful model decision in all nine cases. A model choice tells us where the request should go. We still need a way to see where it went.</p>
-<h2 id="make-two-servers-say-the-same-thing">Make two servers say the same thing<a aria-label="Link to Make two servers say the same thing" class="anchor" href="#make-two-servers-say-the-same-thing">#</a></h2>
-<p>Now point the first gateway at a second Envoy in front of two real vLLM CPU servers. Both load the same checkpoint, serve the same alias and use the same narrow adapter. The first proxy asks Semantic Router which model to use. The second asks the llm-d v1.0.0 Endpoint Picker which replica to use. Its candidates come from a file. All of this ran on one host, separate from the Kubernetes simulator experiments.</p>
-<figure><a href="../figures/2304acf3e19340.svg"><img alt="Make two servers say the same thing. The text version is under Diagram source." loading="lazy" src="../figures/2304acf3e19340.svg"/></a><figcaption><a href="../figures/2304acf3e19340.svg">Open full size ↗</a><details><summary>Diagram source</summary><pre>flowchart TD
-    C[Client requesting auto] --&gt; F[Front Envoy]
-    F &lt;--&gt;|Model decision| R[Semantic Router]
-    F --&gt;|lab-engine| P[Pool Envoy]
-    P &lt;--&gt;|Replica decision| E[Endpoint Picker]
-    E -. Reads queue .-&gt; A[Qwen A]
-    E -. Reads queue .-&gt; B[Qwen B]
-    L[Two background calls] --&gt; A
-    P --&gt;|Foreground chat| B</pre></details></figcaption></figure><p>The <a href="../code/files/lab/inference-learning-workbook/assets/phase-09/replica_pool.sh.html">launcher</a> gives each engine one active sequence. Send A two long completions directly and wait until its <a href="https://docs.vllm.ai/en/stable/usage/metrics/">metrics</a> show one running and one waiting. B should have neither. Only now ask for Blue through the front door. A delay alone would give us no assurance the backlog actually formed.</p>
-<p>Open the second row of the <a href="../code/files/lab/inference-results/phase09/pool-real.json.html">pool trace</a>. The offline check matches request IDs across the two gateways, then reads the selected server’s token counter. Run it from the directory containing <code>inference-results/</code> (<code>lab/</code> in a repository checkout).</p>
-<a class="view-code" href="../code/09/04.html" id="example-04">View code <span>Trace the reply to its replica</span></a>
-<p>The completion ID carries the request ID in this setup. The picker scored A zero and B one. Its target and the proxy's actual upstream both end in port 18002, replica B. The counter rises from two tokens to five. That difference matches the three completion tokens reported to the client. At the second snapshot A still has one running and one waiting. Once both finish, A has generated another 192 tokens, exactly two lots of 96.</p>
-<p>The <a href="../code/files/lab/inference-learning-workbook/assets/phase-09/pool_trial.py.html">load driver</a> also checks the number of completed requests per server. With background traffic isolated, those totals give us an independent cross-check. It's easy to introduce a race here. An early version waited 1.5 seconds and took the latest log line. Envoy had buffered the event, so the ID belonged to an earlier request. The revised join polls for one matching record from each source and fails if it cannot find them.</p>
+<p>Read the last column. The direct call gives us text every time. That period after Blue is real. So is the extra arithmetic around 22. A program looking for the bare string <code>Blue</code> or trying to parse the last answer as an integer has a problem of its own. That's <a href="sglang.html#when-the-next-reader-is-a-program">Chapter 6's problem of writing for a program</a>. The person going through the gateway hasn't received <em>any</em> of those strings.</p>
+<p>Read the first response's token count carefully. Thirty-six in, three out. It's tempting to say “the model generated three tokens for the failed request”. <strong>Those numbers belong to the direct request.</strong> The routed response has no usage record. Asking twice gives us a useful comparison, and two different pieces of work.</p>
+<p>Now let's do something you can do with any unfamiliar deployment. Draw the names on the arrows before drawing the boxes.</p>
+<figure><a href="../art/end-names.svg"><img alt="The client leaves the choice to policy. The policy names one logical model. The server knows that model by its own alias. The checkpoint on disk has yet another name." height="332" loading="lazy" src="../art/end-names.svg" width="600"/></a><figcaption>The client leaves the choice to policy. The policy names one logical model. The server knows that model by its own alias. The checkpoint on disk has yet another name.</figcaption></figure>
+<p>Follow <a href="../code/files/lab/inference-learning-workbook/assets/phase-09/route.yaml.html">the actual routing file</a> from <code>routing.decisions</code> back up to <code>providers.models</code>.</p>
+<ol>
+<li>The application asks the gateway for <code>auto</code>. “You choose.”</li>
+<li>One rule called <code>local-default</code> has an empty list of conditions. It selects <code>local-engine-lab</code> for this experiment. We took the subject classifier out of the problem.</li>
+<li>The provider entry for that name says <code>provider_model_id: lab-engine</code>. That's the alias the <a href="../code/files/lab/inference-learning-workbook/assets/phase-09/serve.sh.html">engine launcher</a> gave the HTTP server with <code>--served-model-name</code>. Our direct client asks for that alias too.</li>
+<li>The same entry points to <code>host.docker.internal:18010</code>. From inside the proxy container the name reaches the host in this setup. Docker forwards the connection to port 8000 inside the vLLM container.</li>
+</ol>
+<p>For the first experiment the gateway is on host port 9099 and its management service on 8280. We started with Chapter 0's 8899 and 8080 and published them with an offset of 200. The model server has its own launcher, so 18010 stays 18010.</p>
+<p>There is a way to get a 502 even when every one of those names and numbers is right.</p>
+<h2 id="the-second-time-envoy-asks-for-help"><span id="start-with-the-trip-home"></span>The second time Envoy asks for help<a aria-label="Link to The second time Envoy asks for help" class="anchor" href="#the-second-time-envoy-asks-for-help">#</a></h2>
+<p>Imagine you're the proxy. The client is still on the line. You asked Semantic Router where to send the prompt. It told you. You forwarded the request to vLLM. Now the reply is coming back.</p>
+<p>Can you hand it straight to the caller?</p>
+<p>In this setup, you have another job. Envoy's <a href="https://www.envoyproxy.io/docs/envoy/v1.35.3/api-v3/extensions/filters/http/ext_proc/v3/ext_proc.proto">external processing filter</a> can send the reply to Semantic Router for inspection on the way back. It can do that over the processing conversation it opened on the way out. An application waiting for a single reply can be on one side of a proxy carrying on a two-way conversation on the other.</p>
+<figure><a href="../art/end-return.svg"><img alt="Read down the drawing. Envoy uses its connection to the model to fetch a reply and its connection to the router to find out what to send back." height="420" loading="lazy" src="../art/end-return.svg" width="600"/></a><figcaption>Read down the drawing. Envoy uses its connection to the model to fetch a reply and its connection to the router to find out what to send back.</figcaption></figure>
+<p>We need one identifier that follows this <em>routed</em> request. Here's the first pair of events in the <a href="../code/files/lab/inference-results/phase09/incompatible-events.json.html">saved router log extracts</a>. The check groups them by the full request ID. It also checks the other two pairs.</p>
+<a class="view-code" href="../code/09/03.html" id="example-03">View code <span>Pair the decision and the error by request ID</span></a>
+<div class="snippet" id="example-04"><div><span>Offline output</span><a aria-label="Source for this result. Pair the decision and the error by request ID" href="../code/09/03.html">Source</a></div><pre tabindex="0"><code>Router request d6b4c065-03cb-4b63-9762-9111b34569f2
+routing_decision local-default local-engine-lab
+neutral_response_decode_failed
+field "choices": element 0: unknown field "weight_versions"
+3 separate router IDs have this event pair.
+</code></pre></div>
+<p>Walk backwards from the last line of the error. There's a field named <code>weight_versions</code>. It's in element zero, the first item of an array named <code>choices</code>. A chat completion can carry several candidate answers. Each candidate is a <strong>choice</strong>. Our server sent one.</p>
+<p>Which decoder failed? In <a href="attention.html">Chapter 3</a> we decoded one model token after another. Here a Go program is decoding a JSON document. In both places the word “decode” is accurate. One of those places can be investigated with a single text file and no weights.</p>
+<p>A <strong>codec</strong> is the part of the program that reads and writes a particular representation. The router needs to read an answer to apply shared policy across different providers. Its internal representation is called the <strong>neutral response</strong>. A provider can say “here is my answer” in a perfectly valid JSON document that doesn't fit the structure the reader expects.</p>
+<p>Here's the walk through the v0.4.0 source. Start at the symptom. Go one level deeper each time.</p>
+<ul>
+<li>In <a href="https://github.com/vllm-project/semantic-router/blob/6573123715e214a9eaa3ad23372ee5157411e519/src/semantic-router/pkg/extproc/processor_res_body_pipeline.go#L20-L41">the handler for a complete reply</a>, find <code>neutral_response_decode_failed</code>. The handler records the underlying cause and returns a generic 502. That's why it was worth looking beyond the text available to the application.</li>
+<li><a href="https://github.com/vllm-project/semantic-router/blob/6573123715e214a9eaa3ad23372ee5157411e519/src/semantic-router/pkg/protocolcodec/codec_openai_chat_response.go#L10-L18">The Chat reader</a> prepares a Go value to receive the fields. In <a href="https://github.com/vllm-project/semantic-router/blob/6573123715e214a9eaa3ad23372ee5157411e519/src/semantic-router/pkg/protocolcodec/json_helpers.go#L114-L135">the JSON helper</a> the strict path checks member names against the destination type. Find <code>validateExactJSONFieldNames</code>.</li>
+<li>Put <a href="https://github.com/vllm-project/semantic-router/blob/6573123715e214a9eaa3ad23372ee5157411e519/src/semantic-router/pkg/protocolcodec/codec_openai_chat_response_wire.go#L59-L81">the release's choice type</a> next to <a href="https://github.com/vllm-project/vllm/blob/v0.35.0/vllm/entrypoints/openai/chat_completion/protocol.py#L136-L158">vLLM's choice type</a>. Search for <code>weight_versions</code> on each side. The server knows how to write a member the old reader never declared.</li>
+</ul>
+<p>That member can be useful. If the serving system updates weights, a reader might need to know which version produced which output tokens. A <a href="https://github.com/vllm-project/vllm/blob/v0.35.0/vllm/outputs.py#L46-L52">version span</a> with start 0 and end 3 covers output positions 0, 1 and 2. A version label is information about the computation. It has no part in the spelling of Blue.</p>
+<figure><a href="../art/end-field.svg"><img alt="The choice contains an answer and can also carry a version field. Omitting the field, sending null and sending a list are three different documents." height="330" loading="lazy" src="../art/end-field.svg" width="600"/></a><figcaption>The choice contains an answer and can also carry a version field. Omitting the field, sending null and sending a list are three different documents.</figcaption></figure>
+<h3 id="why-an-empty-field-can-still-matter">Why an empty field can still matter<a aria-label="Link to Why an empty field can still matter" class="anchor" href="#why-an-empty-field-can-still-matter">#</a></h3>
+<p>Suppose I give you a form with two questions, “Name” and “Address”. You're checking that it's the edition your office accepts. Somebody has added a third question, “Membership number”, and left the answer blank.</p>
+<p>An empty answer doesn't remove the question.</p>
+<p>We saw the extra member in <a href="../labs/integration.html#what-came-back">the original direct reply</a> as <code>"weight_versions": null</code>. The probe saved selected fields, including the text and usage when available. It didn't preserve the full upstream body for each failed chat. The log gives us the offending <strong>name</strong>. We'll use a fixed specimen later to test exactly what happens for an absent field, a null and a real value.</p>
+<p>This is also where the <a href="../notes/pools.html#the-502-that-came-from-the-other-direction">earlier Gemini incident</a> helped. Then the unfamiliar name lived <em>inside the message</em> at <code>choices[0].message.extra_content</code>. Here it's one level up at <code>choices[0].weight_versions</code>. We recognized where to look. Copying a workaround for the first provider would have missed the second problem completely.</p>
+<h2 id="change-the-smallest-thing-you-can-see"><span id="can-one-null-change-the-outcome"></span>Change the smallest thing you can see<a aria-label="Link to Change the smallest thing you can see" class="anchor" href="#change-the-smallest-thing-you-can-see">#</a></h2>
+<p>For the experiment, we put a little <a href="../code/files/lab/inference-learning-workbook/assets/phase-09/compat.py.html">adapter</a> inside the vLLM HTTP process. It waits for a successful JSON response to a chat POST. It walks the choices. If <code>weight_versions</code> is present and null, it removes just that member. A missing member stays missing and a populated list stays intact.</p>
+<p>Would that be a useful fix for an application that depends on version labels? A populated list still meets a reader that can't understand it. We've only made a way through for this particular lab.</p>
+<p>The adapter buffers the body, serializes the edited JSON and rebuilds the HTTP response. Its content length can change. Confine it to these small, uncompressed, non-streaming text calls. There are no measurements here of a production middleware stack, tool calls or a live stream through this adapter.</p>
+<p>The first time I tried it, all three questions worked.</p>
+<p>I almost closed the investigation there. Then I noticed two other things had changed between launches. The new command had left out optional instrumentation, and the process had started fresh. Had the old response included additional measurements the new one didn't? Had restarting the engine been enough?</p>
+<p>We can repeat the restart in <strong>both</strong> conditions. Keep the same flags in the two launches, remove the adapter, ask for Blue, then put the adapter back and ask again. As a different test, stop the engine altogether and keep the gateway running. Predict what the management check will say.</p>
+<a class="view-code" href="../code/09/05.html" id="example-05">View code <span>Follow the adapter through nine routed calls</span></a>
+<div class="snippet" id="example-06"><div><span>Offline output</span><a aria-label="Source for this result. Follow the adapter through nine routed calls" href="../code/09/05.html">Source</a></div><pre tabindex="0"><code>Engine setup      direct  chat  health  routed text
+original             200   502     200  -
+adapter              200   200     200  Blue.
+stopped          refused   503     200  -
+control off          200   502     200  -
+control on           200   200     200  Blue.
+All routed statuses in order 502 502 502 200 200 200 503 502 200
+9 model decisions, 4 response decode failures
+</code></pre></div>
+<p>Each line shows the first prompt for one setup. Underneath are the statuses of all nine chats in <a href="../code/files/lab/inference-results/phase09/trace.json.html">the joined investigation</a>. That summary retains the event order and local destination flag. The original ID pairs above are a separate export. The offline check compares the ordered status lists and all nine policy decisions. It can't reconstruct IDs removed from the summary.</p>
+<figure><a href="../art/end-switch.svg"><img alt="Each vertical pair is a routed chat and its health probe. Look at the two columns on the right. Holding the other settings fixed brought the error back, then took it away again." height="306" loading="lazy" src="../art/end-switch.svg" width="600"/></a><figcaption>Each vertical pair is a routed chat and its health probe. Look at the two columns on the right. Holding the other settings fixed brought the error back, then took it away again.</figcaption></figure>
+<p>The <a href="../code/files/lab/inference-results/phase09/no-adapter.json.html">control without the adapter</a> and <a href="../code/files/lab/inference-results/phase09/restored.json.html">the one with it</a> both began with a working direct chat. The routed result followed the adapter setting. That puts the response transformation high on our list. It still includes the effects of rewriting a JSON document. We'll separate the field from the rewrite with a smaller test.</p>
+<p>Now read the <code>stopped</code> row. The direct call got <a href="../code/files/lab/inference-results/phase09/down.json.html">a refused TCP connection</a>. It had no HTTP status because there was no HTTP response. The routed client did reach a server, Envoy, which returned 503. The router made the usual model choice. There was no model reply for it to decode.</p>
+<p>We have finally run the experiment from the opening sentence of the book. <strong>We unplugged the model. The router still said healthy.</strong></p>
+<h3 id="a-very-tempting-subtraction">A very tempting subtraction<a aria-label="Link to A very tempting subtraction" class="anchor" href="#a-very-tempting-subtraction">#</a></h3>
+<p>In <a href="../code/files/lab/inference-results/phase09/healthy.json.html">the first working pair</a> the direct chat took 373.82 milliseconds and the routed chat took 208.04. Should we tell the shop that adding a proxy saved 165.78 milliseconds?</p>
+<p>The direct request went first. The routed request repeated its prompt. We'd have to control for order, startup, the cache and other work before attributing the difference to the proxy. The client timed a complete response, so we can't read first-token latency from that subtraction either.</p>
+<p>The original direct record for Blue actually says <code>cached_tokens: 0</code> and <code>created_cache_tokens: 32</code>. Remember <a href="kv-cache.html#why-does-adding-a-token-make-the-prompt-cheaper">the block boundary in Chapter 5</a>. Thirty-six input positions can fill one 32-position block with four left over. A write on the first call is a reason to check for a read on the next. Those fields are missing in the successful pair, so we keep the cache explanation as a hypothesis.</p>
+<h2 id="who-answered-blue"><span id="make-two-servers-say-the-same-thing"></span>Who answered Blue?<a aria-label="Link to Who answered Blue?" class="anchor" href="#who-answered-blue">#</a></h2>
+<p>The shop can now read a reply. The person with the phone has another question. “Did it come from the new server?”</p>
+<p>Imagine two identical receipts. At the bottom of each is the name of the shop. That tells you who sold the goods. You still need to know which register handled the order.</p>
+<p>In <a href="model-selection.html">Chapter 2</a> we could sometimes tell two backends apart by looking at the text. Even a synthetic backend put its own letter on a receipt. Here we want to avoid giving ourselves that hint. Both servers use the same Qwen checkpoint, the same alias and the same little adapter. We give them the same prompt every time.</p>
+<figure><a href="../art/end-pool.svg"><img alt="Solid arrows carry the chat to B. Dashed arrows carry the two different decisions. Each proxy sends its own question to its own external processor." height="502" loading="lazy" src="../art/end-pool.svg" width="600"/></a><figcaption>Solid arrows carry the chat to B. Dashed arrows carry the two different decisions. Each proxy sends its own question to its own external processor.</figcaption></figure>
+<p>Take your time with the middle of this drawing. One address has changed jobs.</p>
+<ul>
+<li><strong>The front door.</strong> This separate stack uses a host offset of 300. The client enters on 9199. Management is on 8380. The first Envoy consults Semantic Router over gRPC on the router's internal 50051. The <a href="../code/files/lab/inference-learning-workbook/assets/phase-09/pool-route.yaml.html">front configuration</a> still chooses <code>local-engine-lab</code> and still sends <code>lab-engine</code> to <code>host.docker.internal:18010</code>.</li>
+<li><strong>The second door.</strong> This time host 18010 forwards to another Envoy on 18899. The single vLLM server that used to own the address is gone. This proxy consults the <a href="https://github.com/llm-d/llm-d/blob/main/docs/architecture/router/epp.md">llm-d Endpoint Picker</a>, or EPP, on 9002. Its question is “Which copy of this model should get the work?”</li>
+<li><strong>The engines.</strong> The <a href="../code/files/lab/inference-learning-workbook/assets/phase-08/endpoints.json.html">two endpoints</a> are A at <code>127.0.0.2:18001</code> and B at <code>127.0.0.3:18002</code>. The second Envoy, the picker and both engines share a Docker network namespace, the same view of the network interfaces. The addresses work inside that namespace. The laptop's own loopback belongs to the laptop.</li>
+</ul>
+<p>The <a href="../code/files/lab/inference-learning-workbook/assets/phase-09/replica_pool.sh.html">pool launcher</a> adapts <a href="../code/files/lab/inference-learning-workbook/assets/phase-08/proxy.yaml.html">Chapter 8's proxy configuration</a> to accept the chat path. Look at its access log format. The field named <code>target</code> comes from the destination header. The field named <code>upstream</code> comes from the connection Envoy used. Both are worth saving. A choice can be made before a connection succeeds.</p>
+<p>We're using the real v1.0.0 picker with <a href="../code/files/lab/inference-learning-workbook/assets/phase-08/epp.yaml.html">a fixed list and a queue scorer</a>. The list lives in a file. The queues come from live metrics. Chapter 8's Kubernetes scaling experiment had real controllers and simulated inference. Here we have real generation on two processes on one CPU host and no Kubernetes discovery. Nobody is sending KV blocks between the two copies.</p>
+<h3 id="give-the-answer-a-chance-to-move">Give the answer a chance to move<a aria-label="Link to Give the answer a chance to move" class="anchor" href="#give-the-answer-a-chance-to-move">#</a></h3>
+<p>How can we get the picker to change its mind without changing the question?</p>
+<p>Give A a job. Is one enough? Follow the <a href="https://github.com/llm-d/llm-d-router/blob/v1.0.0/pkg/epp/framework/plugins/scheduling/scorer/queuedepth/queue.go#L84-L117">queue scorer</a> and find the number it reads. It's <code>WaitingQueueSize</code>. A job already running could leave that value at zero.</p>
+<p>So we let each vLLM engine run one sequence at a time, then ask A directly to work on <strong>two</strong> long completions. We ask for 96 tokens each and tell the engine to ignore an early end token. The question about Blue hasn't been asked yet.</p>
+<p>The <a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/assets/phase-09/pool_trial.py#L69-L97">load driver</a> watches for a waiting request, allows time for the picker's metrics to refresh and takes another snapshot. Check that last snapshot. The test needs A still running one job with one waiting, and B idle. A delay on a clock can't tell us that.</p>
+<p>Now send the short question through the front door. This is trial two of the <a href="../code/files/lab/inference-results/phase09/pool-real.json.html">first run</a>. Read the first four lines of the result aloud.</p>
+<a class="view-code" href="../code/09/07.html" id="example-07">View code <span>Read the two decisions behind Blue</span></a>
+<div class="snippet" id="example-08"><div><span>Offline output</span><a aria-label="Source for this result. Read the two decisions behind Blue" href="../code/09/07.html">Source</a></div><pre tabindex="0"><code>Completion    chatcmpl-6cbe9c2b-3f11-417c-aee2-5ede9348fc60
+Front proxy   6cbe9c2b-3f11-417c-aee2-5ede9348fc60
+Model policy  6cbe9c2b-3f11-417c-aee2-5ede9348fc60
+Pool proxy    6cbe9c2b-3f11-417c-aee2-5ede9348fc60
+auto -&gt; local-engine-lab -&gt; lab-engine
+Scores        A 0  B 1
+Target        127.0.0.3:18002
+Upstream      127.0.0.3:18002
+Client        200 Blue. 250.201 ms
+</code></pre></div>
+<p>Those lines show a particularly convenient feature of this run. Remove <code>chatcmpl-</code> from the completion ID and we can find the same identifier in the front access line, in the router's decision and in the pool proxy's JSON log. The last record includes the picker scores. It's the proxy's record of what happened after it asked the picker. We don't need to infer a fourth independent log.</p>
+<p>A scored zero, B one. Our scoring profile uses just that one queue score. The <a href="https://github.com/llm-d/llm-d-router/blob/v1.0.0/pkg/epp/framework/plugins/scheduling/picker/maxscore/picker.go#L87-L130">maximum score picker</a> can take B outright. The header asked for B. The proxy used B's address. The client got <code>Blue.</code></p>
+<p>Suppose all we had were the two engines' counters. Would we pick the same winner?</p>
+<h2 id="eight-tokens-on-the-wrong-server">Eight tokens on the wrong server<a aria-label="Link to Eight tokens on the wrong server" class="anchor" href="#eight-tokens-on-the-wrong-server">#</a></h2>
+<p>Before you look at the output, make a prediction. Which server's generated-token counter will have climbed further between sending the question and receiving the answer?</p>
+<p>Here are four snapshots of <a href="https://docs.vllm.ai/en/stable/usage/metrics/">vLLM's metrics</a>. Read <code>run</code> and <code>wait</code> as how many requests are running and waiting <strong>now</strong>. That's a <strong>gauge</strong>. Read <code>ok</code> and <code>tok</code> as cumulative counts of successful requests and generated tokens. That's a <strong>counter</strong>. We'll subtract two readings of the same counter from the same running process.</p>
+<a class="view-code" href="../code/09/09.html" id="example-09">View code <span>Count completed requests between four snapshots</span></a>
+<div class="snippet" id="example-10"><div><span>Offline output</span><a aria-label="Source for this result. Count completed requests between four snapshots" href="../code/09/09.html">Source</a></div><pre tabindex="0"><code>                    A                  B
+snapshot       run wait ok tok    run wait ok tok
+before           0    0  1   3      0    0  1   2
+queued           1    1  1  16      0    0  1   2
+after_answer     1    1  1  24      0    0  2   5
+after            0    0  3 195      0    0  2   5
+During chat    A +8 tokens, B +3 tokens
+Whole trial    A +192 tokens, +2 successes
+Whole trial    B +3 tokens, +1 successes
+</code></pre></div>
+<p>Start with B. The two readings surrounding the chat are 2 and 5. It generated three tokens and went from one successful request to two. Both changes agree with the response. Its earlier two tokens were there before this trial began.</p>
+<p>Now try A. Sixteen to 24. <strong>Eight new tokens on A, compared with three on B.</strong> Yet its successful request count stayed at one. The engine was in the middle of a long answer. It still had another request in line.</p>
+<figure><a href="../art/end-window.svg"><img alt="The shaded interval surrounds the short chat. A generated more tokens in that interval, but B finished a request. Count the much larger change on A after the reply." height="346" loading="lazy" src="../art/end-window.svg" width="600"/></a><figcaption>The shaded interval surrounds the short chat. A generated more tokens in that interval, but B finished a request. Count the much larger change on A after the reply.</figcaption></figure>
+<p>To check that the background traffic accounts for the rest, move the left edge of your measurement all the way back to <code>before</code>. A had three tokens on the counter then. At the end it had 195. The difference is 192, exactly two times 96. Its successful request count climbed by two. If you only subtract 24 from 195, you'll miss the 21 tokens it had already generated in this trial.</p>
+<p>These samples bracket the chat. The driver reads the two metrics endpoints in turn, and collecting a snapshot takes time. We can't say which token appeared during any particular millisecond of the 250.201 ms client measurement. We can account for every completion in this isolated window. To identify an individual customer on a busy system we'd want a request-level record from the engine itself.</p>
+<h3 id="how-i-got-the-wrong-answer-from-a-perfectly-good-log">How I got the wrong answer from a perfectly good log<a aria-label="Link to How I got the wrong answer from a perfectly good log" class="anchor" href="#how-i-got-the-wrong-answer-from-a-perfectly-good-log">#</a></h3>
+<p>The first attempt at matching these records was simple. Sleep for a second and a half, then take the last access line.</p>
+<p>I got a line. It was for an earlier call.</p>
+<p>The proxy could buffer its log. The client already had the new answer while the last line I could read still belonged to an earlier request. Waiting longer would make the code look reliable right up until it wasn't.</p>
+<figure><a href="../art/end-join.svg"><img alt="Calls two and four returned the same text from B with the same scores. Each belongs to a different request. Here the drawing abbreviates the IDs." height="332" loading="lazy" src="../art/end-join.svg" width="600"/></a><figcaption>Calls two and four returned the same text from B with the same scores. Each belongs to a different request. Here the drawing abbreviates the IDs.</figcaption></figure>
+<p>The <a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/assets/phase-09/pool_trial.py#L56-L68">revised join</a> polls for a bounded time. For a successful chat it expects one matching record at each point. If the evidence never arrives, the experiment fails to establish a route.</p>
+<p>Let's see if we can fool the offline check. Keep the second client reply, but give the checker just the fourth call's pool log. Then give it two copies of the right line. In another copy change the actual upstream while preserving the target. Finally let a token counter jump backwards as if the process had restarted. These are changes to copies in memory. The saved records stay untouched.</p>
+<a class="view-code" href="../code/09/11.html" id="example-11">View code <span>Match both proxies to the same request</span></a>
+<div class="snippet" id="example-12"><div><span>Offline output</span><a aria-label="Source for this result. Match both proxies to the same request" href="../code/09/11.html">Source</a></div><pre tabindex="0"><code>Original trial       accepted B
+Other B row only     rejected  0 matching pool records
+Duplicate row        rejected  2 matching pool records
+Upstream changed     rejected  target and upstream disagree
+Counter reset        rejected  counter moved backwards
+</code></pre></div>
+<p>The first rejection matters most to me. A checker matching the answer, the model, the load, the scores <strong>and the winning endpoint</strong> would still have accepted the wrong call.</p>
+<p>A retry in a real application makes this harder. One click might create two attempts. Give the operation a trace, the attempts separate spans and each attempted backend request its own identifying record. A <strong>span</strong> records one operation within a trace. <a href="https://www.w3.org/TR/trace-context/">W3C Trace Context</a> describes how a trace can continue across HTTP hops. Our lab used a correlation ID, a much smaller arrangement. The relationship between that ID and the completion ID is an observation to recheck whenever the gateway or engine changes.</p>
+<p>I would keep a few cheap observations all the time. Which component handled the call? What did it select? Did it complete? Keep prompts and model answers out of routine traces unless there's a specific, authorized reason to collect them. <a href="https://opentelemetry.io/docs/security/handling-sensitive-data/">OpenTelemetry's guidance</a> gives practical ways to limit what leaves a process.</p>
+<p>When those records no longer explain a stall, where do you add detail? <a href="https://www.usenix.org/conference/osdi26/presentation/wu-haonan">Wu and colleagues' StriaTrace study at OSDI 2026</a> follows the points where work has to wait for other work, reserving much of the expensive tracing for abnormal periods. Think back to <a href="vllm.html">the running batch in Chapter 4</a>. If two chats can share a step, attaching the whole cost of a busy worker to one request would repeat the mistake we just made with eight tokens.</p>
+<h2 id="run-the-same-six-questions-from-a-fresh-start">Run the same six questions from a fresh start<a aria-label="Link to Run the same six questions from a fresh start" class="anchor" href="#run-the-same-six-questions-from-a-fresh-start">#</a></h2>
+<p>The first and last requests have no deliberate background load. In between, put it on A, B, A, B. The <strong>question stays exactly the same</strong>. Try filling in the two serving columns before reading them.</p>
+<a class="view-code" href="../code/09/13.html" id="example-13">View code <span>Compare the two independent launches</span></a>
+<div class="snippet" id="example-14"><div><span>Offline output</span><a aria-label="Source for this result. Compare the two independent launches" href="../code/09/13.html">Source</a></div><pre tabindex="0"><code>trial  busy  first  repeat     first ms  repeat ms
+    1     -      A       A      291.631    261.297
+    2     A      B       B      250.201    272.250
+    3     B      A       A      128.701    184.431
+    4     A      B       B      131.091    129.982
+    5     B      A       A      163.178    136.359
+    6     -      A       B      129.427    125.410
+first  14 successes, 786 generated tokens
+repeat 14 successes, 786 generated tokens
+8 loaded trials reached the idle replica.
+</code></pre></div>
+<figure><a href="../art/end-repeat.svg"><img alt="The middle four choices follow the queue. The first and last requests in each run have tied scores. Each cell contains the observed endpoint." height="289" loading="lazy" src="../art/end-repeat.svg" width="600"/></a><figcaption>The middle four choices follow the queue. The first and last requests in each run have tied scores. Each cell contains the observed endpoint.</figcaption></figure>
+<p>Look at the last row. Our <a href="../code/files/lab/inference-results/phase09/pool-repeat.json.html">second launch</a> produced a different final choice. Both replicas had scored one. There's no contradiction. The <a href="https://github.com/llm-d/llm-d-router/blob/v1.0.0/pkg/epp/framework/plugins/scheduling/picker/maxscore/picker.go#L95-L123">picker implementation</a> sorts by score and rotates within groups of equal scores using a counter. The scores printed here don't include the original candidate ordering or that counter's value. We can't reconstruct the exact final tie from these logs or infer a long-run traffic split from four ties.</p>
+<p>Here's an independent check on the totals for <strong>one</strong> launch.</p>
 <div class="table" tabindex="0"><table>
 <thead>
 <tr>
-<th>Background load in order</th>
-<th>None</th>
-<th>A</th>
-<th>B</th>
-<th>A</th>
-<th>B</th>
-<th>None</th>
+<th>Kind of request</th>
+<th style="text-align:right">How many</th>
+<th style="text-align:right">Output tokens each</th>
+<th style="text-align:right">Output tokens</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>First run served by</td>
-<td>A</td>
-<td>B</td>
-<td>A</td>
-<td>B</td>
-<td>A</td>
-<td>A</td>
+<td>Foreground chats</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">18</td>
 </tr>
 <tr>
-<td><a href="../code/files/lab/inference-results/phase09/pool-repeat.json.html">Fresh start</a> served by</td>
-<td>A</td>
-<td>B</td>
-<td>A</td>
-<td>B</td>
-<td>A</td>
-<td>B</td>
+<td>Direct background completions</td>
+<td style="text-align:right">4 pairs</td>
+<td style="text-align:right">96</td>
+<td style="text-align:right">768</td>
+</tr>
+<tr>
+<td>Total</td>
+<td style="text-align:right">14</td>
+<td style="text-align:right"></td>
+<td style="text-align:right">786</td>
 </tr>
 </tbody>
 </table></div>
-<p>All eight loaded probes reached the idle server. Each run accounted for six foreground and eight background completions. The last tie changed hands. These few ties cannot establish the tie-breaking distribution. To measure a latency improvement we'd also need a competing policy under equivalent load and comparable cache conditions.</p>
-<h2 id="remove-the-component-in-the-middle">Remove the component in the middle<a aria-label="Link to Remove the component in the middle" class="anchor" href="#remove-the-component-in-the-middle">#</a></h2>
-<p>What happens when both servers can generate but nobody can pick one? The pool proxy had <code>failure_mode_allow: false</code>. The <a href="../code/files/lab/inference-learning-workbook/assets/phase-09/picker_fault.py.html">fault probe</a> stopped just the picker in the <a href="../lab/inference-learning-workbook/assets/phase-09/real-pool.html#repeat-from-a-clean-start">disposable pool</a>. The front router still chose the model. The <a href="../code/files/lab/inference-results/phase09/picker-fault.json.html">pool log</a> had no scores, target or upstream. The client saw 500 and neither engine counted a completion. Restarting the picker brought back one completion and <code>Blue.</code> The <a href="../code/files/lab/inference-results/phase09/picker-repeat.json.html">repeat</a> agreed.</p>
-<p>These particular status codes belong to this configuration. The evidence that distinguishes the incidents travels better.</p>
-<div class="table" tabindex="0"><table>
-<thead>
-<tr>
-<th>Symptom</th>
-<th>Last useful observation</th>
-<th>Where to look next</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>500 with both engines available</td>
-<td>Model chosen, pool target absent</td>
-<td>Picker availability and proxy failure policy</td>
-</tr>
-<tr>
-<td>502 with successful direct chat</td>
-<td>Response reader identifies an unfamiliar field</td>
-<td>Response schema and translation policy</td>
-</tr>
-<tr>
-<td>503 with a refused direct connection</td>
-<td>Engine listener unavailable</td>
-<td>Process, address and port</td>
-</tr>
-</tbody>
-</table></div>
-<h2 id="how-a-useful-bug-report-gets-smaller">How a useful bug report gets smaller<a aria-label="Link to How a useful bug report gets smaller" class="anchor" href="#how-a-useful-bug-report-gets-smaller">#</a></h2>
-<p>The strongest reproduction for the 502 fits in <a href="../code/files/lab/inference-learning-workbook/assets/phase-09/codec_probe.go.html">one Go file</a>. It hands a fixed response to the router's codec, the component that reads and writes protocol messages. Both sides use the same Chat format. No model or proxy is needed.</p>
-<a class="view-code" href="../code/09/05.html" id="example-05">View code <span>Replay the response through the codec</span></a>
-<p>Compare the <a href="../code/files/lab/inference-results/phase09/codec-release.json.html">release source results</a> with the <a href="../code/files/lab/inference-results/phase09/codec-target-main.json.html">later revision</a>. Both accept a plain reply. Only the later one accepts null and populated versions of the field, omitting both from output while preserving text, finish reason and usage. An invented unknown field survives in the later output. A malformed numeric <code>message</code> fails on both revisions, with or without the extension.</p>
-<p>That pattern is a clue to the design. The later <a href="https://github.com/vllm-project/semantic-router/blob/5b37ea275876c0e27333bca54d1b773b740d9937/src/semantic-router/pkg/protocolcodec/codec_openai_chat_response_wire.go#L152">wire type</a> recognizes the field, while a separate <a href="https://github.com/vllm-project/semantic-router/blob/5b37ea275876c0e27333bca54d1b773b740d9937/src/semantic-router/pkg/protocolcodec/chat_server_fields.go#L18">output rule</a> classifies it as server metadata. Searching for the field uncovered <a href="https://github.com/vllm-project/semantic-router/issues/6279">issue 6279</a> and <a href="https://github.com/vllm-project/semantic-router/pull/6280">merged change 6280</a>. The later checkout also passed <a href="../lab/inference-results/phase09/provider-tests.txt">11 response and 11 streaming fixtures</a>. We didn't deploy that checkout into the live pool.</p>
-<p>For a new symptom, keep the shortest failing input, a neighboring case that should pass and a malformed case that should still fail. Include exact revisions and the expected output fields. Check the project's <a href="https://vllm-sr.ai/community/contributor-guide/">contributor guide</a> and <a href="https://github.com/vllm-project/semantic-router/blob/5b37ea275876c0e27333bca54d1b773b740d9937/CONTRIBUTING.md#L36">acceptance workflow</a> before implementing a change. For this reproduction, upstream already had coverage. No issue or pull request was filed.</p>
-<p>The next time a user reports a missing answer, start with the smallest question that failed. Find the last component that saw it. Then follow the reply all the way home.</p>
-</div><section class="related"><h2>Keep exploring</h2><p><a href="../labs/integration.html">Trace an integration failure</a> <span class="arrow" aria-hidden="true">→</span></p><p><a href="../lab/inference-learning-workbook/assets/phase-09/codec.html">Should we file a bug for the 502?</a> <span class="arrow" aria-hidden="true">→</span></p><p><a href="../lab/inference-learning-workbook/assets/phase-09/real-pool.html">One model, two replicas and two routing decisions</a> <span class="arrow" aria-hidden="true">→</span></p><p><a href="../notes/pools.html">Did either model get the question?</a> <span class="arrow" aria-hidden="true">→</span></p><p><a href="../notes/reading.html">Where to look when the diagram ends</a> <span class="arrow" aria-hidden="true">→</span></p></section>
+<p>If you added the final counters from both engines in the first run, you got <strong>788</strong>. Go back to the first snapshot of that run. B already had two tokens and one successful request before we started counting. We don't need to know who put them there. Subtracting the starting readings keeps that earlier work out of the claim.</p>
+<p>So far the evidence supports a routing result. Each of the eight times we established a backlog, the foreground chat reached the idle engine. How much latency did that save? Look for the row where we deliberately sent Blue to the busy server under equivalent conditions. We never ran it.</p>
+<p>Think back to <a href="speculative-decoding.html#make-the-ordinary-decoder-a-fair-opponent">the ordinary decoder in Chapter 7</a>. We needed a fair opponent for the shortcut. Here I'd pair two runs, control the state of both caches, arrange comparable remaining work and alternate which policy goes first. I'd time from the same place in the client each time. For a streaming application I'd want the wait for first text and the worst gap later in the stream as well as completion time. As it stands, the twelve times are observations that go with the routes. They don't tell us how long the rejected route would have taken.</p>
+<h2 id="both-models-are-up-nobody-answers"><span id="remove-the-component-in-the-middle"></span>Both models are up. Nobody answers.<a aria-label="Link to Both models are up. Nobody answers." class="anchor" href="#both-models-are-up-nobody-answers">#</a></h2>
+<p>I want you to decide what to restart before you see the name of the failed component.</p>
+<p>The front router still selects <code>local-default</code>. The first proxy reaches its usual upstream at <code>host.docker.internal:18010</code>. Both engines answer their metrics requests. The pool access line has a request ID, but the scores, target and actual upstream are all empty. The client receives HTTP 500 and an empty body.</p>
+<p>Does the front proxy's upstream prove a model saw this request?</p>
+<p>That address belongs to the <strong>second proxy</strong> now. The first proxy got the question that far. The second one never recorded a destination. The earliest unanswered question is “Which replica?”</p>
+<p>In the <a href="../code/files/lab/inference-learning-workbook/assets/phase-09/picker_fault.py.html">fault drill</a> we stopped only the endpoint picker, then restarted the very same container. The helper verifies the saved container ID first. It attempts to start the picker again even if the middle probe fails. Here's what happened across both launches.</p>
+<a class="view-code" href="../code/09/15.html" id="example-15">View code <span>Locate the last completed hop in the outage</span></a>
+<div class="snippet" id="example-16"><div><span>Offline output</span><a aria-label="Source for this result. Locate the last completed hop in the outage" href="../code/09/15.html">Source</a></div><pre tabindex="0"><code>run      stage            health  chat  upstream  successes
+first    baseline            200   200         A          1
+first    picker stopped      200   500         -          0
+first    recovered           200   200         A          1
+repeat   baseline            200   200         A          1
+repeat   picker stopped      200   500         -          0
+repeat   recovered           200   200         A          1
+</code></pre></div>
+<p>The pool proxy has <code>failure_mode_allow: false</code>. Under <a href="https://www.envoyproxy.io/docs/envoy/v1.35.3/api-v3/extensions/filters/http/ext_proc/v3/ext_proc.proto">Envoy 1.35.3's external processing rules</a>, failure to establish the processing stream can end in a local 500. A timeout has different handling. Our <a href="../code/files/lab/inference-results/phase09/picker-fault.json.html">first</a> and <a href="../code/files/lab/inference-results/phase09/picker-repeat.json.html">second</a> records each show a 500, no upstream address and no increase in successful model requests. After the restart each shows one success and <code>Blue.</code></p>
+<p>This time there was no chat completion ID to start from on the failing request. The <a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/assets/phase-09/picker_fault.py#L6-L42">fault checker</a> records existing pool IDs first. It looks for one fresh record with the observed status, then follows that ID into the front access line and the policy log. That method depends on an isolated experiment. A shared proxy could easily serve two 500s while you were looking.</p>
+<figure><a href="../art/end-fault.svg"><img alt="Three incidents with a working policy decision. The last reliable observation points to a different next check each time." height="352" loading="lazy" src="../art/end-fault.svg" width="600"/></a><figcaption>Three incidents with a working policy decision. The last reliable observation points to a different next check each time.</figcaption></figure>
+<p>If you cover the left side of the figure with your hand, you can still diagnose all three cases. Cover the right side and try again. Those status codes were results of these particular configurations. The observations beside them are what tell us where to investigate.</p>
+<p>It's tempting to change the proxy to let traffic pass when the picker is unreachable. But who would supply the destination header, and which endpoints would still be eligible? The <a href="https://github.com/llm-d/llm-d/blob/main/docs/operations/components/router-high-availability.md">llm-d high availability guide</a> describes deployments with other pickers able to serve. That's an alternative architecture to test. This experiment has exactly one picker.</p>
+<p>A <a href="https://cloudintelligenceworkshop.org/papers/aiops26-Ranganathan.pdf">2026 study by Ranganathan and colleagues</a> looked at 156 severe incidents on one large model-serving platform. Roughly three quarters were detected automatically. Much of the work of choosing and carrying out a remedy was still manual. Our tiny example gives me a reason to take that distinction seriously. Restarting the engines in this incident would have emptied two caches and left the failed component exactly where it was.</p>
+<h2 id="turn-an-incident-into-a-question-a-maintainer-can-answer"><span id="how-a-useful-bug-report-gets-smaller"></span>Turn an incident into a question a maintainer can answer<a aria-label="Link to Turn an incident into a question a maintainer can answer" class="anchor" href="#turn-an-incident-into-a-question-a-maintainer-can-answer">#</a></h2>
+<p>Let's go back to the 502. Here's a first draft of the issue.</p>
+<blockquote>
+<p>I deployed a model behind two gateways. The health check passes, but the chat fails. Is there something wrong with the model?</p>
+</blockquote>
+<p>How much would a maintainer need to install to find out? And what if they point out, quite reasonably, that we observed the 502 <em>before</em> we put a second gateway in the path?</p>
+<p>Cross out the second gateway, the picker and the extra model. Now look at the question we actually want answered. “Will this reader accept a chat reply if its first choice contains <code>weight_versions: null</code>?”</p>
+<p>We already know what the reply should look like. <strong>We can write it down.</strong> That lets us cross out the model itself, its weights, its tokenizer, Docker and both network connections.</p>
+<p>The <a href="../code/files/lab/inference-learning-workbook/assets/phase-09/codec_probe.go.html">small Go probe</a> builds a complete response with an assistant message, a stop reason and 36 + 3 tokens. It first checks that each sample parses as JSON. Then it calls the project's <code>TranslateResponse</code> with OpenAI Chat as the input and output format. There is no application mutation. This is a deliberately constructed <strong>fixture</strong>, a fixed input for a repeatable test. It doesn't pretend to be a packet captured during the outage.</p>
+<figure><a href="../art/end-fixtures.svg"><img alt="Feed each fixture to both source revisions. The answer with a version span changes outcome. Both still refuse a number in place of a message." height="322" loading="lazy" src="../art/end-fixtures.svg" width="600"/></a><figcaption>Feed each fixture to both source revisions. The answer with a version span changes outcome. Both still refuse a number in place of a message.</figcaption></figure>
+<p>I'd like a test that can tell three explanations apart.</p>
+<ol>
+<li>The reader has trouble with this particular answer. Try the answer with no extension at all.</li>
+<li>The reader objects to the extra member. Send it first as null and then with a value. Try a made-up field as well.</li>
+<li>A later reader accepts anything it can parse as JSON. Replace the entire message object with the number 42, with and without the extension. Both documents are legal JSON. Neither is the chat message we want to deliver.</li>
+</ol>
+<p>We ran all six cases in <a href="https://github.com/vllm-project/semantic-router/tree/6573123715e214a9eaa3ad23372ee5157411e519">the release source</a> and <a href="https://github.com/vllm-project/semantic-router/tree/5b37ea275876c0e27333bca54d1b773b740d9937">a later pinned checkout</a>. The reader below checks that each pair used identical inputs. <code>plain</code> means we got the answer back without either test extension. <code>unknown</code> means the invented field reached the client too. Every accepted case is checked for text, stop reason and usage.</p>
+<a class="view-code" href="../code/09/17.html" id="example-17">View code <span>Compare six inputs across two revisions</span></a>
+<div class="snippet" id="example-18"><div><span>Offline output</span><a aria-label="Source for this result. Compare six inputs across two revisions" href="../code/09/17.html">Source</a></div><pre tabindex="0"><code>case                          release  later
+no extension                  plain    plain
+null                          reject   plain
+populated                     reject   plain
+unknown control               reject   unknown
+malformed without extension   reject   reject
+malformed choice              reject   reject
+</code></pre></div>
+<p>The <a href="../code/files/lab/inference-results/phase09/codec-release.json.html">release result</a> has one success. The first two rows isolate the field. Add it with a null value and the same reader refuses the same answer. We didn't need a proxy to produce the change.</p>
+<p>The <a href="../code/files/lab/inference-results/phase09/codec-target-main.json.html">later result</a> has four successes. A numeric message still fails in both forms. A null and a populated version list now both get through the reader, and neither appears in the answer it writes. The made-up field does appear.</p>
+<p>That last line of reasoning stopped me. How could it pass an unfamiliar field through while removing one it understood?</p>
+<h2 id="the-field-that-came-back">The field that came back<a aria-label="Link to The field that came back" class="anchor" href="#the-field-that-came-back">#</a></h2>
+<p>We need a distinction that's easy to miss in the names of the functions. The router can retain <strong>two representations</strong> of a response.</p>
+<p>Imagine a clerk entering a letter into a form and keeping a copy of the letter. There is no box on the form for an unfamiliar instruction. If the clerk later sends you a copy of the letter, you can still read the instruction. If the clerk writes a fresh letter from the form, it's gone. The office can also have a rule that certain internal annotations must come off even the copy.</p>
+<p>Let's give the later checkout a single choice with <strong>both</strong> annotations. A populated <code>weight_versions</code> list and a made-up <code>example_unknown_probe: true</code>. We'll inspect the diagnostics <em>and</em> read the returned bytes.</p>
+<figure><a href="../art/end-envelope.svg"><img alt="Both extra fields are absent from the neutral answer. The saved copy still contains the unknown flag. The same input can therefore produce two different outgoing documents." height="412" loading="lazy" src="../art/end-envelope.svg" width="600"/></a><figcaption>Both extra fields are absent from the neutral answer. The saved copy still contains the unknown flag. The same input can therefore produce two different outgoing documents.</figcaption></figure>
+<p>Our <a href="../code/files/examples/capstone/fields.go.html">second Go experiment</a> takes seven small fixtures through three policies. It runs in the later checkout only. Here is how to read the <a href="../code/files/examples/capstone/fields.json.html">21 results</a>.</p>
+<ul>
+<li><strong>Default.</strong> Use the ordinary policy for this in-process call, including bounded preservation of a source document.</li>
+<li><strong>No source.</strong> Turn source preservation off. The reply has to be written from the parsed representation.</li>
+<li><strong>Strict.</strong> Start again from default and ask the codec to reject undeclared upstream members. This is a <a href="https://github.com/vllm-project/semantic-router/blob/5b37ea275876c0e27333bca54d1b773b740d9937/src/semantic-router/pkg/llmprotocol/policy.go#L129-L135">Go conformance test setting</a>. You won't find a switch for it in the lab YAML.</li>
+</ul>
+<p>Predict the default column for <code>both</code>. Then check how many diagnostics say <code>dropped</code>.</p>
+<a class="view-code" href="../code/09/19.html" id="example-19">View code <span>Check which fields reach the caller under three policies</span></a>
+<div class="snippet" id="example-20"><div><span>Offline output</span><a aria-label="Source for this result. Check which fields reach the caller under three policies" href="../code/09/19.html">Source</a></div><pre tabindex="0"><code>input       default  no source  strict   dropped at default
+plain       plain    plain      plain    0
+null        plain    plain      plain    0
+versions    plain    plain      plain    1
+unknown     unknown  plain      reject   1
+both        unknown  plain      reject   2
+nested      nested   plain      reject   1
+malformed   reject   reject     reject   0
+Both fields, default policy
+  dropped choices[].example_unknown_probe
+  dropped choices.weight_versions
+</code></pre></div>
+<p><strong>Two dropped. One still in the client body.</strong> It's a real result from that checkout and a useful warning about what a metric or log line might count.</p>
+<p>Take a pencil to the <a href="https://github.com/vllm-project/semantic-router/blob/5b37ea275876c0e27333bca54d1b773b740d9937/src/semantic-router/pkg/protocolcodec/engine.go#L277-L318">translation function</a>. Circle three return values from the decode step. <code>response</code> holds the neutral record, <code>envelope</code> can hold source material and <code>diagnostics</code> reports decisions about fields. Follow each to the encoder.</p>
+<ol>
+<li><a href="https://github.com/vllm-project/semantic-router/blob/5b37ea275876c0e27333bca54d1b773b740d9937/src/semantic-router/pkg/protocolcodec/upstream_unknown_fields.go#L18-L52">Unknown upstream fields</a> can be left out of what the typed decoder processes. The neutral record has no place for our invented flag. The <a href="https://github.com/vllm-project/semantic-router/blob/5b37ea275876c0e27333bca54d1b773b740d9937/src/semantic-router/pkg/protocolcodec/codec_openai_chat_response_wire.go#L137-L153">choice type knows about version spans</a>, but the version information also stays out of the model's answer. A populated list gets a diagnostic. Null doesn't.</li>
+<li>The <a href="https://github.com/vllm-project/semantic-router/blob/5b37ea275876c0e27333bca54d1b773b740d9937/src/semantic-router/pkg/protocolcodec/codec_openai_chat_response.go#L61-L88">decoder</a> can prepare a source copy for replay. The <a href="https://github.com/vllm-project/semantic-router/blob/5b37ea275876c0e27333bca54d1b773b740d9937/src/semantic-router/pkg/protocolcodec/chat_server_fields.go#L11-L34">server-field list</a> names version spans. That list controls what gets removed from the copy. Our invented flag isn't on the list.</li>
+<li>When <a href="https://github.com/vllm-project/semantic-router/blob/5b37ea275876c0e27333bca54d1b773b740d9937/src/semantic-router/pkg/llmprotocol/policy.go#L280-L293">the replay conditions</a> hold, <a href="https://github.com/vllm-project/semantic-router/blob/5b37ea275876c0e27333bca54d1b773b740d9937/src/semantic-router/pkg/protocolcodec/codec_openai_chat_response.go#L364-L390">the encoder</a> can use the filtered source. Disable that path and it builds the outgoing document from the parsed answer instead. Now neither field is there.</li>
+</ol>
+<p>Read the <code>nested</code> row too. We invented a small <code>extra_content</code> object under <code>message</code>, in the same position as the Chapter 0 symptom. It survived one path, vanished on another and failed the conformance test. We used a harmless marker in a synthetic document. This test says nothing about whether a real provider would accept a follow-up turn with its original metadata.</p>
+<p>The word “replay” is doing some new work here. We're still handling <strong>one</strong> response. No later question arrived. We haven't fetched a stored turn, served a cached answer or reused model keys and values. We're choosing which representation of this reply to write to the socket.</p>
+<p>If a reader depends on an extension, an HTTP 200 is a very weak compatibility test. Put a recognizable value in that field and check for it at the consuming end. Sometimes the contract requires its removal. Write that assertion down too.</p>
+<h2 id="the-issue-we-decided-to-leave-closed">The issue we decided to leave closed<a aria-label="Link to The issue we decided to leave closed" class="anchor" href="#the-issue-we-decided-to-leave-closed">#</a></h2>
+<p>I searched the upstream tracker for the field name, then for the symptom in the reader. <a href="https://github.com/vllm-project/semantic-router/issues/6279">Issue 6279</a> describes the trouble with serving metadata across a wider set of replies and streams. <a href="https://github.com/vllm-project/semantic-router/pull/6280">Change 6280</a> was merged on 11 November 2026. A reader with a release predating that work could still hit the problem after the issue was closed.</p>
+<p>Which should we trust, the merged change or the failed request? We can keep both. One describes an upstream code change. The other describes a specific installed combination. The old image and the release source behaved alike on our example. We don't have a build attestation connecting that image to that exact commit. The later checkout contains other changes too, so comparing these two points doesn't isolate the first commit that changed every output field.</p>
+<p>I wanted to know what else the maintainers had already checked. In <a href="https://github.com/vllm-project/semantic-router/blob/5b37ea275876c0e27333bca54d1b773b740d9937/src/semantic-router/pkg/protocolcodec/vllm_serving_metadata_test.go#L118-L158">the provider tests</a> a set of captured responses includes reasoning, tool calls and per-request measurements. There's a separate set of streams. A stream sends pieces of an answer, and a field may appear only on the last piece. A complete JSON reply can't exercise that path.</p>
+<p>We ran those two suites again, this time also checking how populated metadata is diagnosed and what happens if a stream claims to contain non-text output. The following check compares subtest names with the original run.</p>
+<a class="view-code" href="../code/09/21.html" id="example-21">View code <span>Read the reply and streaming test results</span></a>
+<div class="snippet" id="example-22"><div><span>Offline output</span><a aria-label="Source for this result. Read the reply and streaming test results" href="../code/09/21.html">Source</a></div><pre tabindex="0"><code>provider-tests.txt    11 replies  11 streams
+provider-repeat.txt   11 replies  11 streams
+PASS TestVLLMServingMetadataDiagnostics
+PASS TestVLLMOmniNonTextChunkIsRefused
+</code></pre></div>
+<p>The last test deliberately changes the modality of a recorded text chunk. The newer reader is supposed to refuse media it can't treat as text. Seeing <code>PASS</code> for a test of rejection is a useful way to end this investigation. We needed a reader that knew where to be strict.</p>
+<p>Those fixtures include earlier provider versions. Passing them and replaying our documents on the later source still leaves one deployment question open. Could we remove the adapter from a particular running stack? Test a replacement image in isolation with that gateway's policy and real client, including streaming if the application uses it. Our two live CPU servers still used the adapter.</p>
+<h3 id="the-report-i-would-want-to-receive">The report I would want to receive<a aria-label="Link to The report I would want to receive" class="anchor" href="#the-report-i-would-want-to-receive">#</a></h3>
+<p>Here is the short version I'd keep in the project notebook. Enough detail to decide whether to pick it up, without anybody's request logs.</p>
+<blockquote>
+<p><strong>Symptom.</strong> A direct, non-streaming vLLM 0.35.0 CPU chat produced text. Behind Semantic Router v0.4.0 and Envoy 1.35.3, three routed chats returned 502. The router reported an undeclared field on the first choice.</p>
+<p><strong>Smallest reproduction.</strong> Run <a href="../code/files/lab/inference-learning-workbook/assets/phase-09/codec_probe.go.html">the six-case probe</a> with the default Chat-to-Chat path at <code>6573123</code>. The plain answer passes. Adding only <code>choices[0].weight_versions = null</code> makes it fail. A number in place of a message should remain invalid.</p>
+<p><strong>Disposition.</strong> At <code>5b37ea2</code> the null and populated cases preserve text, finish reason and usage. Both malformed cases still fail. The output omits the version field. Related work is in 6279 and 6280. No new report for this reproduction. Deploying that later snapshot remains untested.</p>
+</blockquote>
+<p>For a <em>new</em> failure, start with the same small contrast. Write the request that fails, its nearest passing neighbor and a neighboring error that should remain an error. Record the revision, device, policy and exactly what the consumer saw. Link the nearest test. Remove identifying headers, credentials, private input and internal addresses before sharing anything. Then check whether somebody has already fixed or claimed the work.</p>
+<p>At the time of this investigation the <a href="https://github.com/vllm-project/semantic-router/blob/5b37ea275876c0e27333bca54d1b773b740d9937/CONTRIBUTING.md#L36-L69">Semantic Router contribution guide</a> asked for an accepted tracking issue with one owning workgroup before a substantial implementation or pull request. Acceptance, readiness and assignment have separate meanings. Check the <a href="https://github.com/vllm-project/semantic-router/blob/main/CONTRIBUTING.md">current workflow</a> before starting. No issue, comment or pull request was submitted for this case.</p>
+<h2 id="run-the-experiments-yourself">Run the experiments yourself<a aria-label="Link to Run the experiments yourself" class="anchor" href="#run-the-experiments-yourself">#</a></h2>
+<p>If your question is “Can I check how we reached these conclusions?”, run <code>python3 -B tools/inspect_capstone.py all</code> from the unpacked book directory. That reads the saved observations. If it's “Will my software do the same thing?”, choose a fresh experiment below.</p>
+<p><strong>Start here for either experiment.</strong> Use a new Bash or Zsh session at the root of the <a href="../inside-inference-code.zip">code download</a>. Keep it open. Everything you make belongs in a new private directory. It can contain service settings and local credentials. Keep it out of version control.</p>
+<a class="view-code" href="../code/09/23.html" id="example-23">View code <span>Prepare a separate working directory</span></a>
+<p>Stop if any setup command fails. Review the code before running it. The fresh experiments download software. The printed results earlier in the chapter come from the files linked beside them.</p>
+<h3 id="read-the-same-answer-with-two-versions-of-the-code">Read the same answer with two versions of the code<a aria-label="Link to Read the same answer with two versions of the code" class="anchor" href="#read-the-same-answer-with-two-versions-of-the-code">#</a></h3>
+<p>I'd do this one first. You need Git and Go. The recorded runs used Go 1.27.2. Each detached worktree gives you a directory at one exact commit. The two directories share a Git download. Both use the very same probe from the book.</p>
+<a class="view-code" href="../code/09/24.html" id="example-24">View code <span>Open the release and later source side by side</span></a>
+<p>Run each probe <em>inside</em> the module whose code you're testing. The first run can spend a while downloading and compiling dependencies. The last command also runs the four upstream tests. Look for their names and the final <code>PASS</code>.</p>
+<a class="view-code" href="../code/09/25.html" id="example-25">View code <span>Run both codec probes and the provider tests</span></a>
+<p>Compare the cases, including the failures. This leaves the build metadata out of the comparison. If a case differs, open the two files and check the first difference before interpreting the rest.</p>
+<a class="view-code" href="../code/09/26.html" id="example-26">View code <span>Compare your results with the book</span></a>
+<p>The third file has seven rows. Each row contains three policy runs. A useful next experiment is to change only the value of the invented flag. If you send <code>false</code>, how would you check whether the reader kept it or dropped it? A test for truth alone would give the same result both ways. Look for membership in the outgoing object.</p>
+<h3 id="bring-up-one-engine">Bring up one engine<a aria-label="Link to Bring up one engine" class="anchor" href="#bring-up-one-engine">#</a></h3>
+<p>Use a dedicated, disposable local Docker setup. The measured path used an Apple Silicon Mac, a Linux ARM64 Docker VM with 14 visible CPUs and about 16 GiB of RAM, and access from containers to the host's loopback via <code>host.docker.internal</code>. The pool needs CPU IDs 0 through 7. The <a href="../code/files/lab/inference-learning-workbook/assets/phase-09/replica_pool.sh.html">launcher</a> gives each engine four threads and a 5 GiB limit. Leave room for the other services, images and weights.</p>
+<p>Verify the Docker context points to your lab. If any matching names or listeners appear, leave them alone and use a different lab. An unused port normally prints nothing.</p>
+<a class="view-code" href="../code/09/27.html" id="example-27">View code <span>Check the Docker context, names and ports</span></a>
+<p>Install the same router CLI used in Chapter 1. The second Python environment is just for fetching the model. If you have <a href="kv-cache.html">Chapter 5's full BF16 checkpoint</a>, you can use its absolute directory as <code>CPU_MODEL</code> and skip the download. The four-bit MLX folder won't work here.</p>
+<a class="view-code" href="../code/09/28.html" id="example-28">View code <span>Install an isolated router CLI</span></a>
+<a class="view-code" href="../code/09/29.html" id="example-29">View code <span>Download the pinned CPU checkpoint</span></a>
+<p>Fetch the images before starting any services. Save the identifiers you actually received. Repeating a tag months later can give you a different image.</p>
+<a class="view-code" href="../code/09/30.html" id="example-30">View code <span>Fetch the six images and record their identifiers</span></a>
+<p>Make one copy of the launcher with the middleware option removed. Keep <code>compat.py</code> beside it because the launcher still mounts that file. Print a setup line for <strong>a second terminal</strong>. Paste the printed line there. Keep terminal one for the gateway and the probes.</p>
+<a class="view-code" href="../code/09/31.html" id="example-31">View code <span>Prepare the bare control and second terminal</span></a>
+<p><strong>Terminal two.</strong> Start the adapted engine in the foreground. Leave it running. Each time you start an engine in this terminal, wait for it to serve HTTP before doing the next check.</p>
+<a class="view-code" href="../code/09/32.html" id="example-32">View code <span>Start vLLM with the response adapter</span></a>
+<p><strong>Terminal one.</strong> Verify the alias, then start the dedicated gateway in the new directory. The helper sets the active configuration for this isolated stack. If <code>/v1/models</code> doesn't list <code>lab-engine</code>, check terminal two first.</p>
+<a class="view-code" href="../code/09/33.html" id="example-33">View code <span>Validate the alias and start the first gateway</span></a>
+<p>Run the three prompts. A line shows direct, routed and management status, then the routed text and error type. Check the texts as well as the status codes. The probe checks for a nonempty answer, so an eloquent mistake could pass.</p>
+<a class="view-code" href="../code/09/34.html" id="example-34">View code <span>Send the three direct and routed pairs</span></a>
+<p>Press Control-C in terminal two. Wait for <code>guide-capstone-engine</code> to exit. Leave the gateway up. In terminal one, the next probe should see no HTTP response on the direct port and an error through the proxy.</p>
+<a class="view-code" href="../code/09/35.html" id="example-35">View code <span>Probe the route with the engine down</span></a>
+<p><strong>Terminal two.</strong> Start the copy without the adapter.</p>
+<a class="view-code" href="../code/09/36.html" id="example-36">View code <span>Start the same engine without the adapter</span></a>
+<p><strong>Terminal one.</strong> Run the restored-service test against that copy. Here we deliberately expect its success check to fail. The script writes its observations first. Verify a direct 200, a routed 502 and the precise error in the router log. A startup failure or any other assertion won't establish this result.</p>
+<a class="view-code" href="../code/09/37.html" id="example-37">View code <span>Reproduce the 502 and read the router error</span></a>
+<p>Stop the bare engine with Control-C. Start the adapted one again with <code>sh "$P9/serve.sh"</code> in terminal two. In terminal one verify recovery. These helpers create new files and refuse to overwrite old evidence.</p>
+<a class="view-code" href="../code/09/38.html" id="example-38">View code <span>Check that the reply comes back again</span></a>
+<p>This pair repeats the controlled comparison. We left the additional instrumentation from the initial discovery out of both launches. Stop the engine in terminal two. In terminal one check the stack name before stopping the gateway. Verify port 18010 is free before giving it to the pool.</p>
+<a class="view-code" href="../code/09/39.html" id="example-39">View code <span>Stop the first gateway and check the shared port</span></a>
+<h3 id="give-the-same-port-to-a-pool">Give the same port to a pool<a aria-label="Link to Give the same port to a pool" class="anchor" href="#give-the-same-port-to-a-pool">#</a></h3>
+<p>Continue in terminal one. The namespace holder has a 30-minute lifetime. Read the steps before starting, and keep the state directory until cleanup. Service startup can take a while. If the launcher fails, go to cleanup before trying again.</p>
+<a class="view-code" href="../code/09/40.html" id="example-40">View code <span>Launch the second proxy, picker and replicas</span></a>
+<p>Now send the six short chats. Read <code>runs[1]</code> in your new file. Did the backlog survive until the short chat started? Was the chosen endpoint also the actual upstream? Your request IDs will differ. The ties, times and number of background tokens during the chat can vary too.</p>
+<a class="view-code" href="../code/09/41.html" id="example-41">View code <span>Create the backlog and follow six chats</span></a>
+<p>Only if the pool is healthy and dedicated to you, try the optional interruption. This command stops the actual picker in that pool. Check for a successful recovery and read the middle row even if the check passes.</p>
+<a class="view-code" href="../code/09/42.html" id="example-42">View code <span>Interrupt and restore the lab picker</span></a>
+<p><strong>Clean up even if the probes fail.</strong> Verify the running names belong to this exercise. Stop the gateway if you started it and use the recorded pool IDs to stop and remove the pool containers. To repeat from scratch, use new paths for both <code>pool</code> and <code>pool-state</code> in the pool setup. Keep the same image identifiers for comparison.</p>
+<a class="view-code" href="../code/09/43.html" id="example-43">View code <span>Stop the gateway and remove the recorded pool</span></a>
+<h2 id="back-at-the-shop">Back at the shop<a aria-label="Link to Back at the shop" class="anchor" href="#back-at-the-shop">#</a></h2>
+<p>The key is still in the lock. You tell the person on the phone that the gateway is answering, the model can generate text and a reply now makes it all the way back through two proxies. You even know which replica handled the last call.</p>
+<p>“Good,” she says. “Where's my order?”</p>
+<p>I love that question because we haven't answered it once.</p>
+<p>Our <a href="the-request.html">first customer</a> said, “I have a question about my order.” A system could pass every test in this chapter and reply, with perfect punctuation, that the parcel had shipped yesterday. The parcel could still be on the counter.</p>
+<figure><a href="../art/end-close.svg"><img alt="The health check reaches one process. A synthetic chat tests a longer path. The last test needs an application that can look up a real test order and keep two conversations apart." height="327" loading="lazy" src="../art/end-close.svg" width="600"/></a><figcaption>The health check reaches one process. A synthetic chat tests a longer path. The last test needs an application that can look up a real test order and keep two conversations apart.</figcaption></figure>
+<p>Here's the test I'd ask for before opening an order desk. Give two test accounts different orders. Put one order on the counter and mark the other as shipped in the test database. Leave everything else about the two conversations as similar as possible. Ask about one order, then the other. Reverse the order of the questions. Resume each conversation with just “Has it left yet?”</p>
+<p>You know why I'd run them in both directions. <a href="model-selection.html">Invoice 18</a> was worth 96.10 until someone asked about invoice 17 first. You also know why I'd leave the number out of the follow-up. <a href="semantic-router.html">The clerk who remembered ORD-42</a> could do it with a copy of one conversation. Now we need the right conversation, permission to read that order and an answer grounded in its current state.</p>
+<p>Then take the parcel off the counter. Record the shipment. Ask the <strong>same question</strong> again.</p>
+<p>This time the right answer has changed.</p>
+<p>A <a href="https://arxiv.org/abs/2611.25905">November 2026 preprint by Gretz and colleagues</a> gives an engineering reason to keep several kinds of test. In their vLLM experiments, synthetic traffic, replayed sessions and live runs each exercised Python paths the others missed. The one-word probe is worth keeping because it will still tell us where an answer disappeared. The order test earns its place because the one-word probe can't tell us when an answer went stale.</p>
+<p>We haven't built the shop's order system here. I'd keep that feature closed until those checks pass. But I'd keep the very first command we ran, too. On a bad morning, finding a healthy router in a second is genuinely useful.</p>
+<p>In Chapter 0 I looked at <code>healthy</code> and wondered whether I could let the customer in.</p>
+<p>Now I know who said it. And I know who to ask next.</p>
+</div><section class="related"><h2>Keep exploring</h2><p><a href="../labs/integration.html">Trace an integration failure</a> <span class="arrow" aria-hidden="true">→</span></p><p><a href="../lab/inference-learning-workbook/assets/phase-09/codec.html">Should we file a bug for the 502?</a> <span class="arrow" aria-hidden="true">→</span></p><p><a href="../lab/inference-learning-workbook/assets/phase-09/real-pool.html">One model, two replicas and two routing decisions</a> <span class="arrow" aria-hidden="true">→</span></p><p><a href="../notes/atlas.html">A visual index of one request</a> <span class="arrow" aria-hidden="true">→</span></p><p><a href="../notes/pools.html">Did either model get the question?</a> <span class="arrow" aria-hidden="true">→</span></p><p><a href="../notes/reading.html">Where to look when the diagram ends</a> <span class="arrow" aria-hidden="true">→</span></p></section>
     <div class="feedback"><a href="https://github.com/sharanharsoor/inside-inference/blob/main/chapters/09.md">Read the Markdown ↗</a><a href="https://github.com/sharanharsoor/inside-inference/edit/main/chapters/09.md">Suggest an edit ↗</a></div>
     <nav class="pagepair" aria-label="Continue reading"><a href="llm-d.html"><small>← Previous</small>The replica that forgot the prompt</a><span></span></nav></article></main>
 <footer class="wide"><a class="brand" href="../index.html"><img width="32" height="32" alt="" src="../theme/mark.svg">Inside Inference</a><span>Written by <a href="https://github.com/sharanharsoor">Sharan Harsoor</a></span><a href="https://github.com/sharanharsoor/inside-inference/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="#main">Back to top ↑</a></footer>

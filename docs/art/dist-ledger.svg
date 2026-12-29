@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="317" viewBox="0 0 600 317" role="img" aria-labelledby="title desc">
+<title id="title">Two ways to divide ten requests</title>
+<desc id="desc">Each server handles five requests under either rule. Alternation gets one complete hit. Affinity gets eight.</desc>
+<rect width="600" height="317" fill="#fffefa"/>
+<text x="25" y="36" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">BOOK</text>
+<text x="154" y="37" fill="#1c302f" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="21" text-anchor="middle">X</text>
+<text x="198" y="37" fill="#1c302f" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="21" text-anchor="middle">X</text>
+<text x="242" y="37" fill="#1c302f" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="21" text-anchor="middle">Y</text>
+<text x="286" y="37" fill="#1c302f" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="21" text-anchor="middle">Y</text>
+<text x="330" y="37" fill="#1c302f" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="21" text-anchor="middle">X</text>
+<text x="374" y="37" fill="#1c302f" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="21" text-anchor="middle">X</text>
+<text x="418" y="37" fill="#1c302f" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="21" text-anchor="middle">Y</text>
+<text x="462" y="37" fill="#1c302f" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="21" text-anchor="middle">Y</text>
+<text x="506" y="37" fill="#1c302f" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="21" text-anchor="middle">X</text>
+<text x="550" y="37" fill="#1c302f" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="21" text-anchor="middle">Y</text>
+<text x="24" y="88" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="20" text-anchor="start">Alternate</text>
+<text x="24" y="126" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="start">Reused</text>
+<text x="154" y="88" fill="#1c302f" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="20" text-anchor="middle">A</text>
+<rect x="136" y="102" width="36" height="33" rx="4" fill="#fffefa" stroke="#c6cdc7" stroke-width="1.5"/>
+<text x="154" y="125" fill="#495956" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="18" text-anchor="middle">0</text>
+<text x="198" y="88" fill="#1c302f" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="20" text-anchor="middle">B</text>
+<rect x="180" y="102" width="36" height="33" rx="4" fill="#fffefa" stroke="#c6cdc7" stroke-width="1.5"/>
+<text x="198" y="125" fill="#495956" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="18" text-anchor="middle">0</text>
+<text x="242" y="88" fill="#1c302f" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="20" text-anchor="middle">A</text>
+<rect x="224" y="102" width="36" height="33" rx="4" fill="#fffefa" stroke="#c6cdc7" stroke-width="1.5"/>
+<text x="242" y="125" fill="#495956" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="18" text-anchor="middle">0</text>
+<text x="286" y="88" fill="#1c302f" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="20" text-anchor="middle">B</text>
+<rect x="268" y="102" width="36" height="33" rx="4" fill="#fffefa" stroke="#c6cdc7" stroke-width="1.5"/>
+<text x="286" y="125" fill="#495956" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="18" text-anchor="middle">0</text>
+<text x="330" y="88" fill="#1c302f" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="20" text-anchor="middle">A</text>
+<rect x="312" y="102" width="36" height="33" rx="4" fill="#fffefa" stroke="#c6cdc7" stroke-width="1.5"/>
+<text x="330" y="125" fill="#495956" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="18" text-anchor="middle">0</text>
+<text x="374" y="88" fill="#1c302f" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="20" text-anchor="middle">B</text>
+<rect x="356" y="102" width="36" height="33" rx="4" fill="#fffefa" stroke="#c6cdc7" stroke-width="1.5"/>
+<text x="374" y="125" fill="#495956" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="18" text-anchor="middle">0</text>
+<text x="418" y="88" fill="#1c302f" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="20" text-anchor="middle">A</text>
+<rect x="400" y="102" width="36" height="33" rx="4" fill="#fffefa" stroke="#c6cdc7" stroke-width="1.5"/>
+<text x="418" y="125" fill="#495956" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="18" text-anchor="middle">0</text>
+<text x="462" y="88" fill="#1c302f" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="20" text-anchor="middle">B</text>
+<rect x="444" y="102" width="36" height="33" rx="4" fill="#fffefa" stroke="#c6cdc7" stroke-width="1.5"/>
+<text x="462" y="125" fill="#495956" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="18" text-anchor="middle">0</text>
+<text x="506" y="88" fill="#1c302f" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="20" text-anchor="middle">A</text>
+<rect x="488" y="102" width="36" height="33" rx="4" fill="#fffefa" stroke="#c6cdc7" stroke-width="1.5"/>
+<text x="506" y="125" fill="#495956" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="18" text-anchor="middle">0</text>
+<text x="550" y="88" fill="#1c302f" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="20" text-anchor="middle">B</text>
+<rect x="532" y="102" width="36" height="33" rx="4" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="550" y="125" fill="#09665e" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="18" text-anchor="middle">16</text>
+<path d="M16 149 H584" fill="none" stroke="#c6cdc7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"/>
+<text x="24" y="184" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="20" text-anchor="start">Affinity</text>
+<text x="24" y="222" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="start">Reused</text>
+<text x="154" y="184" fill="#1c302f" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="20" text-anchor="middle">A</text>
+<rect x="136" y="198" width="36" height="33" rx="4" fill="#fffefa" stroke="#c6cdc7" stroke-width="1.5"/>
+<text x="154" y="221" fill="#495956" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="18" text-anchor="middle">0</text>
+<text x="198" y="184" fill="#1c302f" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="20" text-anchor="middle">A</text>
+<rect x="180" y="198" width="36" height="33" rx="4" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="198" y="221" fill="#09665e" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="18" text-anchor="middle">16</text>
+<text x="242" y="184" fill="#1c302f" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="20" text-anchor="middle">B</text>
+<rect x="224" y="198" width="36" height="33" rx="4" fill="#fffefa" stroke="#c6cdc7" stroke-width="1.5"/>
+<text x="242" y="221" fill="#495956" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="18" text-anchor="middle">0</text>
+<text x="286" y="184" fill="#1c302f" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="20" text-anchor="middle">B</text>
+<rect x="268" y="198" width="36" height="33" rx="4" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="286" y="221" fill="#09665e" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="18" text-anchor="middle">16</text>
+<text x="330" y="184" fill="#1c302f" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="20" text-anchor="middle">A</text>
+<rect x="312" y="198" width="36" height="33" rx="4" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="330" y="221" fill="#09665e" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="18" text-anchor="middle">16</text>
+<text x="374" y="184" fill="#1c302f" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="20" text-anchor="middle">A</text>
+<rect x="356" y="198" width="36" height="33" rx="4" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="374" y="221" fill="#09665e" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="18" text-anchor="middle">16</text>
+<text x="418" y="184" fill="#1c302f" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="20" text-anchor="middle">B</text>
+<rect x="400" y="198" width="36" height="33" rx="4" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="418" y="221" fill="#09665e" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="18" text-anchor="middle">16</text>
+<text x="462" y="184" fill="#1c302f" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="20" text-anchor="middle">B</text>
+<rect x="444" y="198" width="36" height="33" rx="4" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="462" y="221" fill="#09665e" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="18" text-anchor="middle">16</text>
+<text x="506" y="184" fill="#1c302f" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="20" text-anchor="middle">A</text>
+<rect x="488" y="198" width="36" height="33" rx="4" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="506" y="221" fill="#09665e" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="18" text-anchor="middle">16</text>
+<text x="550" y="184" fill="#1c302f" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="20" text-anchor="middle">B</text>
+<rect x="532" y="198" width="36" height="33" rx="4" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="550" y="221" fill="#09665e" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="18" text-anchor="middle">16</text>
+<rect x="31" y="265" width="23" height="23" rx="3" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="65" y="283" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="start">Both blocks hit</text>
+<text x="562" y="283" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="end">17 queried per call</text>
+</svg>

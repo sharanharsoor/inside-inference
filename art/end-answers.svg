@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="306" viewBox="0 0 600 306" role="img" aria-labelledby="title desc">
+<title id="title">One prompt. Three separate calls.</title>
+<desc id="desc">The direct call gets Blue. The routed call gets 502. The router still answers healthy.</desc>
+<rect width="600" height="306" fill="#fffefa"/>
+<text x="30" y="34" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">THE FIRST THREE CALLS</text>
+<circle cx="48" cy="86" r="14" fill="#1c302f" stroke="none" stroke-width="2"/>
+<text x="48" y="92" fill="#fffefa" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17" text-anchor="middle">1</text>
+<text x="80" y="83" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="20" text-anchor="start">Ask the model</text>
+<text x="80" y="107" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="start">POST to 18010</text>
+<path d="M275 86 H333" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M323 80 L333 86 l-10 6" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<rect x="344" y="54" width="222" height="64" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="388" y="93" fill="#09665e" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="22" text-anchor="middle">200</text>
+<path d="M427 66 v40" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+<text x="496" y="93" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="19" text-anchor="middle">Blue.</text>
+<circle cx="48" cy="170" r="14" fill="#1c302f" stroke="none" stroke-width="2"/>
+<text x="48" y="176" fill="#fffefa" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17" text-anchor="middle">2</text>
+<text x="80" y="167" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="20" text-anchor="start">Ask via Envoy</text>
+<text x="80" y="191" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="start">POST to 9099</text>
+<path d="M275 170 H333" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M323 164 L333 170 l-10 6" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<rect x="344" y="138" width="222" height="64" rx="7" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="388" y="177" fill="#a8361b" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="22" text-anchor="middle">502</text>
+<path d="M427 150 v40" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+<text x="496" y="177" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="19" text-anchor="middle">No answer</text>
+<circle cx="48" cy="254" r="14" fill="#1c302f" stroke="none" stroke-width="2"/>
+<text x="48" y="260" fill="#fffefa" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17" text-anchor="middle">3</text>
+<text x="80" y="251" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="20" text-anchor="start">Check the router</text>
+<text x="80" y="275" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="start">GET on 8280</text>
+<path d="M275 254 H333" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M323 248 L333 254 l-10 6" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<rect x="344" y="222" width="222" height="64" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="388" y="261" fill="#09665e" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="22" text-anchor="middle">200</text>
+<path d="M427 234 v40" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+<text x="496" y="261" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="19" text-anchor="middle">healthy</text>
+</svg>

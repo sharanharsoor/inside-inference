@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="305" viewBox="0 0 600 305" role="img" aria-labelledby="title desc">
+<title id="title">A changed second block</title>
+<desc id="desc">X and Z share the first eight tokens. A miss in the second block still leaves an eight-token hit.</desc>
+<rect width="600" height="305" fill="#fffefa"/>
+<text x="32" y="35" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">ONE REPLICA     /     TWO SLOTS</text>
+<text x="32" y="91" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="start">Cached X</text>
+<rect x="151" y="61" width="148" height="46" rx="4" fill="#fffefa" stroke="#495956" stroke-width="1.5"/>
+<text x="225" y="91" fill="#1c302f" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="18" text-anchor="middle">X0 ... X7</text>
+<rect x="305" y="61" width="148" height="46" rx="4" fill="#fffefa" stroke="#495956" stroke-width="1.5"/>
+<text x="379" y="91" fill="#1c302f" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="18" text-anchor="middle">X8 ... X15</text>
+<text x="565" y="91" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" text-anchor="end">in use</text>
+<text x="32" y="161" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="start">Visit Z</text>
+<rect x="151" y="131" width="148" height="46" rx="4" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="225" y="161" fill="#09665e" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="18" text-anchor="middle">X0 ... X7</text>
+<rect x="305" y="131" width="148" height="46" rx="4" fill="#fffefa" stroke="#495956" stroke-width="1.5"/>
+<text x="379" y="161" fill="#1c302f" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="18" text-anchor="middle">Z8 ... Z15</text>
+<text x="565" y="161" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" text-anchor="end">8 hits</text>
+<text x="32" y="231" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="start">Repeat Z</text>
+<rect x="151" y="201" width="148" height="46" rx="4" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="225" y="231" fill="#09665e" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="18" text-anchor="middle">X0 ... X7</text>
+<rect x="305" y="201" width="148" height="46" rx="4" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="379" y="231" fill="#09665e" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="18" text-anchor="middle">Z8 ... Z15</text>
+<text x="565" y="231" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" text-anchor="end">16 hits</text>
+<text x="300" y="282" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" text-anchor="middle">A fresh seventeenth token follows each pair.</text>
+</svg>

@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="371" viewBox="0 0 600 371" role="img" aria-labelledby="title desc">
+<title id="title">Which words can each position see?</title>
+<desc id="desc">The target makes five predictions. The first has seen only the confirmed prefix. Each later position sees one additional draft word.</desc>
+<rect width="600" height="371" fill="#fffefa"/>
+<text x="30" y="33" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">INPUT THROUGH THIS POSITION</text>
+<text x="531" y="33" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="end">PREDICT</text>
+<rect x="29" y="53" width="70" height="42" rx="4" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="64" y="80" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17" text-anchor="middle">fox</text>
+<rect x="105" y="53" width="70" height="42" rx="4" fill="#fffefa" stroke="#c6cdc7" stroke-width="1.5"/>
+<path d="M134 74 h12" fill="none" stroke="#c6cdc7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<rect x="181" y="53" width="70" height="42" rx="4" fill="#fffefa" stroke="#c6cdc7" stroke-width="1.5"/>
+<path d="M210 74 h12" fill="none" stroke="#c6cdc7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<rect x="257" y="53" width="70" height="42" rx="4" fill="#fffefa" stroke="#c6cdc7" stroke-width="1.5"/>
+<path d="M286 74 h12" fill="none" stroke="#c6cdc7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<rect x="333" y="53" width="70" height="42" rx="4" fill="#fffefa" stroke="#c6cdc7" stroke-width="1.5"/>
+<path d="M362 74 h12" fill="none" stroke="#c6cdc7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<path d="M411 74 H447" fill="none" stroke="#1c302f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M437 68 L447 74 l-10 6" fill="none" stroke="#1c302f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<rect x="454" y="53" width="113" height="42" rx="7" fill="#fffefa" stroke="#1c302f" stroke-width="1.5"/>
+<text x="510" y="81" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">jumps</text>
+<rect x="29" y="107" width="70" height="42" rx="4" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="64" y="134" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">fox</text>
+<rect x="105" y="107" width="70" height="42" rx="4" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="140" y="134" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17" text-anchor="middle">jumps</text>
+<rect x="181" y="107" width="70" height="42" rx="4" fill="#fffefa" stroke="#c6cdc7" stroke-width="1.5"/>
+<path d="M210 128 h12" fill="none" stroke="#c6cdc7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<rect x="257" y="107" width="70" height="42" rx="4" fill="#fffefa" stroke="#c6cdc7" stroke-width="1.5"/>
+<path d="M286 128 h12" fill="none" stroke="#c6cdc7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<rect x="333" y="107" width="70" height="42" rx="4" fill="#fffefa" stroke="#c6cdc7" stroke-width="1.5"/>
+<path d="M362 128 h12" fill="none" stroke="#c6cdc7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<path d="M411 128 H447" fill="none" stroke="#1c302f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M437 122 L447 128 l-10 6" fill="none" stroke="#1c302f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<rect x="454" y="107" width="113" height="42" rx="7" fill="#fffefa" stroke="#1c302f" stroke-width="1.5"/>
+<text x="510" y="135" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">over</text>
+<rect x="29" y="161" width="70" height="42" rx="4" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="64" y="188" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">fox</text>
+<rect x="105" y="161" width="70" height="42" rx="4" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="140" y="188" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">jumps</text>
+<rect x="181" y="161" width="70" height="42" rx="4" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="216" y="188" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17" text-anchor="middle">over</text>
+<rect x="257" y="161" width="70" height="42" rx="4" fill="#fffefa" stroke="#c6cdc7" stroke-width="1.5"/>
+<path d="M286 182 h12" fill="none" stroke="#c6cdc7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<rect x="333" y="161" width="70" height="42" rx="4" fill="#fffefa" stroke="#c6cdc7" stroke-width="1.5"/>
+<path d="M362 182 h12" fill="none" stroke="#c6cdc7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<path d="M411 182 H447" fill="none" stroke="#1c302f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M437 176 L447 182 l-10 6" fill="none" stroke="#1c302f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<rect x="454" y="161" width="113" height="42" rx="7" fill="#fffefa" stroke="#1c302f" stroke-width="1.5"/>
+<text x="510" y="189" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">the</text>
+<rect x="29" y="215" width="70" height="42" rx="4" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="64" y="242" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">fox</text>
+<rect x="105" y="215" width="70" height="42" rx="4" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="140" y="242" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">jumps</text>
+<rect x="181" y="215" width="70" height="42" rx="4" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="216" y="242" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">over</text>
+<rect x="257" y="215" width="70" height="42" rx="4" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="292" y="242" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17" text-anchor="middle">the</text>
+<rect x="333" y="215" width="70" height="42" rx="4" fill="#fffefa" stroke="#c6cdc7" stroke-width="1.5"/>
+<path d="M362 236 h12" fill="none" stroke="#c6cdc7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<path d="M411 236 H447" fill="none" stroke="#1c302f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M437 230 L447 236 l-10 6" fill="none" stroke="#1c302f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<rect x="454" y="215" width="113" height="42" rx="7" fill="#fffefa" stroke="#1c302f" stroke-width="1.5"/>
+<text x="510" y="243" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">brown</text>
+<rect x="29" y="269" width="70" height="42" rx="4" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="64" y="296" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">fox</text>
+<rect x="105" y="269" width="70" height="42" rx="4" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="140" y="296" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">jumps</text>
+<rect x="181" y="269" width="70" height="42" rx="4" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="216" y="296" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">over</text>
+<rect x="257" y="269" width="70" height="42" rx="4" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="292" y="296" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">the</text>
+<rect x="333" y="269" width="70" height="42" rx="4" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="368" y="296" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17" text-anchor="middle">brown</text>
+<path d="M411 290 H447" fill="none" stroke="#1c302f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M437 284 L447 290 l-10 6" fill="none" stroke="#1c302f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<rect x="454" y="269" width="113" height="42" rx="7" fill="#f5ebd6" stroke="#1c302f" stroke-width="1.5"/>
+<text x="510" y="297" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">dog</text>
+<text x="30" y="349" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" text-anchor="start">Every row can also see everything before “fox”.</text>
+</svg>

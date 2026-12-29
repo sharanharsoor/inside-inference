@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>inspect_capstone.py · Inside Inference</title><meta name="description" content="inspect_capstone.py · Code and data from Inside Inference"><meta name="author" content="Sharan Harsoor">
+<link rel="canonical" href="https://sharanharsoor.github.io/inside-inference/code/files/tools/inspect_capstone.py.html"><meta property="og:title" content="inspect_capstone.py · Inside Inference"><meta property="og:type" content="article"><meta property="og:description" content="inspect_capstone.py · Code and data from Inside Inference">
+<link rel="icon" href="../../../theme/mark.svg"><link rel="preload" href="../../../theme/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../theme/reader.css"><link rel="stylesheet" href="../../../theme/code.css">
+<script defer src="../../../theme/read.js"></script></head><body data-root="../../../">
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast wide"><a class="brand" href="../../../index.html"><img width="32" height="32" alt="" src="../../../theme/mark.svg">Inside Inference</a><nav aria-label="Main"><a  href="../../../index.html#chapters">Chapters</a><a  href="../../../field-notes.html">Field notes</a><a  href="../../../laboratory.html">Labs</a><a  href="../../../about.html">About</a></nav>
+<div class="actions"><button data-search title="Search (⌘ K or Ctrl K)" aria-label="Search articles and labs" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg></button><a href="https://github.com/sharanharsoor/inside-inference" aria-label="GitHub repository" title="GitHub"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.45 11.45 0 0 0-3.62 22.31c.57.1.78-.25.78-.55v-2.12c-3.19.69-3.86-1.34-3.86-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.25.73-1.54-2.54-.28-5.22-1.27-5.22-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.15 1.17a11.2 11.2 0 0 1 5.73 0c2.18-1.48 3.14-1.17 3.14-1.17.63 1.58.24 2.74.12 3.03.73.8 1.18 1.82 1.18 3.07 0 4.4-2.68 5.37-5.23 5.65.41.35.78 1.06.78 2.14v3.11c0 .3.2.66.79.55A11.45 11.45 0 0 0 12 .8Z"/></svg></a></div></header>
+<main id="main"><article class="source-page"><nav><a href="#uses">Jump to examples using this file ↓</a></nav><div class="eyebrow">Complete file</div><h1>inspect_capstone.py</h1>
+            <p>tools/inspect_capstone.py · <a href="https://github.com/sharanharsoor/inside-inference/blob/main/tools/inspect_capstone.py">GitHub ↗</a></p><div class="snippet"><div><span>inspect_capstone.py</span><a href="../../../tools/inspect_capstone.py" download="inspect_capstone.py">Download</a><button type="button" data-copy hidden>Copy</button></div><pre tabindex="0"><code>"""Replay Chapter 9 with the Python 3.9+ standard library. No sockets or models."""
+
+import argparse
+import json
+import re
+import shlex
+from collections import Counter, defaultdict
+from copy import deepcopy
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / "lab/inference-results/phase09"
+EXTRA = ROOT / "examples/capstone"
+ROUTE = "local-default"
+MODEL = "local-engine-lab"
+ALIASED = "lab-engine"
+A, B = "127.0.0.2:18001", "127.0.0.3:18002"
+REPLICAS = {A: "A", B: "B"}
+TOKENS, DONE = "generation_tokens_total", "request_success_total"
+RUNNING, WAITING = "num_requests_running", "num_requests_waiting"
+RELEASE = "6573123715e214a9eaa3ad23372ee5157411e519"
+LATER = "5b37ea275876c0e27333bca54d1b773b740d9937"
+
+
+class EvidenceError(ValueError):
+    pass
+
+
+def check(ok, context):
+    if not ok:
+        raise EvidenceError(context)
+
+
+def read(name, directory=DATA):
+    return json.loads((directory / f"{name}.json").read_text(encoding="utf-8"))
+
+
+def three():
+    """Read the separate responses without pairing by an invented request ID."""
+    rows = read("original-incompatible")
+    check(len(rows) == 3, "missing prompts")
+    print("Direct   Chat   Health   Direct text")
+    for row in rows:
+        d, c, h = (row[key] for key in ("direct", "routed", "management"))
+        check(d["model"] == ALIASED and d["answer"], "direct answer")
+        check(c["error"] == "api_error" and c["answer"] is None, "chat error")
+        check(h["health"] == "healthy", "management reply")
+        print(f"{d['status']:&gt;6} {c['status']:&gt;6} {h['status']:&gt;8}   {d['answer']}")
+    d, c = rows[0]["direct"], rows[0]["routed"]
+    usage = d["usage"]
+    print(
+        f"First direct   {usage['prompt_tokens']} in + "
+        f"{usage['completion_tokens']} out = {usage['total_tokens']} tokens"
+    )
+    print("First routed   x-vsr-response-path =", c["headers"]["x-vsr-response-path"])
+
+
+def boundary():
+    """Pair the original router events by request, independent of customer text."""
+    groups = defaultdict(list)
+    for event in read("incompatible-events"):
+        groups[event["request_id"]].append(event)
+    check(len(groups) == 3, "missing or duplicate IDs")
+    for uid, rows in groups.items():
+        check(
+            [r["event"] for r in rows]
+            == ["routing_decision", "neutral_response_decode_failed"],
+            "unexpected router events",
+        )
+        choice, error = rows
+        check(choice["selected_model"] == MODEL and choice["decision"] == ROUTE, uid)
+        check(
+            error["cause"]
+            == 'field "choices": element 0: unknown field "weight_versions"',
+            uid,
+        )
+    first = next(iter(groups))
+    choice, error = groups[first]
+    print("Router request", first)
+    print(choice["event"], choice["decision"], choice["selected_model"])
+    print(error["event"])
+    print(error["cause"])
+    print(f"{len(groups)} separate router IDs have this event pair.")
+
+
+def switch():
+    """Compare independent ordered summaries. The exported trace omits the IDs."""
+    trace = read("trace")
+    timeline = []
+    print("Engine setup      direct  chat  health  routed text")
+    for run, name in [
+        ("original-incompatible", "original"),
+        ("healthy", "adapter"),
+        ("down", "stopped"),
+        ("no-adapter", "control off"),
+        ("restored", "control on"),
+    ]:
+        rows = read(run)
+        for row in rows:
+            d, c, h = (row[key] for key in ("direct", "routed", "management"))
+            check(h["status"] == 200 and h["health"] == "healthy", "health")
+            timeline.append(c["status"])
+            if c["status"] == 200:
+                check(d["answer"] == c["answer"] and c["answer"], "answer change")
+                check(c["headers"]["x-vsr-selected-model"] == MODEL, "model")
+                check(c["headers"]["x-vsr-selected-decision"] == ROUTE, "decision")
+            if d["status"] is None:
+                check(
+                    d["error"] == "ConnectionRefusedError", "unexpected transport error"
+                )
+            if row == rows[0]:
+                print(
+                    f"{name:&lt;16} {d['status'] or 'refused'!s:&gt;7} {c['status']:&gt;5}"
+                    f" {h['status']:&gt;7}  {c['answer'] or '-'}"
+                )
+    check(timeline == [r["code"] for r in trace], "trace status ordering")
+    for r in trace:
+        decision, *others = r["events"]
+        check(
+            r["local_destination"]
+            and decision["event"] == "routing_decision"
+            and decision["selected_model"] == MODEL
+            and decision["decision"] == ROUTE,
+            "unexpected route",
+        )
+        check(
+            [e["event"] for e in others]
+            == (["neutral_response_decode_failed"] if r["code"] == 502 else []),
+            "unexplained failure",
+        )
+    print("All routed statuses in order", *timeline)
+    print(
+        len(trace), "model decisions,", timeline.count(502), "response decode failures"
+    )
+
+
+def unique(events, uid):
+    found = [e for e in events if e["request_id"] == uid]
+    check(len(found) == 1, f"{len(found)} matching pool records")
+    return found[0]
+
+
+def gateway(line, router, pool, code):
+    # Parse the quoted fields from the archived Envoy format, not nearby timestamps.
+    parts = shlex.split(line)
+    check(parts[1] == "POST /v1/chat/completions HTTP/1.1", "unexpected route")
+    check(parts[-3] == router["request_id"] == pool["request_id"], "different IDs")
+    check(parts[-2] == "host.docker.internal:18010", "front destination")
+    check(pool["status"] == int(parts[2]) == code, "response status")
+    check(
+        (router["original_model"], router["decision"], router["selected_model"])
+        == ("auto", ROUTE, MODEL),
+        "policy",
+    )
+
+
+def joined(row, pool_records):
+    answer, trace = row["answer"], row["trace"]
+    check(answer["id"].startswith("chatcmpl-"), "completion ID")
+    uid = answer["id"].removeprefix("chatcmpl-")
+    pool = unique(pool_records, uid)
+    gateway(trace["front"], trace["router"], pool, 200)
+    check(pool == trace["picker"], "wrong row")
+    check(
+        answer["decision"] == ROUTE
+        and answer["alias"] == MODEL
+        and answer["model"] == ALIASED
+        and answer["path"] == "upstream",
+        "aliases",
+    )
+    check(
+        pool["upstream"] in REPLICAS and pool["target"] == pool["upstream"],
+        "target and upstream disagree",
+    )
+    return pool["upstream"]
+
+
+def loaded():
+    rows = read("pool-real")["runs"]
+    pool = [r["trace"]["picker"] for r in rows]
+    row = rows[1]
+    check(row["load"] == "a" and joined(row, pool) == B, "first loaded trial")
+    return row
+
+
+def route():
+    row = loaded()
+    ans, trace = row["answer"], row["trace"]
+    pick, router = trace["picker"], trace["router"]
+    print("Completion   ", ans["id"])
+    print("Front proxy  ", shlex.split(trace["front"])[-3])
+    print("Model policy ", router["request_id"])
+    print("Pool proxy   ", pick["request_id"])
+    print(router["original_model"], "-&gt;", ans["alias"], "-&gt;", ans["model"])
+    print("Scores        A", pick["scores"][A], " B", pick["scores"][B])
+    print("Target       ", pick["target"])
+    print("Upstream     ", pick["upstream"])
+    print("Client       ", pick["status"], ans["answer"], f"{ans['ms']:.3f} ms")
+
+
+def delta(row, addr, key, left="before", right="after"):
+    values = [row[k][addr][key] for k in ("before", "queued", "after_answer", "after")]
+    check(all(0 &lt;= v == int(v) for v in values), "counter values")
+    check(values == sorted(values), "counter moved backwards")
+    return int(row[right][addr][key] - row[left][addr][key])
+
+
+def counters():
+    row = loaded()
+    print("                    A                  B")
+    print("snapshot       run wait ok tok    run wait ok tok")
+    for snapshot in ("before", "queued", "after_answer", "after"):
+        parts = []
+        for addr in REPLICAS:
+            r = row[snapshot][addr]
+            parts.append(
+                f"{r[RUNNING]:3.0f} {r[WAITING]:4.0f} {r[DONE]:2.0f} {r[TOKENS]:3.0f}"
+            )
+        print(f"{snapshot:&lt;15}" + "    ".join(parts))
+    a, b = (delta(row, addr, TOKENS, "queued", "after_answer") for addr in REPLICAS)
+    print(f"During chat    A +{a} tokens, B +{b} tokens")
+    for addr, label in REPLICAS.items():
+        print(
+            f"Whole trial    {label} +{delta(row, addr, TOKENS)} tokens,"
+            f" +{delta(row, addr, DONE)} successes"
+        )
+
+
+def joins():
+    """Break copies of saved data. A bad join must fail even with matching text."""
+    rows = read("pool-real")["runs"]
+    row = rows[1]
+    pool = [r["trace"]["picker"] for r in rows]
+    # The fourth and second answers have the same text, queue scores and endpoint.
+    check(
+        rows[3]["answer"]["answer"] == row["answer"]["answer"]
+        and pool[3]["upstream"] == pool[1]["upstream"],
+        "look-alike control",
+    )
+    print("Original trial       accepted", REPLICAS[joined(row, pool)])
+    wrong = deepcopy(row)
+    wrong["trace"]["picker"]["upstream"] = A
+    reset = deepcopy(row)
+    reset["after_answer"][B][TOKENS] = 0
+    for label, exercise in [
+        ("Other B row only", lambda: joined(row, [pool[3]])),
+        ("Duplicate row", lambda: joined(row, pool + [pool[1]])),
+        ("Upstream changed", lambda: joined(wrong, [wrong["trace"]["picker"]])),
+        ("Counter reset", lambda: delta(reset, B, TOKENS)),
+    ]:
+        try:
+            exercise()
+        except EvidenceError as err:
+            print(f"{label:&lt;20} rejected  {err}")
+        else:
+            raise EvidenceError(f"missed a broken control: {label}")
+
+
+def repeat():
+    seen = set()
+    loaded_count = 0
+    print("trial  busy  first  repeat     first ms  repeat ms")
+    records = [read(key)["runs"] for key in ("pool-real", "pool-repeat")]
+    for rows in records:
+        check(
+            [r["load"] for r in rows] == [None, "a", "b", "a", "b", None], "trial order"
+        )
+        pool = [r["trace"]["picker"] for r in rows]
+        for r in rows:
+            addr = joined(r, pool)
+            busy = (r["load"] or "-").upper()
+            a = r["answer"]
+            check(
+                a["id"] not in seen and a["answer"] == "Blue.",
+                "duplicate or unexpected chat",
+            )
+            seen.add(a["id"])
+            check(a["usage"]["completion_tokens"] == 3, "foreground length")
+            check(len(r["background"]) == (0 if busy == "-" else 2), "background count")
+            check(
+                all(
+                    b["usage"]["completion_tokens"] == 96 and b["code"] == 200
+                    for b in r["background"]
+                ),
+                "background length or status",
+            )
+            if busy != "-":
+                check(REPLICAS[addr] != busy, "busy replica answered")
+                loaded_count += 1
+            for endpoint, label in REPLICAS.items():
+                load, foreground = int(label == busy), int(endpoint == addr)
+                for snap in ("before", "queued", "after_answer", "after"):
+                    expected = load if snap in ("queued", "after_answer") else 0
+                    m = r[snap][endpoint]
+                    check(m[RUNNING] == m[WAITING] == expected, "queue window")
+                check(r["trace"]["picker"]["scores"][endpoint] == 1 - load, "score")
+                check(
+                    delta(r, endpoint, DONE)
+                    == r["completed"][endpoint]
+                    == 2 * load + foreground,
+                    "completion accounting",
+                )
+                check(
+                    delta(r, endpoint, TOKENS) == 192 * load + 3 * foreground,
+                    "output length",
+                )
+                check(
+                    delta(r, endpoint, DONE, "queued", "after_answer") == foreground,
+                    "unexpected success during chat",
+                )
+        check(
+            all(
+                prev["after"] == rows[i]["before"]
+                for i, prev in enumerate(rows[:-1], 1)
+            ),
+            "activity between trials",
+        )
+    for i, (left, right) in enumerate(zip(*records), start=1):
+        x, y = [REPLICAS[r["trace"]["picker"]["upstream"]] for r in (left, right)]
+        print(
+            f"{i:&gt;5}  {(left['load'] or '-').upper():&gt;4}  {x:&gt;5}  {y:&gt;6}"
+            f"  {left['answer']['ms']:&gt;11.3f}  {right['answer']['ms']:&gt;9.3f}"
+        )
+    for label, rows in zip(("first", "repeat"), records):
+        n, t = [
+            sum(delta(r, ep, metric) for r in rows for ep in REPLICAS)
+            for metric in (DONE, TOKENS)
+        ]
+        print(f"{label:&lt;6} {n} successes, {t} generated tokens")
+    print(loaded_count, "loaded trials reached the idle replica.")
+
+
+def fault():
+    print("run      stage            health  chat  upstream  successes")
+    seen = set()
+    for name, label in (("picker-fault", "first"), ("picker-repeat", "repeat")):
+        rows = read(name)
+        check(
+            [r["stage"] for r in rows] == ["baseline", "picker stopped", "recovered"],
+            "missing fault stage",
+        )
+        for r in rows:
+            pool = r["pool"]
+            gateway(r["gateway"], r["router"], pool, r["status"])
+            check(pool["request_id"] not in seen, "duplicate fault ID")
+            seen.add(pool["request_id"])
+            check(r["router_health"] == 200, "management endpoint")
+            if r["stage"] == "picker stopped":
+                check(
+                    all(pool[k] is None for k in ("scores", "target", "upstream"))
+                    and r["received"] == ""
+                    and r["status"] == 500
+                    and r["completed"] == 0,
+                    "outage",
+                )
+            else:
+                check(
+                    pool["upstream"] == pool["target"] in REPLICAS
+                    and r["received"] == "Blue."
+                    and r["status"] == 200
+                    and r["completed"] == 1,
+                    "healthy control",
+                )
+            print(
+                f"{label:&lt;8} {r['stage']:&lt;15} {r['router_health']:&gt;7}"
+                f" {r['status']:&gt;5} {REPLICAS.get(pool['upstream'], '-'):&gt;9} {r['completed']:&gt;10.0f}"
+            )
+
+
+def classify(trial, key):
+    if not trial["ok"]:
+        check(trial["error"].startswith("invalid_upstream_json:"), "unexpected error")
+        return "reject"
+    body = trial[key]
+    choice = body["choices"][0]
+    check(
+        choice["message"]["content"] == "Blue."
+        and choice["finish_reason"] == "stop"
+        and body["usage"]
+        == {"prompt_tokens": 36, "completion_tokens": 3, "total_tokens": 39},
+        "changed public result",
+    )
+    check("weight_versions" not in choice, "weight spans present")
+    if choice.get("example_unknown_probe") is True:
+        return "unknown"
+    if choice["message"].get("extra_content") == {"lab": True}:
+        return "nested"
+    return "plain"
+
+
+def codec():
+    results = [read("codec-" + stem) for stem in ("release", "target-main")]
+    check([r["commit"] for r in results] == [RELEASE, LATER], "wrong source revisions")
+    check(all(len(r["cases"]) == 6 for r in results), "missing codec cases")
+    print("case                          release  later")
+    for old, new in zip(*(r["cases"] for r in results)):
+        check(
+            old["case"] == new["case"] and old["input"] == new["input"],
+            "different fixtures",
+        )
+        print(
+            f"{old['case']:&lt;29} {classify(old, 'result'):&lt;8} {classify(new, 'result')}"
+        )
+
+
+def fields():
+    record = read("fields", EXTRA)
+    check(record["commit"] == LATER, "wrong policy revision")
+    check(len(record["cases"]) == 7, "incomplete policy matrix")
+    print("input       default  no source  strict   dropped at default")
+    for r in record["cases"]:
+        a, b, c = [
+            classify(r[policy], "body") for policy in ("default", "no_source", "strict")
+        ]
+        dropped = [
+            d["Field"]
+            for d in r["default"]["diagnostics"] or []
+            if d["Action"] == "dropped"
+        ]
+        print(f"{r['case']:&lt;11} {a:&lt;8} {b:&lt;10} {c:&lt;8} {len(dropped)}")
+        if r["case"] == "both":
+            check(
+                set(dropped)
+                == {"choices[].example_unknown_probe", "choices.weight_versions"}
+                and (a, b, c) == ("unknown", "plain", "reject"),
+                "mixed output and diagnostics",
+            )
+    print("Both fields, default policy")
+    for d in next(r for r in record["cases"] if r["case"] == "both")["default"][
+        "diagnostics"
+    ]:
+        print(" ", d["Action"], d["Field"])
+
+
+def fixtures():
+    suites = ["TestVLLMRepliesDecode", "TestVLLMStreamsTranslateToEveryClient"]
+    latest = ["TestVLLMServingMetadataDiagnostics", "TestVLLMOmniNonTextChunkIsRefused"]
+    tests = []
+    for path in (DATA / "provider-tests.txt", EXTRA / "provider-repeat.txt"):
+        log = path.read_text(encoding="utf-8")
+        check("\nPASS\n" in log and "FAIL" not in log, "test result")
+        passed = re.findall(r"^\s*--- PASS: (\S+) ", log, re.MULTILINE)
+        tests.append(set(passed))
+        counts = Counter(name.split("/")[0] for name in passed if "/" in name)
+        check(all(s in passed and counts[s] == 11 for s in suites), "fixture count")
+        print(
+            f"{path.name:&lt;21} {counts[suites[0]]} replies  {counts[suites[1]]} streams"
+        )
+    check(
+        tests[0] &lt; tests[1] and tests[1] - tests[0] == set(latest), "additional cases"
+    )
+    for test in latest:
+        print("PASS", test)
+
+
+def main():
+    views = (
+        three,
+        boundary,
+        switch,
+        route,
+        counters,
+        joins,
+        repeat,
+        fault,
+        codec,
+        fields,
+        fixtures,
+    )
+    commands = {view.__name__: view for view in views}
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("view", choices=[*commands, "all"])
+    name = parser.parse_args().view
+    selected = views if name == "all" else [commands[name]]
+    for i, view in enumerate(selected):
+        if i:
+            print()
+        view()
+
+
+if __name__ == "__main__":
+    main()
+</code></pre></div>
+            <h2 id="uses">Where this file is used</h2><ul><li><a href="../../09/01.html">Compare two chats with the management reply</a></li><li><a href="../../09/03.html">Pair the decision and the error by request ID</a></li><li><a href="../../09/05.html">Follow the adapter through nine routed calls</a></li><li><a href="../../09/07.html">Read the two decisions behind Blue</a></li><li><a href="../../09/09.html">Count completed requests between four snapshots</a></li><li><a href="../../09/11.html">Match both proxies to the same request</a></li><li><a href="../../09/13.html">Compare the two independent launches</a></li><li><a href="../../09/15.html">Locate the last completed hop in the outage</a></li><li><a href="../../09/17.html">Compare six inputs across two revisions</a></li><li><a href="../../09/19.html">Check which fields reach the caller under three policies</a></li><li><a href="../../09/21.html">Read the reply and streaming test results</a></li></ul><p><a href="../../../inside-inference-code.zip">Download all chapters’ code and data (ZIP)</a></p></article></main>
+<footer class="wide"><a class="brand" href="../../../index.html"><img width="32" height="32" alt="" src="../../../theme/mark.svg">Inside Inference</a><span>Written by <a href="https://github.com/sharanharsoor">Sharan Harsoor</a></span><a href="https://github.com/sharanharsoor/inside-inference/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="#main">Back to top ↑</a></footer>
+<dialog aria-label="Search"><form method="dialog"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg><input type="search" placeholder="Search chapters, notes and labs" aria-label="Search chapters, notes and labs" autocomplete="off"><button aria-label="Close search">Esc</button></form><div id="matches" aria-live="polite"></div></dialog>
+</body></html>

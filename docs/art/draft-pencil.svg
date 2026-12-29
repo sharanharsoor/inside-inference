@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="292" viewBox="0 0 600 292" role="img" aria-labelledby="title desc">
+<title id="title">An exact beginning and an open ending</title>
+<desc id="desc">The prefix is settled. A pencil draft of the next four words needs checking.</desc>
+<rect width="600" height="292" fill="#fffefa"/>
+<text x="30" y="36" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">WHAT WE HAVE ALREADY READ</text>
+<rect x="30" y="54" width="126" height="55" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="93" y="88" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="20" text-anchor="middle">Prompt</text>
+<path d="M159 81 H194" fill="none" stroke="#1c302f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M184 75 L194 81 l-10 6" fill="none" stroke="#1c302f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<rect x="202" y="54" width="117" height="55" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="260.5" y="87.5" fill="#09665e" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="17" text-anchor="middle">The</text>
+<rect x="325" y="54" width="117" height="55" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="383.5" y="87.5" fill="#09665e" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="17" text-anchor="middle">red</text>
+<rect x="448" y="54" width="117" height="55" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="506.5" y="87.5" fill="#09665e" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="17" text-anchor="middle">fox</text>
+<path d="M506 115 V133 Q506 146 494 146 H53 Q39 146 39 160 V182" fill="none" stroke="#495956" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" stroke-dasharray="5 5"/>
+<path d="M39 175 V201 m-6 -10 l6 10 l6 -10" fill="none" stroke="#495956" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<text x="63" y="181" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">WHAT WE COULD WRITE IN PENCIL</text>
+<rect x="31" y="205" width="129" height="47" rx="7" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="95.5" y="234.5" fill="#a8361b" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="17" text-anchor="middle">jumps</text>
+<rect x="166" y="205" width="129" height="47" rx="7" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="230.5" y="234.5" fill="#a8361b" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="17" text-anchor="middle">over</text>
+<rect x="301" y="205" width="129" height="47" rx="7" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="365.5" y="234.5" fill="#a8361b" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="17" text-anchor="middle">the</text>
+<rect x="436" y="205" width="129" height="47" rx="7" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="500.5" y="234.5" fill="#a8361b" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="17" text-anchor="middle">brown</text>
+</svg>

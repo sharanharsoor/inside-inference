@@ -17,6 +17,9 @@ from xml.etree import ElementTree
 from bs4 import BeautifulSoup as Soup
 from illustrate import front, timing
 from markdown_it import MarkdownIt
+from capstone_figures import draw_capstone_figures
+from distributed_figures import draw_distributed_figures
+from draft_figures import draw_draft_figures
 from engine_figures import draw_engine_figures
 from kv_figures import draw_kv_figures
 from opening_figures import draw_opening_figures
@@ -64,9 +67,9 @@ intros = [
     "Read the scheduler trace where two requests share a step.",
     "Count the bytes in a block and measure the wait a warm prefix saves.",
     "Follow two prompts through a radix tree under memory pressure.",
-    "Measure when a smaller model helps a larger one decode.",
+    "See when guessing ahead saves time and when it costs more.",
     "Send the same prompt to two replicas and follow the routing decision.",
-    "Trace a failed response and turn a reproduction into an upstream fix.",
+    "Trace a failed response and test an upstream fix against the same input.",
 ]
 shorts = [
     "Find the listening process",
@@ -80,6 +83,22 @@ shorts = [
     "Route across replicas",
     "Trace an integration failure",
 ]
+# Keep section links from the first published edition usable in the expanded text.
+old_anchors = {
+    chapters[8]: {
+        "two-copies-of-the-same-tutor": "one-model-two-memories",
+        "would-you-wait-for-a-warm-copy": "how-long-would-you-wait-for-a-hit",
+    },
+    chapters[9]: {
+        "the-second-time-envoy-asks-for-help": "start-with-the-trip-home",
+        "change-the-smallest-thing-you-can-see": "can-one-null-change-the-outcome",
+        "who-answered-blue": "make-two-servers-say-the-same-thing",
+        "both-models-are-up-nobody-answers": "remove-the-component-in-the-middle",
+        "turn-an-incident-into-a-question-a-maintainer-can-answer": (
+            "how-a-useful-bug-report-gets-smaller"
+        ),
+    },
+}
 navnotes = {
     0: ["atlas", "ports"],
     1: ["ports", "pools"],
@@ -88,9 +107,9 @@ navnotes = {
     4: ["engine", "benchmarks", "atlas"],
     5: ["tenfold", "heads", "disaggregation"],
     6: ["benchmarks", "disaggregation", "atlas", "reading"],
-    7: ["kernels", "tenfold"],
-    8: ["disaggregation", "benchmarks"],
-    9: ["pools", "reading"],
+    7: ["kernels", "heads", "disaggregation", "reading"],
+    8: ["disaggregation", "benchmarks", "atlas"],
+    9: ["pools", "reading", "atlas"],
 }
 e = lambda s: html.escape(str(s), quote=True)
 if out.exists():
@@ -108,6 +127,9 @@ draw_token_figures(Path("art"))
 draw_engine_figures(Path("art"))
 draw_kv_figures(Path("art"))
 draw_sglang_figures(Path("art"))
+draw_draft_figures(Path("art"))
+draw_distributed_figures(Path("art"))
+draw_capstone_figures(Path("art"))
 shutil.copytree("art", out / "art")
 shutil.copytree("lab", out / "lab")
 shutil.copytree("examples", out / "examples")
@@ -278,8 +300,9 @@ def process(p):
         elif el.name == "img":
             el["loading"] = "lazy"
             # Reserve the space before a lazy-loaded plate comes into view.
-            if p in chapters[:7] and el["src"].startswith("../art/"):
-                plate = ElementTree.parse(out / "art" / Path(el["src"]).name).getroot()
+            if p in chapters and el["src"].endswith(".svg"):
+                image_path = (out / Path(here).parent / unquote(el["src"])).resolve()
+                plate = ElementTree.parse(image_path).getroot()
                 for dimension, value in zip(
                     ("width", "height"), plate.attrib["viewBox"].split()[2:]
                 ):
@@ -308,6 +331,9 @@ def process(p):
                 n += 1
             used.add(k)
             el["id"] = k
+            previous = old_anchors.get(p, {}).get(k)
+            if previous:
+                el.insert(0, soup.new_tag("span", id=previous))
             if el.name == "h2":
                 toc.append((k, current))
             anchor = soup.new_tag(
@@ -474,7 +500,7 @@ def article(p):
         comp = " · " + ref(
             other, "Run the lab" if p in chapters else "Read the chapter"
         )
-        if p in chapters[2:7]:
+        if p in chapters[2:]:
             comp = ' · <a href="#run-the-experiments-yourself">Run the lab</a>'
         comp += f' · <a href="{rel(BUNDLE)}" download>Code &amp; data (ZIP)</a>'
         seealso = (

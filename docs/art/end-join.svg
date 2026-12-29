@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="332" viewBox="0 0 600 332" role="img" aria-labelledby="title desc">
+<title id="title">Same answer, same replica, different calls</title>
+<desc id="desc">The second and fourth calls both returned Blue from B. The completion ID distinguishes them.</desc>
+<rect width="600" height="332" fill="#fffefa"/>
+<text x="30" y="34" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">TWO ANSWERS THAT LOOK ALIKE</text>
+<rect x="30" y="53" width="540" height="108" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="49" y="83" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="start">Call 2</text>
+<text x="173" y="83" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">Blue.</text>
+<text x="307" y="83" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" text-anchor="middle">Scores 0 / 1</text>
+<text x="501" y="83" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">B</text>
+<text x="50" y="117" fill="#1c302f" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="17" text-anchor="start">chatcmpl-6cbe9c2b…</text>
+<path d="M251 111 H326" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M316 105 L326 111 l-10 6" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<text x="351" y="117" fill="#1c302f" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="17" text-anchor="start">6cbe9c2b…</text>
+<text x="50" y="145" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16" text-anchor="start">Client</text>
+<text x="351" y="145" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16" text-anchor="start">Proxy log</text>
+<rect x="30" y="183" width="540" height="108" rx="7" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="49" y="213" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="start">Call 4</text>
+<text x="173" y="213" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">Blue.</text>
+<text x="307" y="213" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" text-anchor="middle">Scores 0 / 1</text>
+<text x="501" y="213" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">B</text>
+<text x="50" y="247" fill="#1c302f" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="17" text-anchor="start">chatcmpl-c18c615c…</text>
+<path d="M251 241 H326" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M316 235 L326 241 l-10 6" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<text x="351" y="247" fill="#1c302f" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="17" text-anchor="start">c18c615c…</text>
+<text x="50" y="275" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16" text-anchor="start">Client</text>
+<text x="351" y="275" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16" text-anchor="start">Proxy log</text>
+<text x="300" y="318" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">Shortened for the drawing. Compare every character.</text>
+</svg>

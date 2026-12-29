@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="412" viewBox="0 0 600 412" role="img" aria-labelledby="title desc">
+<title id="title">Two representations of one reply</title>
+<desc id="desc">Two fields are dropped from the normalized record. The source copy retains the unknown flag while filtering the known server field. A rebuilt reply has neither.</desc>
+<rect width="600" height="412" fill="#fffefa"/>
+<text x="30" y="33" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">THE MIXED FIXTURE</text>
+<rect x="57" y="51" width="486" height="70" rx="7" fill="#f5ebd6" stroke="#1c302f" stroke-width="1.5"/>
+<text x="300.0" y="83.0" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">Blue.  +  version spans  +  unknown flag</text>
+<text x="300.0" y="107.0" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">One reply from the provider</text>
+<path d="M300 122 V139 H160 M300 139 H440" fill="none" stroke="#495956" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<path d="M160 139 V163 m-6 -10 l6 10 l6 -10" fill="none" stroke="#495956" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<rect x="33" y="166" width="254" height="76" rx="7" fill="#fffefa" stroke="#1c302f" stroke-width="1.5"/>
+<text x="160.0" y="201.0" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">Neutral record</text>
+<text x="160.0" y="225.0" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">Blue.</text>
+<path d="M160 243 V307 m-6 -10 l6 10 l6 -10" fill="none" stroke="#1c302f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<rect x="38" y="258" width="244" height="29" rx="7" fill="#fffefa" stroke="#fffefa" stroke-width="1.5"/>
+<text x="160" y="278" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17" text-anchor="middle">Rebuild without source</text>
+<rect x="33" y="310" width="254" height="68" rx="7" fill="#fffefa" stroke="#1c302f" stroke-width="1.5"/>
+<text x="160.0" y="341.0" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">Client</text>
+<text x="160.0" y="365.0" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">Blue.</text>
+<path d="M440 139 V163 m-6 -10 l6 10 l6 -10" fill="none" stroke="#495956" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<rect x="313" y="166" width="254" height="76" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="440.0" y="201.0" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">Filtered source</text>
+<text x="440.0" y="225.0" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">Blue. + unknown flag</text>
+<path d="M440 243 V307 m-6 -10 l6 10 l6 -10" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<rect x="318" y="258" width="244" height="29" rx="7" fill="#fffefa" stroke="#fffefa" stroke-width="1.5"/>
+<text x="440" y="278" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17" text-anchor="middle">Replay by default</text>
+<rect x="313" y="310" width="254" height="68" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="440.0" y="341.0" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">Client</text>
+<text x="440.0" y="365.0" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">Blue. + unknown flag</text>
+<text x="300" y="401" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">Both paths omit the version spans.</text>
+</svg>

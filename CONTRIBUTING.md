@@ -10,7 +10,7 @@ One way to improve this book is to point to the exact sentence where you lost th
 
 1. Fork the repository and create a branch for one change. Edit the Markdown in `chapters/`, `notes/`, `about.md` or the workbook in `lab/`. Keep the short opening question accessible to a first-time reader. Introduce acronyms at first use.
 2. Link a claim to the experiment or the relevant source line at a specific revision. Identify what you observed, what you inferred and which alternative explanation the control rules out. Use the original paper, project documentation or code for implementation details. A report from another machine belongs beside its test conditions.
-3. For a figure, include the editable source, a descriptive caption and the numerical result in text. The site renders Mermaid fences at build time. Edit the generated illustrations through `tools/illustrate.py` and `tools/trials.py`. Reader styles and behavior live in `theme/`.
+3. For a figure, include the editable source, a descriptive caption and the numerical result in text. The site renders Mermaid fences at build time. Edit the generated illustrations through `tools/*_figures.py`, `tools/illustrate.py` and `tools/trials.py`. The [visual index](notes/atlas.md) links the drawings to their chapters. Reader styles and behavior live in `theme/`.
 4. Rebuild, review the diff and open a pull request. Include the source edit and the regenerated files. GitHub Pages serves `docs/` from `main`. The builder replaces that directory on each run.
 
 ## Rebuild and preview
@@ -26,7 +26,7 @@ npm ci --ignore-scripts
 .venv/bin/python -m http.server 8000 --bind 127.0.0.1 --directory docs
 ```
 
-Keep the command or output in its Markdown fence. The build moves chapter code to a separate page and leaves results in the article. Update the one-based fence numbers in `tools/example_opening.py`, `tools/example_tokens.py` or `tools/example_later.py` when inserting or removing examples. Count diagrams when numbering and leave their entries out. Give each code example a short title and link the source files, setup and recorded data. Check the Source link on the result it produced. The workbook archive is independent of the complete code ZIP.
+Keep the command or output in its Markdown fence. The build moves chapter code to a separate page and leaves results in the article. Update the one-based fence numbers in the corresponding `tools/example_*.py` module when inserting or removing examples. Count diagrams when numbering and leave their entries out. Give each code example a short title and link the source files, setup and recorded data. Check the Source link on the result it produced. For a new offline result, register the reader and its arguments in `tools/check_code.py`. The checker runs only the listed programs and compares their stdout to the text in the chapter. The workbook archive is independent of the complete code ZIP.
 
 Open [the preview](http://127.0.0.1:8000/). Check a narrow screen, keyboard navigation, code blocks and the links between article, lab and evidence. The checker verifies local references, diagrams, the search index and download contents. Check the external sources you changed separately.
 

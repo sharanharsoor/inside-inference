@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="385" viewBox="0 0 600 385" role="img" aria-labelledby="title desc">
+<title id="title">Paired time saved in milliseconds</title>
+<desc id="desc">Every copying pair is faster with the draft. Every explanation pair is slower in both runs.</desc>
+<rect width="600" height="385" fill="#fffefa"/>
+<text x="31" y="34" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">ORDINARY TIME MINUS TIME WITH GUESSES (ms)</text>
+<text x="168" y="72" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="middle">Explain · longer wait</text>
+<text x="455" y="72" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="middle">Copy · shorter wait</text>
+<path d="M85.5 97 V297" fill="none" stroke="#c6cdc7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+<text x="85.5" y="320" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16" text-anchor="middle">-30</text>
+<path d="M195.75 97 V297" fill="none" stroke="#c6cdc7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+<text x="195.75" y="320" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16" text-anchor="middle">-15</text>
+<path d="M306.0 97 V297" fill="none" stroke="#1c302f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<text x="306.0" y="320" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16" text-anchor="middle">0</text>
+<path d="M416.25 97 V297" fill="none" stroke="#c6cdc7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+<text x="416.25" y="320" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16" text-anchor="middle">15</text>
+<path d="M526.5 97 V297" fill="none" stroke="#c6cdc7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+<text x="526.5" y="320" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16" text-anchor="middle">30</text>
+<circle cx="510.67" cy="117" r="5" fill="#09665e" stroke="none" stroke-width="2"/>
+<circle cx="513.62" cy="129" r="5" fill="#09665e" stroke="none" stroke-width="2"/>
+<circle cx="512.35" cy="141" r="5" fill="#09665e" stroke="none" stroke-width="2"/>
+<circle cx="512.4" cy="153" r="5" fill="#09665e" stroke="none" stroke-width="2"/>
+<circle cx="509.38" cy="165" r="5" fill="#09665e" stroke="none" stroke-width="2"/>
+<circle cx="547.1" cy="177" r="5" fill="#09665e" stroke="none" stroke-width="2"/>
+<circle cx="112.17" cy="117" r="5" fill="#a8361b" stroke="none" stroke-width="2"/>
+<circle cx="145.54" cy="129" r="5" fill="#a8361b" stroke="none" stroke-width="2"/>
+<circle cx="153.52" cy="141" r="5" fill="#a8361b" stroke="none" stroke-width="2"/>
+<circle cx="58.71" cy="153" r="5" fill="#a8361b" stroke="none" stroke-width="2"/>
+<circle cx="144.76" cy="165" r="5" fill="#a8361b" stroke="none" stroke-width="2"/>
+<circle cx="161.51" cy="177" r="5" fill="#a8361b" stroke="none" stroke-width="2"/>
+<text x="292" y="152" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="end">Original</text>
+<circle cx="487.33" cy="213" r="5" fill="#09665e" stroke="none" stroke-width="2"/>
+<circle cx="481.88" cy="225" r="5" fill="#09665e" stroke="none" stroke-width="2"/>
+<circle cx="511.97" cy="237" r="5" fill="#09665e" stroke="none" stroke-width="2"/>
+<circle cx="494.7" cy="249" r="5" fill="#09665e" stroke="none" stroke-width="2"/>
+<circle cx="488.95" cy="261" r="5" fill="#09665e" stroke="none" stroke-width="2"/>
+<circle cx="497.38" cy="273" r="5" fill="#09665e" stroke="none" stroke-width="2"/>
+<circle cx="174.91" cy="213" r="5" fill="#a8361b" stroke="none" stroke-width="2"/>
+<circle cx="161.38" cy="225" r="5" fill="#a8361b" stroke="none" stroke-width="2"/>
+<circle cx="168.2" cy="237" r="5" fill="#a8361b" stroke="none" stroke-width="2"/>
+<circle cx="182.64" cy="249" r="5" fill="#a8361b" stroke="none" stroke-width="2"/>
+<circle cx="181.88" cy="261" r="5" fill="#a8361b" stroke="none" stroke-width="2"/>
+<circle cx="212.5" cy="273" r="5" fill="#a8361b" stroke="none" stroke-width="2"/>
+<text x="292" y="248" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="end">Repeat</text>
+<path d="M16 193 H584" fill="none" stroke="#c6cdc7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"/>
+<text x="300" y="362" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" text-anchor="middle">Six pairs per task in each run</text>
+</svg>

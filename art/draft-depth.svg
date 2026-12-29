@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="314" viewBox="0 0 600 314" role="img" aria-labelledby="title desc">
+<title id="title">How much work is at risk?</title>
+<desc id="desc">After a miss the adaptive policy returns to one guess. A fixed cap of four wastes eight positions on the explanation.</desc>
+<rect width="600" height="314" fill="#fffefa"/>
+<text x="30" y="34" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">EXPLANATION    /    GUESSES PER CALL</text>
+<text x="192" y="78" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="middle">Call 4</text>
+<text x="335" y="78" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="middle">Call 10</text>
+<text x="478" y="78" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="middle">Call 14</text>
+<text x="32" y="122" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">Fixed 4</text>
+<rect x="147" y="99" width="25" height="32" rx="3" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="159" y="121" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="middle">×</text>
+<rect x="177" y="99" width="25" height="32" rx="3" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="189" y="121" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="middle">×</text>
+<rect x="207" y="99" width="25" height="32" rx="3" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="219" y="121" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="middle">×</text>
+<rect x="275" y="99" width="25" height="32" rx="3" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="287" y="121" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="middle">×</text>
+<rect x="305" y="99" width="25" height="32" rx="3" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="317" y="121" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="middle">×</text>
+<rect x="335" y="99" width="25" height="32" rx="3" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="347" y="121" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="middle">×</text>
+<rect x="365" y="99" width="25" height="32" rx="3" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="377" y="121" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="middle">×</text>
+<rect x="448" y="99" width="25" height="32" rx="3" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="460" y="121" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="middle">+</text>
+<rect x="478" y="99" width="25" height="32" rx="3" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="490" y="121" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="middle">×</text>
+<text x="32" y="175" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">Adaptive</text>
+<rect x="147" y="152" width="25" height="32" rx="3" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="159" y="174" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="middle">×</text>
+<rect x="177" y="152" width="25" height="32" rx="3" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="189" y="174" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="middle">×</text>
+<rect x="207" y="152" width="25" height="32" rx="3" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="219" y="174" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="middle">×</text>
+<rect x="320" y="152" width="25" height="32" rx="3" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="332" y="174" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="middle">×</text>
+<rect x="463" y="152" width="25" height="32" rx="3" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="475" y="174" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="middle">+</text>
+<text x="32" y="228" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">Fixed 1</text>
+<rect x="177" y="205" width="25" height="32" rx="3" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="189" y="227" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="middle">×</text>
+<rect x="320" y="205" width="25" height="32" rx="3" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="332" y="227" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="middle">×</text>
+<rect x="463" y="205" width="25" height="32" rx="3" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="475" y="227" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="middle">+</text>
+<text x="30" y="286" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="19" text-anchor="start">Each policy keeps the comma on call 14.</text>
+</svg>

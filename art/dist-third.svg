@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="355" viewBox="0 0 600 355" role="img" aria-labelledby="title desc">
+<title id="title">An endpoint that changes the winner</title>
+<desc id="desc">A gets half a point for a prefix. B always totals one. A&#x27;s queue score rises when a very busy C enters the comparison.</desc>
+<rect width="600" height="355" fill="#fffefa"/>
+<text x="26" y="32" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">REPLICA C</text>
+<text x="175" y="32" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">A&#x27;S TWO SCORES</text>
+<text x="566" y="32" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="end">LEADER</text>
+<path d="M406 47 V268" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" stroke-dasharray="4 4"/>
+<text x="27" y="80" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="19" text-anchor="start">absent</text>
+<rect x="146" y="58" width="130.0" height="33" rx="0" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="211.0" y="81" fill="#09665e" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="18" text-anchor="middle">0.50</text>
+<text x="539" y="81" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="20" text-anchor="middle">B</text>
+<text x="27" y="133" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="19" text-anchor="start">2 waiting</text>
+<rect x="146" y="111" width="130.0" height="33" rx="0" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="211.0" y="134" fill="#09665e" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="18" text-anchor="middle">0.50</text>
+<rect x="276.0" y="111" width="130.0" height="33" rx="0" fill="#f5ebd6" stroke="#1c302f" stroke-width="1.5"/>
+<text x="341.0" y="134" fill="#1c302f" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="18" text-anchor="middle">0.50</text>
+<text x="539" y="134" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="20" text-anchor="middle">tie</text>
+<text x="27" y="186" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="19" text-anchor="start">4 waiting</text>
+<rect x="146" y="164" width="130.0" height="33" rx="0" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="211.0" y="187" fill="#09665e" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="18" text-anchor="middle">0.50</text>
+<rect x="276.0" y="164" width="195.0" height="33" rx="0" fill="#f5ebd6" stroke="#1c302f" stroke-width="1.5"/>
+<text x="373.5" y="187" fill="#1c302f" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="18" text-anchor="middle">0.75</text>
+<text x="539" y="187" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="20" text-anchor="middle">A</text>
+<text x="27" y="239" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="19" text-anchor="start">unknown</text>
+<rect x="146" y="217" width="130.0" height="33" rx="0" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="211.0" y="240" fill="#09665e" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="18" text-anchor="middle">0.50</text>
+<text x="539" y="240" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="20" text-anchor="middle">B</text>
+<text x="407" y="285" fill="#a8361b" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="17" text-anchor="middle">B = 1.00</text>
+<rect x="42" y="308" width="24" height="20" rx="1" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="77" y="325" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" text-anchor="start">A prefix</text>
+<rect x="209" y="308" width="24" height="20" rx="1" fill="#f5ebd6" stroke="#1c302f" stroke-width="1.5"/>
+<text x="244" y="325" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" text-anchor="start">A queue</text>
+<text x="566" y="325" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="end">Equal weights</text>
+</svg>

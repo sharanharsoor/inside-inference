@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="327" viewBox="0 0 600 327" role="img" aria-labelledby="title desc">
+<title id="title">A test that grows with the promise</title>
+<desc id="desc">A health response verifies the router. A synthetic chat asks for text. A two-turn test asks the application to retrieve the right order and act on it.</desc>
+<rect width="600" height="327" fill="#fffefa"/>
+<text x="30" y="33" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">WHAT DID THE CUSTOMER NEED?</text>
+<rect x="30" y="49" width="536" height="76" rx="7" fill="#fffefa" stroke="#c6cdc7" stroke-width="1.5"/>
+<circle cx="59" cy="87" r="14" fill="#495956" stroke="none" stroke-width="2"/>
+<text x="59" y="93" fill="#fffefa" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17" text-anchor="middle">1</text>
+<text x="86" y="79" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="start">Is the router answering?</text>
+<text x="86" y="106" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="start">GET its management health page.</text>
+<rect x="63" y="139" width="503" height="76" rx="7" fill="#fffefa" stroke="#c6cdc7" stroke-width="1.5"/>
+<circle cx="92" cy="177" r="14" fill="#495956" stroke="none" stroke-width="2"/>
+<text x="92" y="183" fill="#fffefa" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17" text-anchor="middle">2</text>
+<text x="119" y="169" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="start">Can a reply reach the application?</text>
+<text x="119" y="196" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="start">POST a chat and read its content.</text>
+<rect x="96" y="229" width="470" height="76" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<circle cx="125" cy="267" r="14" fill="#09665e" stroke="none" stroke-width="2"/>
+<text x="125" y="273" fill="#fffefa" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17" text-anchor="middle">3</text>
+<text x="152" y="259" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="start">Can this customer resume the order?</text>
+<text x="152" y="286" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="start">Check two turns with a test order.</text>
+</svg>

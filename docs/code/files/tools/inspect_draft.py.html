@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>inspect_draft.py · Inside Inference</title><meta name="description" content="inspect_draft.py · Code and data from Inside Inference"><meta name="author" content="Sharan Harsoor">
+<link rel="canonical" href="https://sharanharsoor.github.io/inside-inference/code/files/tools/inspect_draft.py.html"><meta property="og:title" content="inspect_draft.py · Inside Inference"><meta property="og:type" content="article"><meta property="og:description" content="inspect_draft.py · Code and data from Inside Inference">
+<link rel="icon" href="../../../theme/mark.svg"><link rel="preload" href="../../../theme/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../theme/reader.css"><link rel="stylesheet" href="../../../theme/code.css">
+<script defer src="../../../theme/read.js"></script></head><body data-root="../../../">
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast wide"><a class="brand" href="../../../index.html"><img width="32" height="32" alt="" src="../../../theme/mark.svg">Inside Inference</a><nav aria-label="Main"><a  href="../../../index.html#chapters">Chapters</a><a  href="../../../field-notes.html">Field notes</a><a  href="../../../laboratory.html">Labs</a><a  href="../../../about.html">About</a></nav>
+<div class="actions"><button data-search title="Search (⌘ K or Ctrl K)" aria-label="Search articles and labs" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg></button><a href="https://github.com/sharanharsoor/inside-inference" aria-label="GitHub repository" title="GitHub"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.45 11.45 0 0 0-3.62 22.31c.57.1.78-.25.78-.55v-2.12c-3.19.69-3.86-1.34-3.86-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.25.73-1.54-2.54-.28-5.22-1.27-5.22-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.15 1.17a11.2 11.2 0 0 1 5.73 0c2.18-1.48 3.14-1.17 3.14-1.17.63 1.58.24 2.74.12 3.03.73.8 1.18 1.82 1.18 3.07 0 4.4-2.68 5.37-5.23 5.65.41.35.78 1.06.78 2.14v3.11c0 .3.2.66.79.55A11.45 11.45 0 0 0 12 .8Z"/></svg></a></div></header>
+<main id="main"><article class="source-page"><nav><a href="#uses">Jump to examples using this file ↓</a></nav><div class="eyebrow">Complete file</div><h1>inspect_draft.py</h1>
+            <p>tools/inspect_draft.py · <a href="https://github.com/sharanharsoor/inside-inference/blob/main/tools/inspect_draft.py">GitHub ↗</a></p><div class="snippet"><div><span>inspect_draft.py</span><a href="../../../tools/inspect_draft.py" download="inspect_draft.py">Download</a><button type="button" data-copy hidden>Copy</button></div><pre tabindex="0"><code>"""Chapter 7 evidence reader. No network, PyTorch, model or running engine required."""
+
+import argparse
+import json
+import math
+from pathlib import Path
+from statistics import median
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+OLD = ROOT / "lab/inference-results/phase07"
+NEW = ROOT / "examples/draft/repeat"
+sys.path.insert(0, str(ROOT / "lab/inference-learning-workbook/assets/phase-07"))
+from verification import propose, verify_greedy, probability_check  # noqa: E402
+
+
+def read(name, folder=OLD):
+    return json.loads((folder / (name + ".json")).read_text())
+
+
+def check(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def walk():
+    model = read("model-lab")
+    cache = read("cached-draft")
+    for ref, case in zip(model["greedy"], cache["cases"]):
+        gold, spec = ref["baseline"], ref["speculative"]
+        expected = gold["ids"]
+        check(expected == spec["ids"] == case["expected"], "Answer differs")
+        current = case["prefix"][:]
+        check(len(current) == ref["input_tokens"], "Prompt length")
+        for i, step in enumerate(spec["trace"]):
+            guess = propose(
+                current,
+                min(4, cache["max_new_ids"] - len(current) + ref["input_tokens"] - 1),
+            )
+            if 2 in guess:
+                guess = guess[: guess.index(2)]
+            check(guess == step["proposal"], "Lookup mismatch")
+            result = verify_greedy(guess, step["target_greedy"])
+            check(
+                result == (step["committed"], step["matched"], step["action"]),
+                "Verifier mismatch",
+            )
+            current.extend(result[0])
+            check(
+                current[len(case["prefix"]) :]
+                == expected[: len(current) - len(case["prefix"])],
+                "Wrong prefix",
+            )
+            check(
+                step["input_positions"] == len(current) - len(result[0]) + len(guess),
+                "Scored length",
+            )
+        check(current == case["prefix"] + expected, "Missing output")
+        for stream in (gold, spec):
+            check(
+                stream["calls"] == len(stream["trace"])
+                and stream["positions_processed"]
+                == sum(t["input_positions"] for t in stream["trace"]),
+                "Full-prefix count",
+            )
+        yield ref, case
+
+
+def answers():
+    for name, (ref, case) in zip(["copy", "explain"], walk()):
+        a, b = ref["baseline"], ref["speculative"]
+        print(
+            f"{name}   prompt {len(case['prefix'])}   output {len(a['ids'])}   stop {b['stop']}"
+        )
+        print(f"  target calls {a['calls']} -&gt; {b['calls']}   identical greedy IDs")
+        print(" ", ref["answer"])
+
+
+def forecast(which):
+    ref, case = list(walk())[which]
+    steps = ref["speculative"]["trace"]
+    for i, s in enumerate(steps, 1):
+        if which == 0 or s["proposal"]:
+            print(
+                f"{i:2}  {s['action']:10}  kept {s['matched']}/{len(s['proposal'])}  emit {s['committed_text']!r}"
+            )
+    s = steps[3]
+    print("Call 4 draft ", *map(repr, s["proposal_tokens"]))
+    print("Call 4 target", *map(repr, s["target_greedy_tokens"]))
+    check(
+        s["committed"] == case["trials"][0]["draft"]["trace"][3]["emitted"],
+        "Cached replay",
+    )
+
+
+def validate(row, case, method):
+    position = 0
+    committed = []
+    for t in row["trace"]:
+        check(t["before"] == position, "Broken KV chain")
+        guesses = len(t["draft"])
+        check(
+            t["fresh"] == (1 if committed else len(case["prefix"])) + guesses,
+            "New inputs",
+        )
+        check(t["tentative"] == position + t["fresh"], "Wrong provisional length")
+        check(t["discarded"] == guesses - t["kept"], "Wrong discard count")
+        check(t["emitted"][:-1] == t["draft"][: t["kept"]], "Emission mismatch")
+        committed.extend(t["emitted"])
+        position = t["tentative"] - t["discarded"]
+        check(
+            t["after"] == position == len(case["prefix"]) + len(committed) - 1,
+            "Wrong crop",
+        )
+    check(committed == row["ids"] == case["expected"], "Wrong IDs")
+    check(sum(t["fresh"] for t in row["trace"]) == row["new_positions"], "Positions")
+    check(
+        sum(t["discarded"] for t in row["trace"]) == row["discarded_positions"],
+        "Discards",
+    )
+    check(
+        sum(len(t["draft"]) for t in row["trace"]) == row["proposed"], "Proposal count"
+    )
+    check(
+        row["calls"] == len(row["trace"]) == len(committed) - row["accepted"],
+        "Call count",
+    )
+    check(row["accepted"] + row["discarded_positions"] == row["proposed"], "Accepted")
+    check(row["new_positions"] == position + row["discarded_positions"], "Missed work")
+    if method == "ordinary":
+        check(row["proposed"] == 0, "Draft in control")
+
+
+def crop():
+    print("call    old  fresh  provisional  drop  stay  pending ID")
+    for ref, case in walk():
+        row = case["trials"][0]["draft"]
+        validate(row, case, "draft")
+        if not ref["prompt"].startswith("Explain"):
+            continue
+        for i, t in enumerate(row["trace"], 1):
+            if i &lt;= 5 or t["draft"] or i == len(row["trace"]):
+                print(
+                    f"{i:4} {t['before']:6} {t['fresh']:6} {t['tentative']:12} {t['discarded']:5} {t['after']:5} {t['emitted'][-1]:11}"
+                )
+
+
+def work():
+    print("task      path       calls  kept/tried  fresh  drop")
+    for name, (ref, case) in zip(("copy", "explain"), walk()):
+        for mode in ("ordinary", "draft"):
+            r = case["trials"][0][mode]
+            validate(r, case, mode)
+            print(
+                f"{name:9} {mode:10} {r['calls']:5} {r['accepted']:6}/{r['proposed']:&lt;5} {r['new_positions']:5} {r['discarded_positions']:5}"
+            )
+
+
+def pairs():
+    print("ms                  ordinary    draft   paired saving   wins")
+    for label, folder in [("first", OLD), ("repeat", NEW)]:
+        data = read("cached-draft", folder)
+        check(data["threads"] == 2 and data["max_new_ids"] == 16, "Conditions")
+        check(data["identity"] == read("cached-draft")["identity"], "Different model")
+        for name, c, ref in zip(
+            ("copy", "explain"), data["cases"], read("model-lab")["greedy"]
+        ):
+            check(ref["baseline"]["ids"] == c["expected"], "Answer differs")
+            trials = c["trials"]
+            check(
+                len(trials) == 6
+                and len({t["first"] for t in trials[::2]}) == 1
+                and all(a["first"] != b["first"] for a, b in zip(trials, trials[1:])),
+                "Pair order",
+            )
+            for trial in [c["warmup"], *trials]:
+                for mode in ("ordinary", "draft"):
+                    validate(trial[mode], c, mode)
+            a, b = [
+                [t[mode]["full_ms"] for t in trials] for mode in ("ordinary", "draft")
+            ]
+            savings = [x - y for x, y in zip(a, b)]
+            check(savings == [t["paired_savings_ms"] for t in trials], "Paired times")
+            print(
+                f"{label:7} {name:9} {median(a):10.2f} {median(b):8.2f} {median(savings):15.2f}    {sum(s &gt; 0 for s in savings)}/6"
+            )
+
+
+def costs():
+    print("explain (ms)  first ID  lookup  target + pick  commit")
+    for mode in ("ordinary", "draft"):
+        trials = read("cached-draft")["cases"][1]["trials"]
+        values = [
+            median(t[mode][k] for t in trials)
+            for k in (
+                "first_ms",
+                "lookup_ms",
+                "forward_and_argmax_ms",
+                "verify_and_crop_ms",
+            )
+        ]
+        print(
+            f"{mode:12} {values[0]:9.2f} {values[1]:7.2f} {values[2]:14.2f} {values[3]:7.2f}"
+        )
+    print("paired savings", *[f"{r['paired_savings_ms']:.2f}" for r in trials])
+
+
+def sampling():
+    rows = probability_check()
+    check(
+        rows == read("probabilities") == read("model-lab")["exact_single_step"],
+        "Fractions",
+    )
+    for key, values in rows.items():
+        print(f"{key:25}", *values)
+
+
+def weight():
+    w = read("weight-file")
+    check(w == read("weight-file", NEW), "File metadata changed")
+    parts = w["file_components"]
+    check(sum(parts.values()) == w["file_bytes"], "File size")
+    n = w["packed_weight_count"]
+    check(n == 2 * parts["packed_weights"] and n % 64 == 0, "Nibble count")
+    meta = parts["scales"] + parts["group_biases"]
+    check(4 * (n // 64) == meta, "Scale and bias count")
+    print(f"{n:,} packed weights in {n // 64:,} groups")
+    for part in (
+        "packed_weights",
+        "scales",
+        "group_biases",
+        "other_parameters",
+        "header_and_length",
+    ):
+        print(f"{part:21} {parts[part]:12,} bytes")
+    print(f"{'file':21} {w['file_bytes']:12,} bytes")
+    print("bits per grouped weight", 8 * (parts["packed_weights"] + meta) / n)
+
+
+def rounding():
+    a = read("model-lab")["precision"]
+    check(
+        a == read("model-lab", NEW)["precision"] and a["restored_baseline_checked"],
+        "Baseline",
+    )
+    print("QKV       group    scales   top   P(top)     TV")
+    for r in a["cases"]:
+        if r["bits"]:
+            check(
+                r["group"] * r["scale_count"] == 30 * 960 * 576 == r["rounded_weights"],
+                "Weight count",
+            )
+        print(
+            f"{r['bits'] or 'original':8} {r['group'] or '-':6} {r.get('scale_count', 0):9,}   {r['top_text']}   {r['top_probability']:7.2%}  {r['total_variation']:.4f}"
+        )
+
+
+def storage():
+    print("format     payload B    first ms   full ms   same IDs")
+    for folder in [OLD, NEW]:
+        d = read("kv-precision", folder)
+        check(d["prefix_length"] == 73 and len(d["trials"]) == 72, "Inventory")
+        gold = {t["object"]: t for t in d["quality_warmups"]["float32"]}
+        for kind, size in zip(("float32", "float16", "int8"), (256, 128, 68)):
+            n = d["storage"][kind]["tensor_bytes"]
+            check(n == 73 * 2 * 30 * 3 * size, "Payload")
+            rows = [r for r in d["trials"] if r["format"] == kind]
+            check(
+                len(rows) == 24 and set(r["object"] for r in rows) == set(gold),
+                "Missing cases",
+            )
+            same = sum(
+                r["emitted_ids"] == gold[r["object"]]["emitted_ids"] for r in rows
+            )
+            first, full = [
+                median(r[k] for r in rows) for k in ("first_id_ms", "full_ms")
+            ]
+            print(f"{kind:8} {n:11,} {first:11.2f} {full:9.2f} {same:8}/24")
+        if folder == OLD:
+            print("repeat")
+    for k, t in gold.items():
+        print(f"{k:7} expected {t['expected']:7} got {t['generated_text']!r}")
+
+
+def tiles():
+    a = read("model-lab")["attention"]
+    check(a == read("model-lab", NEW)["attention"], "Numerical repeat")
+    check(a["key_shape"] == [38, 64] and a["query_position"] == 37, "Different head")
+    t = next(r for r in a["tile_checks"] if r["tile"] == 8)
+    old = None
+    print("keys    running max   old scale   denominator")
+    for row in t["trace"]:
+        new = row["running_max"]
+        scale = 0 if old is None else math.exp(old - new)
+        start = row["start"]
+        print(
+            f"{start:2}..{start + row['tokens'] - 1:2} {new:12.5f} {scale:11.5f} {row['rescaled_denominator']:13.5f}"
+        )
+        old = new
+    print("max coordinate error", format(t["max_error_vs_eager"], ".3g"))
+
+
+def shards():
+    r = read("model-lab")["attention"]["output_projection"]
+    check(math.prod(r["partial_shape"]) * 4 == r["bytes_per_partial"], "Dtype")
+    print("each partial", r["partial_shape"], r["bytes_per_partial"], "bytes")
+    print("max error with one", format(r["first_partial_alone_error"], ".6g"))
+    print("max error with sum", format(r["recombined_max_error"], ".6g"))
+    a = read("weight-file")["kv_assumptions"]
+    payload = (
+        2 * a["layers"] * a["kv_heads"] * a["head_dim"] * a["bytes_per_element"] * 2048
+    )
+    print("Qwen at 2048 positions", payload // 2**20, "MiB")
+    for rate in (10, 2):
+        ms = 1000 * payload / (rate * 2**30)
+        print(
+            f"{rate:2} GiB/s   payload {ms:6.3f} ms   net saving {6 - 2 - ms:+6.3f} ms"
+        )
+
+
+VIEWS = {
+    "answers": answers,
+    "copy": lambda: forecast(0),
+    "comma": lambda: forecast(1),
+    "crop": crop,
+    "work": work,
+    "pairs": pairs,
+    "costs": costs,
+    "sampling": sampling,
+    "weight": weight,
+    "rounding": rounding,
+    "storage": storage,
+    "tiles": tiles,
+    "shards": shards,
+}
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("view", choices=[*VIEWS, "all"])
+    args = parser.parse_args()
+    for name, show in VIEWS.items():
+        if args.view in (name, "all"):
+            show()
+</code></pre></div>
+            <h2 id="uses">Where this file is used</h2><ul><li><a href="../../07/01.html">Compare the two answers one ID at a time</a></li><li><a href="../../07/03.html">Verify each guess in the copied sentence</a></li><li><a href="../../07/05.html">Find the first mismatch and the later acceptance</a></li><li><a href="../../07/07.html">Rebuild the cache one forward pass at a time</a></li><li><a href="../../07/11.html">Count the calls and the positions thrown away</a></li><li><a href="../../07/13.html">Compare both sets of six timing pairs</a></li><li><a href="../../07/15.html">Locate the time spent on the explanation</a></li><li><a href="../../07/19.html">Balance the probability of each possible output</a></li><li><a href="../../07/21.html">Account for the bytes in the four-bit checkpoint</a></li><li><a href="../../07/23.html">Measure the first prediction after rounding</a></li><li><a href="../../07/25.html">Grade the answers after restoring three cache formats</a></li><li><a href="../../07/27.html">Trace the running maximum through five tiles</a></li><li><a href="../../07/29.html">Recombine a projection and price a cache transfer</a></li></ul><p><a href="../../../inside-inference-code.zip">Download all chapters’ code and data (ZIP)</a></p></article></main>
+<footer class="wide"><a class="brand" href="../../../index.html"><img width="32" height="32" alt="" src="../../../theme/mark.svg">Inside Inference</a><span>Written by <a href="https://github.com/sharanharsoor">Sharan Harsoor</a></span><a href="https://github.com/sharanharsoor/inside-inference/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="#main">Back to top ↑</a></footer>
+<dialog aria-label="Search"><form method="dialog"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg><input type="search" placeholder="Search chapters, notes and labs" aria-label="Search chapters, notes and labs" autocomplete="off"><button aria-label="Close search">Esc</button></form><div id="matches" aria-live="polite"></div></dialog>
+</body></html>

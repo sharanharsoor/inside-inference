@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="320" viewBox="0 0 600 320" role="img" aria-labelledby="title desc">
+<title id="title">The fork after table</title>
+<desc id="desc">The predictions following handles belong to the discarded branch. Only the comma follows the confirmed text.</desc>
+<rect width="600" height="320" fill="#fffefa"/>
+<text x="31" y="34" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">WHICH QUESTION DID THE TARGET ANSWER?</text>
+<rect x="31" y="125" width="120" height="64" rx="7" fill="#fffefa" stroke="#1c302f" stroke-width="1.5"/>
+<text x="91.0" y="154.0" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">table</text>
+<text x="91.0" y="178.0" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">confirmed</text>
+<path d="M151 157 H171 Q190 157 190 138 V102 Q190 83 209 83 H233" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+<rect x="232" y="60" width="130" height="47" rx="7" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="297.0" y="90.5" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">handles</text>
+<path d="M365 83 H401" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M391 77 L401 83 l-10 6" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<rect x="409" y="60" width="159" height="47" rx="7" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="488.5" y="90.5" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">collisions</text>
+<text x="232" y="133" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="start">Scored after a wrong guess</text>
+<path d="M151 157 H171 Q190 157 190 176 V212 Q190 231 209 231 H233" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+<rect x="232" y="204" width="130" height="54" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="297.0" y="238.0" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">comma</text>
+<path d="M365 231 H401" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" stroke-dasharray="7 6"/>
+<path d="M391 225 L401 231 l-10 6" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<rect x="409" y="204" width="159" height="54" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="488.5" y="238.0" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">also</text>
+<text x="232" y="287" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="start">Scored on the following call</text>
+</svg>

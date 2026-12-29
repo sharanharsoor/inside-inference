@@ -1,0 +1,688 @@
+{
+  "cases": [
+    {
+      "case": "plain",
+      "default": {
+        "body": {
+          "id": "chatcmpl-lab",
+          "object": "chat.completion",
+          "created": 123,
+          "model": "lab-engine",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "Blue."
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 36,
+            "completion_tokens": 3,
+            "total_tokens": 39
+          }
+        },
+        "diagnostics": null,
+        "ok": true
+      },
+      "input": {
+        "id": "chatcmpl-lab",
+        "object": "chat.completion",
+        "created": 123,
+        "model": "lab-engine",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "Blue."
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 36,
+          "completion_tokens": 3,
+          "total_tokens": 39
+        }
+      },
+      "no_source": {
+        "body": {
+          "id": "chatcmpl-lab",
+          "object": "chat.completion",
+          "created": 123,
+          "model": "lab-engine",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "Blue."
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 36,
+            "completion_tokens": 3,
+            "total_tokens": 39
+          }
+        },
+        "diagnostics": null,
+        "ok": true
+      },
+      "strict": {
+        "body": {
+          "id": "chatcmpl-lab",
+          "object": "chat.completion",
+          "created": 123,
+          "model": "lab-engine",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "Blue."
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 36,
+            "completion_tokens": 3,
+            "total_tokens": 39
+          }
+        },
+        "diagnostics": null,
+        "ok": true
+      }
+    },
+    {
+      "case": "null",
+      "default": {
+        "body": {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "Blue."
+              }
+            }
+          ],
+          "created": 123,
+          "id": "chatcmpl-lab",
+          "model": "lab-engine",
+          "object": "chat.completion",
+          "usage": {
+            "prompt_tokens": 36,
+            "completion_tokens": 3,
+            "total_tokens": 39
+          }
+        },
+        "diagnostics": null,
+        "ok": true
+      },
+      "input": {
+        "id": "chatcmpl-lab",
+        "object": "chat.completion",
+        "created": 123,
+        "model": "lab-engine",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "Blue."
+            },
+            "finish_reason": "stop",
+            "weight_versions": null
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 36,
+          "completion_tokens": 3,
+          "total_tokens": 39
+        }
+      },
+      "no_source": {
+        "body": {
+          "id": "chatcmpl-lab",
+          "object": "chat.completion",
+          "created": 123,
+          "model": "lab-engine",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "Blue."
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 36,
+            "completion_tokens": 3,
+            "total_tokens": 39
+          }
+        },
+        "diagnostics": null,
+        "ok": true
+      },
+      "strict": {
+        "body": {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "Blue."
+              }
+            }
+          ],
+          "created": 123,
+          "id": "chatcmpl-lab",
+          "model": "lab-engine",
+          "object": "chat.completion",
+          "usage": {
+            "prompt_tokens": 36,
+            "completion_tokens": 3,
+            "total_tokens": 39
+          }
+        },
+        "diagnostics": null,
+        "ok": true
+      }
+    },
+    {
+      "case": "versions",
+      "default": {
+        "body": {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "Blue."
+              }
+            }
+          ],
+          "created": 123,
+          "id": "chatcmpl-lab",
+          "model": "lab-engine",
+          "object": "chat.completion",
+          "usage": {
+            "prompt_tokens": 36,
+            "completion_tokens": 3,
+            "total_tokens": 39
+          }
+        },
+        "diagnostics": [
+          {
+            "Source": "openai.chat.v1",
+            "Target": "",
+            "Field": "choices.weight_versions",
+            "Action": "dropped",
+            "Reason": "vLLM serving metadata is not model output; no client receives it"
+          }
+        ],
+        "ok": true
+      },
+      "input": {
+        "id": "chatcmpl-lab",
+        "object": "chat.completion",
+        "created": 123,
+        "model": "lab-engine",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "Blue."
+            },
+            "finish_reason": "stop",
+            "weight_versions": [
+              {
+                "version": "v1",
+                "start": 0,
+                "end": 3
+              }
+            ]
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 36,
+          "completion_tokens": 3,
+          "total_tokens": 39
+        }
+      },
+      "no_source": {
+        "body": {
+          "id": "chatcmpl-lab",
+          "object": "chat.completion",
+          "created": 123,
+          "model": "lab-engine",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "Blue."
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 36,
+            "completion_tokens": 3,
+            "total_tokens": 39
+          }
+        },
+        "diagnostics": [
+          {
+            "Source": "openai.chat.v1",
+            "Target": "",
+            "Field": "choices.weight_versions",
+            "Action": "dropped",
+            "Reason": "vLLM serving metadata is not model output; no client receives it"
+          }
+        ],
+        "ok": true
+      },
+      "strict": {
+        "body": {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "Blue."
+              }
+            }
+          ],
+          "created": 123,
+          "id": "chatcmpl-lab",
+          "model": "lab-engine",
+          "object": "chat.completion",
+          "usage": {
+            "prompt_tokens": 36,
+            "completion_tokens": 3,
+            "total_tokens": 39
+          }
+        },
+        "diagnostics": [
+          {
+            "Source": "openai.chat.v1",
+            "Target": "",
+            "Field": "choices.weight_versions",
+            "Action": "dropped",
+            "Reason": "vLLM serving metadata is not model output; no client receives it"
+          }
+        ],
+        "ok": true
+      }
+    },
+    {
+      "case": "unknown",
+      "default": {
+        "body": {
+          "id": "chatcmpl-lab",
+          "object": "chat.completion",
+          "created": 123,
+          "model": "lab-engine",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "Blue."
+              },
+              "finish_reason": "stop",
+              "example_unknown_probe": true
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 36,
+            "completion_tokens": 3,
+            "total_tokens": 39
+          }
+        },
+        "diagnostics": [
+          {
+            "Source": "openai.chat.v1",
+            "Target": "",
+            "Field": "choices[].example_unknown_probe",
+            "Action": "dropped",
+            "Reason": "upstream field is not part of the wire contract; a same-format reply forwards it unchanged"
+          }
+        ],
+        "ok": true
+      },
+      "input": {
+        "id": "chatcmpl-lab",
+        "object": "chat.completion",
+        "created": 123,
+        "model": "lab-engine",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "Blue."
+            },
+            "finish_reason": "stop",
+            "example_unknown_probe": true
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 36,
+          "completion_tokens": 3,
+          "total_tokens": 39
+        }
+      },
+      "no_source": {
+        "body": {
+          "id": "chatcmpl-lab",
+          "object": "chat.completion",
+          "created": 123,
+          "model": "lab-engine",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "Blue."
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 36,
+            "completion_tokens": 3,
+            "total_tokens": 39
+          }
+        },
+        "diagnostics": [
+          {
+            "Source": "openai.chat.v1",
+            "Target": "",
+            "Field": "choices[].example_unknown_probe",
+            "Action": "dropped",
+            "Reason": "upstream field is not part of the wire contract; a same-format reply forwards it unchanged"
+          }
+        ],
+        "ok": true
+      },
+      "strict": {
+        "diagnostics": null,
+        "error": "invalid_upstream_json: upstream response JSON contains a non-canonical field",
+        "ok": false
+      }
+    },
+    {
+      "case": "both",
+      "default": {
+        "body": {
+          "choices": [
+            {
+              "example_unknown_probe": true,
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "Blue."
+              }
+            }
+          ],
+          "created": 123,
+          "id": "chatcmpl-lab",
+          "model": "lab-engine",
+          "object": "chat.completion",
+          "usage": {
+            "prompt_tokens": 36,
+            "completion_tokens": 3,
+            "total_tokens": 39
+          }
+        },
+        "diagnostics": [
+          {
+            "Source": "openai.chat.v1",
+            "Target": "",
+            "Field": "choices[].example_unknown_probe",
+            "Action": "dropped",
+            "Reason": "upstream field is not part of the wire contract; a same-format reply forwards it unchanged"
+          },
+          {
+            "Source": "openai.chat.v1",
+            "Target": "",
+            "Field": "choices.weight_versions",
+            "Action": "dropped",
+            "Reason": "vLLM serving metadata is not model output; no client receives it"
+          }
+        ],
+        "ok": true
+      },
+      "input": {
+        "id": "chatcmpl-lab",
+        "object": "chat.completion",
+        "created": 123,
+        "model": "lab-engine",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "Blue."
+            },
+            "finish_reason": "stop",
+            "weight_versions": [
+              {
+                "version": "v1",
+                "start": 0,
+                "end": 3
+              }
+            ],
+            "example_unknown_probe": true
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 36,
+          "completion_tokens": 3,
+          "total_tokens": 39
+        }
+      },
+      "no_source": {
+        "body": {
+          "id": "chatcmpl-lab",
+          "object": "chat.completion",
+          "created": 123,
+          "model": "lab-engine",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "Blue."
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 36,
+            "completion_tokens": 3,
+            "total_tokens": 39
+          }
+        },
+        "diagnostics": [
+          {
+            "Source": "openai.chat.v1",
+            "Target": "",
+            "Field": "choices[].example_unknown_probe",
+            "Action": "dropped",
+            "Reason": "upstream field is not part of the wire contract; a same-format reply forwards it unchanged"
+          },
+          {
+            "Source": "openai.chat.v1",
+            "Target": "",
+            "Field": "choices.weight_versions",
+            "Action": "dropped",
+            "Reason": "vLLM serving metadata is not model output; no client receives it"
+          }
+        ],
+        "ok": true
+      },
+      "strict": {
+        "diagnostics": null,
+        "error": "invalid_upstream_json: upstream response JSON contains a non-canonical field",
+        "ok": false
+      }
+    },
+    {
+      "case": "nested",
+      "default": {
+        "body": {
+          "id": "chatcmpl-lab",
+          "object": "chat.completion",
+          "created": 123,
+          "model": "lab-engine",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "Blue.",
+                "extra_content": {
+                  "lab": true
+                }
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 36,
+            "completion_tokens": 3,
+            "total_tokens": 39
+          }
+        },
+        "diagnostics": [
+          {
+            "Source": "openai.chat.v1",
+            "Target": "",
+            "Field": "choices[].message.extra_content",
+            "Action": "dropped",
+            "Reason": "upstream field is not part of the wire contract; a same-format reply forwards it unchanged"
+          }
+        ],
+        "ok": true
+      },
+      "input": {
+        "id": "chatcmpl-lab",
+        "object": "chat.completion",
+        "created": 123,
+        "model": "lab-engine",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "Blue.",
+              "extra_content": {
+                "lab": true
+              }
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 36,
+          "completion_tokens": 3,
+          "total_tokens": 39
+        }
+      },
+      "no_source": {
+        "body": {
+          "id": "chatcmpl-lab",
+          "object": "chat.completion",
+          "created": 123,
+          "model": "lab-engine",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "Blue."
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 36,
+            "completion_tokens": 3,
+            "total_tokens": 39
+          }
+        },
+        "diagnostics": [
+          {
+            "Source": "openai.chat.v1",
+            "Target": "",
+            "Field": "choices[].message.extra_content",
+            "Action": "dropped",
+            "Reason": "upstream field is not part of the wire contract; a same-format reply forwards it unchanged"
+          }
+        ],
+        "ok": true
+      },
+      "strict": {
+        "diagnostics": null,
+        "error": "invalid_upstream_json: upstream response JSON contains a non-canonical field",
+        "ok": false
+      }
+    },
+    {
+      "case": "malformed",
+      "default": {
+        "diagnostics": null,
+        "error": "invalid_upstream_json: upstream response JSON contains a non-canonical field",
+        "ok": false
+      },
+      "input": {
+        "id": "chatcmpl-lab",
+        "object": "chat.completion",
+        "created": 123,
+        "model": "lab-engine",
+        "choices": [
+          {
+            "index": 0,
+            "message": 42,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 36,
+          "completion_tokens": 3,
+          "total_tokens": 39
+        }
+      },
+      "no_source": {
+        "diagnostics": null,
+        "error": "invalid_upstream_json: upstream response JSON contains a non-canonical field",
+        "ok": false
+      },
+      "strict": {
+        "diagnostics": null,
+        "error": "invalid_upstream_json: upstream response JSON contains a non-canonical field",
+        "ok": false
+      }
+    }
+  ],
+  "commit": "5b37ea275876c0e27333bca54d1b773b740d9937",
+  "go": "go1.27.2",
+  "scope": "Synthetic buffered Chat to Chat translation in process, no mutations"
+}

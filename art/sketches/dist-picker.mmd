@@ -1,0 +1,8 @@
+flowchart LR
+    C[Client] --> P[Envoy]
+    P -->|Ask for an endpoint| E[Endpoint Picker]
+    E -->|Choose B| P
+    A[Replica A] -. Queue metrics .-> E
+    B[Replica B] -. Queue metrics .-> E
+    P -->|Send the prompt| B
+    B -->|Return the answer| P

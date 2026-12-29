@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="316" viewBox="0 0 600 316" role="img" aria-labelledby="title desc">
+<title id="title">Wait or start again?</title>
+<desc id="desc">In separate trials, choosing busy A placed the probe behind two requests. B could answer immediately after its one synthetic service delay.</desc>
+<rect width="600" height="316" fill="#fffefa"/>
+<text x="26" y="32" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">ONE SLOT PER SERVER     /     400 ms SERVICE</text>
+<text x="28" y="73" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="start">Choose A</text>
+<text x="568" y="73" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" text-anchor="end">1,184.07 ms median</text>
+<rect x="30" y="91" width="175" height="44" rx="7" fill="#fffefa" stroke="#495956" stroke-width="1.5"/>
+<text x="117.5" y="120" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">Active</text>
+<rect x="211" y="91" width="175" height="44" rx="7" fill="#fffefa" stroke="#495956" stroke-width="1.5"/>
+<text x="298.5" y="120" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">Waiting</text>
+<rect x="392" y="91" width="175" height="44" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="479.5" y="120" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">Probe</text>
+<text x="28" y="186" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="start">Choose B</text>
+<text x="568" y="186" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" text-anchor="end">402.38 ms median</text>
+<rect x="30" y="204" width="175" height="44" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="117.5" y="233" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">Probe</text>
+<text x="30" y="294" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="start">Service order shown. The active call had already begun.</text>
+</svg>

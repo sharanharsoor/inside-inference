@@ -1,0 +1,1176 @@
+{
+  "observed_at_utc": "2026-12-29T19:44:04.665008+00:00",
+  "checkpoint_record": {
+    "model_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac"
+  },
+  "device": "cpu",
+  "dtype": "torch.float32",
+  "torch": "2.12.1",
+  "transformers": "5.17.0",
+  "attention": {
+    "layer": 0,
+    "query_head": 0,
+    "kv_head": 0,
+    "query_position": 37,
+    "key_shape": [
+      38,
+      64
+    ],
+    "value_shape": [
+      38,
+      64
+    ],
+    "eager_output_first_4": [
+      0.0020205513574182987,
+      0.007869276218116283,
+      -0.011002959683537483,
+      -0.008718346245586872
+    ],
+    "dense_max_error_vs_eager": 7.450580596923828e-09,
+    "tile_checks": [
+      {
+        "tile": 1,
+        "steps": 38,
+        "max_error_vs_eager": 1.4901161193847656e-08,
+        "trace": null
+      },
+      {
+        "tile": 8,
+        "steps": 5,
+        "max_error_vs_eager": 1.4901161193847656e-08,
+        "trace": [
+          {
+            "start": 0,
+            "tokens": 8,
+            "running_max": 3.1973683834075928,
+            "rescaled_denominator": 4.2985334396362305
+          },
+          {
+            "start": 8,
+            "tokens": 8,
+            "running_max": 3.1973683834075928,
+            "rescaled_denominator": 6.136485576629639
+          },
+          {
+            "start": 16,
+            "tokens": 8,
+            "running_max": 3.1973683834075928,
+            "rescaled_denominator": 10.01915168762207
+          },
+          {
+            "start": 24,
+            "tokens": 8,
+            "running_max": 3.345127582550049,
+            "rescaled_denominator": 12.329055786132812
+          },
+          {
+            "start": 32,
+            "tokens": 6,
+            "running_max": 3.345127582550049,
+            "rescaled_denominator": 15.847711563110352
+          }
+        ]
+      },
+      {
+        "tile": 16,
+        "steps": 3,
+        "max_error_vs_eager": 1.4901161193847656e-08,
+        "trace": null
+      },
+      {
+        "tile": 38,
+        "steps": 1,
+        "max_error_vs_eager": 2.9802322387695312e-08,
+        "trace": null
+      }
+    ],
+    "output_projection": {
+      "scope": "CPU split and sum, three local tensors, no collective",
+      "input_shape": [
+        38,
+        576
+      ],
+      "partial_shape": [
+        38,
+        576
+      ],
+      "bytes_per_partial": 87552,
+      "first_partial_alone_error": 2.5085549354553223,
+      "recombined_max_error": 7.152557373046875e-07
+    }
+  },
+  "precision": {
+    "scope": "Only QKV weights across all layers, float32 math, one next-token distribution",
+    "restored_baseline_checked": true,
+    "cases": [
+      {
+        "bits": null,
+        "group": null,
+        "top_id": 49,
+        "top_text": "A",
+        "top_probability": 0.5552660822868347,
+        "original_winner_probability": 0.5552660822868347,
+        "total_variation": 0.0
+      },
+      {
+        "bits": 8,
+        "group": 576,
+        "rounded_weights": 16588800,
+        "weight_mse": 2.99573741392157e-06,
+        "scale_count": 28800,
+        "top_id": 49,
+        "top_text": "A",
+        "top_probability": 0.5212316513061523,
+        "original_winner_probability": 0.5212316513061523,
+        "total_variation": 0.03772168606519699
+      },
+      {
+        "bits": 4,
+        "group": 576,
+        "rounded_weights": 16588800,
+        "weight_mse": 0.0009782974697925427,
+        "scale_count": 28800,
+        "top_id": 49,
+        "top_text": "A",
+        "top_probability": 0.7848106026649475,
+        "original_winner_probability": 0.7848106026649475,
+        "total_variation": 0.2671106457710266
+      },
+      {
+        "bits": 4,
+        "group": 64,
+        "rounded_weights": 16588800,
+        "weight_mse": 0.0005529346708984424,
+        "scale_count": 259200,
+        "top_id": 49,
+        "top_text": "A",
+        "top_probability": 0.4681154787540436,
+        "original_winner_probability": 0.4681154787540436,
+        "total_variation": 0.19937437772750854
+      }
+    ]
+  },
+  "speculation_scope": "Full prefixes, greedy, up to 16 new tokens, draft length up to 4. No timing.",
+  "greedy": [
+    {
+      "prompt": "Repeat exactly: The red fox jumps over the brown dog. The red fox jumps over the brown dog.",
+      "input_tokens": 51,
+      "target_ids_equal": true,
+      "answer": "The red fox jumps over the brown dog.<|im_end|>",
+      "baseline": {
+        "ids": [
+          504,
+          2382,
+          16438,
+          27003,
+          690,
+          260,
+          6354,
+          2767,
+          30,
+          2
+        ],
+        "calls": 10,
+        "trace": [
+          {
+            "input_positions": 51,
+            "proposal": [],
+            "target_greedy": [
+              504
+            ],
+            "matched": 0,
+            "discarded": 0,
+            "action": "ordinary",
+            "committed": [
+              504
+            ]
+          },
+          {
+            "input_positions": 52,
+            "proposal": [],
+            "target_greedy": [
+              2382
+            ],
+            "matched": 0,
+            "discarded": 0,
+            "action": "ordinary",
+            "committed": [
+              2382
+            ]
+          },
+          {
+            "input_positions": 53,
+            "proposal": [],
+            "target_greedy": [
+              16438
+            ],
+            "matched": 0,
+            "discarded": 0,
+            "action": "ordinary",
+            "committed": [
+              16438
+            ]
+          },
+          {
+            "input_positions": 54,
+            "proposal": [],
+            "target_greedy": [
+              27003
+            ],
+            "matched": 0,
+            "discarded": 0,
+            "action": "ordinary",
+            "committed": [
+              27003
+            ]
+          },
+          {
+            "input_positions": 55,
+            "proposal": [],
+            "target_greedy": [
+              690
+            ],
+            "matched": 0,
+            "discarded": 0,
+            "action": "ordinary",
+            "committed": [
+              690
+            ]
+          },
+          {
+            "input_positions": 56,
+            "proposal": [],
+            "target_greedy": [
+              260
+            ],
+            "matched": 0,
+            "discarded": 0,
+            "action": "ordinary",
+            "committed": [
+              260
+            ]
+          },
+          {
+            "input_positions": 57,
+            "proposal": [],
+            "target_greedy": [
+              6354
+            ],
+            "matched": 0,
+            "discarded": 0,
+            "action": "ordinary",
+            "committed": [
+              6354
+            ]
+          },
+          {
+            "input_positions": 58,
+            "proposal": [],
+            "target_greedy": [
+              2767
+            ],
+            "matched": 0,
+            "discarded": 0,
+            "action": "ordinary",
+            "committed": [
+              2767
+            ]
+          },
+          {
+            "input_positions": 59,
+            "proposal": [],
+            "target_greedy": [
+              30
+            ],
+            "matched": 0,
+            "discarded": 0,
+            "action": "ordinary",
+            "committed": [
+              30
+            ]
+          },
+          {
+            "input_positions": 60,
+            "proposal": [],
+            "target_greedy": [
+              2
+            ],
+            "matched": 0,
+            "discarded": 0,
+            "action": "ordinary",
+            "committed": [
+              2
+            ]
+          }
+        ],
+        "stop": "eos",
+        "positions_processed": 555,
+        "proposed": 0,
+        "accepted": 0
+      },
+      "speculative": {
+        "ids": [
+          504,
+          2382,
+          16438,
+          27003,
+          690,
+          260,
+          6354,
+          2767,
+          30,
+          2
+        ],
+        "calls": 5,
+        "trace": [
+          {
+            "input_positions": 51,
+            "proposal": [],
+            "target_greedy": [
+              504
+            ],
+            "matched": 0,
+            "discarded": 0,
+            "action": "ordinary",
+            "committed": [
+              504
+            ],
+            "proposal_text": "",
+            "proposal_tokens": [],
+            "committed_text": "The",
+            "committed_tokens": [
+              "The"
+            ],
+            "target_greedy_text": "The",
+            "target_greedy_tokens": [
+              "The"
+            ]
+          },
+          {
+            "input_positions": 52,
+            "proposal": [],
+            "target_greedy": [
+              2382
+            ],
+            "matched": 0,
+            "discarded": 0,
+            "action": "ordinary",
+            "committed": [
+              2382
+            ],
+            "proposal_text": "",
+            "proposal_tokens": [],
+            "committed_text": " red",
+            "committed_tokens": [
+              " red"
+            ],
+            "target_greedy_text": " red",
+            "target_greedy_tokens": [
+              " red"
+            ]
+          },
+          {
+            "input_positions": 53,
+            "proposal": [],
+            "target_greedy": [
+              16438
+            ],
+            "matched": 0,
+            "discarded": 0,
+            "action": "ordinary",
+            "committed": [
+              16438
+            ],
+            "proposal_text": "",
+            "proposal_tokens": [],
+            "committed_text": " fox",
+            "committed_tokens": [
+              " fox"
+            ],
+            "target_greedy_text": " fox",
+            "target_greedy_tokens": [
+              " fox"
+            ]
+          },
+          {
+            "input_positions": 58,
+            "proposal": [
+              27003,
+              690,
+              260,
+              6354
+            ],
+            "target_greedy": [
+              27003,
+              690,
+              260,
+              6354,
+              2767
+            ],
+            "matched": 4,
+            "discarded": 0,
+            "action": "bonus",
+            "committed": [
+              27003,
+              690,
+              260,
+              6354,
+              2767
+            ],
+            "proposal_text": " jumps over the brown",
+            "proposal_tokens": [
+              " jumps",
+              " over",
+              " the",
+              " brown"
+            ],
+            "committed_text": " jumps over the brown dog",
+            "committed_tokens": [
+              " jumps",
+              " over",
+              " the",
+              " brown",
+              " dog"
+            ],
+            "target_greedy_text": " jumps over the brown dog",
+            "target_greedy_tokens": [
+              " jumps",
+              " over",
+              " the",
+              " brown",
+              " dog"
+            ]
+          },
+          {
+            "input_positions": 60,
+            "proposal": [
+              30
+            ],
+            "target_greedy": [
+              30,
+              2
+            ],
+            "matched": 1,
+            "discarded": 0,
+            "action": "bonus",
+            "committed": [
+              30,
+              2
+            ],
+            "proposal_text": ".",
+            "proposal_tokens": [
+              "."
+            ],
+            "committed_text": ".<|im_end|>",
+            "committed_tokens": [
+              ".",
+              "<|im_end|>"
+            ],
+            "target_greedy_text": ".<|im_end|>",
+            "target_greedy_tokens": [
+              ".",
+              "<|im_end|>"
+            ]
+          }
+        ],
+        "stop": "eos",
+        "positions_processed": 274,
+        "proposed": 5,
+        "accepted": 5
+      }
+    },
+    {
+      "prompt": "Explain how a hash table handles collisions.",
+      "input_tokens": 38,
+      "target_ids_equal": true,
+      "answer": "A hash table, also known as a hash map or hash table, is a",
+      "baseline": {
+        "ids": [
+          49,
+          15345,
+          3252,
+          28,
+          597,
+          1343,
+          347,
+          253,
+          15345,
+          4141,
+          355,
+          15345,
+          3252,
+          28,
+          314,
+          253
+        ],
+        "calls": 16,
+        "trace": [
+          {
+            "input_positions": 38,
+            "proposal": [],
+            "target_greedy": [
+              49
+            ],
+            "matched": 0,
+            "discarded": 0,
+            "action": "ordinary",
+            "committed": [
+              49
+            ]
+          },
+          {
+            "input_positions": 39,
+            "proposal": [],
+            "target_greedy": [
+              15345
+            ],
+            "matched": 0,
+            "discarded": 0,
+            "action": "ordinary",
+            "committed": [
+              15345
+            ]
+          },
+          {
+            "input_positions": 40,
+            "proposal": [],
+            "target_greedy": [
+              3252
+            ],
+            "matched": 0,
+            "discarded": 0,
+            "action": "ordinary",
+            "committed": [
+              3252
+            ]
+          },
+          {
+            "input_positions": 41,
+            "proposal": [],
+            "target_greedy": [
+              28
+            ],
+            "matched": 0,
+            "discarded": 0,
+            "action": "ordinary",
+            "committed": [
+              28
+            ]
+          },
+          {
+            "input_positions": 42,
+            "proposal": [],
+            "target_greedy": [
+              597
+            ],
+            "matched": 0,
+            "discarded": 0,
+            "action": "ordinary",
+            "committed": [
+              597
+            ]
+          },
+          {
+            "input_positions": 43,
+            "proposal": [],
+            "target_greedy": [
+              1343
+            ],
+            "matched": 0,
+            "discarded": 0,
+            "action": "ordinary",
+            "committed": [
+              1343
+            ]
+          },
+          {
+            "input_positions": 44,
+            "proposal": [],
+            "target_greedy": [
+              347
+            ],
+            "matched": 0,
+            "discarded": 0,
+            "action": "ordinary",
+            "committed": [
+              347
+            ]
+          },
+          {
+            "input_positions": 45,
+            "proposal": [],
+            "target_greedy": [
+              253
+            ],
+            "matched": 0,
+            "discarded": 0,
+            "action": "ordinary",
+            "committed": [
+              253
+            ]
+          },
+          {
+            "input_positions": 46,
+            "proposal": [],
+            "target_greedy": [
+              15345
+            ],
+            "matched": 0,
+            "discarded": 0,
+            "action": "ordinary",
+            "committed": [
+              15345
+            ]
+          },
+          {
+            "input_positions": 47,
+            "proposal": [],
+            "target_greedy": [
+              4141
+            ],
+            "matched": 0,
+            "discarded": 0,
+            "action": "ordinary",
+            "committed": [
+              4141
+            ]
+          },
+          {
+            "input_positions": 48,
+            "proposal": [],
+            "target_greedy": [
+              355
+            ],
+            "matched": 0,
+            "discarded": 0,
+            "action": "ordinary",
+            "committed": [
+              355
+            ]
+          },
+          {
+            "input_positions": 49,
+            "proposal": [],
+            "target_greedy": [
+              15345
+            ],
+            "matched": 0,
+            "discarded": 0,
+            "action": "ordinary",
+            "committed": [
+              15345
+            ]
+          },
+          {
+            "input_positions": 50,
+            "proposal": [],
+            "target_greedy": [
+              3252
+            ],
+            "matched": 0,
+            "discarded": 0,
+            "action": "ordinary",
+            "committed": [
+              3252
+            ]
+          },
+          {
+            "input_positions": 51,
+            "proposal": [],
+            "target_greedy": [
+              28
+            ],
+            "matched": 0,
+            "discarded": 0,
+            "action": "ordinary",
+            "committed": [
+              28
+            ]
+          },
+          {
+            "input_positions": 52,
+            "proposal": [],
+            "target_greedy": [
+              314
+            ],
+            "matched": 0,
+            "discarded": 0,
+            "action": "ordinary",
+            "committed": [
+              314
+            ]
+          },
+          {
+            "input_positions": 53,
+            "proposal": [],
+            "target_greedy": [
+              253
+            ],
+            "matched": 0,
+            "discarded": 0,
+            "action": "ordinary",
+            "committed": [
+              253
+            ]
+          }
+        ],
+        "stop": "budget",
+        "positions_processed": 728,
+        "proposed": 0,
+        "accepted": 0
+      },
+      "speculative": {
+        "ids": [
+          49,
+          15345,
+          3252,
+          28,
+          597,
+          1343,
+          347,
+          253,
+          15345,
+          4141,
+          355,
+          15345,
+          3252,
+          28,
+          314,
+          253
+        ],
+        "calls": 15,
+        "trace": [
+          {
+            "input_positions": 38,
+            "proposal": [],
+            "target_greedy": [
+              49
+            ],
+            "matched": 0,
+            "discarded": 0,
+            "action": "ordinary",
+            "committed": [
+              49
+            ],
+            "proposal_text": "",
+            "proposal_tokens": [],
+            "committed_text": "A",
+            "committed_tokens": [
+              "A"
+            ],
+            "target_greedy_text": "A",
+            "target_greedy_tokens": [
+              "A"
+            ]
+          },
+          {
+            "input_positions": 39,
+            "proposal": [],
+            "target_greedy": [
+              15345
+            ],
+            "matched": 0,
+            "discarded": 0,
+            "action": "ordinary",
+            "committed": [
+              15345
+            ],
+            "proposal_text": "",
+            "proposal_tokens": [],
+            "committed_text": " hash",
+            "committed_tokens": [
+              " hash"
+            ],
+            "target_greedy_text": " hash",
+            "target_greedy_tokens": [
+              " hash"
+            ]
+          },
+          {
+            "input_positions": 40,
+            "proposal": [],
+            "target_greedy": [
+              3252
+            ],
+            "matched": 0,
+            "discarded": 0,
+            "action": "ordinary",
+            "committed": [
+              3252
+            ],
+            "proposal_text": "",
+            "proposal_tokens": [],
+            "committed_text": " table",
+            "committed_tokens": [
+              " table"
+            ],
+            "target_greedy_text": " table",
+            "target_greedy_tokens": [
+              " table"
+            ]
+          },
+          {
+            "input_positions": 44,
+            "proposal": [
+              18819,
+              21750,
+              30
+            ],
+            "target_greedy": [
+              28,
+              21750,
+              411,
+              533
+            ],
+            "matched": 0,
+            "discarded": 3,
+            "action": "correction",
+            "committed": [
+              28
+            ],
+            "proposal_text": " handles collisions.",
+            "proposal_tokens": [
+              " handles",
+              " collisions",
+              "."
+            ],
+            "committed_text": ",",
+            "committed_tokens": [
+              ","
+            ],
+            "target_greedy_text": ", collisions by In",
+            "target_greedy_tokens": [
+              ",",
+              " collisions",
+              " by",
+              " In"
+            ]
+          },
+          {
+            "input_positions": 42,
+            "proposal": [],
+            "target_greedy": [
+              597
+            ],
+            "matched": 0,
+            "discarded": 0,
+            "action": "ordinary",
+            "committed": [
+              597
+            ],
+            "proposal_text": "",
+            "proposal_tokens": [],
+            "committed_text": " also",
+            "committed_tokens": [
+              " also"
+            ],
+            "target_greedy_text": " also",
+            "target_greedy_tokens": [
+              " also"
+            ]
+          },
+          {
+            "input_positions": 43,
+            "proposal": [],
+            "target_greedy": [
+              1343
+            ],
+            "matched": 0,
+            "discarded": 0,
+            "action": "ordinary",
+            "committed": [
+              1343
+            ],
+            "proposal_text": "",
+            "proposal_tokens": [],
+            "committed_text": " known",
+            "committed_tokens": [
+              " known"
+            ],
+            "target_greedy_text": " known",
+            "target_greedy_tokens": [
+              " known"
+            ]
+          },
+          {
+            "input_positions": 44,
+            "proposal": [],
+            "target_greedy": [
+              347
+            ],
+            "matched": 0,
+            "discarded": 0,
+            "action": "ordinary",
+            "committed": [
+              347
+            ],
+            "proposal_text": "",
+            "proposal_tokens": [],
+            "committed_text": " as",
+            "committed_tokens": [
+              " as"
+            ],
+            "target_greedy_text": " as",
+            "target_greedy_tokens": [
+              " as"
+            ]
+          },
+          {
+            "input_positions": 45,
+            "proposal": [],
+            "target_greedy": [
+              253
+            ],
+            "matched": 0,
+            "discarded": 0,
+            "action": "ordinary",
+            "committed": [
+              253
+            ],
+            "proposal_text": "",
+            "proposal_tokens": [],
+            "committed_text": " a",
+            "committed_tokens": [
+              " a"
+            ],
+            "target_greedy_text": " a",
+            "target_greedy_tokens": [
+              " a"
+            ]
+          },
+          {
+            "input_positions": 46,
+            "proposal": [],
+            "target_greedy": [
+              15345
+            ],
+            "matched": 0,
+            "discarded": 0,
+            "action": "ordinary",
+            "committed": [
+              15345
+            ],
+            "proposal_text": "",
+            "proposal_tokens": [],
+            "committed_text": " hash",
+            "committed_tokens": [
+              " hash"
+            ],
+            "target_greedy_text": " hash",
+            "target_greedy_tokens": [
+              " hash"
+            ]
+          },
+          {
+            "input_positions": 51,
+            "proposal": [
+              3252,
+              18819,
+              21750,
+              30
+            ],
+            "target_greedy": [
+              4141,
+              355,
+              21750,
+              411,
+              533
+            ],
+            "matched": 0,
+            "discarded": 4,
+            "action": "correction",
+            "committed": [
+              4141
+            ],
+            "proposal_text": " table handles collisions.",
+            "proposal_tokens": [
+              " table",
+              " handles",
+              " collisions",
+              "."
+            ],
+            "committed_text": " map",
+            "committed_tokens": [
+              " map"
+            ],
+            "target_greedy_text": " map or collisions by In",
+            "target_greedy_tokens": [
+              " map",
+              " or",
+              " collisions",
+              " by",
+              " In"
+            ]
+          },
+          {
+            "input_positions": 48,
+            "proposal": [],
+            "target_greedy": [
+              355
+            ],
+            "matched": 0,
+            "discarded": 0,
+            "action": "ordinary",
+            "committed": [
+              355
+            ],
+            "proposal_text": "",
+            "proposal_tokens": [],
+            "committed_text": " or",
+            "committed_tokens": [
+              " or"
+            ],
+            "target_greedy_text": " or",
+            "target_greedy_tokens": [
+              " or"
+            ]
+          },
+          {
+            "input_positions": 49,
+            "proposal": [],
+            "target_greedy": [
+              15345
+            ],
+            "matched": 0,
+            "discarded": 0,
+            "action": "ordinary",
+            "committed": [
+              15345
+            ],
+            "proposal_text": "",
+            "proposal_tokens": [],
+            "committed_text": " hash",
+            "committed_tokens": [
+              " hash"
+            ],
+            "target_greedy_text": " hash",
+            "target_greedy_tokens": [
+              " hash"
+            ]
+          },
+          {
+            "input_positions": 50,
+            "proposal": [],
+            "target_greedy": [
+              3252
+            ],
+            "matched": 0,
+            "discarded": 0,
+            "action": "ordinary",
+            "committed": [
+              3252
+            ],
+            "proposal_text": "",
+            "proposal_tokens": [],
+            "committed_text": " table",
+            "committed_tokens": [
+              " table"
+            ],
+            "target_greedy_text": " table",
+            "target_greedy_tokens": [
+              " table"
+            ]
+          },
+          {
+            "input_positions": 53,
+            "proposal": [
+              28,
+              597
+            ],
+            "target_greedy": [
+              28,
+              314,
+              18819
+            ],
+            "matched": 1,
+            "discarded": 1,
+            "action": "correction",
+            "committed": [
+              28,
+              314
+            ],
+            "proposal_text": ", also",
+            "proposal_tokens": [
+              ",",
+              " also"
+            ],
+            "committed_text": ", is",
+            "committed_tokens": [
+              ",",
+              " is"
+            ],
+            "target_greedy_text": ", is handles",
+            "target_greedy_tokens": [
+              ",",
+              " is",
+              " handles"
+            ]
+          },
+          {
+            "input_positions": 53,
+            "proposal": [],
+            "target_greedy": [
+              253
+            ],
+            "matched": 0,
+            "discarded": 0,
+            "action": "ordinary",
+            "committed": [
+              253
+            ],
+            "proposal_text": "",
+            "proposal_tokens": [],
+            "committed_text": " a",
+            "committed_tokens": [
+              " a"
+            ],
+            "target_greedy_text": " a",
+            "target_greedy_tokens": [
+              " a"
+            ]
+          }
+        ],
+        "stop": "budget",
+        "positions_processed": 685,
+        "proposed": 9,
+        "accepted": 1
+      }
+    }
+  ],
+  "exact_single_step": {
+    "target": [
+      "1/2",
+      "3/10",
+      "1/5"
+    ],
+    "draft": [
+      "1/5",
+      "7/10",
+      "1/10"
+    ],
+    "accept_given_proposal": [
+      "1",
+      "3/7",
+      "1"
+    ],
+    "accepted_mass": [
+      "1/5",
+      "3/10",
+      "1/10"
+    ],
+    "rejected_mass": [
+      "2/5"
+    ],
+    "correction_distribution": [
+      "3/4",
+      "0",
+      "1/4"
+    ],
+    "recovered": [
+      "1/2",
+      "3/10",
+      "1/5"
+    ]
+  }
+}

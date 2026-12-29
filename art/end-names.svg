@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="332" viewBox="0 0 600 332" role="img" aria-labelledby="title desc">
+<title id="title">Follow the name, then the address</title>
+<desc id="desc">The client says auto, the router selects local-engine-lab and the vLLM API serves lab-engine using Qwen weights.</desc>
+<rect width="600" height="332" fill="#fffefa"/>
+<text x="30" y="34" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">ONE CHAT, THREE MODEL NAMES</text>
+<text x="32" y="81" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="start">Client</text>
+<rect x="138" y="55" width="428" height="44" rx="7" fill="#fffefa" stroke="#09665e" stroke-width="1.5"/>
+<text x="160" y="83" fill="#09665e" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="20" text-anchor="start">auto</text>
+<text x="427" y="117" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">Leave the choice to policy</text>
+<text x="32" y="153" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="start">Router</text>
+<path d="M174 102 V124 m-6 -10 l6 10 l6 -10" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<rect x="138" y="127" width="428" height="44" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="160" y="155" fill="#09665e" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="20" text-anchor="start">local-engine-lab</text>
+<text x="427" y="189" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">Pick a configured provider</text>
+<text x="32" y="225" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="start">vLLM API</text>
+<path d="M174 174 V196 m-6 -10 l6 10 l6 -10" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<rect x="138" y="199" width="428" height="44" rx="7" fill="#fffefa" stroke="#09665e" stroke-width="1.5"/>
+<text x="160" y="227" fill="#09665e" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="20" text-anchor="start">lab-engine</text>
+<text x="427" y="261" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">Ask the server for its alias</text>
+<rect x="32" y="275" width="534" height="40" rx="7" fill="#f5ebd6" stroke="#f5ebd6" stroke-width="1.5"/>
+<text x="299" y="302" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">Loaded weights   ·   Qwen2.5-0.5B-Instruct</text>
+</svg>

@@ -1,0 +1,9 @@
+flowchart TD
+    C[Client requesting auto] --> F[Front Envoy]
+    F <-->|Model decision| R[Semantic Router]
+    F -->|lab-engine| P[Pool Envoy]
+    P <-->|Replica decision| E[Endpoint Picker]
+    E -. Reads queue .-> A[Qwen A]
+    E -. Reads queue .-> B[Qwen B]
+    L[Two background calls] --> A
+    P -->|Foreground chat| B

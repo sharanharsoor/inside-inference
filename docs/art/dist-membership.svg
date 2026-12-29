@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="304" viewBox="0 0 600 304" role="img" aria-labelledby="title desc">
+<title id="title">The idle replica is still running</title>
+<desc id="desc">The backlog on A stays the same. Removing B from discovery makes A the only candidate and the reply takes over two seconds.</desc>
+<rect width="600" height="304" fill="#fffefa"/>
+<text x="28" y="32" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">LIST</text>
+<text x="99" y="32" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">SENT TO</text>
+<text x="218" y="32" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">FULL REPLY</text>
+<text x="28" y="80" fill="#1c302f" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="20" text-anchor="start">A B</text>
+<circle cx="136" cy="73" r="14" fill="#09665e" stroke="none" stroke-width="2"/>
+<text x="136" y="79" fill="#fffefa" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17" text-anchor="middle">B</text>
+<rect x="218" y="60" width="66.021" height="26" rx="2" fill="#09665e" stroke="#09665e" stroke-width="1.5"/>
+<text x="566" y="80" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" text-anchor="end">660.21 ms</text>
+<text x="28" y="139" fill="#1c302f" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="20" text-anchor="start">A</text>
+<circle cx="136" cy="132" r="14" fill="#a8361b" stroke="none" stroke-width="2"/>
+<text x="136" y="138" fill="#fffefa" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17" text-anchor="middle">A</text>
+<rect x="218" y="119" width="235.68200000000002" height="26" rx="2" fill="#a8361b" stroke="#a8361b" stroke-width="1.5"/>
+<text x="566" y="139" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" text-anchor="end">2,356.82 ms</text>
+<text x="28" y="198" fill="#1c302f" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="20" text-anchor="start">A B</text>
+<circle cx="136" cy="191" r="14" fill="#09665e" stroke="none" stroke-width="2"/>
+<text x="136" y="197" fill="#fffefa" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17" text-anchor="middle">B</text>
+<rect x="218" y="178" width="65.449" height="26" rx="2" fill="#09665e" stroke="#09665e" stroke-width="1.5"/>
+<text x="566" y="198" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" text-anchor="end">654.49 ms</text>
+<path d="M16 231 H584" fill="none" stroke="#c6cdc7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"/>
+<text x="29" y="258" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" text-anchor="start">While B was absent from the list, a direct call</text>
+<text x="29" y="283" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" text-anchor="start">to B succeeded in 659.98 ms.</text>
+</svg>

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="346" viewBox="0 0 600 346" role="img" aria-labelledby="title desc">
+<title id="title">Which server finished a request?</title>
+<desc id="desc">In the snapshots around the chat, A generated eight tokens and B three. Only B completed a request.</desc>
+<rect width="600" height="346" fill="#fffefa"/>
+<text x="30" y="32" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">THREE INTERVALS   /   TOKENS GENERATED</text>
+<text x="98" y="81" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="middle">Start</text>
+<path d="M98 94 V298" fill="none" stroke="#c6cdc7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" stroke-dasharray="5 5"/>
+<text x="232" y="81" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="middle">Queue</text>
+<path d="M232 94 V298" fill="none" stroke="#c6cdc7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" stroke-dasharray="5 5"/>
+<text x="366" y="81" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="middle">Reply</text>
+<path d="M366 94 V298" fill="none" stroke="#c6cdc7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" stroke-dasharray="5 5"/>
+<text x="500" y="81" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="middle">Drained</text>
+<path d="M500 94 V298" fill="none" stroke="#c6cdc7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" stroke-dasharray="5 5"/>
+<rect x="208" y="94" width="182" height="204" rx="7" fill="#f5ebd6" stroke="#f5ebd6" stroke-width="1.5"/>
+<text x="37" y="142" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="23" text-anchor="middle">A</text>
+<circle cx="98" cy="134" r="25" fill="#fffefa" stroke="#a8361b" stroke-width="2"/>
+<text x="98" y="141" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">3</text>
+<circle cx="232" cy="134" r="25" fill="#fffefa" stroke="#a8361b" stroke-width="2"/>
+<text x="232" y="141" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">16</text>
+<path d="M125 134 H204" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M194 128 L204 134 l-10 6" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<text x="165" y="124" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17" text-anchor="middle">+13</text>
+<circle cx="366" cy="134" r="25" fill="#fffefa" stroke="#a8361b" stroke-width="2"/>
+<text x="366" y="141" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">24</text>
+<path d="M259 134 H338" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M328 128 L338 134 l-10 6" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<text x="299" y="124" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17" text-anchor="middle">+8</text>
+<circle cx="500" cy="134" r="25" fill="#fffefa" stroke="#a8361b" stroke-width="2"/>
+<text x="500" y="141" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">195</text>
+<path d="M393 134 H472" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M462 128 L472 134 l-10 6" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<text x="433" y="124" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17" text-anchor="middle">+171</text>
+<text x="433" y="176" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17" text-anchor="middle">2 finished</text>
+<text x="37" y="249" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="23" text-anchor="middle">B</text>
+<circle cx="98" cy="241" r="25" fill="#fffefa" stroke="#09665e" stroke-width="2"/>
+<text x="98" y="248" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">2</text>
+<circle cx="232" cy="241" r="25" fill="#fffefa" stroke="#09665e" stroke-width="2"/>
+<text x="232" y="248" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">2</text>
+<path d="M125 241 H204" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M194 235 L204 241 l-10 6" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<text x="165" y="231" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17" text-anchor="middle">+0</text>
+<circle cx="366" cy="241" r="25" fill="#fffefa" stroke="#09665e" stroke-width="2"/>
+<text x="366" y="248" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">5</text>
+<path d="M259 241 H338" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M328 235 L338 241 l-10 6" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<text x="299" y="231" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17" text-anchor="middle">+3</text>
+<text x="299" y="283" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17" text-anchor="middle">1 finished</text>
+<circle cx="500" cy="241" r="25" fill="#fffefa" stroke="#09665e" stroke-width="2"/>
+<text x="500" y="248" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">5</text>
+<path d="M393 241 H472" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M462 235 L472 241 l-10 6" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<text x="433" y="231" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17" text-anchor="middle">+0</text>
+<text x="300" y="327" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" text-anchor="middle">Read each circle as a counter since startup.</text>
+</svg>

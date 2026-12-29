@@ -1,0 +1,111 @@
+{
+  "scope": "One deliberate stale cache in an isolated CPU process.",
+  "identity": {
+    "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "recorded_revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+    "weights_sha256": "5af571cbf074e6d21a03528d2330792e532ca608f24ac70a143f6b369968ab8c",
+    "config_sha256": "8eb740e8bbe4cff95ea7b4588d17a2432deb16e8075bc5828ff7ba9be94d982a",
+    "first_position": 0,
+    "layout": "batch, KV head, position, head dimension",
+    "layers": 30,
+    "dtype": "torch.float32",
+    "device": "cpu",
+    "attention": "eager",
+    "torch": "2.12.1",
+    "transformers": "5.17.0",
+    "safetensors": "0.8.0"
+  },
+  "prompt_ids": [
+    1,
+    9690,
+    198,
+    2683,
+    359,
+    253,
+    5356,
+    5646,
+    11173,
+    3365,
+    3511,
+    308,
+    34519,
+    28,
+    7018,
+    411,
+    407,
+    19712,
+    8182,
+    2,
+    198,
+    1,
+    4093,
+    198,
+    36971,
+    638,
+    253,
+    15345,
+    3252,
+    18819,
+    21750,
+    30,
+    2,
+    198,
+    1,
+    520,
+    9531,
+    198
+  ],
+  "known_answer": "A hash table",
+  "proposal": [
+    18819,
+    21750,
+    30
+  ],
+  "correction": ",",
+  "stale": " handles",
+  "forced": " also",
+  "rows": [
+    {
+      "path": "corrected",
+      "provisional": 44,
+      "before_common_input": 42,
+      "after_common_input": 43,
+      "first": {
+        "id": 597,
+        "text": " also",
+        "probability": 0.8632742166519165
+      },
+      "last": {
+        "id": 1343,
+        "text": " known",
+        "probability": 0.996526300907135
+      },
+      "tv_from_corrected": [
+        7.581106160614581e-07,
+        3.958602690090629e-08
+      ],
+      "max_abs_probability_error_vs_own_full_replay": 3.5762786865234375e-07
+    },
+    {
+      "path": "stale",
+      "provisional": 44,
+      "before_common_input": 42,
+      "after_common_input": 43,
+      "first": {
+        "id": 21750,
+        "text": " collisions",
+        "probability": 0.9863873720169067
+      },
+      "last": {
+        "id": 21750,
+        "text": " collisions",
+        "probability": 0.8650276064872742
+      },
+      "tv_from_corrected": [
+        0.9996989369392395,
+        0.9811537265777588
+      ],
+      "max_abs_probability_error_vs_own_full_replay": 3.039836883544922e-06
+    }
+  ]
+}

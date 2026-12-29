@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="314" viewBox="0 0 600 314" role="img" aria-labelledby="title desc">
+<title id="title">When the second Pod started answering</title>
+<desc id="desc">All ten immediate requests reached A. After five seconds the next ten reached A six times and B four times.</desc>
+<rect width="600" height="314" fill="#fffefa"/>
+<text x="24" y="34" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">IMMEDIATE</text>
+<rect x="25" y="51" width="47" height="45" rx="7" fill="#fffefa" stroke="#495956" stroke-width="1.5"/>
+<text x="48.5" y="81" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">A</text>
+<rect x="80" y="51" width="47" height="45" rx="7" fill="#fffefa" stroke="#495956" stroke-width="1.5"/>
+<text x="103.5" y="81" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">A</text>
+<rect x="135" y="51" width="47" height="45" rx="7" fill="#fffefa" stroke="#495956" stroke-width="1.5"/>
+<text x="158.5" y="81" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">A</text>
+<rect x="190" y="51" width="47" height="45" rx="7" fill="#fffefa" stroke="#495956" stroke-width="1.5"/>
+<text x="213.5" y="81" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">A</text>
+<rect x="245" y="51" width="47" height="45" rx="7" fill="#fffefa" stroke="#495956" stroke-width="1.5"/>
+<text x="268.5" y="81" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">A</text>
+<rect x="300" y="51" width="47" height="45" rx="7" fill="#fffefa" stroke="#495956" stroke-width="1.5"/>
+<text x="323.5" y="81" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">A</text>
+<rect x="355" y="51" width="47" height="45" rx="7" fill="#fffefa" stroke="#495956" stroke-width="1.5"/>
+<text x="378.5" y="81" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">A</text>
+<rect x="410" y="51" width="47" height="45" rx="7" fill="#fffefa" stroke="#495956" stroke-width="1.5"/>
+<text x="433.5" y="81" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">A</text>
+<rect x="465" y="51" width="47" height="45" rx="7" fill="#fffefa" stroke="#495956" stroke-width="1.5"/>
+<text x="488.5" y="81" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">A</text>
+<rect x="520" y="51" width="47" height="45" rx="7" fill="#fffefa" stroke="#495956" stroke-width="1.5"/>
+<text x="543.5" y="81" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">A</text>
+<text x="24" y="146" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">AFTER FIVE SECONDS</text>
+<rect x="25" y="163" width="47" height="45" rx="7" fill="#fffefa" stroke="#495956" stroke-width="1.5"/>
+<text x="48.5" y="193" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">A</text>
+<rect x="80" y="163" width="47" height="45" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="103.5" y="193" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">B</text>
+<rect x="135" y="163" width="47" height="45" rx="7" fill="#fffefa" stroke="#495956" stroke-width="1.5"/>
+<text x="158.5" y="193" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">A</text>
+<rect x="190" y="163" width="47" height="45" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="213.5" y="193" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">B</text>
+<rect x="245" y="163" width="47" height="45" rx="7" fill="#fffefa" stroke="#495956" stroke-width="1.5"/>
+<text x="268.5" y="193" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">A</text>
+<rect x="300" y="163" width="47" height="45" rx="7" fill="#fffefa" stroke="#495956" stroke-width="1.5"/>
+<text x="323.5" y="193" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">A</text>
+<rect x="355" y="163" width="47" height="45" rx="7" fill="#fffefa" stroke="#495956" stroke-width="1.5"/>
+<text x="378.5" y="193" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">A</text>
+<rect x="410" y="163" width="47" height="45" rx="7" fill="#fffefa" stroke="#495956" stroke-width="1.5"/>
+<text x="433.5" y="193" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">A</text>
+<rect x="465" y="163" width="47" height="45" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="488.5" y="193" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">B</text>
+<rect x="520" y="163" width="47" height="45" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="543.5" y="193" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">B</text>
+<path d="M102 214 V239 H128" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<text x="137" y="246" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" text-anchor="start">First call to B warms its own two blocks.</text>
+<text x="29" y="289" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="start">Next three visits to B add 48 hits.</text>
+</svg>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="367" viewBox="0 0 600 367" role="img" aria-labelledby="title desc">
+<title id="title">Two separate routes to the same Pods</title>
+<desc id="desc">One Kubernetes Service carries questions. Another discovers servers for measurement. Disabling the second leaves the first intact.</desc>
+<rect width="600" height="367" fill="#fffefa"/>
+<text x="26" y="32" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">SERVE A REQUEST</text>
+<rect x="26" y="59" width="137" height="73" rx="7" fill="#fffefa" stroke="#1c302f" stroke-width="1.5"/>
+<text x="94.5" y="92.5" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">Clients</text>
+<text x="94.5" y="116.5" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">six loops</text>
+<rect x="213" y="59" width="156" height="73" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="291.0" y="92.5" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">Service</text>
+<text x="291.0" y="116.5" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">replica</text>
+<path d="M171 95 H205" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M195 89 L205 95 l-10 6" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M377 95 H426" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M416 89 L426 95 l-10 6" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<rect x="433" y="59" width="141" height="73" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="503.5" y="92.5" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">Pods</text>
+<text x="503.5" y="116.5" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">A and B</text>
+<text x="26" y="180" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">MEASURE DEMAND</text>
+<rect x="430" y="204" width="146" height="68" rx="7" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="503.0" y="235.0" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">Discovery</text>
+<text x="503.0" y="259.0" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">queue-source</text>
+<rect x="217" y="204" width="146" height="68" rx="7" fill="#fffefa" stroke="#1c302f" stroke-width="1.5"/>
+<text x="290.0" y="235.0" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">Adapter</text>
+<text x="290.0" y="259.0" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">active + waiting</text>
+<rect x="24" y="204" width="144" height="68" rx="7" fill="#fffefa" stroke="#1c302f" stroke-width="1.5"/>
+<text x="96.0" y="235.0" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">HPA</text>
+<text x="96.0" y="259.0" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">target 2 each</text>
+<path d="M503 140 V197 m-6 -10 l6 10 l6 -10" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M422 238 H371" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" stroke-dasharray="7 6"/>
+<path d="M381 232 L371 238 l10 6" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M210 238 H175" fill="none" stroke="#1c302f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M185 232 L175 238 l10 6" fill="none" stroke="#1c302f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M96 279 V316 m-6 -10 l6 10 l6 -10" fill="none" stroke="#1c302f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<text x="113" y="308" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" text-anchor="start">Set the desired replica count</text>
+<text x="29" y="345" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="start">Deployment</text>
+<path d="M165 338 H264" fill="none" stroke="#1c302f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M254 332 L264 338 l-10 6" fill="none" stroke="#1c302f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<text x="281" y="345" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="19" text-anchor="start">Create or retire Pods</text>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="336" viewBox="0 0 600 336" role="img" aria-labelledby="title desc">
+<title id="title">Four wins for A</title>
+<desc id="desc">The probability of A changes across the four projection settings even though it wins every time.</desc>
+<rect width="600" height="336" fill="#fffefa"/>
+<text x="30" y="33" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">PROBABILITY OF THE FIRST TOKEN A</text>
+<text x="31" y="83" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17" text-anchor="start">Original</text>
+<rect x="172" y="58" width="303" height="35" rx="2" fill="#f5ebd6" stroke="#f5ebd6" stroke-width="1.5"/>
+<rect x="172" y="58" width="168.24562293291092" height="35" rx="2" fill="#09665e" stroke="none" stroke-width="1.5"/>
+<text x="566" y="83" fill="#1c302f" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="18" text-anchor="end">55.53%</text>
+<text x="31" y="141" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17" text-anchor="start">8 bits  /  576</text>
+<rect x="172" y="116" width="303" height="35" rx="2" fill="#f5ebd6" stroke="#f5ebd6" stroke-width="1.5"/>
+<rect x="172" y="116" width="157.93319034576416" height="35" rx="2" fill="#a8361b" stroke="none" stroke-width="1.5"/>
+<text x="566" y="141" fill="#1c302f" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="18" text-anchor="end">52.12%</text>
+<text x="31" y="199" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17" text-anchor="start">4 bits  /  576</text>
+<rect x="172" y="174" width="303" height="35" rx="2" fill="#f5ebd6" stroke="#f5ebd6" stroke-width="1.5"/>
+<rect x="172" y="174" width="237.7976126074791" height="35" rx="2" fill="#a8361b" stroke="none" stroke-width="1.5"/>
+<text x="566" y="199" fill="#1c302f" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="18" text-anchor="end">78.48%</text>
+<text x="31" y="257" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17" text-anchor="start">4 bits  /  64</text>
+<rect x="172" y="232" width="303" height="35" rx="2" fill="#f5ebd6" stroke="#f5ebd6" stroke-width="1.5"/>
+<rect x="172" y="232" width="141.8389900624752" height="35" rx="2" fill="#a8361b" stroke="none" stroke-width="1.5"/>
+<text x="566" y="257" fill="#1c302f" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="18" text-anchor="end">46.81%</text>
+<text x="32" y="310" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="start">Each row changes only Q, K and V projection weights.</text>
+</svg>
