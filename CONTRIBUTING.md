@@ -26,6 +26,8 @@ npm ci --ignore-scripts
 .venv/bin/python -m http.server 8000 --bind 127.0.0.1 --directory docs
 ```
 
+Keep the command or output in its Markdown fence. The build moves chapter code to a separate page and leaves results in the article. Update the one-based fence numbers in `tools/example_opening.py`, `tools/example_tokens.py` or `tools/example_later.py` when inserting or removing examples. Count diagrams when numbering and leave their entries out. Give each code example a short title and link the source files, setup and recorded data. Check the Source link on the result it produced. The workbook archive is independent of the complete code ZIP.
+
 Open [the preview](http://127.0.0.1:8000/). Check a narrow screen, keyboard navigation, code blocks and the links between article, lab and evidence. The checker verifies local references, diagrams, the search index and download contents. Check the external sources you changed separately.
 
 ## Submit a measurement

@@ -1,0 +1,5 @@
+export PHASE2="$HOME/Projects/learning/inference-lab/sr-routing-lab"
+export SR_HF="$HOME/Projects/learning/inference-lab/sr-from-scratch/.venv/bin/hf"
+export SR_MODEL_REPO="vllm-sr/Vela-1.0-Encoder-307M-Domain"
+export SR_MODEL_REV="f6354f54adcf38770f635ad903be2b00577f6c11"
+export SR_MODEL_DIR="$PHASE2/models/Vela-1.0-Encoder-307M-Domain"

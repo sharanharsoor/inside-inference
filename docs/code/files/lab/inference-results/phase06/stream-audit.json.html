@@ -1,0 +1,1725 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>stream-audit.json · Inside Inference</title><meta name="description" content="stream-audit.json · Code and data from Inside Inference"><meta name="author" content="Sharan Harsoor">
+<link rel="canonical" href="https://sharanharsoor.github.io/inside-inference/code/files/lab/inference-results/phase06/stream-audit.json.html"><meta property="og:title" content="stream-audit.json · Inside Inference"><meta property="og:type" content="article"><meta property="og:description" content="stream-audit.json · Code and data from Inside Inference">
+<link rel="icon" href="../../../../../theme/mark.svg"><link rel="preload" href="../../../../../theme/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../../theme/reader.css"><link rel="stylesheet" href="../../../../../theme/code.css">
+<script defer src="../../../../../theme/read.js"></script></head><body data-root="../../../../../">
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast wide"><a class="brand" href="../../../../../index.html"><img width="32" height="32" alt="" src="../../../../../theme/mark.svg">Inside Inference</a><nav aria-label="Main"><a  href="../../../../../index.html#chapters">Chapters</a><a  href="../../../../../field-notes.html">Field notes</a><a  href="../../../../../laboratory.html">Labs</a><a  href="../../../../../about.html">About</a></nav>
+<div class="actions"><button data-search title="Search (⌘ K or Ctrl K)" aria-label="Search articles and labs" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg></button><a href="https://github.com/sharanharsoor/inside-inference" aria-label="GitHub repository" title="GitHub"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.45 11.45 0 0 0-3.62 22.31c.57.1.78-.25.78-.55v-2.12c-3.19.69-3.86-1.34-3.86-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.25.73-1.54-2.54-.28-5.22-1.27-5.22-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.15 1.17a11.2 11.2 0 0 1 5.73 0c2.18-1.48 3.14-1.17 3.14-1.17.63 1.58.24 2.74.12 3.03.73.8 1.18 1.82 1.18 3.07 0 4.4-2.68 5.37-5.23 5.65.41.35.78 1.06.78 2.14v3.11c0 .3.2.66.79.55A11.45 11.45 0 0 0 12 .8Z"/></svg></a></div></header>
+<main id="main"><article class="source-page"><nav><a href="#uses">Jump to examples using this file ↓</a></nav><div class="eyebrow">Complete file</div><h1>stream-audit.json</h1>
+            <p>lab/inference-results/phase06/stream-audit.json · <a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-results/phase06/stream-audit.json">GitHub ↗</a></p><div class="snippet"><div><span>stream-audit.json</span><a href="../../../../../lab/inference-results/phase06/stream-audit.json" download="stream-audit.json">Download</a><button type="button" data-copy hidden>Copy</button></div><pre tabindex="0"><code>{
+  "sglang": {
+    "version": "1.0.1",
+    "engine": "sglang",
+    "prompt_plan_sha256": "551010927749f898dcdc07c5604ad81cb5e20e5d2d0308fc171e1c30e3c0e5b4",
+    "tokenizer_sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+    "by_concurrency": {
+      "1": {
+        "trials": 3,
+        "requests": 24,
+        "successful": 24,
+        "labels": {
+          "red": 24
+        },
+        "timely": 19,
+        "qualified": 19,
+        "sum_wall_seconds": 55.1622,
+        "goodput_requests_per_s": 0.3444,
+        "p95_first_ms": 2417.229,
+        "p95_total_ms": 2777.529,
+        "median_tail_ms": 286.314,
+        "cases": [
+          {
+            "trial": 1,
+            "in_group": 1,
+            "label": "red",
+            "success": true,
+            "timely": true,
+            "qualifies": true,
+            "answer": " The boxes are red. The answer is red.Human: What is the",
+            "first_ms": 1832.56,
+            "total_ms": 2274.8
+          },
+          {
+            "trial": 1,
+            "in_group": 2,
+            "label": "red",
+            "success": true,
+            "timely": false,
+            "qualifies": false,
+            "answer": " The boxes are red. The answer is red.Human: What is the",
+            "first_ms": 2417.229,
+            "total_ms": 2777.529
+          },
+          {
+            "trial": 1,
+            "in_group": 3,
+            "label": "red",
+            "success": true,
+            "timely": false,
+            "qualifies": false,
+            "answer": " The boxes are red. The answer is red.Human: What is the",
+            "first_ms": 2635.006,
+            "total_ms": 2985.067
+          },
+          {
+            "trial": 1,
+            "in_group": 4,
+            "label": "red",
+            "success": true,
+            "timely": false,
+            "qualifies": false,
+            "answer": " The boxes are red. The answer is red.Human: What is the",
+            "first_ms": 2196.261,
+            "total_ms": 2517.242
+          },
+          {
+            "trial": 1,
+            "in_group": 5,
+            "label": "red",
+            "success": true,
+            "timely": true,
+            "qualifies": true,
+            "answer": " The boxes are red. The answer is red.Human: What is the",
+            "first_ms": 1924.243,
+            "total_ms": 2206.913
+          },
+          {
+            "trial": 1,
+            "in_group": 6,
+            "label": "red",
+            "success": true,
+            "timely": true,
+            "qualifies": true,
+            "answer": " The boxes are red. The answer is red.Human: What is the",
+            "first_ms": 1866.047,
+            "total_ms": 2152.128
+          },
+          {
+            "trial": 1,
+            "in_group": 7,
+            "label": "red",
+            "success": true,
+            "timely": true,
+            "qualifies": true,
+            "answer": " The boxes are red. The answer is red.Human: What is the",
+            "first_ms": 1921.077,
+            "total_ms": 2205.446
+          },
+          {
+            "trial": 1,
+            "in_group": 8,
+            "label": "red",
+            "success": true,
+            "timely": true,
+            "qualifies": true,
+            "answer": " The boxes are red. The answer is red.Human: What is the",
+            "first_ms": 1928.936,
+            "total_ms": 2211.889
+          },
+          {
+            "trial": 2,
+            "in_group": 1,
+            "label": "red",
+            "success": true,
+            "timely": true,
+            "qualifies": true,
+            "answer": " The boxes are red. The answer is red.Human: What is the",
+            "first_ms": 1813.37,
+            "total_ms": 2084.189
+          },
+          {
+            "trial": 2,
+            "in_group": 2,
+            "label": "red",
+            "success": true,
+            "timely": true,
+            "qualifies": true,
+            "answer": " The boxes are red. The answer is red.Human: What is the",
+            "first_ms": 1801.424,
+            "total_ms": 2078.218
+          },
+          {
+            "trial": 2,
+            "in_group": 3,
+            "label": "red",
+            "success": true,
+            "timely": true,
+            "qualifies": true,
+            "answer": " The boxes are red. The answer is red.Human: What is the",
+            "first_ms": 1981.886,
+            "total_ms": 2291.849
+          },
+          {
+            "trial": 2,
+            "in_group": 4,
+            "label": "red",
+            "success": true,
+            "timely": false,
+            "qualifies": false,
+            "answer": " The boxes are red. The answer is red.Human: What is the",
+            "first_ms": 2106.153,
+            "total_ms": 2415.706
+          },
+          {
+            "trial": 2,
+            "in_group": 5,
+            "label": "red",
+            "success": true,
+            "timely": true,
+            "qualifies": true,
+            "answer": " The boxes are red. The answer is red.Human: What is the",
+            "first_ms": 1974.357,
+            "total_ms": 2250.797
+          },
+          {
+            "trial": 2,
+            "in_group": 6,
+            "label": "red",
+            "success": true,
+            "timely": true,
+            "qualifies": true,
+            "answer": " The boxes are red. The answer is red.Human: What is the",
+            "first_ms": 1967.969,
+            "total_ms": 2257.452
+          },
+          {
+            "trial": 2,
+            "in_group": 7,
+            "label": "red",
+            "success": true,
+            "timely": true,
+            "qualifies": true,
+            "answer": " The boxes are red. The answer is red.Human: What is the",
+            "first_ms": 1958.709,
+            "total_ms": 2260.84
+          },
+          {
+            "trial": 2,
+            "in_group": 8,
+            "label": "red",
+            "success": true,
+            "timely": true,
+            "qualifies": true,
+            "answer": " The boxes are red. The answer is red.Human: What is the",
+            "first_ms": 1983.191,
+            "total_ms": 2287.033
+          },
+          {
+            "trial": 3,
+            "in_group": 1,
+            "label": "red",
+            "success": true,
+            "timely": true,
+            "qualifies": true,
+            "answer": " The boxes are red. The answer is red.Human: What is the",
+            "first_ms": 1963.704,
+            "total_ms": 2250.251
+          },
+          {
+            "trial": 3,
+            "in_group": 2,
+            "label": "red",
+            "success": true,
+            "timely": true,
+            "qualifies": true,
+            "answer": " The boxes are red. The answer is red.Human: What is the",
+            "first_ms": 1909.931,
+            "total_ms": 2190.213
+          },
+          {
+            "trial": 3,
+            "in_group": 3,
+            "label": "red",
+            "success": true,
+            "timely": false,
+            "qualifies": false,
+            "answer": " The boxes are red. The answer is red.Human: What is the",
+            "first_ms": 2131.749,
+            "total_ms": 2424.728
+          },
+          {
+            "trial": 3,
+            "in_group": 4,
+            "label": "red",
+            "success": true,
+            "timely": true,
+            "qualifies": true,
+            "answer": " The boxes are red. The answer is red.Human: What is the",
+            "first_ms": 1962.621,
+            "total_ms": 2242.31
+          },
+          {
+            "trial": 3,
+            "in_group": 5,
+            "label": "red",
+            "success": true,
+            "timely": true,
+            "qualifies": true,
+            "answer": " The boxes are red. The answer is red.Human: What is the",
+            "first_ms": 1933.456,
+            "total_ms": 2217.435
+          },
+          {
+            "trial": 3,
+            "in_group": 6,
+            "label": "red",
+            "success": true,
+            "timely": true,
+            "qualifies": true,
+            "answer": " The boxes are red. The answer is red.Human: What is the",
+            "first_ms": 1908.372,
+            "total_ms": 2198.805
+          },
+          {
+            "trial": 3,
+            "in_group": 7,
+            "label": "red",
+            "success": true,
+            "timely": true,
+            "qualifies": true,
+            "answer": " The boxes are red. The answer is red.Human: What is the",
+            "first_ms": 1919.002,
+            "total_ms": 2194.527
+          },
+          {
+            "trial": 3,
+            "in_group": 8,
+            "label": "red",
+            "success": true,
+            "timely": true,
+            "qualifies": true,
+            "answer": " The boxes are red. The answer is red.Human: What is the",
+            "first_ms": 1913.962,
+            "total_ms": 2183.845
+          }
+        ]
+      },
+      "2": {
+        "trials": 3,
+        "requests": 24,
+        "successful": 24,
+        "labels": {
+          "red": 24
+        },
+        "timely": 0,
+        "qualified": 0,
+        "sum_wall_seconds": 50.1299,
+        "goodput_requests_per_s": 0.0,
+        "p95_first_ms": 3872.136,
+        "p95_total_ms": 4370.324,
+        "median_tail_ms": 451.197,
+        "cases": [
+          {
+            "trial": 1,
+            "in_group": 1,
+            "label": "red",
+            "success": true,
+            "timely": false,
+            "qualifies": false,
+            "answer": " The boxes are red. The answer is red.Human: What is the",
+            "first_ms": 3788.101,
+            "total_ms": 4254.467
+          },
+          {
+            "trial": 1,
+            "in_group": 2,
+            "label": "red",
+            "success": true,
+            "timely": false,
+            "qualifies": false,
+            "answer": " The boxes are red. The answer is red.Human: What is the",
+            "first_ms": 3787.884,
+            "total_ms": 4253.958
+          },
+          {
+            "trial": 1,
+            "in_group": 3,
+            "label": "red",
+            "success": true,
+            "timely": false,
+            "qualifies": false,
+            "answer": " The boxes are red. The answer is red.Human: What is the",
+            "first_ms": 2102.343,
+            "total_ms": 4370.357
+          },
+          {
+            "trial": 1,
+            "in_group": 4,
+            "label": "red",
+            "success": true,
+            "timely": false,
+            "qualifies": false,
+            "answer": " The boxes are red. The answer is red.Human: What is the",
+            "first_ms": 3972.562,
+            "total_ms": 4370.324
+          },
+          {
+            "trial": 1,
+            "in_group": 5,
+            "label": "red",
+            "success": true,
+            "timely": false,
+            "qualifies": false,
+            "answer": " The boxes are red. The answer is red.Human: What is the",
+            "first_ms": 1780.492,
+            "total_ms": 4110.486
+          },
+          {
+            "trial": 1,
+            "in_group": 6,
+            "label": "red",
+            "success": true,
+            "timely": false,
+            "qualifies": false,
+            "answer": " The boxes are red. The answer is red.Human: What is the",
+            "first_ms": 3674.192,
+            "total_ms": 4110.512
+          },
+          {
+            "trial": 1,
+            "in_group": 7,
+            "label": "red",
+            "success": true,
+            "timely": false,
+            "qualifies": false,
+            "answer": " The boxes are red. The answer is red.Human: What is the",
+            "first_ms": 1910.837,
+            "total_ms": 4167.205
+          },
+          {
+            "trial": 1,
+            "in_group": 8,
+            "label": "red",
+            "success": true,
+            "timely": false,
+            "qualifies": false,
+            "answer": " The boxes are red. The answer is red.Human: What is the",
+            "first_ms": 3762.062,
+            "total_ms": 4167.15
+          },
+          {
+            "trial": 2,
+            "in_group": 1,
+            "label": "red",
+            "success": true,
+            "timely": false,
+            "qualifies": false,
+            "answer": " The boxes are red. The answer is red.Human: What is the",
+            "first_ms": 3599.198,
+            "total_ms": 4000.829
+          },
+          {
+            "trial": 2,
+            "in_group": 2,
+            "label": "red",
+            "success": true,
+            "timely": false,
+            "qualifies": false,
+            "answer": " The boxes are red. The answer is red.Human: What is the",
+            "first_ms": 1770.03,
+            "total_ms": 4000.51
+          },
+          {
+            "trial": 2,
+            "in_group": 3,
+            "label": "red",
+            "success": true,
+            "timely": false,
+            "qualifies": false,
+            "answer": " The boxes are red. The answer is red.Human: What is the",
+            "first_ms": 1854.675,
+            "total_ms": 4114.806
+          },
+          {
+            "trial": 2,
+            "in_group": 4,
+            "label": "red",
+            "success": true,
+            "timely": false,
+            "qualifies": false,
+            "answer": " The boxes are red. The answer is red.Human: What is the",
+            "first_ms": 3706.361,
+            "total_ms": 4114.845
+          },
+          {
+            "trial": 2,
+            "in_group": 5,
+            "label": "red",
+            "success": true,
+            "timely": false,
+            "qualifies": false,
+            "answer": " The boxes are red. The answer is red.Human: What is the",
+            "first_ms": 1802.012,
+            "total_ms": 4048.186
+          },
+          {
+            "trial": 2,
+            "in_group": 6,
+            "label": "red",
+            "success": true,
+            "timely": false,
+            "qualifies": false,
+            "answer": " The boxes are red. The answer is red.Human: What is the",
+            "first_ms": 3643.48,
+            "total_ms": 4048.223
+          },
+          {
+            "trial": 2,
+            "in_group": 7,
+            "label": "red",
+            "success": true,
+            "timely": false,
+            "qualifies": false,
+            "answer": " The boxes are red. The answer is red.Human: What is the",
+            "first_ms": 1807.424,
+            "total_ms": 4067.032
+          },
+          {
+            "trial": 2,
+            "in_group": 8,
+            "label": "red",
+            "success": true,
+            "timely": false,
+            "qualifies": false,
+            "answer": " The boxes are red. The answer is red.Human: What is the",
+            "first_ms": 3660.844,
+            "total_ms": 4067.015
+          },
+          {
+            "trial": 3,
+            "in_group": 1,
+            "label": "red",
+            "success": true,
+            "timely": false,
+            "qualifies": false,
+            "answer": " The boxes are red. The answer is red.Human: What is the",
+            "first_ms": 3842.332,
+            "total_ms": 4266.452
+          },
+          {
+            "trial": 3,
+            "in_group": 2,
+            "label": "red",
+            "success": true,
+            "timely": false,
+            "qualifies": false,
+            "answer": " The boxes are red. The answer is red.Human: What is the",
+            "first_ms": 3842.401,
+            "total_ms": 4266.557
+          },
+          {
+            "trial": 3,
+            "in_group": 3,
+            "label": "red",
+            "success": true,
+            "timely": false,
+            "qualifies": false,
+            "answer": " The boxes are red. The answer is red.Human: What is the",
+            "first_ms": 1974.47,
+            "total_ms": 4265.144
+          },
+          {
+            "trial": 3,
+            "in_group": 4,
+            "label": "red",
+            "success": true,
+            "timely": false,
+            "qualifies": false,
+            "answer": " The boxes are red. The answer is red.Human: What is the",
+            "first_ms": 3850.186,
+            "total_ms": 4265.117
+          },
+          {
+            "trial": 3,
+            "in_group": 5,
+            "label": "red",
+            "success": true,
+            "timely": false,
+            "qualifies": false,
+            "answer": " The boxes are red. The answer is red.Human: What is the",
+            "first_ms": 1854.464,
+            "total_ms": 4189.601
+          },
+          {
+            "trial": 3,
+            "in_group": 6,
+            "label": "red",
+            "success": true,
+            "timely": false,
+            "qualifies": false,
+            "answer": " The boxes are red. The answer is red.Human: What is the",
+            "first_ms": 3765.378,
+            "total_ms": 4189.653
+          },
+          {
+            "trial": 3,
+            "in_group": 7,
+            "label": "red",
+            "success": true,
+            "timely": false,
+            "qualifies": false,
+            "answer": " The boxes are red. The answer is red.Human: What is the",
+            "first_ms": 1953.481,
+            "total_ms": 4273.826
+          },
+          {
+            "trial": 3,
+            "in_group": 8,
+            "label": "red",
+            "success": true,
+            "timely": false,
+            "qualifies": false,
+            "answer": " The boxes are red. The answer is red.Human: What is the",
+            "first_ms": 3872.136,
+            "total_ms": 4273.762
+          }
+        ]
+      },
+      "4": {
+        "trials": 3,
+        "requests": 24,
+        "successful": 24,
+        "labels": {
+          "red": 24
+        },
+        "timely": 0,
+        "qualified": 0,
+        "sum_wall_seconds": 49.8136,
+        "goodput_requests_per_s": 0.0,
+        "p95_first_ms": 8173.588,
+        "p95_total_ms": 8986.93,
+        "median_tail_ms": 721.65,
+        "cases": [
+          {
+            "trial": 1,
+            "in_group": 1,
+            "label": "red",
+            "success": true,
+            "timely": false,
+            "qualifies": false,
+            "answer": " The boxes are red. The answer is red.Human: What is the",
+            "first_ms": 7337.699,
+            "total_ms": 8026.611
+          },
+          {
+            "trial": 1,
+            "in_group": 2,
+            "label": "red",
+            "success": true,
+            "timely": false,
+            "qualifies": false,
+            "answer": " The boxes are red. The answer is red.Human: What is the",
+            "first_ms": 7337.409,
+            "total_ms": 8026.208
+          },
+          {
+            "trial": 1,
+            "in_group": 3,
+            "label": "red",
+            "success": true,
+            "timely": false,
+            "qualifies": false,
+            "answer": " The boxes are red. The answer is red.Human: What is the",
+            "first_ms": 1783.602,
+            "total_ms": 8025.922
+          },
+          {
+            "trial": 1,
+            "in_group": 4,
+            "label": "red",
+            "success": true,
+            "timely": false,
+            "qualifies": false,
+            "answer": " The boxes are red. The answer is red.Human: What is the",
+            "first_ms": 7337.489,
+            "total_ms": 8026.361
+          },
+          {
+            "trial": 1,
+            "in_group": 5,
+            "label": "red",
+            "success": true,
+            "timely": false,
+            "qualifies": false,
+            "answer": " The boxes are red. The answer is red.Human: What is the",
+            "first_ms": 1788.193,
+            "total_ms": 8423.703
+          },
+          {
+            "trial": 1,
+            "in_group": 6,
+            "label": "red",
+            "success": true,
+            "timely": false,
+            "qualifies": false,
+            "answer": " The boxes are red. The answer is red.Human: What is the",
+            "first_ms": 7743.986,
+            "total_ms": 8423.702
+          },
+          {
+            "trial": 1,
+            "in_group": 7,
+            "label": "red",
+            "success": true,
+            "timely": false,
+            "qualifies": false,
+            "answer": " The boxes are red. The answer is red.Human: What is the",
+            "first_ms": 7743.93,
+            "total_ms": 8423.735
+          },
+          {
+            "trial": 1,
+            "in_group": 8,
+            "label": "red",
+            "success": true,
+            "timely": false,
+            "qualifies": false,
+            "answer": " The boxes are red. The answer is red.Human: What is the",
+            "first_ms": 7744.006,
+            "total_ms": 8423.75
+          },
+          {
+            "trial": 2,
+            "in_group": 1,
+            "label": "red",
+            "success": true,
+            "timely": false,
+            "qualifies": false,
+            "answer": " The boxes are red. The answer is red.Human: What is the",
+            "first_ms": 1781.601,
+            "total_ms": 8003.706
+          },
+          {
+            "trial": 2,
+            "in_group": 2,
+            "label": "red",
+            "success": true,
+            "timely": false,
+            "qualifies": false,
+            "answer": " The boxes are red. The answer is red.Human: What is the",
+            "first_ms": 7304.465,
+            "total_ms": 8003.756
+          },
+          {
+            "trial": 2,
+            "in_group": 3,
+            "label": "red",
+            "success": true,
+            "timely": false,
+            "qualifies": false,
+            "answer": " The boxes are red. The answer is red.Human: What is the",
+            "first_ms": 7304.565,
+            "total_ms": 8003.919
+          },
+          {
+            "trial": 2,
+            "in_group": 4,
+            "label": "red",
+            "success": true,
+            "timely": false,
+            "qualifies": false,
+            "answer": " The boxes are red. The answer is red.Human: What is the",
+            "first_ms": 7304.629,
+            "total_ms": 8004.037
+          },
+          {
+            "trial": 2,
+            "in_group": 5,
+            "label": "red",
+            "success": true,
+            "timely": false,
+            "qualifies": false,
+            "answer": " The boxes are red. The answer is red.Human: What is the",
+            "first_ms": 1860.201,
+            "total_ms": 8009.799
+          },
+          {
+            "trial": 2,
+            "in_group": 6,
+            "label": "red",
+            "success": true,
+            "timely": false,
+            "qualifies": false,
+            "answer": " The boxes are red. The answer is red.Human: What is the",
+            "first_ms": 7320.404,
+            "total_ms": 8009.815
+          },
+          {
+            "trial": 2,
+            "in_group": 7,
+            "label": "red",
+            "success": true,
+            "timely": false,
+            "qualifies": false,
+            "answer": " The boxes are red. The answer is red.Human: What is the",
+            "first_ms": 7320.323,
+            "total_ms": 8009.647
+          },
+          {
+            "trial": 2,
+            "in_group": 8,
+            "label": "red",
+            "success": true,
+            "timely": false,
+            "qualifies": false,
+            "answer": " The boxes are red. The answer is red.Human: What is the",
+            "first_ms": 7320.362,
+            "total_ms": 8009.556
+          },
+          {
+            "trial": 3,
+            "in_group": 1,
+            "label": "red",
+            "success": true,
+            "timely": false,
+            "qualifies": false,
+            "answer": " The boxes are red. The answer is red.Human: What is the",
+            "first_ms": 8174.155,
+            "total_ms": 8987.52
+          },
+          {
+            "trial": 3,
+            "in_group": 2,
+            "label": "red",
+            "success": true,
+            "timely": false,
+            "qualifies": false,
+            "answer": " The boxes are red. The answer is red.Human: What is the",
+            "first_ms": 2128.18,
+            "total_ms": 8986.509
+          },
+          {
+            "trial": 3,
+            "in_group": 3,
+            "label": "red",
+            "success": true,
+            "timely": false,
+            "qualifies": false,
+            "answer": " The boxes are red. The answer is red.Human: What is the",
+            "first_ms": 8173.588,
+            "total_ms": 8986.93
+          },
+          {
+            "trial": 3,
+            "in_group": 4,
+            "label": "red",
+            "success": true,
+            "timely": false,
+            "qualifies": false,
+            "answer": " The boxes are red. The answer is red.Human: What is the",
+            "first_ms": 8173.238,
+            "total_ms": 8986.473
+          },
+          {
+            "trial": 3,
+            "in_group": 5,
+            "label": "red",
+            "success": true,
+            "timely": false,
+            "qualifies": false,
+            "answer": " The boxes are red. The answer is red.Human: What is the",
+            "first_ms": 1907.35,
+            "total_ms": 8361.271
+          },
+          {
+            "trial": 3,
+            "in_group": 6,
+            "label": "red",
+            "success": true,
+            "timely": false,
+            "qualifies": false,
+            "answer": " The boxes are red. The answer is red.Human: What is the",
+            "first_ms": 7617.113,
+            "total_ms": 8361.182
+          },
+          {
+            "trial": 3,
+            "in_group": 7,
+            "label": "red",
+            "success": true,
+            "timely": false,
+            "qualifies": false,
+            "answer": " The boxes are red. The answer is red.Human: What is the",
+            "first_ms": 7617.0,
+            "total_ms": 8360.971
+          },
+          {
+            "trial": 3,
+            "in_group": 8,
+            "label": "red",
+            "success": true,
+            "timely": false,
+            "qualifies": false,
+            "answer": " The boxes are red. The answer is red.Human: What is the",
+            "first_ms": 7616.85,
+            "total_ms": 8360.742
+          }
+        ]
+      }
+    }
+  },
+  "vllm": {
+    "version": "0.35.0",
+    "engine": "vllm",
+    "prompt_plan_sha256": "551010927749f898dcdc07c5604ad81cb5e20e5d2d0308fc171e1c30e3c0e5b4",
+    "tokenizer_sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+    "by_concurrency": {
+      "1": {
+        "trials": 3,
+        "requests": 24,
+        "successful": 24,
+        "labels": {
+          "red": 24
+        },
+        "timely": 24,
+        "qualified": 24,
+        "sum_wall_seconds": 15.4313,
+        "goodput_requests_per_s": 1.5553,
+        "p95_first_ms": 131.299,
+        "p95_total_ms": 1070.294,
+        "median_tail_ms": 524.424,
+        "cases": [
+          {
+            "trial": 1,
+            "in_group": 1,
+            "label": "red",
+            "success": true,
+            "timely": true,
+            "qualifies": true,
+            "answer": " The answer is \"red\". Each record shows a red box containing three blue tokens",
+            "first_ms": 67.965,
+            "total_ms": 602.82
+          },
+          {
+            "trial": 1,
+            "in_group": 2,
+            "label": "red",
+            "success": true,
+            "timely": true,
+            "qualifies": true,
+            "answer": " The answer is \"red\". Each record shows a red box containing three blue tokens",
+            "first_ms": 60.492,
+            "total_ms": 561.54
+          },
+          {
+            "trial": 1,
+            "in_group": 3,
+            "label": "red",
+            "success": true,
+            "timely": true,
+            "qualifies": true,
+            "answer": " The answer is \"red\". Each record shows a red box containing three blue tokens",
+            "first_ms": 58.748,
+            "total_ms": 551.419
+          },
+          {
+            "trial": 1,
+            "in_group": 4,
+            "label": "red",
+            "success": true,
+            "timely": true,
+            "qualifies": true,
+            "answer": " The answer is \"red\". Each record shows a red box containing three blue tokens",
+            "first_ms": 59.001,
+            "total_ms": 521.647
+          },
+          {
+            "trial": 1,
+            "in_group": 5,
+            "label": "red",
+            "success": true,
+            "timely": true,
+            "qualifies": true,
+            "answer": " The answer is \"red\". Each record shows a red box containing three blue tokens",
+            "first_ms": 59.059,
+            "total_ms": 547.431
+          },
+          {
+            "trial": 1,
+            "in_group": 6,
+            "label": "red",
+            "success": true,
+            "timely": true,
+            "qualifies": true,
+            "answer": " The answer is \"red\". Each record shows a red box containing three blue tokens",
+            "first_ms": 59.672,
+            "total_ms": 595.781
+          },
+          {
+            "trial": 1,
+            "in_group": 7,
+            "label": "red",
+            "success": true,
+            "timely": true,
+            "qualifies": true,
+            "answer": " The answer is \"red\". Each record shows a red box containing three blue tokens",
+            "first_ms": 93.633,
+            "total_ms": 650.213
+          },
+          {
+            "trial": 1,
+            "in_group": 8,
+            "label": "red",
+            "success": true,
+            "timely": true,
+            "qualifies": true,
+            "answer": " The answer is \"red\". Each record shows a red box containing three blue tokens",
+            "first_ms": 57.79,
+            "total_ms": 571.782
+          },
+          {
+            "trial": 2,
+            "in_group": 1,
+            "label": "red",
+            "success": true,
+            "timely": true,
+            "qualifies": true,
+            "answer": " The answer is \"red\". Each record shows a red box containing three blue tokens",
+            "first_ms": 135.357,
+            "total_ms": 1070.294
+          },
+          {
+            "trial": 2,
+            "in_group": 2,
+            "label": "red",
+            "success": true,
+            "timely": true,
+            "qualifies": true,
+            "answer": " The answer is \"red\". Each record shows a red box containing three blue tokens",
+            "first_ms": 63.944,
+            "total_ms": 645.38
+          },
+          {
+            "trial": 2,
+            "in_group": 3,
+            "label": "red",
+            "success": true,
+            "timely": true,
+            "qualifies": true,
+            "answer": " The answer is \"red\". Each record shows a red box containing three blue tokens",
+            "first_ms": 59.207,
+            "total_ms": 548.328
+          },
+          {
+            "trial": 2,
+            "in_group": 4,
+            "label": "red",
+            "success": true,
+            "timely": true,
+            "qualifies": true,
+            "answer": " The answer is \"red\". Each record shows a red box containing three blue tokens",
+            "first_ms": 58.917,
+            "total_ms": 713.604
+          },
+          {
+            "trial": 2,
+            "in_group": 5,
+            "label": "red",
+            "success": true,
+            "timely": true,
+            "qualifies": true,
+            "answer": " The answer is \"red\". Each record shows a red box containing three blue tokens",
+            "first_ms": 73.162,
+            "total_ms": 609.173
+          },
+          {
+            "trial": 2,
+            "in_group": 6,
+            "label": "red",
+            "success": true,
+            "timely": true,
+            "qualifies": true,
+            "answer": " The answer is \"red\". Each record shows a red box containing three blue tokens",
+            "first_ms": 74.283,
+            "total_ms": 697.411
+          },
+          {
+            "trial": 2,
+            "in_group": 7,
+            "label": "red",
+            "success": true,
+            "timely": true,
+            "qualifies": true,
+            "answer": " The answer is \"red\". Each record shows a red box containing three blue tokens",
+            "first_ms": 83.419,
+            "total_ms": 642.231
+          },
+          {
+            "trial": 2,
+            "in_group": 8,
+            "label": "red",
+            "success": true,
+            "timely": true,
+            "qualifies": true,
+            "answer": " The answer is \"red\". Each record shows a red box containing three blue tokens",
+            "first_ms": 59.005,
+            "total_ms": 516.61
+          },
+          {
+            "trial": 3,
+            "in_group": 1,
+            "label": "red",
+            "success": true,
+            "timely": true,
+            "qualifies": true,
+            "answer": " The answer is \"red\". Each record shows a red box containing three blue tokens",
+            "first_ms": 64.835,
+            "total_ms": 927.787
+          },
+          {
+            "trial": 3,
+            "in_group": 2,
+            "label": "red",
+            "success": true,
+            "timely": true,
+            "qualifies": true,
+            "answer": " The answer is \"red\". Each record shows a red box containing three blue tokens",
+            "first_ms": 115.572,
+            "total_ms": 1144.635
+          },
+          {
+            "trial": 3,
+            "in_group": 3,
+            "label": "red",
+            "success": true,
+            "timely": true,
+            "qualifies": true,
+            "answer": " The answer is \"red\". Each record shows a red box containing three blue tokens",
+            "first_ms": 131.299,
+            "total_ms": 737.712
+          },
+          {
+            "trial": 3,
+            "in_group": 4,
+            "label": "red",
+            "success": true,
+            "timely": true,
+            "qualifies": true,
+            "answer": " The answer is \"red\". Each record shows a red box containing three blue tokens",
+            "first_ms": 59.842,
+            "total_ms": 511.651
+          },
+          {
+            "trial": 3,
+            "in_group": 5,
+            "label": "red",
+            "success": true,
+            "timely": true,
+            "qualifies": true,
+            "answer": " The answer is \"red\". Each record shows a red box containing three blue tokens",
+            "first_ms": 56.98,
+            "total_ms": 557.097
+          },
+          {
+            "trial": 3,
+            "in_group": 6,
+            "label": "red",
+            "success": true,
+            "timely": true,
+            "qualifies": true,
+            "answer": " The answer is \"red\". Each record shows a red box containing three blue tokens",
+            "first_ms": 57.31,
+            "total_ms": 504.243
+          },
+          {
+            "trial": 3,
+            "in_group": 7,
+            "label": "red",
+            "success": true,
+            "timely": true,
+            "qualifies": true,
+            "answer": " The answer is \"red\". Each record shows a red box containing three blue tokens",
+            "first_ms": 54.491,
+            "total_ms": 496.648
+          },
+          {
+            "trial": 3,
+            "in_group": 8,
+            "label": "red",
+            "success": true,
+            "timely": true,
+            "qualifies": true,
+            "answer": " The answer is \"red\". Each record shows a red box containing three blue tokens",
+            "first_ms": 55.873,
+            "total_ms": 502.295
+          }
+        ]
+      },
+      "2": {
+        "trials": 3,
+        "requests": 24,
+        "successful": 24,
+        "labels": {
+          "red": 24
+        },
+        "timely": 24,
+        "qualified": 24,
+        "sum_wall_seconds": 10.1202,
+        "goodput_requests_per_s": 2.3715,
+        "p95_first_ms": 153.28,
+        "p95_total_ms": 2161.679,
+        "median_tail_ms": 589.052,
+        "cases": [
+          {
+            "trial": 1,
+            "in_group": 1,
+            "label": "red",
+            "success": true,
+            "timely": true,
+            "qualifies": true,
+            "answer": " The answer is \"red\". Each record shows a red box containing three blue tokens",
+            "first_ms": 149.896,
+            "total_ms": 658.292
+          },
+          {
+            "trial": 1,
+            "in_group": 2,
+            "label": "red",
+            "success": true,
+            "timely": true,
+            "qualifies": true,
+            "answer": " The answer is \"red\". Each record shows a red box containing three blue tokens",
+            "first_ms": 83.352,
+            "total_ms": 624.744
+          },
+          {
+            "trial": 1,
+            "in_group": 3,
+            "label": "red",
+            "success": true,
+            "timely": true,
+            "qualifies": true,
+            "answer": " The answer is \"red\". Each record shows a red box containing three blue tokens",
+            "first_ms": 97.187,
+            "total_ms": 862.45
+          },
+          {
+            "trial": 1,
+            "in_group": 4,
+            "label": "red",
+            "success": true,
+            "timely": true,
+            "qualifies": true,
+            "answer": " The answer is \"red\". Each record shows a red box containing three blue tokens",
+            "first_ms": 124.14,
+            "total_ms": 893.323
+          },
+          {
+            "trial": 1,
+            "in_group": 5,
+            "label": "red",
+            "success": true,
+            "timely": true,
+            "qualifies": true,
+            "answer": " The answer is \"red\". Each record shows a red box containing three blue tokens",
+            "first_ms": 144.378,
+            "total_ms": 759.008
+          },
+          {
+            "trial": 1,
+            "in_group": 6,
+            "label": "red",
+            "success": true,
+            "timely": true,
+            "qualifies": true,
+            "answer": " The answer is \"red\". Each record shows a red box containing three blue tokens",
+            "first_ms": 146.645,
+            "total_ms": 740.311
+          },
+          {
+            "trial": 1,
+            "in_group": 7,
+            "label": "red",
+            "success": true,
+            "timely": true,
+            "qualifies": true,
+            "answer": " The answer is \"red\". Each record shows a red box containing three blue tokens",
+            "first_ms": 132.994,
+            "total_ms": 743.629
+          },
+          {
+            "trial": 1,
+            "in_group": 8,
+            "label": "red",
+            "success": true,
+            "timely": true,
+            "qualifies": true,
+            "answer": " The answer is \"red\". Each record shows a red box containing three blue tokens",
+            "first_ms": 148.779,
+            "total_ms": 733.217
+          },
+          {
+            "trial": 2,
+            "in_group": 1,
+            "label": "red",
+            "success": true,
+            "timely": true,
+            "qualifies": true,
+            "answer": " The answer is \"red\". Each record shows a red box containing three blue tokens",
+            "first_ms": 107.766,
+            "total_ms": 757.729
+          },
+          {
+            "trial": 2,
+            "in_group": 2,
+            "label": "red",
+            "success": true,
+            "timely": true,
+            "qualifies": true,
+            "answer": " The answer is \"red\". Each record shows a red box containing three blue tokens",
+            "first_ms": 107.674,
+            "total_ms": 757.773
+          },
+          {
+            "trial": 2,
+            "in_group": 3,
+            "label": "red",
+            "success": true,
+            "timely": true,
+            "qualifies": true,
+            "answer": " The answer is \"red\". Each record shows a red box containing three blue tokens",
+            "first_ms": 63.161,
+            "total_ms": 628.97
+          },
+          {
+            "trial": 2,
+            "in_group": 4,
+            "label": "red",
+            "success": true,
+            "timely": true,
+            "qualifies": true,
+            "answer": " The answer is \"red\". Each record shows a red box containing three blue tokens",
+            "first_ms": 124.762,
+            "total_ms": 664.928
+          },
+          {
+            "trial": 2,
+            "in_group": 5,
+            "label": "red",
+            "success": true,
+            "timely": true,
+            "qualifies": true,
+            "answer": " The answer is \"red\". Each record shows a red box containing three blue tokens",
+            "first_ms": 106.715,
+            "total_ms": 999.389
+          },
+          {
+            "trial": 2,
+            "in_group": 6,
+            "label": "red",
+            "success": true,
+            "timely": true,
+            "qualifies": true,
+            "answer": " The answer is \"red\". Each record shows a red box containing three blue tokens",
+            "first_ms": 153.28,
+            "total_ms": 1022.976
+          },
+          {
+            "trial": 2,
+            "in_group": 7,
+            "label": "red",
+            "success": true,
+            "timely": true,
+            "qualifies": true,
+            "answer": " The answer is \"red\". Each record shows a red box containing three blue tokens",
+            "first_ms": 151.15,
+            "total_ms": 2161.679
+          },
+          {
+            "trial": 2,
+            "in_group": 8,
+            "label": "red",
+            "success": true,
+            "timely": true,
+            "qualifies": true,
+            "answer": " The answer is \"red\". Each record shows a red box containing three blue tokens",
+            "first_ms": 234.219,
+            "total_ms": 2239.477
+          },
+          {
+            "trial": 3,
+            "in_group": 1,
+            "label": "red",
+            "success": true,
+            "timely": true,
+            "qualifies": true,
+            "answer": " The answer is \"red\". Each record shows a red box containing three blue tokens",
+            "first_ms": 118.59,
+            "total_ms": 697.783
+          },
+          {
+            "trial": 3,
+            "in_group": 2,
+            "label": "red",
+            "success": true,
+            "timely": true,
+            "qualifies": true,
+            "answer": " The answer is \"red\". Each record shows a red box containing three blue tokens",
+            "first_ms": 60.634,
+            "total_ms": 667.286
+          },
+          {
+            "trial": 3,
+            "in_group": 3,
+            "label": "red",
+            "success": true,
+            "timely": true,
+            "qualifies": true,
+            "answer": " The answer is \"red\". Each record shows a red box containing three blue tokens",
+            "first_ms": 84.163,
+            "total_ms": 566.56
+          },
+          {
+            "trial": 3,
+            "in_group": 4,
+            "label": "red",
+            "success": true,
+            "timely": true,
+            "qualifies": true,
+            "answer": " The answer is \"red\". Each record shows a red box containing three blue tokens",
+            "first_ms": 108.813,
+            "total_ms": 565.341
+          },
+          {
+            "trial": 3,
+            "in_group": 5,
+            "label": "red",
+            "success": true,
+            "timely": true,
+            "qualifies": true,
+            "answer": " The answer is \"red\". Each record shows a red box containing three blue tokens",
+            "first_ms": 81.849,
+            "total_ms": 572.312
+          },
+          {
+            "trial": 3,
+            "in_group": 6,
+            "label": "red",
+            "success": true,
+            "timely": true,
+            "qualifies": true,
+            "answer": " The answer is \"red\". Each record shows a red box containing three blue tokens",
+            "first_ms": 108.15,
+            "total_ms": 574.269
+          },
+          {
+            "trial": 3,
+            "in_group": 7,
+            "label": "red",
+            "success": true,
+            "timely": true,
+            "qualifies": true,
+            "answer": " The answer is \"red\". Each record shows a red box containing three blue tokens",
+            "first_ms": 86.392,
+            "total_ms": 571.125
+          },
+          {
+            "trial": 3,
+            "in_group": 8,
+            "label": "red",
+            "success": true,
+            "timely": true,
+            "qualifies": true,
+            "answer": " The answer is \"red\". Each record shows a red box containing three blue tokens",
+            "first_ms": 111.88,
+            "total_ms": 570.121
+          }
+        ]
+      },
+      "4": {
+        "trials": 3,
+        "requests": 24,
+        "successful": 24,
+        "labels": {
+          "red": 17,
+          "blue": 7
+        },
+        "timely": 24,
+        "qualified": 17,
+        "sum_wall_seconds": 5.9357,
+        "goodput_requests_per_s": 2.864,
+        "p95_first_ms": 386.6,
+        "p95_total_ms": 1326.612,
+        "median_tail_ms": 782.949,
+        "cases": [
+          {
+            "trial": 1,
+            "in_group": 1,
+            "label": "red",
+            "success": true,
+            "timely": true,
+            "qualifies": true,
+            "answer": " The answer is \"red\". Each record shows a red box containing three blue tokens",
+            "first_ms": 154.124,
+            "total_ms": 937.159
+          },
+          {
+            "trial": 1,
+            "in_group": 2,
+            "label": "red",
+            "success": true,
+            "timely": true,
+            "qualifies": true,
+            "answer": " The answer is \"red\". Each record shows a red box containing three blue tokens",
+            "first_ms": 153.83,
+            "total_ms": 936.833
+          },
+          {
+            "trial": 1,
+            "in_group": 3,
+            "label": "blue",
+            "success": true,
+            "timely": true,
+            "qualifies": false,
+            "answer": " The answer is \"blue\". Each record shows that a red box contains three blue",
+            "first_ms": 153.833,
+            "total_ms": 937.095
+          },
+          {
+            "trial": 1,
+            "in_group": 4,
+            "label": "blue",
+            "success": true,
+            "timely": true,
+            "qualifies": false,
+            "answer": " The answer is \"blue\". Each record shows that a red box contains three blue",
+            "first_ms": 153.625,
+            "total_ms": 936.521
+          },
+          {
+            "trial": 1,
+            "in_group": 5,
+            "label": "red",
+            "success": true,
+            "timely": true,
+            "qualifies": true,
+            "answer": " The answer is \"red\". Each record shows a red box containing three blue tokens",
+            "first_ms": 87.434,
+            "total_ms": 1023.932
+          },
+          {
+            "trial": 1,
+            "in_group": 6,
+            "label": "red",
+            "success": true,
+            "timely": true,
+            "qualifies": true,
+            "answer": " The answer is \"red\". Each record shows a red box containing three blue tokens",
+            "first_ms": 213.231,
+            "total_ms": 1070.353
+          },
+          {
+            "trial": 1,
+            "in_group": 7,
+            "label": "blue",
+            "success": true,
+            "timely": true,
+            "qualifies": false,
+            "answer": " The answer is \"blue\". Each record shows that a red box contains three blue",
+            "first_ms": 212.929,
+            "total_ms": 1070.271
+          },
+          {
+            "trial": 1,
+            "in_group": 8,
+            "label": "red",
+            "success": true,
+            "timely": true,
+            "qualifies": true,
+            "answer": " The answer is \"red\". Each record shows a red box containing three blue tokens",
+            "first_ms": 212.788,
+            "total_ms": 1069.999
+          },
+          {
+            "trial": 2,
+            "in_group": 1,
+            "label": "red",
+            "success": true,
+            "timely": true,
+            "qualifies": true,
+            "answer": " The answer is \"red\". Each record shows a red box containing three blue tokens",
+            "first_ms": 129.741,
+            "total_ms": 1009.288
+          },
+          {
+            "trial": 2,
+            "in_group": 2,
+            "label": "red",
+            "success": true,
+            "timely": true,
+            "qualifies": true,
+            "answer": " The answer is \"red\". Each record shows a red box containing three blue tokens",
+            "first_ms": 336.25,
+            "total_ms": 1062.262
+          },
+          {
+            "trial": 2,
+            "in_group": 3,
+            "label": "blue",
+            "success": true,
+            "timely": true,
+            "qualifies": false,
+            "answer": " The answer is \"blue\". Each record shows that a red box contains three blue",
+            "first_ms": 335.981,
+            "total_ms": 1061.548
+          },
+          {
+            "trial": 2,
+            "in_group": 4,
+            "label": "red",
+            "success": true,
+            "timely": true,
+            "qualifies": true,
+            "answer": " The answer is \"red\". Each record shows a red box containing three blue tokens",
+            "first_ms": 335.841,
+            "total_ms": 1061.554
+          },
+          {
+            "trial": 2,
+            "in_group": 5,
+            "label": "red",
+            "success": true,
+            "timely": true,
+            "qualifies": true,
+            "answer": " The answer is \"red\". Each record shows a red box containing three blue tokens",
+            "first_ms": 199.616,
+            "total_ms": 1306.485
+          },
+          {
+            "trial": 2,
+            "in_group": 6,
+            "label": "blue",
+            "success": true,
+            "timely": true,
+            "qualifies": false,
+            "answer": " The answer is \"blue\". Each record shows that a red box contains three blue",
+            "first_ms": 386.6,
+            "total_ms": 1326.884
+          },
+          {
+            "trial": 2,
+            "in_group": 7,
+            "label": "red",
+            "success": true,
+            "timely": true,
+            "qualifies": true,
+            "answer": " The answer is \"red\". Each record shows a red box containing three blue tokens",
+            "first_ms": 386.461,
+            "total_ms": 1326.612
+          },
+          {
+            "trial": 2,
+            "in_group": 8,
+            "label": "red",
+            "success": true,
+            "timely": true,
+            "qualifies": true,
+            "answer": " The answer is \"red\". Each record shows a red box containing three blue tokens",
+            "first_ms": 387.02,
+            "total_ms": 1326.569
+          },
+          {
+            "trial": 3,
+            "in_group": 1,
+            "label": "red",
+            "success": true,
+            "timely": true,
+            "qualifies": true,
+            "answer": " The answer is \"red\". Each record shows a red box containing three blue tokens",
+            "first_ms": 62.072,
+            "total_ms": 729.452
+          },
+          {
+            "trial": 3,
+            "in_group": 2,
+            "label": "red",
+            "success": true,
+            "timely": true,
+            "qualifies": true,
+            "answer": " The answer is \"red\". Each record shows a red box containing three blue tokens",
+            "first_ms": 177.3,
+            "total_ms": 766.874
+          },
+          {
+            "trial": 3,
+            "in_group": 3,
+            "label": "red",
+            "success": true,
+            "timely": true,
+            "qualifies": true,
+            "answer": " The answer is \"red\". Each record shows a red box containing three blue tokens",
+            "first_ms": 177.026,
+            "total_ms": 766.307
+          },
+          {
+            "trial": 3,
+            "in_group": 4,
+            "label": "blue",
+            "success": true,
+            "timely": true,
+            "qualifies": false,
+            "answer": " The answer is \"blue\". Each record shows that a red box contains three blue",
+            "first_ms": 176.885,
+            "total_ms": 766.608
+          },
+          {
+            "trial": 3,
+            "in_group": 5,
+            "label": "red",
+            "success": true,
+            "timely": true,
+            "qualifies": true,
+            "answer": " The answer is \"red\". Each record shows a red box containing three blue tokens",
+            "first_ms": 109.756,
+            "total_ms": 771.235
+          },
+          {
+            "trial": 3,
+            "in_group": 6,
+            "label": "red",
+            "success": true,
+            "timely": true,
+            "qualifies": true,
+            "answer": " The answer is \"red\". Each record shows a red box containing three blue tokens",
+            "first_ms": 195.287,
+            "total_ms": 770.577
+          },
+          {
+            "trial": 3,
+            "in_group": 7,
+            "label": "red",
+            "success": true,
+            "timely": true,
+            "qualifies": true,
+            "answer": " The answer is \"red\". Each record shows a red box containing three blue tokens",
+            "first_ms": 194.811,
+            "total_ms": 770.329
+          },
+          {
+            "trial": 3,
+            "in_group": 8,
+            "label": "blue",
+            "success": true,
+            "timely": true,
+            "qualifies": false,
+            "answer": " The answer is \"blue\". Each record shows that a red box contains three blue",
+            "first_ms": 196.852,
+            "total_ms": 770.303
+          }
+        ]
+      }
+    }
+  },
+  "first_ms": 2000,
+  "total_ms": 4000,
+  "rule": "Complete stream meeting both deadlines with red as first standalone color, red or blue.",
+  "scope": "Retrospective exercise for one repeated box-color question. Nearest-rank p95."
+}
+</code></pre></div>
+            <h2 id="uses">Where this file is used</h2><ul><li><a href="../../../../../notes/benchmarks.html">One benchmark, three winners</a></li><li><a href="../../../../../labs/experiments.html">The experiment index</a></li></ul><p><a href="../../../../../inside-inference-code.zip">Download all chapters’ code and data (ZIP)</a></p></article></main>
+<footer class="wide"><a class="brand" href="../../../../../index.html"><img width="32" height="32" alt="" src="../../../../../theme/mark.svg">Inside Inference</a><span>Written by <a href="https://github.com/sharanharsoor">Sharan Harsoor</a></span><a href="https://github.com/sharanharsoor/inside-inference/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="#main">Back to top ↑</a></footer>
+<dialog aria-label="Search"><form method="dialog"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg><input type="search" placeholder="Search chapters, notes and labs" aria-label="Search chapters, notes and labs" autocomplete="off"><button aria-label="Close search">Esc</button></form><div id="matches" aria-live="polite"></div></dialog>
+</body></html>

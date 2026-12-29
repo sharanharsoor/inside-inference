@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>queue_adapter.go · Inside Inference</title><meta name="description" content="queue_adapter.go · Code and data from Inside Inference"><meta name="author" content="Sharan Harsoor">
+<link rel="canonical" href="https://sharanharsoor.github.io/inside-inference/code/files/lab/inference-learning-workbook/assets/phase-08/queue_adapter.go.html"><meta property="og:title" content="queue_adapter.go · Inside Inference"><meta property="og:type" content="article"><meta property="og:description" content="queue_adapter.go · Code and data from Inside Inference">
+<link rel="icon" href="../../../../../../theme/mark.svg"><link rel="preload" href="../../../../../../theme/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../../../theme/reader.css"><link rel="stylesheet" href="../../../../../../theme/code.css">
+<script defer src="../../../../../../theme/read.js"></script></head><body data-root="../../../../../../">
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast wide"><a class="brand" href="../../../../../../index.html"><img width="32" height="32" alt="" src="../../../../../../theme/mark.svg">Inside Inference</a><nav aria-label="Main"><a  href="../../../../../../index.html#chapters">Chapters</a><a  href="../../../../../../field-notes.html">Field notes</a><a  href="../../../../../../laboratory.html">Labs</a><a  href="../../../../../../about.html">About</a></nav>
+<div class="actions"><button data-search title="Search (⌘ K or Ctrl K)" aria-label="Search articles and labs" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg></button><a href="https://github.com/sharanharsoor/inside-inference" aria-label="GitHub repository" title="GitHub"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.45 11.45 0 0 0-3.62 22.31c.57.1.78-.25.78-.55v-2.12c-3.19.69-3.86-1.34-3.86-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.25.73-1.54-2.54-.28-5.22-1.27-5.22-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.15 1.17a11.2 11.2 0 0 1 5.73 0c2.18-1.48 3.14-1.17 3.14-1.17.63 1.58.24 2.74.12 3.03.73.8 1.18 1.82 1.18 3.07 0 4.4-2.68 5.37-5.23 5.65.41.35.78 1.06.78 2.14v3.11c0 .3.2.66.79.55A11.45 11.45 0 0 0 12 .8Z"/></svg></a></div></header>
+<main id="main"><article class="source-page"><nav><a href="#uses">Jump to examples using this file ↓</a></nav><div class="eyebrow">Complete file</div><h1>queue_adapter.go</h1>
+            <p>lab/inference-learning-workbook/assets/phase-08/queue_adapter.go · <a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/assets/phase-08/queue_adapter.go">GitHub ↗</a></p><div class="snippet"><div><span>queue_adapter.go</span><a href="../../../../../../lab/inference-learning-workbook/assets/phase-08/queue_adapter.go" download="queue_adapter.go">Download</a><button type="button" data-copy hidden>Copy</button></div><pre tabindex="0"><code>// Demonstration external metric for a disposable Kind cluster only.
+// One synthetic metric, no client credentials, no per-tenant access policy.
+// The in-memory key expires with this process. Only its public certificate is served.
+package main
+
+import (
+	"bufio"
+	"context"
+	"crypto/ed25519"
+	"crypto/rand"
+	"crypto/tls"
+	"crypto/x509"
+	"encoding/json"
+	"encoding/pem"
+	"errors"
+	"fmt"
+	"log"
+	"math/big"
+	"net"
+	"net/http"
+	"strconv"
+	"strings"
+	"time"
+)
+
+const (
+	api       = "external.metrics.k8s.io/v1beta1"
+	metric    = "sim_outstanding"
+	namespace = "inference-bridge"
+	serverDNS = "queue-adapter." + namespace + ".svc"
+	sourceDNS = "queue-source." + namespace + ".svc.cluster.local."
+)
+
+type object = map[string]any
+type queue struct{ Waiting, Running int }
+
+func readOne(ctx context.Context, address string) (queue, error) {
+	var q queue
+	req, err := http.NewRequestWithContext(ctx, "GET", "http://"+net.JoinHostPort(address, "8000")+"/metrics", nil)
+	if err != nil {
+		return q, err
+	}
+	resp, err := http.DefaultClient.Do(req)
+	if err != nil {
+		return q, err
+	}
+	defer resp.Body.Close()
+	if resp.StatusCode != 200 {
+		return q, errors.New("metrics backend unavailable")
+	}
+	lines := bufio.NewScanner(resp.Body)
+	seen := map[string]bool{}
+	for lines.Scan() {
+		line := lines.Text()
+		if !strings.HasPrefix(line, "vllm:num_requests_") {
+			continue
+		}
+		key := strings.SplitN(line, "{", 2)[0]
+		if key != "vllm:num_requests_running" &amp;&amp; key != "vllm:num_requests_waiting" {
+			continue
+		}
+		if seen[key] {
+			return q, errors.New("duplicate metric")
+		}
+		seen[key] = true
+		fields := strings.Fields(line)
+		value, err := strconv.Atoi(fields[len(fields)-1])
+		if err != nil || value &lt; 0 {
+			return q, errors.New("invalid metric")
+		}
+		if key == "vllm:num_requests_running" {
+			q.Running = value
+		} else {
+			q.Waiting = value
+		}
+	}
+	if len(seen) != 2 || lines.Err() != nil {
+		return q, errors.New("missing metric")
+	}
+	return q, nil
+}
+
+func sample(ctx context.Context) ([]queue, error) {
+	ctx, cancel := context.WithTimeout(ctx, 2500*time.Millisecond)
+	defer cancel()
+	addresses, err := net.DefaultResolver.LookupHost(ctx, sourceDNS)
+	if err != nil || len(addresses) == 0 {
+		return nil, errors.New("no metric endpoints")
+	}
+	observations := []queue{}
+	for _, addr := range addresses {
+		q, err := readOne(ctx, addr)
+		if err != nil {
+			return nil, err
+		}
+		observations = append(observations, q)
+	}
+	return observations, nil
+}
+
+func handle(w http.ResponseWriter, r *http.Request) {
+	base := "/apis/" + api
+	w.Header().Set("Content-Type", "application/json")
+	if r.Method != "GET" {
+		w.WriteHeader(http.StatusMethodNotAllowed)
+		return
+	}
+	switch strings.TrimSuffix(r.URL.Path, "/") {
+	case base:
+		json.NewEncoder(w).Encode(object{"kind": "APIResourceList", "apiVersion": "v1",
+			"groupVersion": api, "resources": []object{{"name": metric, "singularName": "", "namespaced": true,
+				"kind": "ExternalMetricValueList", "verbs": []string{"get", "list"}}}})
+	case base + "/namespaces/" + namespace + "/" + metric:
+		readings, err := sample(r.Context())
+		stamp := time.Now().UTC().Format(time.RFC3339Nano)
+		if err != nil {
+			log.Printf("metric unavailable %s", stamp)
+			w.WriteHeader(http.StatusServiceUnavailable)
+			json.NewEncoder(w).Encode(object{"apiVersion": "v1", "kind": "Status", "status": "Failure",
+				"message": "simulator telemetry unavailable", "reason": "ServiceUnavailable", "code": 503})
+			return
+		}
+		sum := 0
+		for _, q := range readings {
+			sum += q.Running + q.Waiting
+		}
+		log.Printf("sample %s total=%d replicas=%v", stamp, sum, readings)
+		json.NewEncoder(w).Encode(object{"kind": "ExternalMetricValueList", "apiVersion": api,
+			"metadata": object{}, "items": []object{{"metricName": metric, "metricLabels": object{},
+				"timestamp": stamp, "value": strconv.Itoa(sum)}}})
+	default:
+		w.WriteHeader(http.StatusNotFound)
+	}
+}
+
+func main() {
+	pub, key, err := ed25519.GenerateKey(rand.Reader)
+	if err != nil {
+		log.Fatal(err)
+	}
+	cert := x509.Certificate{SerialNumber: big.NewInt(1),
+		DNSNames: []string{serverDNS}, NotBefore: time.Now().Add(-time.Minute),
+		NotAfter: time.Now().Add(time.Hour), KeyUsage: x509.KeyUsageDigitalSignature | x509.KeyUsageCertSign,
+		IsCA: true, BasicConstraintsValid: true, ExtKeyUsage: []x509.ExtKeyUsage{x509.ExtKeyUsageServerAuth}}
+	der, err := x509.CreateCertificate(rand.Reader, &amp;cert, &amp;cert, pub, key)
+	if err != nil {
+		log.Fatal(err)
+	}
+	public := pem.EncodeToMemory(&amp;pem.Block{Type: "CERTIFICATE", Bytes: der})
+	srv := &amp;http.Server{Addr: ":9443", Handler: http.HandlerFunc(handle), ReadHeaderTimeout: 4 * time.Second,
+		TLSConfig: &amp;tls.Config{MinVersion: tls.VersionTLS12,
+			Certificates: []tls.Certificate{{Certificate: [][]byte{der}, PrivateKey: key}}}}
+	go func() {
+		mux := http.NewServeMux()
+		mux.HandleFunc("GET /cert", func(w http.ResponseWriter, r *http.Request) { fmt.Fprint(w, string(public)) })
+		info := &amp;http.Server{Addr: ":9091", Handler: mux, ReadHeaderTimeout: 4 * time.Second}
+		log.Fatal(info.ListenAndServe())
+	}()
+	log.Fatal(srv.ListenAndServeTLS("", ""))
+}
+</code></pre></div>
+            <h2 id="uses">Where this file is used</h2><ul><li><a href="../../../../../../chapters/llm-d.html">The replica that forgot the prompt</a></li><li><a href="../../../../../../labs/llm-d.html">Route across replicas</a></li></ul><p><a href="../../../../../../inside-inference-code.zip">Download all chapters’ code and data (ZIP)</a></p></article></main>
+<footer class="wide"><a class="brand" href="../../../../../../index.html"><img width="32" height="32" alt="" src="../../../../../../theme/mark.svg">Inside Inference</a><span>Written by <a href="https://github.com/sharanharsoor">Sharan Harsoor</a></span><a href="https://github.com/sharanharsoor/inside-inference/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="#main">Back to top ↑</a></footer>
+<dialog aria-label="Search"><form method="dialog"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg><input type="search" placeholder="Search chapters, notes and labs" aria-label="Search chapters, notes and labs" autocomplete="off"><button aria-label="Close search">Esc</button></form><div id="matches" aria-live="polite"></div></dialog>
+</body></html>

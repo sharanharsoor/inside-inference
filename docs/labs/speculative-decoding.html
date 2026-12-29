@@ -10,7 +10,7 @@
 <div class="actions"><button data-search title="Search (⌘ K or Ctrl K)" aria-label="Search articles and labs" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg></button><a href="https://github.com/sharanharsoor/inside-inference" aria-label="GitHub repository" title="GitHub"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.45 11.45 0 0 0-3.62 22.31c.57.1.78-.25.78-.55v-2.12c-3.19.69-3.86-1.34-3.86-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.25.73-1.54-2.54-.28-5.22-1.27-5.22-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.15 1.17a11.2 11.2 0 0 1 5.73 0c2.18-1.48 3.14-1.17 3.14-1.17.63 1.58.24 2.74.12 3.03.73.8 1.18 1.82 1.18 3.07 0 4.4-2.68 5.37-5.23 5.65.41.35.78 1.06.78 2.14v3.11c0 .3.2.66.79.55A11.45 11.45 0 0 0 12 .8Z"/></svg></a></div></header>
 <main id="main"><article class="reading">
     <header class="intro"><div class="eyebrow">Lab 07 &nbsp; / &nbsp; Speculative decoding</div><h1>Test speculative decoding</h1><div class="lede"></div>
-    <div class="by">Sharan Harsoor &nbsp; · &nbsp; 26 min read · <a href="../chapters/speculative-decoding.html">Read the chapter</a></div><details class="toc"><summary>In this article</summary><a href="#71-set-up-a-repeatable-experiment">7.1 Set up a repeatable experiment</a><a href="#72-a-four-bit-model-still-needs-more-than-four-bits-per-weight">7.2 A four-bit model still needs more than four bits per weight</a><a href="#73-attention-in-pieces">7.3 Attention in pieces</a><a href="#74-when-can-one-call-produce-several-tokens">7.4 When can one call produce several tokens?</a><a href="#75-what-must-move-between-workers">7.5 What must move between workers?</a><a href="#76-optional-experiments-on-dedicated-gpu-hardware">7.6 Optional experiments on dedicated GPU hardware</a><a href="#77-what-we-can-take-to-the-next-phase">7.7 What we can take to the next phase</a></details></header>
+    <div class="by">Sharan Harsoor &nbsp; · &nbsp; 26 min read · <a href="../chapters/speculative-decoding.html">Read the chapter</a> · <a href="../inside-inference-code.zip" download>Code &amp; data (ZIP)</a></div><details class="toc"><summary>In this article</summary><a href="#71-set-up-a-repeatable-experiment">7.1 Set up a repeatable experiment</a><a href="#72-a-four-bit-model-still-needs-more-than-four-bits-per-weight">7.2 A four-bit model still needs more than four bits per weight</a><a href="#73-attention-in-pieces">7.3 Attention in pieces</a><a href="#74-when-can-one-call-produce-several-tokens">7.4 When can one call produce several tokens?</a><a href="#75-what-must-move-between-workers">7.5 What must move between workers?</a><a href="#76-optional-experiments-on-dedicated-gpu-hardware">7.6 Optional experiments on dedicated GPU hardware</a><a href="#77-what-we-can-take-to-the-next-phase">7.7 What we can take to the next phase</a></details></header>
     <div class="prose"><p><a href="kv-cache.html">Phase 5</a> gave us a way to count KV blocks. <a href="sglang.html">Phase 6</a> asked which requests can reuse a prefix. Now imagine a fresh prompt arrives. Nothing matches. The model has to read every input token. What could we still save?</p>
 <p>We will follow one familiar question through the machine. <strong>Explain how a hash table handles collisions.</strong> The first token in <a href="attention.html">Phase 3</a> was <code>A</code>. This time, see how much can change underneath that one letter.</p>
 <div class="snippet"><div><span>text</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>38 prompt tokens
@@ -31,33 +31,33 @@ Continue on a worker    What must move if another device takes over?        7.5
 <p><strong>Reading path.</strong> Start with 7.1 through 7.5. Each section contains the observed result, so you can follow the investigation without installing anything. Section 7.6 is a separate plan for a CUDA host. Then take the scheduling question into <a href="llm-d.html">Phase 8</a>.</p>
 <h2 id="71-set-up-a-repeatable-experiment">7.1 Set up a repeatable experiment<a aria-label="Link to 7.1 Set up a repeatable experiment" class="anchor" href="#71-set-up-a-repeatable-experiment">#</a></h2>
 <p>Open a terminal in the workbook directory, the one containing this chapter and <code>assets/</code>. Set <code>LEARN_ROOT</code> to your existing lab directory if you used another location. Each run gets its own output directory.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="nb">export</span><span class="w"> </span><span class="nv">WORKBOOK_DIR</span><span class="o">=</span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">"</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">LEARN_ROOT</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/Projects/learning/inference-lab"</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">PHASE3</span><span class="o">=</span><span class="s2">"</span><span class="nv">$LEARN_ROOT</span><span class="s2">/inference-foundations"</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">ENGINE_LAB</span><span class="o">=</span><span class="s2">"</span><span class="nv">$LEARN_ROOT</span><span class="s2">/engine-lab"</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">LAB7</span><span class="o">=</span><span class="s2">"</span><span class="nv">$WORKBOOK_DIR</span><span class="s2">/assets/phase-07"</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">PY3</span><span class="o">=</span><span class="s2">"</span><span class="nv">$PHASE3</span><span class="s2">/.venv/bin/python"</span>
-mkdir<span class="w"> </span>-p<span class="w"> </span><span class="s2">"</span><span class="nv">$LEARN_ROOT</span><span class="s2">/phase-07"</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">RUN7</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>mktemp<span class="w"> </span>-d<span class="w"> </span><span class="s2">"</span><span class="nv">$LEARN_ROOT</span><span class="s2">/phase-07/run-XXXXXX"</span><span class="k">)</span><span class="s2">"</span>
-<span class="nb">printf</span><span class="w"> </span><span class="s1">'Saving this run under %s\n'</span><span class="w"> </span><span class="s2">"</span><span class="nv">$RUN7</span><span class="s2">"</span>
-python3<span class="w"> </span>-B<span class="w"> </span><span class="s2">"</span><span class="nv">$LAB7</span><span class="s2">/test_verification.py"</span><span class="w"> </span>-v
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 02</summary><div class="snippet"><div><span>bash</span><a download="speculative-decoding-02.sh" href="../commands/labs/speculative-decoding/02.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>export WORKBOOK_DIR="$PWD"
+export LEARN_ROOT="$HOME/Projects/learning/inference-lab"
+export PHASE3="$LEARN_ROOT/inference-foundations"
+export ENGINE_LAB="$LEARN_ROOT/engine-lab"
+export LAB7="$WORKBOOK_DIR/assets/phase-07"
+export PY3="$PHASE3/.venv/bin/python"
+mkdir -p "$LEARN_ROOT/phase-07"
+export RUN7="$(mktemp -d "$LEARN_ROOT/phase-07/run-XXXXXX")"
+printf 'Saving this run under %s\n' "$RUN7"
+python3 -B "$LAB7/test_verification.py" -v
+</code></pre></div></details>
 <p>The nine tests exercise the verifier before we let a model drive it. One deliberately puts a correct guess <strong>after</strong> an incorrect guess. We will see why the verifier must throw both away. The tests, the sample probability calculation and the file reader need only Python 3.9 or newer.</p>
 <p>The following single invocation runs the numerical experiments for this chapter. The helper loads one local checkpoint with eager attention on CPU. It checks the 38 prompt IDs against the original tokenizer evidence and uses two CPU threads. QKV modifications live in this process only. After restoring the original weights it recomputes the next-token distribution and checks it against the baseline.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="nb">test</span><span class="w"> </span>-x<span class="w"> </span><span class="s2">"</span><span class="nv">$PY3</span><span class="s2">"</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">test</span><span class="w"> </span>-f<span class="w"> </span><span class="s2">"</span><span class="nv">$PHASE3</span><span class="s2">/evidence/tokenization.json"</span><span class="w"> </span><span class="o">&amp;&amp;</span>
-<span class="w">  </span><span class="nb">test</span><span class="w"> </span>-f<span class="w"> </span><span class="s2">"</span><span class="nv">$PHASE3</span><span class="s2">/model/model.safetensors"</span><span class="w"> </span><span class="o">&amp;&amp;</span>
-<span class="w">  </span><span class="nv">HF_HUB_OFFLINE</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="nv">HF_HUB_DISABLE_TELEMETRY</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="s2">"</span><span class="nv">$PY3</span><span class="s2">"</span><span class="w"> </span>-B<span class="w"> </span><span class="s2">"</span><span class="nv">$LAB7</span><span class="s2">/model_lab.py"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--phase3<span class="w"> </span><span class="s2">"</span><span class="nv">$PHASE3</span><span class="s2">"</span><span class="w"> </span>--out<span class="w"> </span><span class="s2">"</span><span class="nv">$RUN7</span><span class="s2">/model-lab.json"</span>
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 03</summary><div class="snippet"><div><span>bash</span><a download="speculative-decoding-03.sh" href="../commands/labs/speculative-decoding/03.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>test -x "$PY3" &amp;&amp; test -f "$PHASE3/evidence/tokenization.json" &amp;&amp;
+  test -f "$PHASE3/model/model.safetensors" &amp;&amp;
+  HF_HUB_OFFLINE=1 HF_HUB_DISABLE_TELEMETRY=1 "$PY3" -B "$LAB7/model_lab.py" \
+    --phase3 "$PHASE3" --out "$RUN7/model-lab.json"
+</code></pre></div></details>
 <p>If the command produces no output, one of the prerequisite checks failed. Revisit the Phase 3 download and tokenization checkpoints. This lab needs neither an API key nor a listening server. The reference run used CPU float32, PyTorch 2.12.1 and Transformers 5.17.0. The local tokenizer record identifies revision <code>12fd25f77366fa6b3b4b768ec3050bf629380bac</code>. The helper validates the token IDs. That check alone cannot authenticate the weight file.</p>
 <p><strong>Testable predictions.</strong> Rounding may leave the winning token unchanged while shifting its probability. Changing only the order of softmax accumulation should give nearly the same answer. A draft using phrases from the prompt should help repeated text more than a fresh explanation. To challenge those predictions, inspect the complete distribution difference, compare all 64 coordinates of one attention result, and count every proposal that survives verification.</p>
 <h2 id="72-a-four-bit-model-still-needs-more-than-four-bits-per-weight">7.2 A four-bit model still needs more than four bits per weight<a aria-label="Link to 7.2 A four-bit model still needs more than four bits per weight" class="anchor" href="#72-a-four-bit-model-still-needs-more-than-four-bits-per-weight">#</a></h2>
 <h3 id="first-round-eight-numbers-by-hand">First, round eight numbers by hand<a aria-label="Link to First, round eight numbers by hand" class="anchor" href="#first-round-eight-numbers-by-hand">#</a></h3>
 <p>Imagine a row of eight weights ranging from −1 to 1. We give their magnitudes seven nonzero levels on either side of zero. The step size is 1/7 in this symmetric four-bit example. A weight of 0.08 rounds to code 1, which decodes to about 0.143. An eight-bit symmetric code uses 127 positive levels, so the same weight decodes to about 0.079.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>python3<span class="w"> </span>-B<span class="w"> </span><span class="s2">"</span><span class="nv">$WORKBOOK_DIR</span><span class="s2">/assets/distributed-labs/optimization_models.py"</span><span class="w"> </span>quantization<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$RUN7</span><span class="s2">/quantization.json"</span>
-python3<span class="w"> </span>-m<span class="w"> </span>json.tool<span class="w"> </span><span class="s2">"</span><span class="nv">$RUN7</span><span class="s2">/quantization.json"</span>
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 04</summary><div class="snippet"><div><span>bash</span><a download="speculative-decoding-04.sh" href="../commands/labs/speculative-decoding/04.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>python3 -B "$WORKBOOK_DIR/assets/distributed-labs/optimization_models.py" quantization \
+  &gt; "$RUN7/quantization.json"
+python3 -m json.tool "$RUN7/quantization.json"
+</code></pre></div></details>
 <div class="table" tabindex="0"><table>
 <thead>
 <tr>
@@ -82,12 +82,12 @@ python3<span class="w"> </span>-m<span class="w"> </span>json.tool<span class="w
 <p>One outlier matters. If a row's largest magnitude becomes 100, the four-bit step rises to 100/7. Every other weight of magnitude at most 1 then rounds to zero. Giving smaller groups their own scales can confine the damage to one group, at the price of storing more scales.</p>
 <h3 id="then-ask-the-actual-model-a-question">Then ask the actual model a question<a aria-label="Link to Then ask the actual model a question" class="anchor" href="#then-ask-the-actual-model-a-question">#</a></h3>
 <p>Open the <code>precision</code> section of the model run. To keep the experiment controlled, only the query, key and value projections change. The 30 layers contain 16,588,800 such weights in total. The projection math is 30 × (576 + 192 + 192) × 576, using the grouped-query layout from Phase 3. Each combination begins with the same original values.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>python3<span class="w"> </span>-<span class="w"> </span><span class="s2">"</span><span class="nv">$RUN7</span><span class="s2">/model-lab.json"</span><span class="w"> </span><span class="s">&lt;&lt;'PY'</span>
-<span class="s">import json, sys</span>
-<span class="s">data = json.load(open(sys.argv[1]))</span>
-<span class="s">print(json.dumps(data["precision"], indent=2))</span>
-<span class="s">PY</span>
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 05</summary><div class="snippet"><div><span>bash</span><a download="speculative-decoding-05.sh" href="../commands/labs/speculative-decoding/05.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>python3 - "$RUN7/model-lab.json" &lt;&lt;'PY'
+import json, sys
+data = json.load(open(sys.argv[1]))
+print(json.dumps(data["precision"], indent=2))
+PY
+</code></pre></div></details>
 <div class="table" tabindex="0"><table>
 <thead>
 <tr>
@@ -133,9 +133,9 @@ python3<span class="w"> </span>-m<span class="w"> </span>json.tool<span class="w
 <p>Reducing the group size from 576 to 64 required nine times as many scale values and reduced weight error on these tensors. We used <em>simulated quantization</em>. We round, rescale and run in float32. The program keeps original copies and reconstructs floating-point matrices. It measures prediction sensitivity. It supplies no evidence of lower runtime memory use or faster integer kernels.</p>
 <h3 id="open-the-actual-four-bit-file">Open the actual four-bit file<a aria-label="Link to Open the actual four-bit file" class="anchor" href="#open-the-actual-four-bit-file">#</a></h3>
 <p>The Phase 4 model supplies a different kind of evidence. Its <a href="https://github.com/safetensors/safetensors/blob/main/README.md#format">Safetensors header</a> records each tensor's data type, shape and byte offsets. The reader checks contiguous offsets against the file length and validates shapes for the packed matrices and their group parameters.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>python3<span class="w"> </span>-B<span class="w"> </span><span class="s2">"</span><span class="nv">$LAB7</span><span class="s2">/weight_file.py"</span><span class="w"> </span>--model<span class="w"> </span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/models/qwen05-mlx"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$RUN7</span><span class="s2">/weight-file.json"</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>python3<span class="w"> </span>-m<span class="w"> </span>json.tool<span class="w"> </span><span class="s2">"</span><span class="nv">$RUN7</span><span class="s2">/weight-file.json"</span>
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 06</summary><div class="snippet"><div><span>bash</span><a download="speculative-decoding-06.sh" href="../commands/labs/speculative-decoding/06.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>python3 -B "$LAB7/weight_file.py" --model "$ENGINE_LAB/models/qwen05-mlx" \
+  &gt; "$RUN7/weight-file.json" &amp;&amp; python3 -m json.tool "$RUN7/weight-file.json"
+</code></pre></div></details>
 <div class="table" tabindex="0"><table>
 <thead>
 <tr>
@@ -188,10 +188,10 @@ python3<span class="w"> </span>-m<span class="w"> </span>json.tool<span class="w
                                                                greedy response
 </code></pre></div>
 <p>We change only the representation of the stored prefix. For INT8 we divide each 64-coordinate K or V vector by its own scale, the largest absolute value divided by 127. Round and clamp to [−127, 127]. A zero vector uses scale 1. Store one four-byte float32 scale with the 64 one-byte codes. Multiplying by that scale reconstructs an approximation. This costs 68 bytes per vector against 256 bytes for the original, a 73.44% reduction in tensor payload. Float16 uses 128 bytes.</p>
-<p>Use the section 7.1 environment variables. The <a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/assets/phase-07/kv_precision.py">precision helper</a> calls the Phase 5 bundle utilities and removes the temporary files after measurement. Keep the two asset directories together.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="nv">HF_HUB_OFFLINE</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="s2">"</span><span class="nv">$PY3</span><span class="s2">"</span><span class="w"> </span>-B<span class="w"> </span><span class="s2">"</span><span class="nv">$LAB7</span><span class="s2">/kv_precision.py"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--phase3<span class="w"> </span><span class="s2">"</span><span class="nv">$PHASE3</span><span class="s2">"</span><span class="w"> </span>--out<span class="w"> </span><span class="s2">"</span><span class="nv">$RUN7</span><span class="s2">"</span>
-</code></pre></div>
+<p>Use the section 7.1 environment variables. The <a href="../code/files/lab/inference-learning-workbook/assets/phase-07/kv_precision.py.html">precision helper</a> calls the Phase 5 bundle utilities and removes the temporary files after measurement. Keep the two asset directories together.</p>
+<details class="work-step"><summary>View code · bash · 09</summary><div class="snippet"><div><span>bash</span><a download="speculative-decoding-09.sh" href="../commands/labs/speculative-decoding/09.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>HF_HUB_OFFLINE=1 "$PY3" -B "$LAB7/kv_precision.py" \
+  --phase3 "$PHASE3" --out "$RUN7"
+</code></pre></div></details>
 <p>Each format gets a warm-up on every question. Then the runner tries all six orders of the three formats for each question. This gives 24 timed responses per format and 72 in all. The same SmolLM2 model stays loaded on CPU with two threads. Every request begins with a newly restored prefix. Timing includes manifest lookup, reading, digest verification, deserialization, conversion, cache reconstruction and greedy generation. It excludes model loading, the original prefill, export, tokenization and rendering text.</p>
 <div class="table" tabindex="0"><table>
 <thead>
@@ -239,17 +239,17 @@ python3<span class="w"> </span>-m<span class="w"> </span>json.tool<span class="w
 <p><strong>What did we save?</strong> INT8 cut about 0.69 ms from median restoration, with roughly 83 ms per complete response. The full-run ranges overlapped widely, from 73.63 to 147.46 ms for float32 and 73.93 to 142.10 ms for INT8. The one-minute host load average was about 22 at the start and 20 at the end. The strongest result is the byte reduction. There is insufficient evidence to choose a serving configuration by speed.</p>
 <p>All representations expand back to 3,363,840 bytes of logical float32 KV before the suffix is processed. Peak process memory can include temporary copies. These measurements give no reduction in the model's working cache or peak resident memory.</p>
 <h4 id="check-the-answer-before-claiming-success">Check the answer before claiming success<a aria-label="Link to Check the answer before claiming success" class="anchor" href="#check-the-answer-before-claiming-success">#</a></h4>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>python3<span class="w"> </span>-<span class="w"> </span><span class="s2">"</span><span class="nv">$RUN7</span><span class="s2">/kv-precision.json"</span><span class="w"> </span><span class="s">&lt;&lt;'PY'</span>
-<span class="s">import json, sys</span>
-<span class="s">r = json.load(open(sys.argv[1]))</span>
-<span class="s">for name, rows in r["quality_warmups"].items():</span>
-<span class="s">    print(name)</span>
-<span class="s">    for row in rows:</span>
-<span class="s">        print(row["object"], row["expected"], repr(row["generated_text"]),</span>
-<span class="s">              "same IDs", row["same_ids_as_fp32"], "exact", row["exact_color"],</span>
-<span class="s">              "first-step TV", round(row["first_distribution_tv"], 6))</span>
-<span class="s">PY</span>
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 10</summary><div class="snippet"><div><span>bash</span><a download="speculative-decoding-10.sh" href="../commands/labs/speculative-decoding/10.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>python3 - "$RUN7/kv-precision.json" &lt;&lt;'PY'
+import json, sys
+r = json.load(open(sys.argv[1]))
+for name, rows in r["quality_warmups"].items():
+    print(name)
+    for row in rows:
+        print(row["object"], row["expected"], repr(row["generated_text"]),
+              "same IDs", row["same_ids_as_fp32"], "exact", row["exact_color"],
+              "first-step TV", round(row["first_distribution_tv"], 6))
+PY
+</code></pre></div></details>
 <p>Every timed run reproduced its format's warm-up token IDs. Across the four questions, all three formats produced the same answers. They also reproduced the same errors.</p>
 <div class="table" tabindex="0"><table>
 <thead>
@@ -301,15 +301,15 @@ d_new = r × d + sum(exp(score - m_new))
 u_new = r × u + sum(exp(score - m_new) × value)
 </code></pre></div>
 <p>The two sums cover only the current tile. Start with a maximum of negative infinity, a zero denominator and a zero vector. Divide just once after the final update.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>python3<span class="w"> </span>-<span class="w"> </span><span class="s2">"</span><span class="nv">$RUN7</span><span class="s2">/model-lab.json"</span><span class="w"> </span><span class="s">&lt;&lt;'PY'</span>
-<span class="s">import json, sys</span>
-<span class="s">attention = json.load(open(sys.argv[1]))["attention"]</span>
-<span class="s">for row in attention["tile_checks"]:</span>
-<span class="s">    print("tile", row["tile"], "steps", row["steps"], "max error", row["max_error_vs_eager"])</span>
-<span class="s">    for piece in row["trace"] or []:</span>
-<span class="s">        print("   ", piece)</span>
-<span class="s">PY</span>
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 13</summary><div class="snippet"><div><span>bash</span><a download="speculative-decoding-13.sh" href="../commands/labs/speculative-decoding/13.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>python3 - "$RUN7/model-lab.json" &lt;&lt;'PY'
+import json, sys
+attention = json.load(open(sys.argv[1]))["attention"]
+for row in attention["tile_checks"]:
+    print("tile", row["tile"], "steps", row["steps"], "max error", row["max_error_vs_eager"])
+    for piece in row["trace"] or []:
+        print("   ", piece)
+PY
+</code></pre></div></details>
 <div class="table" tabindex="0"><table>
 <thead>
 <tr>
@@ -373,8 +373,8 @@ u_new = r × u + sum(exp(score - m_new) × value)
 <h2 id="74-when-can-one-call-produce-several-tokens">7.4 When can one call produce several tokens?<a aria-label="Link to 7.4 When can one call produce several tokens?" class="anchor" href="#74-when-can-one-call-produce-several-tokens">#</a></h2>
 <p>In Phase 3 we predicted <code>A</code>, appended it, and called the model again to get <code> hash</code>. That dependency remains. But if we can guess the next few tokens cheaply, the target model can score the entire proposed continuation in a single causal forward pass. Each position may see earlier guesses. That fact both enables the trick and explains its limit.</p>
 <p><a href="../lab/inference-learning-workbook/assets/phase-07/replay.html">Step through the actual verification traces</a>. Select the copying prompt first, then the explanation. Each step is one target call. The bundled replay starts on call 4, the first proposal in both runs. To build another copy from your own run, use the command below and open the resulting file in a browser.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>python3<span class="w"> </span>-B<span class="w"> </span><span class="s2">"</span><span class="nv">$LAB7</span><span class="s2">/build_replay.py"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$RUN7</span><span class="s2">/model-lab.json"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$RUN7</span><span class="s2">/replay.html"</span>
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 14</summary><div class="snippet"><div><span>bash</span><a download="speculative-decoding-14.sh" href="../commands/labs/speculative-decoding/14.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>python3 -B "$LAB7/build_replay.py" "$RUN7/model-lab.json" "$RUN7/replay.html"
+</code></pre></div></details>
 <h3 id="how-the-draft-works">How the draft works<a aria-label="Link to How the draft works" class="anchor" href="#how-the-draft-works">#</a></h3>
 <p>The helper searches the existing token IDs for an earlier occurrence of the most recent two to five tokens. It proposes up to four tokens that followed that occurrence. This is a simple n-gram lookup. It uses no second neural model. A shared phrase can give a useful guess even if the entire prompt has never been seen before.</p>
 <p>The target scores the prefix plus the proposal in one pass. For a draft of length four the script reads five greedy predictions. The first is taken at the last position of the known prefix, the fifth at the last proposed position. A full match earns a bonus prediction. At the first disagreement, commit the verified prefix and the target's correction, then discard the remaining guesses. Their scores depended on a prefix we will never emit.</p>
@@ -391,16 +391,16 @@ target                         ,          ...           ...
 action                         correct    discard       discard
 </code></pre></div>
 <p>The final line is instructive. The word <code>collisions</code> even matched at a later position in this run, but its target score assumed <code>handles</code> had been accepted. Once the model chooses a comma, that continuation loses its justification.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>python3<span class="w"> </span>-<span class="w"> </span><span class="s2">"</span><span class="nv">$RUN7</span><span class="s2">/model-lab.json"</span><span class="w"> </span><span class="s">&lt;&lt;'PY'</span>
-<span class="s">import json, sys</span>
-<span class="s">for example in json.load(open(sys.argv[1]))["greedy"]:</span>
-<span class="s">    print(example["prompt"])</span>
-<span class="s">    print("Answer", repr(example["answer"]))</span>
-<span class="s">    for index, step in enumerate(example["speculative"]["trace"], 1):</span>
-<span class="s">        print(index, repr(step["proposal_text"]), "=&gt;", repr(step["committed_text"]),</span>
-<span class="s">              step["action"], "kept", step["matched"], "discarded", step["discarded"])</span>
-<span class="s">PY</span>
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 16</summary><div class="snippet"><div><span>bash</span><a download="speculative-decoding-16.sh" href="../commands/labs/speculative-decoding/16.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>python3 - "$RUN7/model-lab.json" &lt;&lt;'PY'
+import json, sys
+for example in json.load(open(sys.argv[1]))["greedy"]:
+    print(example["prompt"])
+    print("Answer", repr(example["answer"]))
+    for index, step in enumerate(example["speculative"]["trace"], 1):
+        print(index, repr(step["proposal_text"]), "=&gt;", repr(step["committed_text"]),
+              step["action"], "kept", step["matched"], "discarded", step["discarded"])
+PY
+</code></pre></div></details>
 <div class="table" tabindex="0"><table>
 <thead>
 <tr>
@@ -448,12 +448,12 @@ action                         correct    discard       discard
 </tbody>
 </table></div>
 <p>The copying run ended with an end-of-message token. The explanation hit the 16-token cap. Its 14th verification call proposed <code>, also</code>, accepted the comma, and replaced <code> also</code> with <code> is</code>. One accepted token saved one target call. This is a useful mechanical success and a weak case for acceleration.</p>
-<p><strong>Why we count calls without promising speed.</strong> Both paths deliberately recompute full prefixes, with <code>use_cache=False</code>. A longer call can cost more. Real engines maintain KV state, schedule multiple requests, and may need to undo provisional positions. Fewer calls on two prompts give no timing measurement, serving guarantee or general quality estimate. Inspect <a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/assets/phase-07/verification.py">the verifier</a> and <a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/assets/phase-07/model_lab.py">the model runner</a> to see exactly what was counted.</p>
+<p><strong>Why we count calls without promising speed.</strong> Both paths deliberately recompute full prefixes, with <code>use_cache=False</code>. A longer call can cost more. Real engines maintain KV state, schedule multiple requests, and may need to undo provisional positions. Fewer calls on two prompts give no timing measurement, serving guarantee or general quality estimate. Inspect <a href="../code/files/lab/inference-learning-workbook/assets/phase-07/verification.py.html">the verifier</a> and <a href="../code/files/lab/inference-learning-workbook/assets/phase-07/model_lab.py.html">the model runner</a> to see exactly what was counted.</p>
 <h3 id="what-changes-with-sampling">What changes with sampling?<a aria-label="Link to What changes with sampling?" class="anchor" href="#what-changes-with-sampling">#</a></h3>
 <p>Greedy decoding takes the highest-scoring token. To preserve a probability distribution while sampling, always taking that winner would be wrong. A one-position example makes the correction precise. In the <a href="https://proceedings.mlr.press/v202/leviathan23a.html">original speculative decoding algorithm</a>, let the target distribution be <code>p</code> and the proposal distribution be <code>q</code>. For a sampled proposal <code>x</code> with positive draft probability, accept with probability <code>min(1, p(x)/q(x))</code>. After rejection, sample from the normalized positive part of <code>p - q</code>.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>python3<span class="w"> </span>-B<span class="w"> </span><span class="s2">"</span><span class="nv">$LAB7</span><span class="s2">/verification.py"</span><span class="w"> </span>&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$RUN7</span><span class="s2">/probabilities.json"</span>
-cat<span class="w"> </span><span class="s2">"</span><span class="nv">$RUN7</span><span class="s2">/probabilities.json"</span>
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 17</summary><div class="snippet"><div><span>bash</span><a download="speculative-decoding-17.sh" href="../commands/labs/speculative-decoding/17.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>python3 -B "$LAB7/verification.py" &gt; "$RUN7/probabilities.json"
+cat "$RUN7/probabilities.json"
+</code></pre></div></details>
 <div class="table" tabindex="0"><table>
 <thead>
 <tr>
@@ -498,10 +498,10 @@ cat<span class="w"> </span><span class="s2">"</span><span class="nv">$RUN7</span
 </table></div>
 <p>The draft overproduces B, so only 3/7 of proposed B tokens survive. The rejected probability mass is 0.4. Three quarters of it must go to A and one quarter to C. The program uses exact fractions to check the final distribution. This separate arithmetic example makes no claim about sampling support in a running engine.</p>
 <h3 id="when-does-the-extra-work-pay-for-itself">When does the extra work pay for itself?<a aria-label="Link to When does the extra work pay for itself?" class="anchor" href="#when-does-the-extra-work-pay-for-itself">#</a></h3>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>python3<span class="w"> </span>-B<span class="w"> </span><span class="s2">"</span><span class="nv">$WORKBOOK_DIR</span><span class="s2">/assets/distributed-labs/optimization_models.py"</span><span class="w"> </span>speculation<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$RUN7</span><span class="s2">/speculation.json"</span>
-python3<span class="w"> </span>-m<span class="w"> </span>json.tool<span class="w"> </span><span class="s2">"</span><span class="nv">$RUN7</span><span class="s2">/speculation.json"</span>
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 18</summary><div class="snippet"><div><span>bash</span><a download="speculative-decoding-18.sh" href="../commands/labs/speculative-decoding/18.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>python3 -B "$WORKBOOK_DIR/assets/distributed-labs/optimization_models.py" speculation \
+  &gt; "$RUN7/speculation.json"
+python3 -m json.tool "$RUN7/speculation.json"
+</code></pre></div></details>
 <p>With four proposals and independent acceptance probability <code>a</code>, the expected number committed per pass in this toy is <code>1 + a + a² + a³ + a⁴</code>. The first unit is the correction or bonus token, assuming sufficient output budget. At <code>a = 0.4</code>, expect 1.6496 committed tokens. Assume verification costs 1.3 ordinary token steps. Four draft tokens at 0.05 steps each bring the total to 1.5. The modeled ratio is 1.10. Raise the draft cost to 0.20 each and the ratio drops to 0.79. The same acceptance assumption now loses. Real acceptance can vary sharply with position and workload.</p>
 <h3 id="74b-can-fewer-target-calls-take-longer">7.4B. Can fewer target calls take longer?<a aria-label="Link to 7.4B. Can fewer target calls take longer?" class="anchor" href="#74b-can-fewer-target-calls-take-longer">#</a></h3>
 <p>The earlier test recomputed complete prefixes to make verification easy to inspect. A real decoder already saves previous positions. Repeat the same two prompts with a live Transformers <code>DynamicCache</code> on both paths. Now a wrong proposal leaves an actual problem behind. The target computed K and V for tokens the model will never say. What happens to their state?</p>
@@ -515,21 +515,21 @@ python3<span class="w"> </span>-m<span class="w"> </span>json.tool<span class="w
 The target wanted a comma immediately after " table".
 Remove the 3 guessed positions. Retain 41. Carry "," to the next call.
 </code></pre></div>
-<p>Run 7.1 first so the uncached reference file exists. The <a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/assets/phase-07/cached_draft.py">cached decoder</a> checks the reference token IDs after every run and checks the cache length after every correction.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="nv">HF_HUB_OFFLINE</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="s2">"</span><span class="nv">$PY3</span><span class="s2">"</span><span class="w"> </span>-B<span class="w"> </span><span class="s2">"</span><span class="nv">$LAB7</span><span class="s2">/cached_draft.py"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--phase3<span class="w"> </span><span class="s2">"</span><span class="nv">$PHASE3</span><span class="s2">"</span><span class="w"> </span>--reference<span class="w"> </span><span class="s2">"</span><span class="nv">$RUN7</span><span class="s2">/model-lab.json"</span><span class="w"> </span>--out<span class="w"> </span><span class="s2">"</span><span class="nv">$RUN7</span><span class="s2">"</span>
-python3<span class="w"> </span>-<span class="w"> </span><span class="s2">"</span><span class="nv">$RUN7</span><span class="s2">/cached-draft.json"</span><span class="w"> </span><span class="s">&lt;&lt;'PY'</span>
-<span class="s">import json, sys</span>
-<span class="s">for case in json.load(open(sys.argv[1]))["cases"]:</span>
-<span class="s">    print(case["prompt"])</span>
-<span class="s">    for index, row in enumerate(case["trials"][0]["draft"]["trace"], 1):</span>
-<span class="s">        if row["draft"]:</span>
-<span class="s">            print("call", index, "before", row["before"], "fresh", row["fresh"],</span>
-<span class="s">                  "temporary", row["tentative"], "discarded", row["discarded"],</span>
-<span class="s">                  "remaining", row["after"])</span>
-<span class="s">    print("paired savings in ms", [round(t["paired_savings_ms"], 2) for t in case["trials"]])</span>
-<span class="s">PY</span>
-</code></pre></div>
+<p>Run 7.1 first so the uncached reference file exists. The <a href="../code/files/lab/inference-learning-workbook/assets/phase-07/cached_draft.py.html">cached decoder</a> checks the reference token IDs after every run and checks the cache length after every correction.</p>
+<details class="work-step"><summary>View code · bash · 20</summary><div class="snippet"><div><span>bash</span><a download="speculative-decoding-20.sh" href="../commands/labs/speculative-decoding/20.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>HF_HUB_OFFLINE=1 "$PY3" -B "$LAB7/cached_draft.py" \
+  --phase3 "$PHASE3" --reference "$RUN7/model-lab.json" --out "$RUN7"
+python3 - "$RUN7/cached-draft.json" &lt;&lt;'PY'
+import json, sys
+for case in json.load(open(sys.argv[1]))["cases"]:
+    print(case["prompt"])
+    for index, row in enumerate(case["trials"][0]["draft"]["trace"], 1):
+        if row["draft"]:
+            print("call", index, "before", row["before"], "fresh", row["fresh"],
+                  "temporary", row["tentative"], "discarded", row["discarded"],
+                  "remaining", row["after"])
+    print("paired savings in ms", [round(t["paired_savings_ms"], 2) for t in case["trials"]])
+PY
+</code></pre></div></details>
 <p>The benchmark warmed both paths once per prompt, then ran six pairs, alternating which went first. Each run started with an empty cache. The same model instance, two CPU threads, 16-token cap, greedy policy and stopping rule were used throughout. Each timer starts before creating the cache and ends after the last selection. Prompt tokenization and model loading occur outside the timer. Each path emits ten IDs on the copy prompt and sixteen on the explanation. We include the stop token when present.</p>
 <div class="table" tabindex="0"><table>
 <thead>
@@ -597,11 +597,11 @@ last 192 features     × last  192 columns of W, transposed  -&gt; partial 3
                                                                  |
                               complete [38,576] result = sum of all three
 </code></pre></div>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>python3<span class="w"> </span>-<span class="w"> </span><span class="s2">"</span><span class="nv">$RUN7</span><span class="s2">/model-lab.json"</span><span class="w"> </span><span class="s">&lt;&lt;'PY'</span>
-<span class="s">import json, sys</span>
-<span class="s">print(json.dumps(json.load(open(sys.argv[1]))["attention"]["output_projection"], indent=2))</span>
-<span class="s">PY</span>
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 22</summary><div class="snippet"><div><span>bash</span><a download="speculative-decoding-22.sh" href="../commands/labs/speculative-decoding/22.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>python3 - "$RUN7/model-lab.json" &lt;&lt;'PY'
+import json, sys
+print(json.dumps(json.load(open(sys.argv[1]))["attention"]["output_projection"], indent=2))
+PY
+</code></pre></div></details>
 <p>Each partial has the full output shape <code>[38, 576]</code> and occupies 87,552 bytes in float32. The first partial alone differed from the reference by up to 2.509. Adding all three brought the maximum absolute error down to about 0.000000715. This split works because matrix multiplication is linear in the input. A bias, if present, would need to appear only once in the sum.</p>
 <p>This is a local demonstration of one tensor-parallel decomposition. If every device needs the sum, a collective such as <a href="https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/usage/collectives.html">sum all-reduce</a> can deliver it. The 87,552 bytes describe each array's contents. Network traffic depends on topology and collective algorithm. No distributed collective ran in this exercise.</p>
 <div class="table" tabindex="0"><table>
@@ -648,15 +648,15 @@ last 192 features     × last  192 columns of W, transposed  -&gt; partial 3
 24 MiB / (10 × 1,024 MiB/s) = 2.344 ms for the payload alone
 </code></pre></div>
 <p>The 2,048 positions illustrate capacity at the earlier lab limit. A request at that limit needs additional context allowance before generating more tokens. The assumed link rate is in <strong>GiB/s</strong>, which differs from network specifications in gigabits per second.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>python3<span class="w"> </span>-B<span class="w"> </span><span class="s2">"</span><span class="nv">$WORKBOOK_DIR</span><span class="s2">/assets/distributed-labs/optimization_models.py"</span><span class="w"> </span>transfer<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$RUN7</span><span class="s2">/transfer.json"</span>
-cat<span class="w"> </span><span class="s2">"</span><span class="nv">$RUN7</span><span class="s2">/transfer.json"</span>
-python3<span class="w"> </span>-<span class="w"> </span><span class="s2">"</span><span class="nv">$RUN7</span><span class="s2">/weight-file.json"</span><span class="w"> </span><span class="s">&lt;&lt;'PY'</span>
-<span class="s">import json, sys</span>
-<span class="s">for row in json.load(open(sys.argv[1]))["ideal_transfer"]:</span>
-<span class="s">    print(row)</span>
-<span class="s">PY</span>
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 24</summary><div class="snippet"><div><span>bash</span><a download="speculative-decoding-24.sh" href="../commands/labs/speculative-decoding/24.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>python3 -B "$WORKBOOK_DIR/assets/distributed-labs/optimization_models.py" transfer \
+  &gt; "$RUN7/transfer.json"
+cat "$RUN7/transfer.json"
+python3 - "$RUN7/weight-file.json" &lt;&lt;'PY'
+import json, sys
+for row in json.load(open(sys.argv[1]))["ideal_transfer"]:
+    print(row)
+PY
+</code></pre></div></details>
 <div class="table" tabindex="0"><table>
 <thead>
 <tr>
@@ -695,77 +695,77 @@ python3<span class="w"> </span>-<span class="w"> </span><span class="s2">"</span
 <h3 id="compare-eager-execution-with-graph-replay-allowed">Compare eager execution with graph replay allowed<a aria-label="Link to Compare eager execution with graph replay allowed" class="anchor" href="#compare-eager-execution-with-graph-replay-allowed">#</a></h3>
 <p>A CUDA graph can replay a captured sequence of device operations, potentially reducing repeated host launch overhead. Stable shapes and buffer addresses matter. A runtime can capture some parts of a computation and leave others eager. <a href="https://docs.vllm.ai/en/latest/design/cuda_graphs/">vLLM's graph design</a> distinguishes capture and replay from compilation. An eager-versus-default comparison may change more than one setting.</p>
 <p>On an isolated Linux CUDA machine with your Phase 4 installation, repeat 7.1's directory setup in Terminal A. In Terminal B point <code>RUN7</code> at the exact same directory that A printed. Both terminals need the following environment variables.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="nb">export</span><span class="w"> </span><span class="nv">CUDA_PYTHON</span><span class="o">=</span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/.venv-cuda/bin/python"</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">VLLM_BIN</span><span class="o">=</span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/.venv-cuda/bin/vllm"</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">MODEL_DIR</span><span class="o">=</span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/models/qwen05-hf"</span>
-<span class="nb">test</span><span class="w"> </span>-x<span class="w"> </span><span class="s2">"</span><span class="nv">$VLLM_BIN</span><span class="s2">"</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">test</span><span class="w"> </span>-f<span class="w"> </span><span class="s2">"</span><span class="nv">$MODEL_DIR</span><span class="s2">/config.json"</span>
-<span class="s2">"</span><span class="nv">$VLLM_BIN</span><span class="s2">"</span><span class="w"> </span>--version
-nvidia-smi<span class="w"> </span>--query-gpu<span class="o">=</span>name,memory.total,memory.free<span class="w"> </span>--format<span class="o">=</span>csv
-<span class="s2">"</span><span class="nv">$VLLM_BIN</span><span class="s2">"</span><span class="w"> </span>serve<span class="w"> </span>--help<span class="o">=</span>all<span class="w"> </span>&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$RUN7</span><span class="s2">/serve-help.txt"</span>
-grep<span class="w"> </span>-Ei<span class="w"> </span><span class="s1">'enforce-eager|speculative-config|tensor-parallel-size'</span><span class="w"> </span><span class="s2">"</span><span class="nv">$RUN7</span><span class="s2">/serve-help.txt"</span>
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 25</summary><div class="snippet"><div><span>bash</span><a download="speculative-decoding-25.sh" href="../commands/labs/speculative-decoding/25.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>export CUDA_PYTHON="$ENGINE_LAB/.venv-cuda/bin/python"
+export VLLM_BIN="$ENGINE_LAB/.venv-cuda/bin/vllm"
+export MODEL_DIR="$ENGINE_LAB/models/qwen05-hf"
+test -x "$VLLM_BIN" &amp;&amp; test -f "$MODEL_DIR/config.json"
+"$VLLM_BIN" --version
+nvidia-smi --query-gpu=name,memory.total,memory.free --format=csv
+"$VLLM_BIN" serve --help=all &gt; "$RUN7/serve-help.txt"
+grep -Ei 'enforce-eager|speculative-config|tensor-parallel-size' "$RUN7/serve-help.txt"
+</code></pre></div></details>
 <p>Check that the pinned Hugging Face snapshot and launch options exist, that port 8010 is available and that the 70% memory budget is appropriate. Use only your own lab processes. The earlier MLX checkpoint requires a different backend.</p>
 <p>In Terminal A define this helper and first launch the control.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>start_phase7_engine<span class="o">()</span><span class="w"> </span><span class="o">{</span>
-<span class="w">  </span><span class="nb">local</span><span class="w"> </span><span class="nv">label</span><span class="o">=</span><span class="s2">"</span><span class="nv">$1</span><span class="s2">"</span>
-<span class="w">  </span><span class="nb">shift</span>
-<span class="w">  </span><span class="s2">"</span><span class="nv">$VLLM_BIN</span><span class="s2">"</span><span class="w"> </span>serve<span class="w"> </span><span class="s2">"</span><span class="nv">$MODEL_DIR</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--served-model-name<span class="w"> </span>lab-engine<span class="w"> </span>--host<span class="w"> </span><span class="m">127</span>.0.0.1<span class="w"> </span>--port<span class="w"> </span><span class="m">8010</span><span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--max-model-len<span class="w"> </span><span class="m">2048</span><span class="w"> </span>--max-num-seqs<span class="w"> </span><span class="m">4</span><span class="w"> </span>--gpu-memory-utilization<span class="w"> </span><span class="m">0</span>.7<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span><span class="s2">"</span><span class="nv">$@</span><span class="s2">"</span><span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>tee<span class="w"> </span><span class="s2">"</span><span class="nv">$RUN7</span><span class="s2">/</span><span class="nv">$label</span><span class="s2">-server.log"</span>
-<span class="o">}</span>
-start_phase7_engine<span class="w"> </span>eager<span class="w"> </span>--enforce-eager
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 26</summary><div class="snippet"><div><span>bash</span><a download="speculative-decoding-26.sh" href="../commands/labs/speculative-decoding/26.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>start_phase7_engine() {
+  local label="$1"
+  shift
+  "$VLLM_BIN" serve "$MODEL_DIR" \
+    --served-model-name lab-engine --host 127.0.0.1 --port 8010 \
+    --max-model-len 2048 --max-num-seqs 4 --gpu-memory-utilization 0.7 \
+    "$@" 2&gt;&amp;1 | tee "$RUN7/$label-server.log"
+}
+start_phase7_engine eager --enforce-eager
+</code></pre></div></details>
 <p>In Terminal B warm up and run the same bounded workload for each case. The helper saves one row per request. A first-visible-text timestamp comes from the client. Repeated identical prompts can warm prefix caching. Keep its settings and the warm-up sequence identical.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>measure_phase7<span class="o">()</span><span class="w"> </span><span class="o">{</span>
-<span class="w">  </span><span class="nb">local</span><span class="w"> </span><span class="nv">label</span><span class="o">=</span><span class="s2">"</span><span class="nv">$1</span><span class="s2">"</span>
-<span class="w">  </span><span class="nb">local</span><span class="w"> </span><span class="nv">prompt</span><span class="o">=</span><span class="s2">"</span><span class="nv">$2</span><span class="s2">"</span>
-<span class="w">  </span><span class="nb">local</span><span class="w"> </span><span class="nv">concurrency</span><span class="o">=</span><span class="s2">"</span><span class="nv">$3</span><span class="s2">"</span>
-<span class="w">  </span><span class="nb">local</span><span class="w"> </span><span class="nv">tokens</span><span class="o">=</span><span class="s2">"</span><span class="nv">$4</span><span class="s2">"</span>
-<span class="w">  </span><span class="nb">local</span><span class="w"> </span><span class="nv">base</span><span class="o">=</span>http://127.0.0.1:8010
-<span class="w">  </span><span class="nb">local</span><span class="w"> </span><span class="nv">client</span><span class="o">=</span><span class="s2">"</span><span class="nv">$WORKBOOK_DIR</span><span class="s2">/assets/engine-labs/http_probe.py"</span>
-<span class="w">  </span>curl<span class="w"> </span>-fsS<span class="w"> </span>--max-time<span class="w"> </span><span class="m">10</span><span class="w"> </span><span class="s2">"</span><span class="nv">$base</span><span class="s2">/health"</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="m">1</span>
-<span class="w">  </span><span class="s2">"</span><span class="nv">$CUDA_PYTHON</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$client</span><span class="s2">"</span><span class="w"> </span>--base-url<span class="w"> </span><span class="s2">"</span><span class="nv">$base</span><span class="s2">"</span><span class="w"> </span>--model<span class="w"> </span>lab-engine<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--prompt<span class="w"> </span><span class="s2">"</span><span class="nv">$prompt</span><span class="s2">"</span><span class="w"> </span>--max-tokens<span class="w"> </span><span class="s2">"</span><span class="nv">$tokens</span><span class="s2">"</span><span class="w"> </span>--requests<span class="w"> </span><span class="m">1</span><span class="w"> </span>--concurrency<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--output<span class="w"> </span><span class="s2">"</span><span class="nv">$RUN7</span><span class="s2">/</span><span class="nv">$label</span><span class="s2">-warmup.jsonl"</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="m">1</span>
-<span class="w">  </span>curl<span class="w"> </span>-fsS<span class="w"> </span>--max-time<span class="w"> </span><span class="m">10</span><span class="w"> </span><span class="s2">"</span><span class="nv">$base</span><span class="s2">/metrics"</span><span class="w"> </span>&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$RUN7</span><span class="s2">/</span><span class="nv">$label</span><span class="s2">-before.prom"</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="m">1</span>
-<span class="w">  </span><span class="s2">"</span><span class="nv">$CUDA_PYTHON</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$client</span><span class="s2">"</span><span class="w"> </span>--base-url<span class="w"> </span><span class="s2">"</span><span class="nv">$base</span><span class="s2">"</span><span class="w"> </span>--model<span class="w"> </span>lab-engine<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--prompt<span class="w"> </span><span class="s2">"</span><span class="nv">$prompt</span><span class="s2">"</span><span class="w"> </span>--max-tokens<span class="w"> </span><span class="s2">"</span><span class="nv">$tokens</span><span class="s2">"</span><span class="w"> </span>--requests<span class="w"> </span><span class="m">6</span><span class="w"> </span>--concurrency<span class="w"> </span><span class="s2">"</span><span class="nv">$concurrency</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--output<span class="w"> </span><span class="s2">"</span><span class="nv">$RUN7</span><span class="s2">/</span><span class="nv">$label</span><span class="s2">-measured.jsonl"</span><span class="w"> </span>&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$RUN7</span><span class="s2">/</span><span class="nv">$label</span><span class="s2">-summary.json"</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="m">1</span>
-<span class="w">  </span>cat<span class="w"> </span><span class="s2">"</span><span class="nv">$RUN7</span><span class="s2">/</span><span class="nv">$label</span><span class="s2">-summary.json"</span>
-<span class="w">  </span>curl<span class="w"> </span>-fsS<span class="w"> </span>--max-time<span class="w"> </span><span class="m">10</span><span class="w"> </span><span class="s2">"</span><span class="nv">$base</span><span class="s2">/metrics"</span><span class="w"> </span>&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$RUN7</span><span class="s2">/</span><span class="nv">$label</span><span class="s2">-after.prom"</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="m">1</span>
-<span class="w">  </span>nvidia-smi<span class="w"> </span>--query-gpu<span class="o">=</span>memory.used<span class="w"> </span>--format<span class="o">=</span>csv<span class="w"> </span>&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$RUN7</span><span class="s2">/</span><span class="nv">$label</span><span class="s2">-memory.csv"</span>
-<span class="o">}</span>
-measure_phase7<span class="w"> </span>eager<span class="w"> </span><span class="s1">'Explain what a port is in one sentence.'</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">32</span>
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 27</summary><div class="snippet"><div><span>bash</span><a download="speculative-decoding-27.sh" href="../commands/labs/speculative-decoding/27.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>measure_phase7() {
+  local label="$1"
+  local prompt="$2"
+  local concurrency="$3"
+  local tokens="$4"
+  local base=http://127.0.0.1:8010
+  local client="$WORKBOOK_DIR/assets/engine-labs/http_probe.py"
+  curl -fsS --max-time 10 "$base/health" || return 1
+  "$CUDA_PYTHON" "$client" --base-url "$base" --model lab-engine \
+    --prompt "$prompt" --max-tokens "$tokens" --requests 1 --concurrency 1 \
+    --output "$RUN7/$label-warmup.jsonl" || return 1
+  curl -fsS --max-time 10 "$base/metrics" &gt; "$RUN7/$label-before.prom" || return 1
+  "$CUDA_PYTHON" "$client" --base-url "$base" --model lab-engine \
+    --prompt "$prompt" --max-tokens "$tokens" --requests 6 --concurrency "$concurrency" \
+    --output "$RUN7/$label-measured.jsonl" &gt; "$RUN7/$label-summary.json" || return 1
+  cat "$RUN7/$label-summary.json"
+  curl -fsS --max-time 10 "$base/metrics" &gt; "$RUN7/$label-after.prom" || return 1
+  nvidia-smi --query-gpu=memory.used --format=csv &gt; "$RUN7/$label-memory.csv"
+}
+measure_phase7 eager 'Explain what a port is in one sentence.' 1 32
+</code></pre></div></details>
 <p>Stop the control in Terminal A with Ctrl-C. Wait for exit, then launch the same model with default execution settings.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>start_phase7_engine<span class="w"> </span>graph-allowed
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 28</summary><div class="snippet"><div><span>bash</span><a download="speculative-decoding-28.sh" href="../commands/labs/speculative-decoding/28.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>start_phase7_engine graph-allowed
+</code></pre></div></details>
 <p>When ready, repeat in Terminal B.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>measure_phase7<span class="w"> </span>graph-allowed<span class="w"> </span><span class="s1">'Explain what a port is in one sentence.'</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">32</span>
-grep<span class="w"> </span>-inE<span class="w"> </span><span class="s1">'graph|capture|compil|eager'</span><span class="w"> </span><span class="s2">"</span><span class="nv">$RUN7</span><span class="s2">/eager-server.log"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$RUN7</span><span class="s2">/graph-allowed-server.log"</span>
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 29</summary><div class="snippet"><div><span>bash</span><a download="speculative-decoding-29.sh" href="../commands/labs/speculative-decoding/29.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>measure_phase7 graph-allowed 'Explain what a port is in one sentence.' 1 32
+grep -inE 'graph|capture|compil|eager' "$RUN7/eager-server.log" "$RUN7/graph-allowed-server.log"
+</code></pre></div></details>
 <p>Check load and capture time separately from request time. Confirm actual replay for the test shapes through a trace before attributing a change to CUDA graphs. Record fallback if replay is absent. GPU memory in the CSV is a point-in-time device reading. Repeat in reverse order in a fresh directory before treating a difference as stable. Six requests are a debugging sample.</p>
 <h3 id="measure-n-gram-speculation-under-two-workloads">Measure n-gram speculation under two workloads<a aria-label="Link to Measure n-gram speculation under two workloads" class="anchor" href="#measure-n-gram-speculation-under-two-workloads">#</a></h3>
 <p>First run this matrix against the graph-allowed baseline in Terminal B.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>measure_phase7_pairs<span class="o">()</span><span class="w"> </span><span class="o">{</span>
-<span class="w">  </span><span class="nb">local</span><span class="w"> </span><span class="nv">tag</span><span class="o">=</span><span class="s2">"</span><span class="nv">$1</span><span class="s2">"</span>
-<span class="w">  </span><span class="nb">local</span><span class="w"> </span>c
-<span class="w">  </span><span class="k">for</span><span class="w"> </span>c<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">4</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
-<span class="w">    </span>measure_phase7<span class="w"> </span><span class="s2">"</span><span class="nv">$tag</span><span class="s2">-copy-</span><span class="nv">$c</span><span class="s2">"</span><span class="w"> </span><span class="s1">'Repeat exactly: The red fox jumps over the brown dog. The red fox jumps over the brown dog.'</span><span class="w"> </span><span class="s2">"</span><span class="nv">$c</span><span class="s2">"</span><span class="w"> </span><span class="m">64</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="m">1</span>
-<span class="w">    </span>measure_phase7<span class="w"> </span><span class="s2">"</span><span class="nv">$tag</span><span class="s2">-explain-</span><span class="nv">$c</span><span class="s2">"</span><span class="w"> </span><span class="s1">'Explain how a hash table handles collisions.'</span><span class="w"> </span><span class="s2">"</span><span class="nv">$c</span><span class="s2">"</span><span class="w"> </span><span class="m">64</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="m">1</span>
-<span class="w">  </span><span class="k">done</span>
-<span class="o">}</span>
-measure_phase7_pairs<span class="w"> </span>baseline
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 30</summary><div class="snippet"><div><span>bash</span><a download="speculative-decoding-30.sh" href="../commands/labs/speculative-decoding/30.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>measure_phase7_pairs() {
+  local tag="$1"
+  local c
+  for c in 1 4; do
+    measure_phase7 "$tag-copy-$c" 'Repeat exactly: The red fox jumps over the brown dog. The red fox jumps over the brown dog.' "$c" 64 || return 1
+    measure_phase7 "$tag-explain-$c" 'Explain how a hash table handles collisions.' "$c" 64 || return 1
+  done
+}
+measure_phase7_pairs baseline
+</code></pre></div></details>
 <p>Check the <a href="https://docs.vllm.ai/en/latest/features/speculative_decoding/">vLLM speculative decoding guide</a> and the installed help. If supported, stop the baseline in Terminal A, wait for exit and relaunch with n-gram lookup.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>start_phase7_engine<span class="w"> </span>ngram<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--speculative-config<span class="w"> </span><span class="s1">'{"method":"ngram","num_speculative_tokens":4,"prompt_lookup_min":2,"prompt_lookup_max":5}'</span>
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 31</summary><div class="snippet"><div><span>bash</span><a download="speculative-decoding-31.sh" href="../commands/labs/speculative-decoding/31.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>start_phase7_engine ngram \
+  --speculative-config '{"method":"ngram","num_speculative_tokens":4,"prompt_lookup_min":2,"prompt_lookup_max":5}'
+</code></pre></div></details>
 <p>After readiness, run these lines in Terminal B.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>measure_phase7_pairs<span class="w"> </span>ngram
-grep<span class="w"> </span>-iE<span class="w"> </span><span class="s1">'spec|draft|accept'</span><span class="w"> </span><span class="s2">"</span><span class="nv">$RUN7</span><span class="s2">"</span>/ngram-*.prom
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 32</summary><div class="snippet"><div><span>bash</span><a download="speculative-decoding-32.sh" href="../commands/labs/speculative-decoding/32.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>measure_phase7_pairs ngram
+grep -iE 'spec|draft|accept' "$RUN7"/ngram-*.prom
+</code></pre></div></details>
 <p>Check successful responses, output consistency, completion lengths and deltas of actual proposal and acceptance counters. Compare client first text, total latency and throughput separately. If counters are absent, state which evidence is missing. A second learned draft model has a different cost and memory budget. It requires another controlled run.</p>
 <h3 id="compare-two-replicas-with-a-two-device-shard">Compare two replicas with a two-device shard<a aria-label="Link to Compare two replicas with a two-device shard" class="anchor" href="#compare-two-replicas-with-a-two-device-shard">#</a></h3>
 <p>On a dedicated two-GPU host, inspect <code>nvidia-smi topo -m</code>. Establish two single-device replicas on different ports. Distribute the same bounded request set evenly across both, record the common wall-clock interval and stop both. Next use one replica across both devices with <code>--tensor-parallel-size 2</code> if the checkpoint and runtime support that layout. Preserve the model revision, prompt distribution, memory policy, output limit and total offered load. Record combined throughput, single-request latency, interconnect activity and memory per device. A tiny model may spend more time coordinating than it saves in computation.</p>

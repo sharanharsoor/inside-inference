@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>plot_timing.py · Inside Inference</title><meta name="description" content="plot_timing.py · Code and data from Inside Inference"><meta name="author" content="Sharan Harsoor">
+<link rel="canonical" href="https://sharanharsoor.github.io/inside-inference/code/files/lab/inference-learning-workbook/assets/phase-03/timing-results/plot_timing.py.html"><meta property="og:title" content="plot_timing.py · Inside Inference"><meta property="og:type" content="article"><meta property="og:description" content="plot_timing.py · Code and data from Inside Inference">
+<link rel="icon" href="../../../../../../../theme/mark.svg"><link rel="preload" href="../../../../../../../theme/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../../../../theme/reader.css"><link rel="stylesheet" href="../../../../../../../theme/code.css">
+<script defer src="../../../../../../../theme/read.js"></script></head><body data-root="../../../../../../../">
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast wide"><a class="brand" href="../../../../../../../index.html"><img width="32" height="32" alt="" src="../../../../../../../theme/mark.svg">Inside Inference</a><nav aria-label="Main"><a  href="../../../../../../../index.html#chapters">Chapters</a><a  href="../../../../../../../field-notes.html">Field notes</a><a  href="../../../../../../../laboratory.html">Labs</a><a  href="../../../../../../../about.html">About</a></nav>
+<div class="actions"><button data-search title="Search (⌘ K or Ctrl K)" aria-label="Search articles and labs" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg></button><a href="https://github.com/sharanharsoor/inside-inference" aria-label="GitHub repository" title="GitHub"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.45 11.45 0 0 0-3.62 22.31c.57.1.78-.25.78-.55v-2.12c-3.19.69-3.86-1.34-3.86-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.25.73-1.54-2.54-.28-5.22-1.27-5.22-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.15 1.17a11.2 11.2 0 0 1 5.73 0c2.18-1.48 3.14-1.17 3.14-1.17.63 1.58.24 2.74.12 3.03.73.8 1.18 1.82 1.18 3.07 0 4.4-2.68 5.37-5.23 5.65.41.35.78 1.06.78 2.14v3.11c0 .3.2.66.79.55A11.45 11.45 0 0 0 12 .8Z"/></svg></a></div></header>
+<main id="main"><article class="source-page"><nav><a href="../../../../../../../labs/attention.html">← Build a decoder</a></nav><div class="eyebrow">Complete file</div><h1>plot_timing.py</h1>
+            <p>lab/inference-learning-workbook/assets/phase-03/timing-results/plot_timing.py · <a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/assets/phase-03/timing-results/plot_timing.py">GitHub ↗</a></p><div class="snippet"><div><span>plot_timing.py</span><a href="../../../../../../../lab/inference-learning-workbook/assets/phase-03/timing-results/plot_timing.py" download="plot_timing.py">Download</a><button type="button" data-copy hidden>Copy</button></div><pre tabindex="0"><code>"""Render a shareable figure from saved CPU timing trials, without model execution."""
+
+import argparse
+import json
+import statistics
+from pathlib import Path
+
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+
+CASES = ((64, 8), (256, 8), (64, 32), (256, 32))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--input", type=Path, required=True)
+    parser.add_argument("--output-dir", type=Path, required=True)
+    args = parser.parse_args()
+    receipt = json.loads(args.input.read_text())
+    groups = [
+        [row for row in receipt["trials"] if (
+            row["prompt_tokens"], row["output_tokens"]
+        ) == case]
+        for case in CASES
+    ]
+    if any(len(group) != 3 for group in groups):
+        raise ValueError("This figure describes exactly three trials per case.")
+    plt.rcParams.update({
+        "font.family": "DejaVu Sans",
+        "font.size": 13,
+        "axes.titlesize": 15,
+        "axes.labelsize": 12,
+        "svg.fonttype": "none",
+    })
+    fig, axes = plt.subplots(2, 1, figsize=(9, 8), facecolor="white")
+    labels = [f"{prompt} input / {output} output" for prompt, output in CASES]
+    panels = (
+        ("first_token_ready_ms", "Time until the first token is ready", "#2874A6", 100),
+        ("total_local_ms", "Time until all selected tokens are ready", "#B76620", 600),
+    )
+    for ax, (metric, title, color, upper) in zip(axes, panels):
+        values = [[row[metric] for row in group] for group in groups]
+        medians = [statistics.median(value) for value in values]
+        lows = [median - min(value) for median, value in zip(medians, values)]
+        highs = [max(value) - median for median, value in zip(medians, values)]
+        ax.barh(range(4), medians, height=0.55, color=color, alpha=0.9, zorder=2)
+        ax.errorbar(medians, range(4), xerr=[lows, highs], fmt="none",
+                    ecolor="#222222", capsize=4, elinewidth=1.5, zorder=3)
+        for index, (median, value) in enumerate(zip(medians, values)):
+            ax.text(max(value) + upper * 0.025, index, f"{median:.1f} ms", va="center", fontsize=13)
+        ax.set_yticks(range(4), labels)
+        ax.invert_yaxis()
+        ax.set_xlim(0, upper)
+        ax.set_title(title, loc="left", pad=12)
+        ax.set_xlabel("Milliseconds")
+        ax.grid(axis="x", color="#E3E3E3", linewidth=0.8, zorder=0)
+        ax.set_axisbelow(True)
+        ax.tick_params(axis="y", length=0, pad=10)
+        for side in ("top", "right", "left"):
+            ax.spines[side].set_visible(False)
+        ax.spines["bottom"].set_color("#AAAAAA")
+    fig.suptitle("Prompt length and output length affect different waits", x=0.04,
+                 y=0.97, ha="left", fontsize=17)
+    fig.text(0.04, 0.923, "Native CPU, float32, 4 threads; 3 measured trials per workload", fontsize=12)
+    fig.text(0.04, 0.035,
+             "Bars show medians; whiskers show observed minimum and maximum.\n"
+             "Model loading, tokenization and network time are outside the trial timers.", fontsize=11)
+    fig.subplots_adjust(left=0.30, right=0.94, top=0.845, bottom=0.135, hspace=0.65)
+    args.output_dir.mkdir(parents=True, exist_ok=True)
+    for extension in ("png", "svg"):
+        destination = args.output_dir / f"timing-overview.{extension}"
+        fig.savefig(destination, dpi=180, facecolor="white")
+        print(destination)
+    plt.close(fig)
+
+
+if __name__ == "__main__":
+    main()
+</code></pre></div>
+            <h2 id="uses">Where this file is used</h2><ul><li><a href="../../../../../../../labs/attention.html">Build a decoder</a></li></ul><p><a href="../../../../../../../inside-inference-code.zip">Download all chapters’ code and data (ZIP)</a></p></article></main>
+<footer class="wide"><a class="brand" href="../../../../../../../index.html"><img width="32" height="32" alt="" src="../../../../../../../theme/mark.svg">Inside Inference</a><span>Written by <a href="https://github.com/sharanharsoor">Sharan Harsoor</a></span><a href="https://github.com/sharanharsoor/inside-inference/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="#main">Back to top ↑</a></footer>
+<dialog aria-label="Search"><form method="dialog"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg><input type="search" placeholder="Search chapters, notes and labs" aria-label="Search chapters, notes and labs" autocomplete="off"><button aria-label="Close search">Esc</button></form><div id="matches" aria-live="polite"></div></dialog>
+</body></html>

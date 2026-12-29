@@ -10,7 +10,7 @@
 <div class="actions"><button data-search title="Search (⌘ K or Ctrl K)" aria-label="Search articles and labs" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg></button><a href="https://github.com/sharanharsoor/inside-inference" aria-label="GitHub repository" title="GitHub"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.45 11.45 0 0 0-3.62 22.31c.57.1.78-.25.78-.55v-2.12c-3.19.69-3.86-1.34-3.86-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.25.73-1.54-2.54-.28-5.22-1.27-5.22-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.15 1.17a11.2 11.2 0 0 1 5.73 0c2.18-1.48 3.14-1.17 3.14-1.17.63 1.58.24 2.74.12 3.03.73.8 1.18 1.82 1.18 3.07 0 4.4-2.68 5.37-5.23 5.65.41.35.78 1.06.78 2.14v3.11c0 .3.2.66.79.55A11.45 11.45 0 0 0 12 .8Z"/></svg></a></div></header>
 <main id="main"><article class="reading">
     <header class="intro"><div class="eyebrow">Lab 09 &nbsp; / &nbsp; Integration</div><h1>Trace an integration failure</h1><div class="lede"></div>
-    <div class="by">Sharan Harsoor &nbsp; · &nbsp; 16 min read · <a href="../chapters/integration.html">Read the chapter</a></div><details class="toc"><summary>In this article</summary><a href="#90-define-the-capstone-before-starting">9.0 Define the capstone before starting</a><a href="#90b-one-real-incident-from-first-symptom-to-recovery">9.0b One real incident, from first symptom to recovery</a><a href="#91-re-establish-the-known-local-engine">9.1 Re-establish the known local engine</a><a href="#92-create-an-isolated-router-configuration">9.2 Create an isolated Router configuration</a><a href="#93-prove-routed-generation-and-explain-the-path">9.3 Prove routed generation and explain the path</a><a href="#94-deliberately-break-one-hop-then-restore-it">9.4 Deliberately break one hop, then restore it</a><a href="#95-present-the-separate-llm-d-demonstration">9.5 Present the separate llm-d demonstration</a><a href="#96-choose-a-contribution-with-evidence">9.6 Choose a contribution with evidence</a><a href="#97-finish-the-capstone-and-publish-the-learning-honestly">9.7 Finish the capstone and publish the learning honestly</a><a href="#completion-checklist">Completion checklist</a></details></header>
+    <div class="by">Sharan Harsoor &nbsp; · &nbsp; 16 min read · <a href="../chapters/integration.html">Read the chapter</a> · <a href="../inside-inference-code.zip" download>Code &amp; data (ZIP)</a></div><details class="toc"><summary>In this article</summary><a href="#90-define-the-capstone-before-starting">9.0 Define the capstone before starting</a><a href="#90b-one-real-incident-from-first-symptom-to-recovery">9.0b One real incident, from first symptom to recovery</a><a href="#91-re-establish-the-known-local-engine">9.1 Re-establish the known local engine</a><a href="#92-create-an-isolated-router-configuration">9.2 Create an isolated Router configuration</a><a href="#93-prove-routed-generation-and-explain-the-path">9.3 Prove routed generation and explain the path</a><a href="#94-deliberately-break-one-hop-then-restore-it">9.4 Deliberately break one hop, then restore it</a><a href="#95-present-the-separate-llm-d-demonstration">9.5 Present the separate llm-d demonstration</a><a href="#96-choose-a-contribution-with-evidence">9.6 Choose a contribution with evidence</a><a href="#97-finish-the-capstone-and-publish-the-learning-honestly">9.7 Finish the capstone and publish the learning honestly</a><a href="#completion-checklist">Completion checklist</a></details></header>
     <div class="prose"><p>Written 1 December 2026. This final phase turns the earlier exercises into one explainable system and one bounded contribution proposal. Complete the real local-engine path in <a href="vllm.html">Phase 4</a> or <a href="sglang.html">Phase 6</a>, plus the supported local parts of <a href="llm-d.html">Phase 8</a>. The optional GPU extensions are not prerequisites to a useful local capstone.</p>
 <p>The 29 December 2026 CPU experiments have two parts. First diagnose a wire-format incompatibility. Then <a href="../lab/inference-learning-workbook/assets/phase-09/real-pool.html">trace a model choice, a replica choice and a picker outage</a> across two real vLLM servers. The native Metal commands describe an alternate path. No issue or PR was submitted.</p>
 <h2 id="90-define-the-capstone-before-starting">9.0 Define the capstone before starting<a aria-label="Link to 9.0 Define the capstone before starting" class="anchor" href="#90-define-the-capstone-before-starting">#</a></h2>
@@ -91,175 +91,175 @@
 <li><strong>Change one variable.</strong> The first working run also omitted optional instrumentation flags. That left two explanations. In the control pair we held those flags fixed and removed only the adapter. The same 502 returned. Restoring the adapter brought back 200.</li>
 <li><strong>Distinguish a second failure.</strong> With only inference stopped, direct chat failed to connect and Envoy returned 503. The health probe continued to reach the management service. A different failure at a different boundary required a different fix.</li>
 </ol>
-<p>Inspect the <a href="../lab/inference-results/phase09/trace.json">joined trace</a>, <a href="../lab/inference-results/phase09/original-incompatible.json">three original attempts</a>, <a href="../lab/inference-results/phase09/healthy.json">successful requests</a>, <a href="../lab/inference-results/phase09/down.json">outage</a>, <a href="../lab/inference-results/phase09/no-adapter.json">control</a> and <a href="../lab/inference-results/phase09/restored.json">recovery</a>.</p>
-<p>The <a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/assets/phase-09/compat.py">adapter</a> runs in the vLLM HTTP process. It removes a null <code>weight_versions</code> member on successful non-streaming chat JSON. It leaves a populated value intact. It buffers the small JSON response and assumes a controlled local text-only client. It is a teaching workaround for this specific version pair. We did not validate production use, tools, compression, general streaming compatibility or a newer router release.</p>
+<p>Inspect the <a href="../code/files/lab/inference-results/phase09/trace.json.html">joined trace</a>, <a href="../code/files/lab/inference-results/phase09/original-incompatible.json.html">three original attempts</a>, <a href="../code/files/lab/inference-results/phase09/healthy.json.html">successful requests</a>, <a href="../code/files/lab/inference-results/phase09/down.json.html">outage</a>, <a href="../code/files/lab/inference-results/phase09/no-adapter.json.html">control</a> and <a href="../code/files/lab/inference-results/phase09/restored.json.html">recovery</a>.</p>
+<p>The <a href="../code/files/lab/inference-learning-workbook/assets/phase-09/compat.py.html">adapter</a> runs in the vLLM HTTP process. It removes a null <code>weight_versions</code> member on successful non-streaming chat JSON. It leaves a populated value intact. It buffers the small JSON response and assumes a controlled local text-only client. It is a teaching workaround for this specific version pair. We did not validate production use, tools, compression, general streaming compatibility or a newer router release.</p>
 <h3 id="repeat-the-working-request">Repeat the working request<a aria-label="Link to Repeat the working request" class="anchor" href="#repeat-the-working-request">#</a></h3>
 <p>Check that the <code>sr-capstone</code> stack name and host ports 9099, 8280, 9390, 50251, 6579 and 18010 are unused. Work only with your own fresh lab. Use the same public model snapshot from Phase 5. Set these in both terminals.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="nb">export</span><span class="w"> </span><span class="nv">WORKBOOK</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/inference-learning-workbook"</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">LAB9</span><span class="o">=</span><span class="s2">"</span><span class="nv">$WORKBOOK</span><span class="s2">/assets/phase-09"</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">CPU_MODEL</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/Projects/learning/inference-lab/engine-lab/models/qwen05-hf"</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">PHASE54_PORT</span><span class="o">=</span><span class="m">18010</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">SR_CLI</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/Projects/learning/inference-lab/sr-from-scratch/.venv/bin/vllm-sr"</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">VLLM_SR_STACK_NAME</span><span class="o">=</span>sr-capstone<span class="w"> </span><span class="nv">VLLM_SR_PORT_OFFSET</span><span class="o">=</span><span class="m">200</span>
-</code></pre></div>
-<p>Terminal A starts the model and HTTP adapter on a loopback-only host binding. The <a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/assets/phase-09/serve.sh">launcher</a> mounts the model and adapter read-only.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>sh<span class="w"> </span><span class="s2">"</span><span class="nv">$LAB9</span><span class="s2">/serve.sh"</span>
-</code></pre></div>
-<p>Terminal B starts the gateway after the model is ready. Keep the generated state and logs out of any public bundle. The <a href="../lab/inference-learning-workbook/assets/phase-09/route.yaml">routing configuration</a> assumes the Docker host alias available in this Mac lab.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>curl<span class="w"> </span>-fsS<span class="w"> </span>http://127.0.0.1:18010/health
-<span class="nb">export</span><span class="w"> </span><span class="nv">RUN9</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/Projects/learning/inference-lab/capstone-</span><span class="k">$(</span>date<span class="w"> </span>+%Y%m%dT%H%M%S<span class="k">)</span><span class="s2">"</span>
-mkdir<span class="w"> </span>-p<span class="w"> </span><span class="s2">"</span><span class="nv">$RUN9</span><span class="s2">"</span>
-<span class="nb">cd</span><span class="w"> </span><span class="s2">"</span><span class="nv">$RUN9</span><span class="s2">"</span>
-cp<span class="w"> </span><span class="s2">"</span><span class="nv">$LAB9</span><span class="s2">/route.yaml"</span><span class="w"> </span>config.local-engine.yaml
-<span class="s2">"</span><span class="nv">$SR_CLI</span><span class="s2">"</span><span class="w"> </span>config<span class="w"> </span>validate<span class="w"> </span>--config<span class="w"> </span>config.local-engine.yaml
-<span class="s2">"</span><span class="nv">$SR_CLI</span><span class="s2">"</span><span class="w"> </span>serve<span class="w"> </span>--config<span class="w"> </span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">/config.local-engine.yaml"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--replace-active-config<span class="w"> </span>--target<span class="w"> </span>docker<span class="w"> </span>--runtime<span class="w"> </span>docker<span class="w"> </span>--minimal<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--router-image<span class="w"> </span>ghcr.io/vllm-project/semantic-router/vllm-sr:v0.4.0<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--envoy-image<span class="w"> </span>envoyproxy/envoy:v1.35.3<span class="w"> </span>--image-pull-policy<span class="w"> </span>never
-</code></pre></div>
-<p>Read the <a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/assets/phase-09/capstone.py">probe</a> before running it. Each stage opens its output file exclusively. Preserve a failed run and use a new file when retrying.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>python3<span class="w"> </span><span class="s2">"</span><span class="nv">$LAB9</span><span class="s2">/capstone.py"</span><span class="w"> </span>--stage<span class="w"> </span>healthy<span class="w"> </span>--output<span class="w"> </span>healthy.json
-docker<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>sr-capstone-vllm-sr-envoy-container<span class="w"> </span>tail<span class="w"> </span>-n<span class="w"> </span><span class="m">5</span><span class="w"> </span>/var/log/envoy_access.log
-docker<span class="w"> </span>logs<span class="w"> </span>--tail<span class="w"> </span><span class="m">250</span><span class="w"> </span>sr-capstone-vllm-sr-router-container<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s1">'routing_decision|neutral_response_decode_failed'</span>
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 01</summary><div class="snippet"><div><span>bash</span><a download="integration-01.sh" href="../commands/labs/integration/01.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>export WORKBOOK="$HOME/inference-learning-workbook"
+export LAB9="$WORKBOOK/assets/phase-09"
+export CPU_MODEL="$HOME/Projects/learning/inference-lab/engine-lab/models/qwen05-hf"
+export PHASE54_PORT=18010
+export SR_CLI="$HOME/Projects/learning/inference-lab/sr-from-scratch/.venv/bin/vllm-sr"
+export VLLM_SR_STACK_NAME=sr-capstone VLLM_SR_PORT_OFFSET=200
+</code></pre></div></details>
+<p>Terminal A starts the model and HTTP adapter on a loopback-only host binding. The <a href="../code/files/lab/inference-learning-workbook/assets/phase-09/serve.sh.html">launcher</a> mounts the model and adapter read-only.</p>
+<details class="work-step"><summary>View code · bash · 02</summary><div class="snippet"><div><span>bash</span><a download="integration-02.sh" href="../commands/labs/integration/02.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>sh "$LAB9/serve.sh"
+</code></pre></div></details>
+<p>Terminal B starts the gateway after the model is ready. Keep the generated state and logs out of any public bundle. The <a href="../code/files/lab/inference-learning-workbook/assets/phase-09/route.yaml.html">routing configuration</a> assumes the Docker host alias available in this Mac lab.</p>
+<details class="work-step"><summary>View code · bash · 03</summary><div class="snippet"><div><span>bash</span><a download="integration-03.sh" href="../commands/labs/integration/03.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>curl -fsS http://127.0.0.1:18010/health
+export RUN9="$HOME/Projects/learning/inference-lab/capstone-$(date +%Y%m%dT%H%M%S)"
+mkdir -p "$RUN9"
+cd "$RUN9"
+cp "$LAB9/route.yaml" config.local-engine.yaml
+"$SR_CLI" config validate --config config.local-engine.yaml
+"$SR_CLI" serve --config "$PWD/config.local-engine.yaml" \
+  --replace-active-config --target docker --runtime docker --minimal \
+  --router-image ghcr.io/vllm-project/semantic-router/vllm-sr:v0.4.0 \
+  --envoy-image envoyproxy/envoy:v1.35.3 --image-pull-policy never
+</code></pre></div></details>
+<p>Read the <a href="../code/files/lab/inference-learning-workbook/assets/phase-09/capstone.py.html">probe</a> before running it. Each stage opens its output file exclusively. Preserve a failed run and use a new file when retrying.</p>
+<details class="work-step"><summary>View code · bash · 04</summary><div class="snippet"><div><span>bash</span><a download="integration-04.sh" href="../commands/labs/integration/04.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>python3 "$LAB9/capstone.py" --stage healthy --output healthy.json
+docker exec sr-capstone-vllm-sr-envoy-container tail -n 5 /var/log/envoy_access.log
+docker logs --tail 250 sr-capstone-vllm-sr-router-container 2&gt;&amp;1 | grep -E 'routing_decision|neutral_response_decode_failed'
+</code></pre></div></details>
 <p>For the outage, stop only the engine in Terminal A. Wait until Docker has removed <code>guide-capstone-engine</code>, then run the first line below in Terminal B. Restart the same engine in A, wait for health and run the recovery line. If a shutdown is still completing, Docker may briefly report a name conflict. Let that container finish before restarting.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>python3<span class="w"> </span><span class="s2">"</span><span class="nv">$LAB9</span><span class="s2">/capstone.py"</span><span class="w"> </span>--stage<span class="w"> </span>down<span class="w"> </span>--output<span class="w"> </span>down.json
-<span class="c1"># After restarting the engine and confirming its health</span>
-python3<span class="w"> </span><span class="s2">"</span><span class="nv">$LAB9</span><span class="s2">/capstone.py"</span><span class="w"> </span>--stage<span class="w"> </span>restored<span class="w"> </span>--output<span class="w"> </span>restored.json
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 05</summary><div class="snippet"><div><span>bash</span><a download="integration-05.sh" href="../commands/labs/integration/05.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>python3 "$LAB9/capstone.py" --stage down --output down.json
+# After restarting the engine and confirming its health
+python3 "$LAB9/capstone.py" --stage restored --output restored.json
+</code></pre></div></details>
 <p>To reproduce the negative control, stop A and copy its launcher alongside the original with only <code>--middleware compat.lab_response</code> removed. Run that copy and repeat a direct and routed request. In the tested pair, expecting successful recovery would make the probe assertion fail. Inspect the saved responses before restoring the adapter. Finish in Terminal B with <code>"$SR_CLI" stop</code> after confirming the stack name and working directory, then stop Terminal A.</p>
 <h3 id="decide-whether-the-reproduction-is-still-actionable">Decide whether the reproduction is still actionable<a aria-label="Link to Decide whether the reproduction is still actionable" class="anchor" href="#decide-whether-the-reproduction-is-still-actionable">#</a></h3>
 <p>We traced the 502 to one response member and <a href="../lab/inference-learning-workbook/assets/phase-09/codec.html">replayed six fixtures on two source revisions</a>. The later codec accepted both null and populated versions of the field and preserved the answer. The same source also passed 22 upstream provider fixtures. Existing work already addresses this symptom. Keep this as a version compatibility lesson and avoid opening a duplicate. Sections 9.6 and 9.7 explain what to do if a different issue remains reproducible.</p>
 <h2 id="91-re-establish-the-known-local-engine">9.1 Re-establish the known local engine<a aria-label="Link to 9.1 Re-establish the known local engine" class="anchor" href="#91-re-establish-the-known-local-engine">#</a></h2>
 <p>Use the Phase 4 or Phase 6 chapter to start one supported engine. For the Phase 4 Mac lane, the model is the pinned MLX-format Qwen 0.5B snapshot, the served alias is <code>lab-engine</code>, and the HTTP port is <code>8010</code>. These are lab choices, not product requirements. Keep its foreground terminal open.</p>
 <p>In a second terminal, establish the capstone workspace:</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="nb">export</span><span class="w"> </span><span class="nv">WORKBOOK_DIR</span><span class="o">=</span><span class="nv">$HOME</span>/inference-learning-workbook
-<span class="nb">export</span><span class="w"> </span><span class="nv">LEARN_ROOT</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/Projects/learning/inference-lab"</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">PHASE9</span><span class="o">=</span><span class="s2">"</span><span class="nv">$LEARN_ROOT</span><span class="s2">/phase-09"</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">SR_CLI</span><span class="o">=</span><span class="s2">"</span><span class="nv">$LEARN_ROOT</span><span class="s2">/sr-from-scratch/.venv/bin/vllm-sr"</span>
-mkdir<span class="w"> </span>-p<span class="w"> </span><span class="s2">"</span><span class="nv">$PHASE9</span><span class="s2">/evidence"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$PHASE9</span><span class="s2">/router"</span>
-<span class="s2">"</span><span class="nv">$SR_CLI</span><span class="s2">"</span><span class="w"> </span>--version
-curl<span class="w"> </span>--fail<span class="w"> </span>--silent<span class="w"> </span>--show-error<span class="w"> </span>--max-time<span class="w"> </span><span class="m">10</span><span class="w"> </span>http://127.0.0.1:8010/v1/models<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$PHASE9</span><span class="s2">/evidence/engine-models.json"</span>
-python3<span class="w"> </span>-m<span class="w"> </span>json.tool<span class="w"> </span><span class="s2">"</span><span class="nv">$PHASE9</span><span class="s2">/evidence/engine-models.json"</span>
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 06</summary><div class="snippet"><div><span>bash</span><a download="integration-06.sh" href="../commands/labs/integration/06.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>export WORKBOOK_DIR=$HOME/inference-learning-workbook
+export LEARN_ROOT="$HOME/Projects/learning/inference-lab"
+export PHASE9="$LEARN_ROOT/phase-09"
+export SR_CLI="$LEARN_ROOT/sr-from-scratch/.venv/bin/vllm-sr"
+mkdir -p "$PHASE9/evidence" "$PHASE9/router"
+"$SR_CLI" --version
+curl --fail --silent --show-error --max-time 10 http://127.0.0.1:8010/v1/models \
+  &gt; "$PHASE9/evidence/engine-models.json"
+python3 -m json.tool "$PHASE9/evidence/engine-models.json"
+</code></pre></div></details>
 <p>Expected: CLI <code>0.4.0</code> for this legacy topology and a model listing that includes the Phase 4 served alias. If versions or aliases differ, record the difference and use the matching prior chapter. Do not silently feed the legacy recipe into a newer CLI.</p>
 <h3 id="prove-direct-generation-now">Prove direct generation now<a aria-label="Link to Prove direct generation now" class="anchor" href="#prove-direct-generation-now">#</a></h3>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>curl<span class="w"> </span>--silent<span class="w"> </span>--show-error<span class="w"> </span>--max-time<span class="w"> </span><span class="m">90</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--dump-header<span class="w"> </span><span class="s2">"</span><span class="nv">$PHASE9</span><span class="s2">/evidence/direct.headers.txt"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--output<span class="w"> </span><span class="s2">"</span><span class="nv">$PHASE9</span><span class="s2">/evidence/direct.response.json"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--write-out<span class="w"> </span><span class="s1">'HTTP %{http_code}\nTotal seconds %{time_total}\n'</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-H<span class="w"> </span><span class="s1">'Content-Type: application/json'</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--data-binary<span class="w"> </span>@-<span class="w"> </span>http://127.0.0.1:8010/v1/chat/completions<span class="w"> </span><span class="s">&lt;&lt;'JSON'</span>
-<span class="s">{</span>
-<span class="s">  "model": "lab-engine",</span>
-<span class="s">  "messages": [{"role": "user", "content": "Reply with exactly: Local capstone connected."}],</span>
-<span class="s">  "stream": false,</span>
-<span class="s">  "max_tokens": 64,</span>
-<span class="s">  "temperature": 0</span>
-<span class="s">}</span>
-<span class="s">JSON</span>
+<details class="work-step"><summary>View code · bash · 07</summary><div class="snippet"><div><span>bash</span><a download="integration-07.sh" href="../commands/labs/integration/07.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>curl --silent --show-error --max-time 90 \
+  --dump-header "$PHASE9/evidence/direct.headers.txt" \
+  --output "$PHASE9/evidence/direct.response.json" \
+  --write-out 'HTTP %{http_code}\nTotal seconds %{time_total}\n' \
+  -H 'Content-Type: application/json' \
+  --data-binary @- http://127.0.0.1:8010/v1/chat/completions &lt;&lt;'JSON'
+{
+  "model": "lab-engine",
+  "messages": [{"role": "user", "content": "Reply with exactly: Local capstone connected."}],
+  "stream": false,
+  "max_tokens": 64,
+  "temperature": 0
+}
+JSON
 
-python3<span class="w"> </span>-m<span class="w"> </span>json.tool<span class="w"> </span><span class="s2">"</span><span class="nv">$PHASE9</span><span class="s2">/evidence/direct.response.json"</span>
-</code></pre></div>
+python3 -m json.tool "$PHASE9/evidence/direct.response.json"
+</code></pre></div></details>
 <p>Expected: HTTP 200 and a model-generated answer. A small model may not obey the exact-text instruction perfectly. Inspect the response rather than inventing the expected content. If generation fails, repair the direct engine before introducing Router.</p>
 <h2 id="92-create-an-isolated-router-configuration">9.2 Create an isolated Router configuration<a aria-label="Link to 9.2 Create an isolated Router configuration" class="anchor" href="#92-create-an-isolated-router-configuration">#</a></h2>
 <p>Use a new stack named <code>sr-capstone</code> and host-port offset <code>200</code>. The source listener remains <code>8899</code>, while the expected host traffic port becomes <code>9099</code>; default management becomes host <code>8280</code>. The backend address <code>host.docker.internal:8010</code> does not receive that offset. It identifies the independently running engine.</p>
 <p>Check these host ports before starting:</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>lsof<span class="w"> </span>-nP<span class="w"> </span>-iTCP:9099<span class="w"> </span>-sTCP:LISTEN
-lsof<span class="w"> </span>-nP<span class="w"> </span>-iTCP:8280<span class="w"> </span>-sTCP:LISTEN
-lsof<span class="w"> </span>-nP<span class="w"> </span>-iTCP:9390<span class="w"> </span>-sTCP:LISTEN
-lsof<span class="w"> </span>-nP<span class="w"> </span>-iTCP:6579<span class="w"> </span>-sTCP:LISTEN
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 08</summary><div class="snippet"><div><span>bash</span><a download="integration-08.sh" href="../commands/labs/integration/08.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>lsof -nP -iTCP:9099 -sTCP:LISTEN
+lsof -nP -iTCP:8280 -sTCP:LISTEN
+lsof -nP -iTCP:9390 -sTCP:LISTEN
+lsof -nP -iTCP:6579 -sTCP:LISTEN
+</code></pre></div></details>
 <p>No listener is the desired preflight result. <code>lsof</code> may exit 1 when it finds none. If a port is occupied, identify its owner. Do not stop an unrelated project to make this guide work; choose a free, consistent offset and recalculate the host-port ledger.</p>
 <p>Create this source configuration:</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>cat<span class="w"> </span>&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$PHASE9</span><span class="s2">/router/config.local-engine.yaml"</span><span class="w"> </span><span class="s">&lt;&lt;'YAML'</span>
-<span class="s">version: v0.3</span>
-<span class="s">listeners:</span>
-<span class="s">  - name: capstone-http</span>
-<span class="s">    address: 127.0.0.1</span>
-<span class="s">    port: 8899</span>
-<span class="s">    timeout: 120s</span>
-<span class="s">providers:</span>
-<span class="s">  defaults:</span>
-<span class="s">    model: local-engine-lab</span>
-<span class="s">  models:</span>
-<span class="s">    - name: local-engine-lab</span>
-<span class="s">      provider_model_id: lab-engine</span>
-<span class="s">      api_format: openai</span>
-<span class="s">      backend_refs:</span>
-<span class="s">        - name: local-engine</span>
-<span class="s">          provider: vllm</span>
-<span class="s">          endpoint: host.docker.internal:8010</span>
-<span class="s">          protocol: http</span>
-<span class="s">          weight: 100</span>
-<span class="s">routing:</span>
-<span class="s">  modelCards:</span>
-<span class="s">    - name: local-engine-lab</span>
-<span class="s">  decisions:</span>
-<span class="s">    - name: local-default</span>
-<span class="s">      description: Send this capstone's requests to the local real engine.</span>
-<span class="s">      priority: 100</span>
-<span class="s">      rules:</span>
-<span class="s">        operator: AND</span>
-<span class="s">        conditions: []</span>
-<span class="s">      modelRefs:</span>
-<span class="s">        - model: local-engine-lab</span>
-<span class="s">          use_reasoning: false</span>
-<span class="s">YAML</span>
+<details class="work-step"><summary>View code · bash · 09</summary><div class="snippet"><div><span>bash</span><a download="integration-09.sh" href="../commands/labs/integration/09.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>cat &gt; "$PHASE9/router/config.local-engine.yaml" &lt;&lt;'YAML'
+version: v0.3
+listeners:
+  - name: capstone-http
+    address: 127.0.0.1
+    port: 8899
+    timeout: 120s
+providers:
+  defaults:
+    model: local-engine-lab
+  models:
+    - name: local-engine-lab
+      provider_model_id: lab-engine
+      api_format: openai
+      backend_refs:
+        - name: local-engine
+          provider: vllm
+          endpoint: host.docker.internal:8010
+          protocol: http
+          weight: 100
+routing:
+  modelCards:
+    - name: local-engine-lab
+  decisions:
+    - name: local-default
+      description: Send this capstone's requests to the local real engine.
+      priority: 100
+      rules:
+        operator: AND
+        conditions: []
+      modelRefs:
+        - model: local-engine-lab
+          use_reasoning: false
+YAML
 
-<span class="s2">"</span><span class="nv">$SR_CLI</span><span class="s2">"</span><span class="w"> </span>config<span class="w"> </span>validate<span class="w"> </span>--config<span class="w"> </span><span class="s2">"</span><span class="nv">$PHASE9</span><span class="s2">/router/config.local-engine.yaml"</span>
-</code></pre></div>
+"$SR_CLI" config validate --config "$PHASE9/router/config.local-engine.yaml"
+</code></pre></div></details>
 <p><code>provider: vllm</code> here selects the configured OpenAI-compatible backend integration; it does not turn an MLX-based server into CUDA vLLM. Record the engine actually running. The logical alias, served HTTP model ID, and model checkpoint are separate identities.</p>
 <h3 id="check-images-and-start-only-the-capstone-stack">Check images and start only the capstone stack<a aria-label="Link to Check images and start only the capstone stack" class="anchor" href="#check-images-and-start-only-the-capstone-stack">#</a></h3>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>docker<span class="w"> </span>image<span class="w"> </span>inspect<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>ghcr.io/vllm-project/semantic-router/vllm-sr:v0.4.0<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>envoyproxy/envoy:v1.35.3<span class="w"> </span>redis:7-alpine<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--format<span class="w"> </span><span class="s1">'{{json .RepoTags}} {{.Id}} {{.Os}}/{{.Architecture}}'</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">VLLM_SR_STACK_NAME</span><span class="o">=</span>sr-capstone
-<span class="nb">export</span><span class="w"> </span><span class="nv">VLLM_SR_PORT_OFFSET</span><span class="o">=</span><span class="m">200</span>
-<span class="nb">cd</span><span class="w"> </span><span class="s2">"</span><span class="nv">$PHASE9</span><span class="s2">/router"</span>
-<span class="s2">"</span><span class="nv">$SR_CLI</span><span class="s2">"</span><span class="w"> </span>serve<span class="w"> </span>--config<span class="w"> </span><span class="s2">"</span><span class="nv">$PHASE9</span><span class="s2">/router/config.local-engine.yaml"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--replace-active-config<span class="w"> </span>--target<span class="w"> </span>docker<span class="w"> </span>--runtime<span class="w"> </span>docker<span class="w"> </span>--minimal<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--router-image<span class="w"> </span>ghcr.io/vllm-project/semantic-router/vllm-sr:v0.4.0<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--envoy-image<span class="w"> </span>envoyproxy/envoy:v1.35.3<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--image-pull-policy<span class="w"> </span>never
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 10</summary><div class="snippet"><div><span>bash</span><a download="integration-10.sh" href="../commands/labs/integration/10.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>docker image inspect \
+  ghcr.io/vllm-project/semantic-router/vllm-sr:v0.4.0 \
+  envoyproxy/envoy:v1.35.3 redis:7-alpine \
+  --format '{{json .RepoTags}} {{.Id}} {{.Os}}/{{.Architecture}}'
+export VLLM_SR_STACK_NAME=sr-capstone
+export VLLM_SR_PORT_OFFSET=200
+cd "$PHASE9/router"
+"$SR_CLI" serve --config "$PHASE9/router/config.local-engine.yaml" \
+  --replace-active-config --target docker --runtime docker --minimal \
+  --router-image ghcr.io/vllm-project/semantic-router/vllm-sr:v0.4.0 \
+  --envoy-image envoyproxy/envoy:v1.35.3 \
+  --image-pull-policy never
+</code></pre></div></details>
 <p>The image inspection must succeed first. If an image is missing, return to Phase 1's explicit image-acquisition step. A fresh runtime directory can also require the Router's selected model-runtime artifacts; inspect those startup logs and keep the download within your lab budget. No Google key is required for this local-backend capstone.</p>
 <p><code>--minimal</code> omits Dashboard and observability components while required storage can still run. Verify actual inventory rather than assuming a fixed container count from the flag name.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="s2">"</span><span class="nv">$SR_CLI</span><span class="s2">"</span><span class="w"> </span>status
-docker<span class="w"> </span>ps<span class="w"> </span>-a<span class="w"> </span>--filter<span class="w"> </span><span class="nv">name</span><span class="o">=</span>sr-capstone-vllm-sr<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--format<span class="w"> </span><span class="s1">'table {{.Names}}\t{{.Image}}\t{{.Status}}\t{{.Ports}}'</span>
-curl<span class="w"> </span>--fail<span class="w"> </span>--silent<span class="w"> </span>--show-error<span class="w"> </span>--max-time<span class="w"> </span><span class="m">10</span><span class="w"> </span>http://127.0.0.1:8280/health
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 11</summary><div class="snippet"><div><span>bash</span><a download="integration-11.sh" href="../commands/labs/integration/11.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>"$SR_CLI" status
+docker ps -a --filter name=sr-capstone-vllm-sr \
+  --format 'table {{.Names}}\t{{.Image}}\t{{.Status}}\t{{.Ports}}'
+curl --fail --silent --show-error --max-time 10 http://127.0.0.1:8280/health
+</code></pre></div></details>
 <p>Expected host bindings follow the chosen offset, but Docker inspection and actual probes are the evidence. A status disagreement in this legacy version is not permission to declare generation healthy or broken without probing the relevant endpoint.</p>
 <h3 id="test-the-container-to-host-boundary">Test the container-to-host boundary<a aria-label="Link to Test the container-to-host boundary" class="anchor" href="#test-the-container-to-host-boundary">#</a></h3>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>docker<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>sr-capstone-vllm-sr-router-container<span class="w"> </span>python3<span class="w"> </span>-c<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span><span class="s1">'import urllib.request; print(urllib.request.urlopen("http://host.docker.internal:8010/v1/models", timeout=5).status)'</span>
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 12</summary><div class="snippet"><div><span>bash</span><a download="integration-12.sh" href="../commands/labs/integration/12.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>docker exec sr-capstone-vllm-sr-router-container python3 -c \
+  'import urllib.request; print(urllib.request.urlopen("http://host.docker.internal:8010/v1/models", timeout=5).status)'
+</code></pre></div></details>
 <p>Expected: HTTP 200 from the model listing as seen inside the runtime network. This does not generate tokens. OrbStack documents <a href="https://docs.orbstack.dev/docker/network#connecting-to-servers-on-mac"><code>host.docker.internal</code></a> for reaching Mac servers. Other runtimes and bind addresses can behave differently. If the host probe worked but this fails, diagnose host-gateway DNS, the engine's listening interface, and firewall/routing. Consult the selected runtime's instructions before changing the bind address. A host-only successful curl does not establish container reachability.</p>
 <h2 id="93-prove-routed-generation-and-explain-the-path">9.3 Prove routed generation and explain the path<a aria-label="Link to 9.3 Prove routed generation and explain the path" class="anchor" href="#93-prove-routed-generation-and-explain-the-path">#</a></h2>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>curl<span class="w"> </span>--silent<span class="w"> </span>--show-error<span class="w"> </span>--max-time<span class="w"> </span><span class="m">90</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--dump-header<span class="w"> </span><span class="s2">"</span><span class="nv">$PHASE9</span><span class="s2">/evidence/routed.headers.txt"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--output<span class="w"> </span><span class="s2">"</span><span class="nv">$PHASE9</span><span class="s2">/evidence/routed.response.json"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--write-out<span class="w"> </span><span class="s1">'HTTP %{http_code}\nTotal seconds %{time_total}\n'</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-H<span class="w"> </span><span class="s1">'Content-Type: application/json'</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--data-binary<span class="w"> </span>@-<span class="w"> </span>http://127.0.0.1:9099/v1/chat/completions<span class="w"> </span><span class="s">&lt;&lt;'JSON'</span>
-<span class="s">{</span>
-<span class="s">  "model": "auto",</span>
-<span class="s">  "messages": [{"role": "user", "content": "Reply with exactly: Local capstone connected."}],</span>
-<span class="s">  "stream": false,</span>
-<span class="s">  "max_tokens": 64,</span>
-<span class="s">  "temperature": 0</span>
-<span class="s">}</span>
-<span class="s">JSON</span>
+<details class="work-step"><summary>View code · bash · 13</summary><div class="snippet"><div><span>bash</span><a download="integration-13.sh" href="../commands/labs/integration/13.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>curl --silent --show-error --max-time 90 \
+  --dump-header "$PHASE9/evidence/routed.headers.txt" \
+  --output "$PHASE9/evidence/routed.response.json" \
+  --write-out 'HTTP %{http_code}\nTotal seconds %{time_total}\n' \
+  -H 'Content-Type: application/json' \
+  --data-binary @- http://127.0.0.1:9099/v1/chat/completions &lt;&lt;'JSON'
+{
+  "model": "auto",
+  "messages": [{"role": "user", "content": "Reply with exactly: Local capstone connected."}],
+  "stream": false,
+  "max_tokens": 64,
+  "temperature": 0
+}
+JSON
 
-python3<span class="w"> </span>-m<span class="w"> </span>json.tool<span class="w"> </span><span class="s2">"</span><span class="nv">$PHASE9</span><span class="s2">/evidence/routed.response.json"</span>
-grep<span class="w"> </span>-iE<span class="w"> </span><span class="s1">'^(HTTP/|x-vsr-|x-request-id:)'</span><span class="w"> </span><span class="s2">"</span><span class="nv">$PHASE9</span><span class="s2">/evidence/routed.headers.txt"</span>
-docker<span class="w"> </span>logs<span class="w"> </span>--tail<span class="w"> </span><span class="m">200</span><span class="w"> </span>sr-capstone-vllm-sr-router-container<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s1">'routing_decision|neutral_response_decode_failed|upstream_response_decode_failed'</span>
-docker<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>sr-capstone-vllm-sr-envoy-container<span class="w"> </span>tail<span class="w"> </span>-n<span class="w"> </span><span class="m">10</span><span class="w"> </span>/var/log/envoy_access.log
-</code></pre></div>
+python3 -m json.tool "$PHASE9/evidence/routed.response.json"
+grep -iE '^(HTTP/|x-vsr-|x-request-id:)' "$PHASE9/evidence/routed.headers.txt"
+docker logs --tail 200 sr-capstone-vllm-sr-router-container 2&gt;&amp;1 \
+  | grep -E 'routing_decision|neutral_response_decode_failed|upstream_response_decode_failed'
+docker exec sr-capstone-vllm-sr-envoy-container tail -n 10 /var/log/envoy_access.log
+</code></pre></div></details>
 <p>Expected: successful generation, a selected logical model/decision consistent with the configuration, and a traceable upstream request. Record the actual headers supported by this revision. Correlate one request ID across Router and Envoy where emitted. A selected-model header alone does not prove a particular replica processed a request.</p>
 <p>If the legacy Router rejects a provider-specific response field, save the direct body, routed error, image identity, and decoder log. Recheck the relevant upstream fix before proposing a contribution. Do not automatically upgrade several components or strip fields from saved evidence. The capstone has then found a compatibility boundary that needs diagnosis, not a successful end-to-end run.</p>
 <p>Run the same three small functional prompts directly and through Router, saving each result separately: an exact text request, a simple arithmetic question, and a short explanation. These are functional observations. Unpaired client-time differences do not isolate pure proxy overhead, because queueing, warmup, cache state, and generation length can differ.</p>
@@ -268,9 +268,9 @@ docker<span class="w"> </span><span class="nb">exec</span><span class="w"> </spa
 <h2 id="94-deliberately-break-one-hop-then-restore-it">9.4 Deliberately break one hop, then restore it<a aria-label="Link to 9.4 Deliberately break one hop, then restore it" class="anchor" href="#94-deliberately-break-one-hop-then-restore-it">#</a></h2>
 <p>Before the failure, save a known-successful routed request. In the local engine's foreground terminal, press Ctrl-C. Leave Router and Envoy running. Then make one bounded direct request and one routed request using the same earlier commands with a ten-second timeout and new filenames.</p>
 <p>Also check the independent management endpoint:</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>curl<span class="w"> </span>--include<span class="w"> </span>--silent<span class="w"> </span>--show-error<span class="w"> </span>--max-time<span class="w"> </span><span class="m">5</span><span class="w"> </span>http://127.0.0.1:8280/health
-docker<span class="w"> </span>logs<span class="w"> </span>--tail<span class="w"> </span><span class="m">100</span><span class="w"> </span>sr-capstone-vllm-sr-router-container<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span>
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 14</summary><div class="snippet"><div><span>bash</span><a download="integration-14.sh" href="../commands/labs/integration/14.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>curl --include --silent --show-error --max-time 5 http://127.0.0.1:8280/health
+docker logs --tail 100 sr-capstone-vllm-sr-router-container 2&gt;&amp;1
+</code></pre></div></details>
 <p>Record the actual failure code and elapsed time. A control-plane health response may still succeed while generation fails; test this instead of assuming it. Explain whether the failure is a TCP connection problem, HTTP rejection, unavailable model, protocol mismatch, or policy result.</p>
 <p>Restore the engine with its exact Phase 4 or 6 launch, verify direct generation again, then repeat one routed request. Recovery is complete only when the requested output succeeds, not when a process merely reappears in a listing.</p>
 <h2 id="95-present-the-separate-llm-d-demonstration">9.5 Present the separate llm-d demonstration<a aria-label="Link to 9.5 Present the separate llm-d demonstration" class="anchor" href="#95-present-the-separate-llm-d-demonstration">#</a></h2>
@@ -297,62 +297,62 @@ The optional real GPU-pool composition remains: executed / deferred.
 <p>The first contribution need not be the deepest kernel. Choose a defect or improvement whose behavior and validation you understand. Keep the earlier bug backlog as a lead list, not a list of confirmed current bugs.</p>
 <h3 id="create-a-fresh-research-checkout-not-a-modification-to-earlier-pr-worktrees">Create a fresh research checkout, not a modification to earlier PR worktrees<a aria-label="Link to Create a fresh research checkout, not a modification to earlier PR worktrees" class="anchor" href="#create-a-fresh-research-checkout-not-a-modification-to-earlier-pr-worktrees">#</a></h3>
 <p>The following commands use Semantic Router as the example project. Other repositories have their own governance and test requirements.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>mkdir<span class="w"> </span>-p<span class="w"> </span><span class="s2">"</span><span class="nv">$PHASE9</span><span class="s2">/contribution"</span>
-git<span class="w"> </span>clone<span class="w"> </span>https://github.com/vllm-project/semantic-router.git<span class="w"> </span><span class="s2">"</span><span class="nv">$PHASE9</span><span class="s2">/contribution/semantic-router"</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">CONTRIBUTION_REPO</span><span class="o">=</span><span class="s2">"</span><span class="nv">$PHASE9</span><span class="s2">/contribution/semantic-router"</span>
-git<span class="w"> </span>-C<span class="w"> </span><span class="s2">"</span><span class="nv">$CONTRIBUTION_REPO</span><span class="s2">"</span><span class="w"> </span>rev-parse<span class="w"> </span>HEAD<span class="w"> </span>&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$PHASE9</span><span class="s2">/evidence/contribution-base-sha.txt"</span>
-sed<span class="w"> </span>-n<span class="w"> </span><span class="s1">'1,240p'</span><span class="w"> </span><span class="s2">"</span><span class="nv">$CONTRIBUTION_REPO</span><span class="s2">/CONTRIBUTING.md"</span>
-cat<span class="w"> </span><span class="s2">"</span><span class="nv">$CONTRIBUTION_REPO</span><span class="s2">/.github/PULL_REQUEST_TEMPLATE.md"</span>
-find<span class="w"> </span><span class="s2">"</span><span class="nv">$CONTRIBUTION_REPO</span><span class="s2">/.github/ISSUE_TEMPLATE"</span><span class="w"> </span>-type<span class="w"> </span>f
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 16</summary><div class="snippet"><div><span>bash</span><a download="integration-16.sh" href="../commands/labs/integration/16.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>mkdir -p "$PHASE9/contribution"
+git clone https://github.com/vllm-project/semantic-router.git "$PHASE9/contribution/semantic-router"
+export CONTRIBUTION_REPO="$PHASE9/contribution/semantic-router"
+git -C "$CONTRIBUTION_REPO" rev-parse HEAD &gt; "$PHASE9/evidence/contribution-base-sha.txt"
+sed -n '1,240p' "$CONTRIBUTION_REPO/CONTRIBUTING.md"
+cat "$CONTRIBUTION_REPO/.github/PULL_REQUEST_TEMPLATE.md"
+find "$CONTRIBUTION_REPO/.github/ISSUE_TEMPLATE" -type f
+</code></pre></div></details>
 <p>Read the checked-out issue form and nearest <code>AGENTS.md</code> before editing. Recheck governance immediately before submission. The <a href="https://github.com/vllm-project/semantic-router/blob/main/CONTRIBUTING.md">current contributing guide</a> checked during authoring requires acceptance and one owning workgroup for nontrivial implementation/PR work. Assignment or a reaction alone does not establish acceptance. Do not assume those rules are identical in another project or forever unchanged.</p>
 <h3 id="search-for-existing-work-using-your-own-chosen-keywords">Search for existing work using your own chosen keywords<a aria-label="Link to Search for existing work using your own chosen keywords" class="anchor" href="#search-for-existing-work-using-your-own-chosen-keywords">#</a></h3>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>gh<span class="w"> </span>auth<span class="w"> </span>status
-gh<span class="w"> </span>api<span class="w"> </span>user<span class="w"> </span>--jq<span class="w"> </span>.login
-gh<span class="w"> </span>issue<span class="w"> </span>list<span class="w"> </span>--repo<span class="w"> </span>vllm-project/semantic-router<span class="w"> </span>--state<span class="w"> </span>all<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--search<span class="w"> </span><span class="s1">'replace with the specific symptom and component'</span>
-gh<span class="w"> </span>pr<span class="w"> </span>list<span class="w"> </span>--repo<span class="w"> </span>vllm-project/semantic-router<span class="w"> </span>--state<span class="w"> </span>all<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--search<span class="w"> </span><span class="s1">'replace with the same specific symptom and component'</span>
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 17</summary><div class="snippet"><div><span>bash</span><a download="integration-17.sh" href="../commands/labs/integration/17.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>gh auth status
+gh api user --jq .login
+gh issue list --repo vllm-project/semantic-router --state all \
+  --search 'replace with the specific symptom and component'
+gh pr list --repo vllm-project/semantic-router --state all \
+  --search 'replace with the same specific symptom and component'
+</code></pre></div></details>
 <p>The search strings are explicit editing points. Use at least two phrasings, inspect related closed work, and compare exact revisions. Seeing your GitHub username proves account selection for this operation; it does not verify any Gemini, SSO, database, or other service credential.</p>
 <p>Write a local issue draft following the selected repository's actual form. Include minimal reproduction, versions, expected/actual behavior, sanitized output, and limitations. Screenshots supplement copyable text and should not expose credentials. If the defect is already fixed upstream, consider a missing regression, release documentation, or another issue only when the remaining gap is reproduced.</p>
 <p>External publication is an intentional later action. Review the complete draft and any attachments before using GitHub's submission commands. This workbook creates no issue, comment, PR, or review request for you.</p>
 <h3 id="after-acceptance-begin-a-focused-implementation">After acceptance, begin a focused implementation<a aria-label="Link to After acceptance, begin a focused implementation" class="anchor" href="#after-acceptance-begin-a-focused-implementation">#</a></h3>
 <p>Confirm the actual issue state using its number:</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="nb">export</span><span class="w"> </span><span class="nv">ISSUE_NUMBER</span><span class="o">=</span><span class="m">12345</span>
-gh<span class="w"> </span>issue<span class="w"> </span>view<span class="w"> </span><span class="s2">"</span><span class="nv">$ISSUE_NUMBER</span><span class="s2">"</span><span class="w"> </span>--repo<span class="w"> </span>vllm-project/semantic-router<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--json<span class="w"> </span>title,state,labels,assignees,url
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 18</summary><div class="snippet"><div><span>bash</span><a download="integration-18.sh" href="../commands/labs/integration/18.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>export ISSUE_NUMBER=12345
+gh issue view "$ISSUE_NUMBER" --repo vllm-project/semantic-router \
+  --json title,state,labels,assignees,url
+</code></pre></div></details>
 <p>Replace <code>12345</code> with your accepted tracking issue, and inspect its actual labels/assignment. Then configure identity only in this new checkout:</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>git<span class="w"> </span>-C<span class="w"> </span><span class="s2">"</span><span class="nv">$CONTRIBUTION_REPO</span><span class="s2">"</span><span class="w"> </span>config<span class="w"> </span>--local<span class="w"> </span>user.name<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">CONTRIBUTOR_NAME</span><span class="p">:?Set your own author name</span><span class="si">}</span><span class="s2">"</span>
-git<span class="w"> </span>-C<span class="w"> </span><span class="s2">"</span><span class="nv">$CONTRIBUTION_REPO</span><span class="s2">"</span><span class="w"> </span>config<span class="w"> </span>--local<span class="w"> </span>user.email<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">CONTRIBUTOR_EMAIL</span><span class="p">:?Set your own Git email</span><span class="si">}</span><span class="s2">"</span>
-git<span class="w"> </span>-C<span class="w"> </span><span class="s2">"</span><span class="nv">$CONTRIBUTION_REPO</span><span class="s2">"</span><span class="w"> </span>switch<span class="w"> </span>-c<span class="w"> </span><span class="s2">"fix/issue-</span><span class="nv">$ISSUE_NUMBER</span><span class="s2">"</span>
-git<span class="w"> </span>-C<span class="w"> </span><span class="s2">"</span><span class="nv">$CONTRIBUTION_REPO</span><span class="s2">"</span><span class="w"> </span>var<span class="w"> </span>GIT_AUTHOR_IDENT
-git<span class="w"> </span>-C<span class="w"> </span><span class="s2">"</span><span class="nv">$CONTRIBUTION_REPO</span><span class="s2">"</span><span class="w"> </span>status<span class="w"> </span>--short
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 19</summary><div class="snippet"><div><span>bash</span><a download="integration-19.sh" href="../commands/labs/integration/19.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>git -C "$CONTRIBUTION_REPO" config --local user.name "${CONTRIBUTOR_NAME:?Set your own author name}"
+git -C "$CONTRIBUTION_REPO" config --local user.email "${CONTRIBUTOR_EMAIL:?Set your own Git email}"
+git -C "$CONTRIBUTION_REPO" switch -c "fix/issue-$ISSUE_NUMBER"
+git -C "$CONTRIBUTION_REPO" var GIT_AUTHOR_IDENT
+git -C "$CONTRIBUTION_REPO" status --short
+</code></pre></div></details>
 <p>Your global work identity stays separate. Follow the selected repository's current certificate/sign-off requirements. No AI co-author trailer is required by this workbook.</p>
 <p>Implement one regression test around the observed contract, reproduce its failure on the original revision, make the smallest relevant fix, and demonstrate the test passing. Use isolated checkouts/worktrees for before/after comparison; do not temporarily swap source files in the running learning installation. Record any skipped integration/GPU checks as unrun.</p>
 <p>For current SR work, inspect the actual changed-file list and substitute those paths into the repository's impact/check commands:</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="nb">cd</span><span class="w"> </span><span class="s2">"</span><span class="nv">$CONTRIBUTION_REPO</span><span class="s2">"</span>
-git<span class="w"> </span>diff<span class="w"> </span>--stat
-git<span class="w"> </span>status<span class="w"> </span>--short
-<span class="nb">export</span><span class="w"> </span><span class="nv">CHANGED_FILES</span><span class="o">=</span><span class="s1">'replace with the actual space-separated changed paths'</span>
-make<span class="w"> </span>impact<span class="w"> </span><span class="nv">ENV</span><span class="o">=</span>cpu<span class="w"> </span><span class="nv">CHANGED_FILES</span><span class="o">=</span><span class="s2">"</span><span class="nv">$CHANGED_FILES</span><span class="s2">"</span>
-make<span class="w"> </span>check<span class="w"> </span><span class="nv">CHANGED_FILES</span><span class="o">=</span><span class="s2">"</span><span class="nv">$CHANGED_FILES</span><span class="s2">"</span>
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 20</summary><div class="snippet"><div><span>bash</span><a download="integration-20.sh" href="../commands/labs/integration/20.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>cd "$CONTRIBUTION_REPO"
+git diff --stat
+git status --short
+export CHANGED_FILES='replace with the actual space-separated changed paths'
+make impact ENV=cpu CHANGED_FILES="$CHANGED_FILES"
+make check CHANGED_FILES="$CHANGED_FILES"
+</code></pre></div></details>
 <p>The selected revision's <code>CONTRIBUTING.md</code> and nearest directory instructions determine additional integration coverage. A formatter passing does not establish runtime correctness. A unit test passing does not establish a live deployment result. Keep the check set proportionate to the change and expand it when a failure, risk, or repository rule justifies doing so.</p>
 <h3 id="prepare-the-reviewable-result">Prepare the reviewable result<a aria-label="Link to Prepare the reviewable result" class="anchor" href="#prepare-the-reviewable-result">#</a></h3>
 <p>Use the actual PR template from the checked-out repository. Its current SR sections are Purpose, Test Plan, and Test Result. Describe the concrete trigger, new behavior, owner, actual executed checks, and remaining limitations. Link <code>Closes #&lt;issue&gt;</code> only when the PR really resolves that issue.</p>
 <p>Review the complete diff and staged changes, then commit with a DCO sign-off when required:</p>
 <p>For a newly created test or source file, stage that exact new path deliberately with <code>git add &lt;new-file-path&gt;</code> first. <code>git add --patch</code> alone does not discover untracked files. Review every staged new file in the cached diff below.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>git<span class="w"> </span>diff<span class="w"> </span>--check
-git<span class="w"> </span>diff
-git<span class="w"> </span>add<span class="w"> </span>--patch
-git<span class="w"> </span>diff<span class="w"> </span>--cached<span class="w"> </span>--stat
-git<span class="w"> </span>diff<span class="w"> </span>--cached
-git<span class="w"> </span>commit<span class="w"> </span>-s
-git<span class="w"> </span>log<span class="w"> </span>-1<span class="w"> </span>--format<span class="o">=</span>full
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 21</summary><div class="snippet"><div><span>bash</span><a download="integration-21.sh" href="../commands/labs/integration/21.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>git diff --check
+git diff
+git add --patch
+git diff --cached --stat
+git diff --cached
+git commit -s
+git log -1 --format=full
+</code></pre></div></details>
 <p>The interactive commit lets you write the final factual message after inspecting the staged scope. Check the author and sign-off email. Push/fork/PR publication follows your selected repository's current instructions after the local result is ready. Recheck duplicates and issue acceptance immediately beforehand. Preserve exact PR-body newlines by using a body file if you use <code>gh</code>.</p>
 <p>The current SR guide distinguishes CI that runs automatically from checks needing committer authorization. Inspect the actual failed/pending job and bot message. A contributor without the required repository permission cannot self-authorize restricted CI. Waiting for authorization is not evidence that tests passed, and a green CI summary alone is not proof of a deployment's application result.</p>
 <h2 id="97-finish-the-capstone-and-publish-the-learning-honestly">9.7 Finish the capstone and publish the learning honestly<a aria-label="Link to 9.7 Finish the capstone and publish the learning honestly" class="anchor" href="#97-finish-the-capstone-and-publish-the-learning-honestly">#</a></h2>
@@ -371,13 +371,13 @@ Article outline and reproducibility instructions
 <p>Use generic component names in the article's main diagrams. Put our exact <code>sr-capstone</code>/<code>sr-learning</code> names, ports, and filesystem conventions in the reproducibility appendix. Preserve editable diagram code, exact commands, sanitized raw results, and screenshots. A clear failure and correction can teach more than an unsupported claim of effortless success.</p>
 <h3 id="cleanup">Cleanup<a aria-label="Link to Cleanup" class="anchor" href="#cleanup">#</a></h3>
 <p>Stop only the capstone stack, using the same stack selectors and its own working directory:</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="nb">export</span><span class="w"> </span><span class="nv">VLLM_SR_STACK_NAME</span><span class="o">=</span>sr-capstone
-<span class="nb">export</span><span class="w"> </span><span class="nv">VLLM_SR_PORT_OFFSET</span><span class="o">=</span><span class="m">200</span>
-<span class="nb">cd</span><span class="w"> </span><span class="s2">"</span><span class="nv">$PHASE9</span><span class="s2">/router"</span>
-<span class="s2">"</span><span class="nv">$SR_CLI</span><span class="s2">"</span><span class="w"> </span>stop
-docker<span class="w"> </span>ps<span class="w"> </span>-a<span class="w"> </span>--filter<span class="w"> </span><span class="nv">name</span><span class="o">=</span>sr-capstone-vllm-sr<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--format<span class="w"> </span><span class="s1">'table {{.Names}}\t{{.Status}}'</span>
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 23</summary><div class="snippet"><div><span>bash</span><a download="integration-23.sh" href="../commands/labs/integration/23.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>export VLLM_SR_STACK_NAME=sr-capstone
+export VLLM_SR_PORT_OFFSET=200
+cd "$PHASE9/router"
+"$SR_CLI" stop
+docker ps -a --filter name=sr-capstone-vllm-sr \
+  --format 'table {{.Names}}\t{{.Status}}'
+</code></pre></div></details>
 <p>Stop the engine in its own foreground terminal when finished. Keep evidence, model revisions, and the original <code>sr-learning</code> workspace. Do not remove unrelated containers or global caches.</p>
 <h2 id="completion-checklist">Completion checklist<a aria-label="Link to Completion checklist" class="anchor" href="#completion-checklist">#</a></h2>
 <ul>

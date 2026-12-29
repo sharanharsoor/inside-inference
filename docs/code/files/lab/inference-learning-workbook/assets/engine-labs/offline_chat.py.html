@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>offline_chat.py · Inside Inference</title><meta name="description" content="offline_chat.py · Code and data from Inside Inference"><meta name="author" content="Sharan Harsoor">
+<link rel="canonical" href="https://sharanharsoor.github.io/inside-inference/code/files/lab/inference-learning-workbook/assets/engine-labs/offline_chat.py.html"><meta property="og:title" content="offline_chat.py · Inside Inference"><meta property="og:type" content="article"><meta property="og:description" content="offline_chat.py · Code and data from Inside Inference">
+<link rel="icon" href="../../../../../../theme/mark.svg"><link rel="preload" href="../../../../../../theme/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../../../theme/reader.css"><link rel="stylesheet" href="../../../../../../theme/code.css">
+<script defer src="../../../../../../theme/read.js"></script></head><body data-root="../../../../../../">
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast wide"><a class="brand" href="../../../../../../index.html"><img width="32" height="32" alt="" src="../../../../../../theme/mark.svg">Inside Inference</a><nav aria-label="Main"><a  href="../../../../../../index.html#chapters">Chapters</a><a  href="../../../../../../field-notes.html">Field notes</a><a  href="../../../../../../laboratory.html">Labs</a><a  href="../../../../../../about.html">About</a></nav>
+<div class="actions"><button data-search title="Search (⌘ K or Ctrl K)" aria-label="Search articles and labs" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg></button><a href="https://github.com/sharanharsoor/inside-inference" aria-label="GitHub repository" title="GitHub"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.45 11.45 0 0 0-3.62 22.31c.57.1.78-.25.78-.55v-2.12c-3.19.69-3.86-1.34-3.86-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.25.73-1.54-2.54-.28-5.22-1.27-5.22-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.15 1.17a11.2 11.2 0 0 1 5.73 0c2.18-1.48 3.14-1.17 3.14-1.17.63 1.58.24 2.74.12 3.03.73.8 1.18 1.82 1.18 3.07 0 4.4-2.68 5.37-5.23 5.65.41.35.78 1.06.78 2.14v3.11c0 .3.2.66.79.55A11.45 11.45 0 0 0 12 .8Z"/></svg></a></div></header>
+<main id="main"><article class="source-page"><nav><a href="#uses">Jump to examples using this file ↓</a></nav><div class="eyebrow">Complete file</div><h1>offline_chat.py</h1>
+            <p>lab/inference-learning-workbook/assets/engine-labs/offline_chat.py · <a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/assets/engine-labs/offline_chat.py">GitHub ↗</a></p><div class="snippet"><div><span>offline_chat.py</span><a href="../../../../../../lab/inference-learning-workbook/assets/engine-labs/offline_chat.py" download="offline_chat.py">Download</a><button type="button" data-copy hidden>Copy</button></div><pre tabindex="0"><code>"""Phase 4.5. Ask the local Qwen model the same question without HTTP."""
+
+import argparse
+import json
+from datetime import datetime, timezone
+from pathlib import Path
+from time import perf_counter
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--lab", type=Path, required=True)
+    lab = parser.parse_args().lab.expanduser().resolve()
+    model = lab / "models" / "qwen05-mlx"
+    for name in ("config.json", "tokenizer.json", "model.safetensors"):
+        if not (model / name).is_file():
+            raise SystemExit(f"Missing local model file: {model / name}")
+
+    from vllm import LLM, SamplingParams
+
+    # Match the local server's model and memory settings.
+    print("Initializing vLLM from the local Qwen snapshot...", flush=True)
+    start = perf_counter()
+    llm = LLM(
+        model=str(model),
+        max_model_len=2048,
+        max_num_seqs=4,
+        max_num_batched_tokens=512,
+        kv_cache_memory_bytes=268435456,
+        enable_prefix_caching=True,
+    )
+    init_seconds = perf_counter() - start
+
+    # This inspection is specific to the installed vLLM 0.35.0 layout.
+    core = getattr(getattr(llm, "llm_engine", None), "engine_core", None)
+    client = type(core).__name__ if core is not None else "unavailable"
+    print(f"Engine client: {client}", flush=True)
+
+    question = "Explain a queue in two sentences."
+    messages = [{"role": "user", "content": question}]
+    params = SamplingParams(temperature=0, max_tokens=96)
+    start = perf_counter()
+    request = llm.chat(messages, sampling_params=params, use_tqdm=False)[0]
+    chat_seconds = perf_counter() - start
+    answer = request.outputs[0]
+    if not answer.text.strip() or not answer.token_ids:
+        raise RuntimeError(f"Empty completion. Finish reason: {answer.finish_reason}")
+
+    now = datetime.now(timezone.utc)
+    report = {
+        "observed_at_utc": now.isoformat(),
+        "model_directory": model.name,
+        "interface": "LLM.chat",
+        "engine_client": client,
+        "question": question,
+        "answer": answer.text,
+        "prompt_tokens": len(request.prompt_token_ids),
+        "completion_tokens": len(answer.token_ids),
+        "finish_reason": answer.finish_reason,
+        "engine_init_seconds": round(init_seconds, 4),
+        "chat_call_seconds": round(chat_seconds, 4),
+    }
+    output = lab / "evidence" / f"offline-chat-{now:%Y%m%dT%H%M%S%fZ}.json"
+    output.parent.mkdir(parents=True, exist_ok=True)
+    result = json.dumps(report, ensure_ascii=False, indent=2)
+    print(result)
+    with output.open("x", encoding="utf-8") as stream:
+        stream.write(result + "\n")
+    print(f"Saved: {output}")
+
+
+# A spawned macOS worker imports this file. Only the parent launches the lab.
+if __name__ == "__main__":
+    main()
+</code></pre></div>
+            <h2 id="uses">Where this file is used</h2><ul><li><a href="../../../../../../notes/engine.html">Follow a chat call through vLLM</a></li><li><a href="../../../../../../labs/vllm.html">Serve concurrent requests</a></li></ul><p><a href="../../../../../../inside-inference-code.zip">Download all chapters’ code and data (ZIP)</a></p></article></main>
+<footer class="wide"><a class="brand" href="../../../../../../index.html"><img width="32" height="32" alt="" src="../../../../../../theme/mark.svg">Inside Inference</a><span>Written by <a href="https://github.com/sharanharsoor">Sharan Harsoor</a></span><a href="https://github.com/sharanharsoor/inside-inference/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="#main">Back to top ↑</a></footer>
+<dialog aria-label="Search"><form method="dialog"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg><input type="search" placeholder="Search chapters, notes and labs" aria-label="Search chapters, notes and labs" autocomplete="off"><button aria-label="Close search">Esc</button></form><div id="matches" aria-live="polite"></div></dialog>
+</body></html>

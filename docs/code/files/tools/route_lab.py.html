@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>route_lab.py · Inside Inference</title><meta name="description" content="route_lab.py · Code and data from Inside Inference"><meta name="author" content="Sharan Harsoor">
+<link rel="canonical" href="https://sharanharsoor.github.io/inside-inference/code/files/tools/route_lab.py.html"><meta property="og:title" content="route_lab.py · Inside Inference"><meta property="og:type" content="article"><meta property="og:description" content="route_lab.py · Code and data from Inside Inference">
+<link rel="icon" href="../../../theme/mark.svg"><link rel="preload" href="../../../theme/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../theme/reader.css"><link rel="stylesheet" href="../../../theme/code.css">
+<script defer src="../../../theme/read.js"></script></head><body data-root="../../../">
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast wide"><a class="brand" href="../../../index.html"><img width="32" height="32" alt="" src="../../../theme/mark.svg">Inside Inference</a><nav aria-label="Main"><a  href="../../../index.html#chapters">Chapters</a><a  href="../../../field-notes.html">Field notes</a><a  href="../../../laboratory.html">Labs</a><a  href="../../../about.html">About</a></nav>
+<div class="actions"><button data-search title="Search (⌘ K or Ctrl K)" aria-label="Search articles and labs" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg></button><a href="https://github.com/sharanharsoor/inside-inference" aria-label="GitHub repository" title="GitHub"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.45 11.45 0 0 0-3.62 22.31c.57.1.78-.25.78-.55v-2.12c-3.19.69-3.86-1.34-3.86-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.25.73-1.54-2.54-.28-5.22-1.27-5.22-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.15 1.17a11.2 11.2 0 0 1 5.73 0c2.18-1.48 3.14-1.17 3.14-1.17.63 1.58.24 2.74.12 3.03.73.8 1.18 1.82 1.18 3.07 0 4.4-2.68 5.37-5.23 5.65.41.35.78 1.06.78 2.14v3.11c0 .3.2.66.79.55A11.45 11.45 0 0 0 12 .8Z"/></svg></a></div></header>
+<main id="main"><article class="source-page"><nav><a href="#uses">Jump to examples using this file ↓</a></nav><div class="eyebrow">Complete file</div><h1>route_lab.py</h1>
+            <p>tools/route_lab.py · <a href="https://github.com/sharanharsoor/inside-inference/blob/main/tools/route_lab.py">GitHub ↗</a></p><div class="snippet"><div><span>route_lab.py</span><a href="../../../tools/route_lab.py" download="route_lab.py">Download</a><button type="button" data-copy hidden>Copy</button></div><pre tabindex="0"><code>"""Start or switch only the disposable Chapter 2 stack. Python 3.9+, no model APIs."""
+
+import argparse
+import json
+import os
+import socket
+import subprocess
+import sys
+from pathlib import Path
+from urllib.request import urlopen
+
+ROOT = Path(__file__).resolve().parents[1]
+LAB = ROOT / "lab/inference-learning-workbook/assets/phase-02"
+OLD = ROOT / "lab/inference-results/phase02"
+NEW = ROOT / "examples/routing"
+CONFIG = {
+    **{mode: OLD / f"{mode}.yaml" for mode in ["off", "exact", "semantic", "relaxed"]},
+    "strict": NEW / "strict.yaml",
+    "selective": NEW / "selective.yaml",
+    "subject": LAB / "config.domain.yaml",
+    "math": LAB / "config.domain.math.yaml",
+    "tutors": LAB / "two-real.yaml",
+}
+STACK = "book-route"
+ROUTER = STACK + "-vllm-sr-router-container"
+ENVOY = STACK + "-vllm-sr-envoy-container"
+
+
+def require(test, reason):
+    if not test:
+        raise SystemExit(reason)
+
+
+def run(*args):
+    return subprocess.check_output(args, text=True, timeout=30).strip()
+
+
+def inventory():
+    listing = run(
+        "docker",
+        "ps",
+        "-a",
+        "--no-trunc",
+        "--filter",
+        f"name={STACK}",
+        "--format",
+        "{{.Names}} {{.ID}}",
+    )
+    return dict(line.split() for line in listing.splitlines())
+
+
+def check_ports(*ports):
+    for port in ports:
+        with socket.socket() as sock:
+            sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+            try:
+                sock.bind(("127.0.0.1", port))
+            except OSError:
+                raise SystemExit(f"Port {port} in use. Leave other services running.")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("mode", choices=["check", *CONFIG, "stop"])
+    mode = parser.parse_args().mode
+    os.umask(0o077)
+    directory = Path(os.environ["ROUTING_LAB"]).resolve(strict=True)
+    require(
+        Path.home().resolve() in directory.parents
+        and directory.stat().st_uid == os.getuid()
+        and not directory.stat().st_mode &amp; 0o077,
+        "Use a private mktemp directory under HOME.",
+    )
+    cli = Path(os.environ["SR_CLI"])
+    require(
+        cli.is_absolute() and cli.is_file(), "Set SR_CLI to an absolute vllm-sr path."
+    )
+    os.chdir(directory)
+    for k in list(os.environ):
+        if k.startswith("VLLM_SR_"):
+            del os.environ[k]
+    os.environ.update(
+        VLLM_SR_STACK_NAME=STACK,
+        VLLM_SR_PORT_OFFSET="300",
+        VLLM_SR_STATE_ROOT_DIR=str(directory),
+        XDG_STATE_HOME=str(directory / "state"),
+        XDG_CACHE_HOME=str(directory / "cache"),
+        NO_PROXY="localhost,127.0.0.1",
+        no_proxy="localhost,127.0.0.1",
+    )
+    endpoint = os.environ.get("DOCKER_HOST")
+    if not endpoint or os.environ.get("DOCKER_CONTEXT"):
+        endpoint = run(
+            "docker", "context", "inspect", "--format", "{{.Endpoints.docker.Host}}"
+        )
+    require(endpoint.startswith("unix://"), "Use a local Docker socket.")
+    engine = run("docker", "info", "--format", "{{.ID}}")
+    require(
+        engine and run(cli, "--version") == "vllm-sr version: 0.4.0",
+        "Check Docker and CLI v0.4.0.",
+    )
+    record = directory / "lab-state.json"
+    current = inventory()
+    if record.exists():
+        saved = json.loads(record.read_text())
+        require(
+            (saved["engine"], saved["containers"]) == (engine, current)
+            and current
+            and set(current) &lt;= {ROUTER, ENVOY},
+            "Docker state changed. Inspect before continuing.",
+        )
+    else:
+        require(
+            mode != "stop"
+            and not current
+            and all(p.name == "models" for p in directory.iterdir()),
+            "Start from a fresh directory and an unused book-route stack name.",
+        )
+        for kind in ("network", "volume"):
+            require(
+                not run(
+                    "docker",
+                    kind,
+                    "ls",
+                    "--filter",
+                    f"name={STACK}",
+                    "--format",
+                    "{{.Name}}",
+                ),
+                f"Existing {STACK} {kind}. Leave it intact.",
+            )
+        check_ports(8380, 9199, 50351, 9490, 6679)
+    if mode != "stop":
+        check_ports(18001, 18002)
+    if mode == "check":
+        print("Local engine, CLI and ports checked.")
+        return
+    if mode == "stop":
+        subprocess.run(
+            [cli, "stop", "--runtime", "docker", "--target", "docker"], check=True
+        )
+        require(not inventory(), "Inspect remaining book-route containers.")
+        print("No book-route containers remain. Keep the working folder private.")
+        return
+    if mode in ("math", "subject", "tutors"):
+        folder = directory / "models/Vela-1.0-Encoder-307M-Domain"
+        require(
+            all(
+                (folder / f).is_file()
+                for f in [
+                    "model.safetensors",
+                    "config.json",
+                    "category_mapping.json",
+                    "tokenizer.json",
+                ]
+            ),
+            "Copy the pinned domain model before starting. See Lab 2.",
+        )
+    target = directory / f"{mode}.yaml"
+    target.write_bytes(CONFIG[mode].read_bytes())
+    subprocess.run([cli, "config", "validate", "--config", target], check=True)
+    command = [
+        cli,
+        "serve",
+        "--config",
+        target,
+        "--replace-active-config",
+        "--target",
+        "docker",
+        "--runtime",
+        "docker",
+        "--minimal",
+        "--router-image",
+        "ghcr.io/vllm-project/semantic-router/vllm-sr:v0.4.0",
+        "--envoy-image",
+        "envoyproxy/envoy:v1.35.3",
+        "--image-pull-policy",
+        "ifnotpresent",
+    ]
+    try:
+        subprocess.run(command, check=True)
+    finally:
+        after = inventory()
+        if after and set(after) &lt;= {ROUTER, ENVOY}:
+            record.write_text(json.dumps({"engine": engine, "containers": after}))
+    require(
+        set(after) == {ROUTER, ENVOY} and current.get(ROUTER) != after[ROUTER],
+        "Expected a fresh router. Do not compare a warm run.",
+    )
+    with urlopen("http://127.0.0.1:8380/health", timeout=10) as r:
+        require(
+            r.status == 200 and json.load(r)["status"] == "healthy",
+            "Management health check failed.",
+        )
+    print(
+        f"Fresh {mode} router. Management on 8380 answered. Send a chat to 9199 next."
+    )
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except KeyError as e:
+        sys.exit(f"Missing setting {e}. Check the chapter setup.")
+</code></pre></div>
+            <h2 id="uses">Where this file is used</h2><ul><li><a href="../../../chapters/model-selection.html">The invoice that changed its total</a></li><li><a href="../../02/28.html">Install the CLI for local routing</a></li><li><a href="../../02/29.html">Start the gateway and test keywords</a></li><li><a href="../../02/30.html">Check health and trace four deliveries</a></li><li><a href="../../02/32.html">Download the Vela embedding model</a></li><li><a href="../../02/33.html">Test three policies starting with 17</a></li><li><a href="../../02/34.html">Repeat semantic caching with 18 first</a></li><li><a href="../../02/35.html">Record cache hits at two thresholds</a></li><li><a href="../../02/36.html">Test five policies as totals change</a></li><li><a href="../../02/38.html">Run both subject policies locally</a></li><li><a href="../../02/43.html">Route and grade the live exam</a></li><li><a href="../../02/47.html">Stop the local routing stack</a></li></ul><p><a href="../../../inside-inference-code.zip">Download all chapters’ code and data (ZIP)</a></p></article></main>
+<footer class="wide"><a class="brand" href="../../../index.html"><img width="32" height="32" alt="" src="../../../theme/mark.svg">Inside Inference</a><span>Written by <a href="https://github.com/sharanharsoor">Sharan Harsoor</a></span><a href="https://github.com/sharanharsoor/inside-inference/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="#main">Back to top ↑</a></footer>
+<dialog aria-label="Search"><form method="dialog"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg><input type="search" placeholder="Search chapters, notes and labs" aria-label="Search chapters, notes and labs" autocomplete="off"><button aria-label="Close search">Esc</button></form><div id="matches" aria-live="polite"></div></dialog>
+</body></html>

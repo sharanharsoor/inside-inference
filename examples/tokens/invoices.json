@@ -1,0 +1,524 @@
+{
+  "observed_at_utc": "2026-12-29T17:08:39.204718+00:00",
+  "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+  "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+  "sha256": {
+    "config.json": "8eb740e8bbe4cff95ea7b4588d17a2432deb16e8075bc5828ff7ba9be94d982a",
+    "special_tokens_map.json": "2b7379f3ae813529281a5c602bc5a11c1d4e0a99107aaa597fe936c1e813ca52",
+    "tokenizer.json": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c",
+    "tokenizer_config.json": "4ec77d44f62efeb38d7e044a1db318f6a939438425312dfa333b8382dbad98df",
+    "vocab.json": "82b84012e3add4d01d12ba14442026e49b8cbbaead1f79ecf3d919784f82dc79",
+    "merges.txt": "0b54e8aa4e53d5383e2e4bc635a56b43f9647f7b13832d5d9ecd8f82dac4f510",
+    "model.safetensors": "5af571cbf074e6d21a03528d2330792e532ca608f24ac70a143f6b369968ab8c"
+  },
+  "torch": "2.12.1",
+  "transformers": "5.17.0",
+  "device": "cpu",
+  "dtype": "torch.float32",
+  "attention": "eager",
+  "prompts": [
+    {
+      "question": "What is the total on invoice number 17?",
+      "ids": [
+        1,
+        9690,
+        198,
+        2683,
+        359,
+        253,
+        5356,
+        5646,
+        11173,
+        3365,
+        3511,
+        308,
+        34519,
+        28,
+        7018,
+        411,
+        407,
+        19712,
+        8182,
+        2,
+        198,
+        1,
+        4093,
+        198,
+        1780,
+        314,
+        260,
+        2719,
+        335,
+        48686,
+        1230,
+        216,
+        33,
+        39,
+        47,
+        2,
+        198,
+        1,
+        520,
+        9531,
+        198
+      ],
+      "pieces": [
+        "<|im_start|>",
+        "system",
+        "\n",
+        "You",
+        " are",
+        " a",
+        " helpful",
+        " AI",
+        " assistant",
+        " named",
+        " Sm",
+        "ol",
+        "LM",
+        ",",
+        " trained",
+        " by",
+        " H",
+        "ugging",
+        " Face",
+        "<|im_end|>",
+        "\n",
+        "<|im_start|>",
+        "user",
+        "\n",
+        "What",
+        " is",
+        " the",
+        " total",
+        " on",
+        " invoice",
+        " number",
+        " ",
+        "1",
+        "7",
+        "?",
+        "<|im_end|>",
+        "\n",
+        "<|im_start|>",
+        "ass",
+        "istant",
+        "\n"
+      ]
+    },
+    {
+      "question": "What is the total on invoice number 18?",
+      "ids": [
+        1,
+        9690,
+        198,
+        2683,
+        359,
+        253,
+        5356,
+        5646,
+        11173,
+        3365,
+        3511,
+        308,
+        34519,
+        28,
+        7018,
+        411,
+        407,
+        19712,
+        8182,
+        2,
+        198,
+        1,
+        4093,
+        198,
+        1780,
+        314,
+        260,
+        2719,
+        335,
+        48686,
+        1230,
+        216,
+        33,
+        40,
+        47,
+        2,
+        198,
+        1,
+        520,
+        9531,
+        198
+      ],
+      "pieces": [
+        "<|im_start|>",
+        "system",
+        "\n",
+        "You",
+        " are",
+        " a",
+        " helpful",
+        " AI",
+        " assistant",
+        " named",
+        " Sm",
+        "ol",
+        "LM",
+        ",",
+        " trained",
+        " by",
+        " H",
+        "ugging",
+        " Face",
+        "<|im_end|>",
+        "\n",
+        "<|im_start|>",
+        "user",
+        "\n",
+        "What",
+        " is",
+        " the",
+        " total",
+        " on",
+        " invoice",
+        " number",
+        " ",
+        "1",
+        "8",
+        "?",
+        "<|im_end|>",
+        "\n",
+        "<|im_start|>",
+        "ass",
+        "istant",
+        "\n"
+      ]
+    }
+  ],
+  "shared_prefix": 33,
+  "question_mark_index": 34,
+  "layer_deltas": [
+    {
+      "k": {
+        "same_prefix": true,
+        "mark_max_abs": 0.0
+      },
+      "v": {
+        "same_prefix": true,
+        "mark_max_abs": 0.0
+      }
+    },
+    {
+      "k": {
+        "same_prefix": true,
+        "mark_max_abs": 0.016628265380859375
+      },
+      "v": {
+        "same_prefix": true,
+        "mark_max_abs": 0.005531251430511475
+      }
+    },
+    {
+      "k": {
+        "same_prefix": true,
+        "mark_max_abs": 0.0418248176574707
+      },
+      "v": {
+        "same_prefix": true,
+        "mark_max_abs": 0.024187423288822174
+      }
+    },
+    {
+      "k": {
+        "same_prefix": true,
+        "mark_max_abs": 0.05716782808303833
+      },
+      "v": {
+        "same_prefix": true,
+        "mark_max_abs": 0.027701273560523987
+      }
+    },
+    {
+      "k": {
+        "same_prefix": true,
+        "mark_max_abs": 0.06603005528450012
+      },
+      "v": {
+        "same_prefix": true,
+        "mark_max_abs": 0.033780694007873535
+      }
+    },
+    {
+      "k": {
+        "same_prefix": true,
+        "mark_max_abs": 0.07721853256225586
+      },
+      "v": {
+        "same_prefix": true,
+        "mark_max_abs": 0.03961384296417236
+      }
+    },
+    {
+      "k": {
+        "same_prefix": true,
+        "mark_max_abs": 0.0948992371559143
+      },
+      "v": {
+        "same_prefix": true,
+        "mark_max_abs": 0.03765174001455307
+      }
+    },
+    {
+      "k": {
+        "same_prefix": true,
+        "mark_max_abs": 0.09756016731262207
+      },
+      "v": {
+        "same_prefix": true,
+        "mark_max_abs": 0.057577431201934814
+      }
+    },
+    {
+      "k": {
+        "same_prefix": true,
+        "mark_max_abs": 0.09139247238636017
+      },
+      "v": {
+        "same_prefix": true,
+        "mark_max_abs": 0.02962293103337288
+      }
+    },
+    {
+      "k": {
+        "same_prefix": true,
+        "mark_max_abs": 0.03656196594238281
+      },
+      "v": {
+        "same_prefix": true,
+        "mark_max_abs": 0.021375000476837158
+      }
+    },
+    {
+      "k": {
+        "same_prefix": true,
+        "mark_max_abs": 0.1552259922027588
+      },
+      "v": {
+        "same_prefix": true,
+        "mark_max_abs": 0.07407915592193604
+      }
+    },
+    {
+      "k": {
+        "same_prefix": true,
+        "mark_max_abs": 0.0719413161277771
+      },
+      "v": {
+        "same_prefix": true,
+        "mark_max_abs": 0.051990218460559845
+      }
+    },
+    {
+      "k": {
+        "same_prefix": true,
+        "mark_max_abs": 0.14851099252700806
+      },
+      "v": {
+        "same_prefix": true,
+        "mark_max_abs": 0.1127043068408966
+      }
+    },
+    {
+      "k": {
+        "same_prefix": true,
+        "mark_max_abs": 0.12326529622077942
+      },
+      "v": {
+        "same_prefix": true,
+        "mark_max_abs": 0.1175297200679779
+      }
+    },
+    {
+      "k": {
+        "same_prefix": true,
+        "mark_max_abs": 0.2165108323097229
+      },
+      "v": {
+        "same_prefix": true,
+        "mark_max_abs": 0.1250876784324646
+      }
+    },
+    {
+      "k": {
+        "same_prefix": true,
+        "mark_max_abs": 0.1642453968524933
+      },
+      "v": {
+        "same_prefix": true,
+        "mark_max_abs": 0.10080096125602722
+      }
+    },
+    {
+      "k": {
+        "same_prefix": true,
+        "mark_max_abs": 0.09714794158935547
+      },
+      "v": {
+        "same_prefix": true,
+        "mark_max_abs": 0.07897114753723145
+      }
+    },
+    {
+      "k": {
+        "same_prefix": true,
+        "mark_max_abs": 4.2335429191589355
+      },
+      "v": {
+        "same_prefix": true,
+        "mark_max_abs": 0.34797531366348267
+      }
+    },
+    {
+      "k": {
+        "same_prefix": true,
+        "mark_max_abs": 5.793463230133057
+      },
+      "v": {
+        "same_prefix": true,
+        "mark_max_abs": 0.23552149534225464
+      }
+    },
+    {
+      "k": {
+        "same_prefix": true,
+        "mark_max_abs": 0.1701478362083435
+      },
+      "v": {
+        "same_prefix": true,
+        "mark_max_abs": 0.26786255836486816
+      }
+    },
+    {
+      "k": {
+        "same_prefix": true,
+        "mark_max_abs": 0.3556860387325287
+      },
+      "v": {
+        "same_prefix": true,
+        "mark_max_abs": 0.15307220816612244
+      }
+    },
+    {
+      "k": {
+        "same_prefix": true,
+        "mark_max_abs": 0.15948867797851562
+      },
+      "v": {
+        "same_prefix": true,
+        "mark_max_abs": 0.13969969749450684
+      }
+    },
+    {
+      "k": {
+        "same_prefix": true,
+        "mark_max_abs": 0.15292787551879883
+      },
+      "v": {
+        "same_prefix": true,
+        "mark_max_abs": 0.15681153535842896
+      }
+    },
+    {
+      "k": {
+        "same_prefix": true,
+        "mark_max_abs": 0.13365742564201355
+      },
+      "v": {
+        "same_prefix": true,
+        "mark_max_abs": 0.24213652312755585
+      }
+    },
+    {
+      "k": {
+        "same_prefix": true,
+        "mark_max_abs": 0.1326446533203125
+      },
+      "v": {
+        "same_prefix": true,
+        "mark_max_abs": 0.21690702438354492
+      }
+    },
+    {
+      "k": {
+        "same_prefix": true,
+        "mark_max_abs": 0.09446319937705994
+      },
+      "v": {
+        "same_prefix": true,
+        "mark_max_abs": 0.1602780818939209
+      }
+    },
+    {
+      "k": {
+        "same_prefix": true,
+        "mark_max_abs": 0.13611090183258057
+      },
+      "v": {
+        "same_prefix": true,
+        "mark_max_abs": 0.17850470542907715
+      }
+    },
+    {
+      "k": {
+        "same_prefix": true,
+        "mark_max_abs": 0.11301302909851074
+      },
+      "v": {
+        "same_prefix": true,
+        "mark_max_abs": 0.20678329467773438
+      }
+    },
+    {
+      "k": {
+        "same_prefix": true,
+        "mark_max_abs": 0.10678184032440186
+      },
+      "v": {
+        "same_prefix": true,
+        "mark_max_abs": 0.16524231433868408
+      }
+    },
+    {
+      "k": {
+        "same_prefix": true,
+        "mark_max_abs": 0.11478134989738464
+      },
+      "v": {
+        "same_prefix": true,
+        "mark_max_abs": 0.1567477583885193
+      }
+    }
+  ],
+  "invoice18": {
+    "cache_before": 33,
+    "input_ids": [
+      40,
+      47,
+      2,
+      198,
+      1,
+      520,
+      9531,
+      198
+    ],
+    "cache_after": 41,
+    "full_top_id": 504,
+    "reused_top_id": 504,
+    "logits_checked": 49152,
+    "atol": 0.0001,
+    "rtol": 0.0001,
+    "logits_close": true,
+    "max_abs_difference": 4.76837158203125e-05
+  }
+}

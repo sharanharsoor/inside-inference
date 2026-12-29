@@ -1,7 +1,7 @@
 // Articles, illustrations and links work before this enhancement is loaded.
 const $ = (selector) => document.querySelector(selector)
 document.querySelectorAll("[data-copy]").forEach((button) => {
-  if (!navigator.clipboard) return
+  button.setAttribute('aria-live', 'polite')
   button.hidden = false
   button.onclick = async () => {
     try {
@@ -10,7 +10,12 @@ document.querySelectorAll("[data-copy]").forEach((button) => {
       )
       button.textContent = "Copied"
     } catch {
-      button.textContent = "Select the code to copy"
+      const range = document.createRange()
+      range.selectNodeContents(button.closest(".snippet").querySelector("code"))
+      const selection = window.getSelection()
+      selection.removeAllRanges()
+      selection.addRange(range)
+      button.textContent = "Selected"
     }
     setTimeout(() => (button.textContent = "Copy"), 2000)
   }

@@ -10,37 +10,34 @@
 <div class="actions"><button data-search title="Search (⌘ K or Ctrl K)" aria-label="Search articles and labs" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg></button><a href="https://github.com/sharanharsoor/inside-inference" aria-label="GitHub repository" title="GitHub"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.45 11.45 0 0 0-3.62 22.31c.57.1.78-.25.78-.55v-2.12c-3.19.69-3.86-1.34-3.86-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.25.73-1.54-2.54-.28-5.22-1.27-5.22-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.15 1.17a11.2 11.2 0 0 1 5.73 0c2.18-1.48 3.14-1.17 3.14-1.17.63 1.58.24 2.74.12 3.03.73.8 1.18 1.82 1.18 3.07 0 4.4-2.68 5.37-5.23 5.65.41.35.78 1.06.78 2.14v3.11c0 .3.2.66.79.55A11.45 11.45 0 0 0 12 .8Z"/></svg></a></div></header>
 <main id="main"><article class="reading">
     <header class="intro"><div class="eyebrow">Chapter 00 &nbsp; / &nbsp; First principles</div><h1>Who answered on localhost?</h1><div class="lede"><p>The first thing the machine said was <code>healthy</code>. We could have unplugged the model for all that response would have told us.</p></div>
-    <div class="by">Sharan Harsoor &nbsp; · &nbsp; 18 min read · <a href="../labs/the-request.html">Run the lab</a></div><details class="toc"><summary>In this article</summary><a href="#would-you-let-the-customer-in">Would you let the customer in?</a><a href="#start-with-the-shortest-possible-conversation">Start with the shortest possible conversation</a><a href="#why-put-anything-in-the-middle">Why put anything in the middle?</a><a href="#how-did-those-programs-get-there">How did those programs get there?</a><a href="#what-a-docker-arrow-tells-you">What a Docker arrow tells you</a><a href="#send-a-chat-through-the-customers-entrance">Send a chat through the customer&#x27;s entrance</a><a href="#would-you-trust-that-green-light-now">Would you trust that green light now?</a><a href="#the-second-message">The second message</a></details></header>
+    <div class="by">Sharan Harsoor &nbsp; · &nbsp; 18 min read · <a href="../labs/the-request.html">Run the lab</a> · <a href="../inside-inference-code.zip" download>Code &amp; data (ZIP)</a></div><details class="toc"><summary>In this article</summary><a href="#would-you-let-the-customer-in">Would you let the customer in?</a><a href="#start-with-the-shortest-possible-conversation">Start with the shortest possible conversation</a><a href="#why-put-anything-in-the-middle">Why put anything in the middle?</a><a href="#how-did-those-programs-get-there">How did those programs get there?</a><a href="#what-a-docker-arrow-tells-you">What a Docker arrow tells you</a><a href="#send-a-chat-through-the-customers-entrance">Send a chat through the customer&#x27;s entrance</a><a href="#would-you-trust-that-green-light-now">Would you trust that green light now?</a><a href="#the-second-message">The second message</a></details></header>
     <div class="prose">
 <h2 id="would-you-let-the-customer-in">Would you let the customer in?<a aria-label="Link to Would you let the customer in?" class="anchor" href="#would-you-let-the-customer-in">#</a></h2>
 <p>Imagine you run a small shop. A customer opens the support chat and types, “I have a question about my order.” You're the engineer about to switch that chat on. You have one minute to decide whether it works.</p>
-<p>Here's a check I ran in a terminal on my laptop, with the software already running. Read it for now. We'll get to the setup later.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>curl<span class="w"> </span>--include<span class="w"> </span>--silent<span class="w"> </span>--show-error<span class="w"> </span>--max-time<span class="w"> </span><span class="m">10</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>http://127.0.0.1:8080/health
-</code></pre></div>
+<p>The software was already running on my laptop. I opened a terminal and asked <code>http://127.0.0.1:8080/health</code> for a report. We'll get to the setup later.</p>
+<a class="view-code" href="../code/00/01.html" id="example-01">View code <span>Check router health on port 8080</span></a>
 <p>The terminal program <code>curl</code> sends a web request. Read the address from left to right. Here <code>127.0.0.1</code> means this laptop, often called <em>localhost</em>. The number after it, <code>8080</code>, is the <strong>port</strong> where a program is listening. The path <code>/health</code> asks that program for a health report.</p>
-<p>I used <code>--include</code> to see the HTTP status and headers above the reply. The other options hide the progress meter, keep error messages visible and limit the wait to ten seconds.</p>
-<div class="snippet"><div><span>http</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="kr">HTTP</span><span class="o">/</span><span class="m">1.1</span> <span class="m">200</span> <span class="ne">OK</span>
+<p>I gave the check ten seconds. The <code>--include</code> option lets us see the HTTP status and headers above the reply. Two other options hide the progress meter while keeping errors visible.</p>
+<div class="snippet" id="example-02"><div><span>Recorded output</span><a aria-label="Source for this result. Check router health on port 8080" href="../code/00/01.html">Source</a></div><pre tabindex="0"><code><span class="kr">HTTP</span><span class="o">/</span><span class="m">1.1</span> <span class="m">200</span> <span class="ne">OK</span>
 <span class="na">Content-Type</span><span class="o">:</span> <span class="l">application/json</span>
 
 <span class="p">{</span><span class="nt">"status"</span><span class="p">:</span><span class="s2">"healthy"</span><span class="p">,</span><span class="nt">"service"</span><span class="p">:</span><span class="s2">"classification-api"</span><span class="p">}</span>
 </code></pre></div>
-<p>I nearly stopped at <code>200 OK</code>. Read the last word again. <strong>Who, exactly, is <code>classification-api</code>?</strong> And where in that command did I ask it a question about an order?</p>
+<p>I nearly stopped at <code>200 OK</code>. Read the last word again. <strong>Who, exactly, is <code>classification-api</code>?</strong> And when did I ask it a question about an order?</p>
 <p>The program that answered was <strong>Semantic Router</strong>, on its management port. The shop's chat client would send its question to a different program, <strong>Envoy</strong>, on port 8899. We hadn't exercised a single line of the customer's conversation.</p>
 <p>It's like calling a hotel, hearing “Reception, how can I help?” and concluding that the light in your room works. The call succeeded. There is still a remarkably simple experiment left to do.</p>
 <figure><a href="../art/first-two-doors.svg"><img alt="The operator checked the router on 8080. The customer would enter through Envoy on 8899. Only the upper path has been tested so far." height="281" loading="lazy" src="../art/first-two-doors.svg" width="600"/></a><figcaption>The operator checked the router on 8080. The customer would enter through Envoy on 8899. Only the upper path has been tested so far.</figcaption></figure>
-<p>By the end of this chapter you'll be able to draw the route a real answer took and show where a failure occurred even when that green light stayed on. Keep one question beside you as you read each command. <em>Which program am I asking to do what?</em></p>
+<p>By the end of this chapter you'll be able to draw the route a real answer took and show where a failure occurred even when that green light stayed on. Keep one question beside you as you follow each check. <em>Which program am I asking to do what?</em></p>
 <blockquote>
-<p><strong>Reading along.</strong> The terminal excerpts come from a recorded Mac lab. Long outputs are trimmed and the omissions are identified. You can follow every result on the page. The short Python examples read the book's saved records offline. The optional live commands use Docker and, for the hosted conversation, a billable model account. Chapter 1 also has a complete local experiment without a model account.</p>
+<p><strong>Reading along.</strong> The terminal excerpts come from a recorded Mac lab. Long outputs are trimmed and the omissions are identified. You can follow every result on the page. Open a code link when you want to see how we got it. The short Python examples read the book's saved records offline. The optional live commands use Docker and, for the hosted conversation, a billable model account. Chapter 1 also has a complete local experiment without a model account.</p>
 </blockquote>
 <h2 id="start-with-the-shortest-possible-conversation">Start with the shortest possible conversation<a aria-label="Link to Start with the shortest possible conversation" class="anchor" href="#start-with-the-shortest-possible-conversation">#</a></h2>
 <p>Forget Docker for a moment. If there were only one model, how would we build this?</p>
 <p>The shop's application could send the customer's words straight to a model provider. The provider runs a trained language model to produce a reply. That act of using the trained model is <strong>inference</strong>. The program accepting the request and doing the work is our <strong>backend</strong>. In the first experiment we used Google's hosted Gemini service. No language model needed to fit on the laptop.</p>
-<p>Before trusting the order workflow, I wanted a test with an answer I could recognize in a busy terminal. I asked the model directly to say one odd little sentence.</p>
-<div class="snippet"><div><span>text</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>Reply with exactly: SR backend connected.
-</code></pre></div>
+<p>Before trusting the order workflow, I wanted a test with an answer I could recognize in a busy terminal. I asked the model directly to reply with exactly “SR backend connected.”</p>
+<a class="view-code" href="../code/00/03.html" id="example-03">View code <span>The direct Gemini test prompt</span></a>
 <p>These are the fields I kept from the direct check on 19 November 2026.</p>
-<div class="snippet"><div><span>json</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="p">{</span>
+<div class="snippet" id="example-04"><div><span>Recorded output</span><a aria-label="Source for this result. The direct Gemini test prompt" href="../code/00/03.html">Source</a></div><pre tabindex="0"><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">"model"</span><span class="p">:</span><span class="w"> </span><span class="s2">"gemini-2.5-flash-lite"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"choices"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="nt">"message"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"content"</span><span class="p">:</span><span class="w"> </span><span class="s2">"SR backend connected."</span><span class="p">}}],</span>
 <span class="w">  </span><span class="nt">"usage"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"prompt_tokens"</span><span class="p">:</span><span class="w"> </span><span class="mi">9</span><span class="p">,</span><span class="w"> </span><span class="nt">"completion_tokens"</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="nt">"total_tokens"</span><span class="p">:</span><span class="w"> </span><span class="mi">13</span><span class="p">}</span>
@@ -101,20 +98,11 @@
 <p>Why give operators their own address? A gateway could expose a separate, protected route for management. In this lab we can still ask the router about its health when the proxy itself is down. We can also keep configuration changes away from the public chat listener. Separating the listeners gives us that choice. Access controls still matter.</p>
 <p>A change to a file on disk leaves a fifth question open. <em>When did the running program start using it?</em> Keep that one for Chapter 1.</p>
 <h3 id="a-place-to-run-the-examples">A place to run the examples<a aria-label="Link to A place to run the examples" class="anchor" href="#a-place-to-run-the-examples">#</a></h3>
-<p>The offline examples use Python 3.9 or later and a copy of the book. Use Git once as shown below, or unpack the <a href="https://github.com/sharanharsoor/inside-inference/archive/refs/heads/main.zip">full source ZIP</a> and open a terminal in the extracted folder. Keep the terminal at the repository root for both chapters. The smaller lab download omits the book's <code>tools</code> directory.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>git<span class="w"> </span>clone<span class="w"> </span>--depth<span class="w"> </span><span class="m">1</span><span class="w"> </span>https://github.com/sharanharsoor/inside-inference.git
-<span class="nb">cd</span><span class="w"> </span>inside-inference
-</code></pre></div>
-<p>First, find out what ran the original experiment. No containers are needed for this command.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>python3<span class="w"> </span>-<span class="w"> </span><span class="s">&lt;&lt;'PY'</span>
-<span class="s">import json</span>
-<span class="s">from pathlib import Path</span>
-<span class="s">host = json.loads(Path("lab/inference-results/phase00/host.json").read_text())</span>
-<span class="s">for name in ("chip", "python-version", "isolated-cli-version", "docker-version"):</span>
-<span class="s">    print(host[name])</span>
-<span class="s">PY</span>
-</code></pre></div>
-<div class="snippet"><div><span>text</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>Apple M4 Pro
+<p>The offline examples use Python 3.9 or later and a copy of the book. Unpack <a href="../inside-inference-code.zip">Code and data</a> or clone the repository with Git. Open a terminal in the <code>inside-inference</code> folder that contains <code>tools</code> and <code>lab</code>. Keep the terminal there for both chapters.</p>
+<a class="view-code" href="../code/00/05.html" id="example-05">View code <span>Download the book and labs</span></a>
+<p>First, let's read the saved machine record to find out what ran the original experiment. No containers needed.</p>
+<a class="view-code" href="../code/00/06.html" id="example-06">View code <span>Read the recorded machine details</span></a>
+<div class="snippet" id="example-07"><div><span>Offline output</span><a aria-label="Source for this result. Read the recorded machine details" href="../code/00/06.html">Source</a></div><pre tabindex="0"><code>Apple M4 Pro
 Python 3.12.15
 vllm-sr version: 0.4.0
 Client=29.8.2 darwin/arm64 Server=29.8.2 linux/arm64
@@ -123,32 +111,17 @@ Client=29.8.2 darwin/arm64 Server=29.8.2 linux/arm64
 <blockquote>
 <p><strong>Reading offline?</strong> Jump to <a href="#what-a-docker-arrow-tells-you">What a Docker arrow tells you</a>. Follow the printed results there and run just the two remaining Python examples, one for a chat and one for an outage.</p>
 </blockquote>
-<p>If you have Docker running, compare your own result with that last line.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>docker<span class="w"> </span>version<span class="w"> </span>--format<span class="w"> </span><span class="s1">'Client={{.Client.Version}} {{.Client.Os}}/{{.Client.Arch}} Server={{.Server.Version}} {{.Server.Os}}/{{.Server.Arch}}'</span>
-</code></pre></div>
+<p>If you have Docker running, compare the client and server in your own version report with that last line.</p>
+<a class="view-code" href="../code/00/08.html" id="example-08">View code <span>Check your Docker client and engine</span></a>
 <h3 id="optional-live-setup-part-one">Optional live setup, part one<a aria-label="Link to Optional live setup, part one" class="anchor" href="#optional-live-setup-part-one">#</a></h3>
-<p>For the hosted example, open a fresh terminal at the repository root, where you can see <code>examples</code> and <code>lab</code>. You'll need <code>uv</code>, <code>curl</code>, <code>lsof</code>, a local Docker engine and a Gemini account. The <a href="../labs/semantic-router.html">full lab</a> covers existing installations and recovery.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="nb">umask</span><span class="w"> </span><span class="m">077</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">SR_BOOK</span><span class="o">=</span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">/lab/inference-learning-workbook"</span>
-<span class="nv">SR_LAB_DIR</span><span class="o">=</span><span class="k">$(</span>mktemp<span class="w"> </span>-d<span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/first-gateway.XXXXXXXX"</span><span class="k">)</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span>
-<span class="nb">export</span><span class="w"> </span>SR_LAB_DIR
-<span class="nb">export</span><span class="w"> </span><span class="nv">SR_CLI</span><span class="o">=</span><span class="s2">"</span><span class="nv">$SR_LAB_DIR</span><span class="s2">/.venv/bin/vllm-sr"</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">VLLM_SR_STACK_NAME</span><span class="o">=</span>sr-learning<span class="w"> </span><span class="nv">VLLM_SR_PORT_OFFSET</span><span class="o">=</span><span class="m">0</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">VLLM_SR_STATE_ROOT_DIR</span><span class="o">=</span><span class="s2">"</span><span class="nv">$SR_LAB_DIR</span><span class="s2">"</span>
-
-uv<span class="w"> </span>venv<span class="w"> </span>--python<span class="w"> </span><span class="m">3</span>.12<span class="w"> </span><span class="s2">"</span><span class="nv">$SR_LAB_DIR</span><span class="s2">/.venv"</span>
-uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>--python<span class="w"> </span><span class="s2">"</span><span class="nv">$SR_LAB_DIR</span><span class="s2">/.venv/bin/python"</span><span class="w"> </span><span class="s1">'vllm-sr==0.4.0'</span>
-<span class="s2">"</span><span class="nv">$SR_CLI</span><span class="s2">"</span><span class="w"> </span>--version
-</code></pre></div>
-<div class="snippet"><div><span>text</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>vllm-sr version: 0.4.0
+<p>For the hosted example, open a fresh terminal at the repository root, where you can see <code>examples</code> and <code>lab</code>. You'll need <code>uv</code>, <code>curl</code>, <code>lsof</code>, a local Docker engine and a Gemini account. Start by installing the 0.4.0 command-line tool in its own Python environment and checking its version. The <a href="../labs/semantic-router.html">full lab</a> covers existing installations and recovery.</p>
+<a class="view-code" href="../code/00/09.html" id="example-09">View code <span>Install the router CLI in isolation</span></a>
+<div class="snippet" id="example-10"><div><span>Recorded output</span><a aria-label="Source for this result. Install the router CLI in isolation" href="../code/00/09.html">Source</a></div><pre tabindex="0"><code>vllm-sr version: 0.4.0
 </code></pre></div>
 <p>All we've established so far is that we can run the CLI. We haven't asked it to start a container. Now read the <a href="https://github.com/sharanharsoor/inside-inference/blob/main/examples/first-gateway.yaml">configuration</a> from the customer's end. Which port accepts a chat? Which name will the router select? Which name will Google recognize?</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>cp<span class="w"> </span>examples/first-gateway.yaml<span class="w"> </span><span class="s2">"</span><span class="nv">$SR_LAB_DIR</span><span class="s2">/config.workbook.yaml"</span>
-cat<span class="w"> </span><span class="s2">"</span><span class="nv">$SR_LAB_DIR</span><span class="s2">/config.workbook.yaml"</span>
-<span class="s2">"</span><span class="nv">$SR_CLI</span><span class="s2">"</span><span class="w"> </span>config<span class="w"> </span>validate<span class="w"> </span>--config<span class="w"> </span><span class="s2">"</span><span class="nv">$SR_LAB_DIR</span><span class="s2">/config.workbook.yaml"</span>
-</code></pre></div>
-<p>These are selected lines of the validation output.</p>
-<div class="snippet"><div><span>text</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>✓ Configuration is valid
+<a class="view-code" href="../code/00/11.html" id="example-11">View code <span>Validate the gateway configuration</span></a>
+<p>I asked the CLI to validate a copy of the file. Here are the lines I kept from its report.</p>
+<div class="snippet" id="example-12"><div><span>Recorded output</span><a aria-label="Source for this result. Validate the gateway configuration" href="../code/00/11.html">Source</a></div><pre tabindex="0"><code>✓ Configuration is valid
 Version    v0.3
 Listeners  1
 Decisions: 1 total (1 default, 0 recipe-owned)
@@ -158,62 +131,39 @@ Default model: gemini-lab
 <p><code>v0.3</code> describes the YAML schema. <code>0.4.0</code> identifies the software release. The two version numbers answer different questions.</p>
 <p>The easiest way to read the YAML is to follow one name through it. The <code>listeners</code> section gives the entrance, 8899. The decision <code>default-route</code> has an empty list of conditions and points at <code>gemini-lab</code>. Under <code>providers</code>, that name leads to <code>provider_model_id: gemini-2.5-flash-lite</code> and Google's base URL. <code>api_key_env</code> gives the name of an environment variable. There's no credential in the example file.</p>
 <p>Try asking the CLI what directions it would give Envoy before starting anything.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="s2">"</span><span class="nv">$SR_CLI</span><span class="s2">"</span><span class="w"> </span>config<span class="w"> </span>envoy<span class="w"> </span>--config<span class="w"> </span><span class="s2">"</span><span class="nv">$SR_LAB_DIR</span><span class="s2">/config.workbook.yaml"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$SR_LAB_DIR</span><span class="s2">/envoy.preview.yaml"</span>
-grep<span class="w"> </span>-nE<span class="w"> </span><span class="s1">'ext_proc|cluster_name:|address:|port_value:|sni:'</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span><span class="s2">"</span><span class="nv">$SR_LAB_DIR</span><span class="s2">/envoy.preview.yaml"</span>
-</code></pre></div>
+<a class="view-code" href="../code/00/13.html" id="example-13">View code <span>Preview the routes Envoy will use</span></a>
 <p>In the original preview I found a destination called <code>extproc_service</code> pointing at <code>127.0.0.1:50051</code>. I also found <code>generativelanguage.googleapis.com</code> on 443. A <strong>cluster</strong> here is Envoy's name for a group of upstream destinations. One member is enough. Remember that first address. It changes when the programs move into separate containers.</p>
 <h3 id="optional-live-setup-part-two">Optional live setup, part two<a aria-label="Link to Optional live setup, part two" class="anchor" href="#optional-live-setup-part-two">#</a></h3>
 <p>The launcher uses the fixed name <code>sr-learning</code> and replaces that stack's active configuration. First check which Docker engine will receive the command. Use an isolated development machine.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>docker<span class="w"> </span>context<span class="w"> </span>show
-docker<span class="w"> </span>context<span class="w"> </span>inspect<span class="w"> </span>--format<span class="w"> </span><span class="s1">'{{.Endpoints.docker.Host}}'</span>
-docker<span class="w"> </span>info<span class="w"> </span>--format<span class="w"> </span><span class="s1">'{{.Name}}'</span>
-</code></pre></div>
+<a class="view-code" href="../code/00/14.html" id="example-14">View code <span>Identify the active Docker engine</span></a>
 <p>Continue only if you recognize your local engine and its local socket (<code>unix://…</code>). If you use <code>DOCKER_HOST</code> to override the endpoint, check that setting too. Next look for existing lab resources and busy ports.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>docker<span class="w"> </span>ps<span class="w"> </span>-a<span class="w"> </span>--filter<span class="w"> </span><span class="nv">name</span><span class="o">=</span>sr-learning<span class="w"> </span>--format<span class="w"> </span><span class="s1">'{{.Names}} {{.Status}}'</span>
-docker<span class="w"> </span>volume<span class="w"> </span>ls<span class="w"> </span>--filter<span class="w"> </span><span class="nv">name</span><span class="o">=</span>sr-learning<span class="w"> </span>--format<span class="w"> </span><span class="s1">'{{.Name}}'</span>
-docker<span class="w"> </span>network<span class="w"> </span>ls<span class="w"> </span>--filter<span class="w"> </span><span class="nv">name</span><span class="o">=</span>sr-learning<span class="w"> </span>--format<span class="w"> </span><span class="s1">'{{.Name}}'</span>
-<span class="k">for</span><span class="w"> </span>port<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="m">8080</span><span class="w"> </span><span class="m">8899</span><span class="w"> </span><span class="m">9190</span><span class="w"> </span><span class="m">50051</span><span class="w"> </span><span class="m">6379</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
-<span class="w">  </span>lsof<span class="w"> </span>-nP<span class="w"> </span>-iTCP:<span class="s2">"</span><span class="nv">$port</span><span class="s2">"</span><span class="w"> </span>-sTCP:LISTEN
-<span class="k">done</span>
-</code></pre></div>
+<a class="view-code" href="../code/00/15.html" id="example-15">View code <span>Check for existing containers and listeners</span></a>
 <p>Expect no matches. <code>lsof</code> usually exits with status 1 for an unused port. If a command reports an error or lists a resource or listener, stop here and consult the <a href="../labs/semantic-router.html">existing-stack instructions</a>. Leave other services alone.</p>
-<p>The <a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/assets/phase-01/gemini_lab.py">launcher</a> prompts privately for a Gemini key in the subshell below. It sends one direct, potentially billable probe before it starts the stack. The provider must still offer the configured model to your account. If the probe fails, resolve that first. No amount of Docker port inspection will fix a rejected direct request. Keep the working directory and runtime settings private.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="o">(</span>
-<span class="w">  </span><span class="nb">unset</span><span class="w"> </span>GOOGLE_API_KEY<span class="w"> </span>SR_GEMINI_ENV_FILE
-<span class="w">  </span><span class="s2">"</span><span class="nv">$SR_LAB_DIR</span><span class="s2">/.venv/bin/python"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$SR_BOOK</span><span class="s2">/assets/phase-01/gemini_lab.py"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>serve<span class="w"> </span>--lab<span class="w"> </span><span class="s2">"</span><span class="nv">$SR_LAB_DIR</span><span class="s2">"</span><span class="w"> </span>--config<span class="w"> </span>config.workbook.yaml
-<span class="o">)</span>
-</code></pre></div>
+<p>The <a href="../code/files/lab/inference-learning-workbook/assets/phase-01/gemini_lab.py.html">launcher</a> prompts privately for a Gemini key. It sends one direct, potentially billable probe before it starts the stack. The provider must still offer the configured model to your account. If the probe fails, resolve that first. No amount of Docker port inspection will fix a rejected direct request. Keep the working directory and runtime settings private.</p>
+<a class="view-code" href="../code/00/16.html" id="example-16">View code <span>Probe Gemini and start the gateway</span></a>
 <p>After a successful start, leave the stack running for the next checks. Keep the original terminal for cleanup. If you need a second terminal, open it at the repository root.</p>
 <h2 id="what-a-docker-arrow-tells-you">What a Docker arrow tells you<a aria-label="Link to What a Docker arrow tells you" class="anchor" href="#what-a-docker-arrow-tells-you">#</a></h2>
 <p>The launcher reported a minimal stack. I expected two running programs. Docker showed me three.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>docker<span class="w"> </span>image<span class="w"> </span>ls<span class="w"> </span>--digests<span class="w"> </span>--filter<span class="w"> </span><span class="s1">'reference=ghcr.io/vllm-project/semantic-router/*'</span>
-docker<span class="w"> </span>ps<span class="w"> </span>-a<span class="w"> </span>--filter<span class="w"> </span><span class="nv">name</span><span class="o">=</span>sr-learning-vllm-sr<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--format<span class="w"> </span><span class="s1">'table {{.Names}}\t{{.Status}}\t{{.Ports}}'</span>
-</code></pre></div>
+<a class="view-code" href="../code/00/17.html" id="example-17">View code <span>List local images and running services</span></a>
 <p>Here's the original inventory with the long third column separated out.</p>
-<div class="snippet"><div><span>text</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>sr-learning-vllm-sr-envoy-container    Up 11 hours
+<div class="snippet" id="example-18"><div><span>Recorded output</span><a aria-label="Source for this result. List local images and running services" href="../code/00/17.html">Source</a></div><pre tabindex="0"><code>sr-learning-vllm-sr-envoy-container    Up 11 hours
 sr-learning-vllm-sr-router-container   Up 11 hours
 sr-learning-vllm-sr-redis              Up 2 weeks
 </code></pre></div>
-<p>An <strong>image</strong> contains packaged files and startup defaults. A <strong>tag</strong> like <code>v0.4.0</code> is a name that can move. A <strong>digest</strong> identifies specific content. A <strong>container</strong> is an instance created from an image. A stopped instance still shows up with <code>docker ps -a</code>. The <a href="../lab/inference-results/phase00/host.json">machine record</a> preserves the image identities. Neither image recorded a source revision, so the pinned source links here guide our reading without establishing the exact commit inside those images.</p>
+<p>An <strong>image</strong> contains packaged files and startup defaults. A <strong>tag</strong> like <code>v0.4.0</code> is a name that can move. A <strong>digest</strong> identifies specific content. A <strong>container</strong> is an instance created from an image. A stopped instance still shows up with <code>docker ps -a</code>. The <a href="../code/files/lab/inference-results/phase00/host.json.html">machine record</a> preserves the image identities. Neither image recorded a source revision, so the pinned source links here guide our reading without establishing the exact commit inside those images.</p>
 <p>That distinction solved two mysteries. There was a dashboard image on disk, but the old dashboard was stopped. There was no dashboard to visit on 8700 in this minimal stack. Meanwhile, <code>response_api</code> was configured to keep records in Redis. The stack could manage that storage for us. Redis had been up longer than the other two containers. The dates alone couldn't tell us which command first created it.</p>
 <p><code>sr-learning</code> is just our stack name. We'll call the three programs Envoy, Router and Redis. The names in your own deployment can differ.</p>
 <h3 id="which-side-of-the-arrow-am-i-on">Which side of the arrow am I on?<a aria-label="Link to Which side of the arrow am I on?" class="anchor" href="#which-side-of-the-arrow-am-i-on">#</a></h3>
 <p>Look at the two entries Docker printed for Envoy. Which one could a program on the Mac dial?</p>
-<div class="snippet"><div><span>text</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>127.0.0.1:8899-&gt;8899/tcp, 10000/tcp
+<div class="snippet" id="example-19"><div><span>Recorded output</span><a aria-label="Source for this result. List local images and running services" href="../code/00/17.html">Source</a></div><pre tabindex="0"><code>127.0.0.1:8899-&gt;8899/tcp, 10000/tcp
 </code></pre></div>
 <p>The bare <code>10000/tcp</code> is <a href="https://docs.docker.com/reference/dockerfile/#expose">image metadata</a>. The arrow is a <a href="https://docs.docker.com/engine/network/port-publishing/">published port</a>. Read it from the caller's chair. Send TCP traffic to 8899 on the Mac and Docker forwards it to 8899 inside Envoy's container. The matching numbers are a configuration choice.</p>
 <figure><a href="../art/first-ports.svg"><img alt="The Mac forwards a connection to a listening port. Inside Docker, Envoy reaches the router by name. The return traffic uses the established connection." height="399" loading="lazy" src="../art/first-ports.svg" width="600"/></a><figcaption>The Mac forwards a connection to a listening port. Inside Docker, Envoy reaches the router by name. The return traffic uses the established connection.</figcaption></figure>
 <p>Two details used to confuse me here.</p>
 <p><strong>First, where is the outgoing port?</strong> When Envoy opens a connection to the router, its operating system usually chooses a temporary source port. The router listens on 50051. Replies travel back on that connection. You don't need to configure a second listening port for the decision to come back. Likewise, the two 8899s in Docker's arrow are two views of the destination. Neither tells us the chat client's source port.</p>
 <p><strong>Second, where is “here”?</strong> <code>127.0.0.1</code> means the local machine from the caller's point of view. On the Mac it leads to the Mac. Inside Envoy's container it leads back to Envoy's own network namespace. Let's read the file the running Envoy container can actually see.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>docker<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>sr-learning-vllm-sr-envoy-container<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>grep<span class="w"> </span>-nE<span class="w"> </span><span class="s1">'address:|port_value:|sni:'</span><span class="w"> </span>/etc/envoy/envoy.yaml
-</code></pre></div>
-<div class="snippet"><div><span>text</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>131:                address: sr-learning-vllm-sr-router-container
+<a class="view-code" href="../code/00/20.html" id="example-20">View code <span>Inspect the destinations inside Envoy</span></a>
+<div class="snippet" id="example-21"><div><span>Recorded output</span><a aria-label="Source for this result. Inspect the destinations inside Envoy" href="../code/00/20.html">Source</a></div><pre tabindex="0"><code>131:                address: sr-learning-vllm-sr-router-container
 132:                port_value: 50051
 161:                address: generativelanguage.googleapis.com
 162:                port_value: 443
@@ -221,12 +171,7 @@ sr-learning-vllm-sr-redis              Up 2 weeks
 <p>The setup preview pointed Envoy back at its own <code>127.0.0.1:50051</code>. Here the router has a <a href="https://docs.docker.com/engine/network/drivers/bridge/">name on the shared Docker network</a>. Envoy can find it without going back through the Mac. The file tells us the intended destination. In a moment we'll look for evidence of traffic.</p>
 <h3 id="the-map-i-wish-id-drawn-first">The map I wish I'd drawn first<a aria-label="Link to The map I wish I'd drawn first" class="anchor" href="#the-map-i-wish-id-drawn-first">#</a></h3>
 <p>Let's use Docker to get two lists. The first tells us which host ports were published for the router and Envoy. The second tells us which containers share a network. Before you read the results, try predicting which program has to sit on <strong>both</strong> networks to talk to Envoy and Redis.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>docker<span class="w"> </span>inspect<span class="w"> </span>--format<span class="w"> </span><span class="s1">'{{.Name}} {{json .HostConfig.PortBindings}}'</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>sr-learning-vllm-sr-router-container<span class="w"> </span>sr-learning-vllm-sr-envoy-container
-docker<span class="w"> </span>inspect<span class="w"> </span>--format<span class="w"> </span><span class="s1">'{{.Name}} {{range $n, $_ := .NetworkSettings.Networks}}{{$n}} {{end}}'</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>sr-learning-vllm-sr-envoy-container<span class="w"> </span>sr-learning-vllm-sr-router-container<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>sr-learning-vllm-sr-redis
-</code></pre></div>
+<a class="view-code" href="../code/00/22.html" id="example-22">View code <span>Inspect published ports and Docker networks</span></a>
 <p>Here's my <a href="../lab/inference-results/phase00/port-ledger.html">port ledger</a>, with the later connection checks added. The first column names the usual caller. The last names the destination that matters to that caller.</p>
 <div class="table" tabindex="0"><table>
 <thead>
@@ -271,35 +216,21 @@ docker<span class="w"> </span>inspect<span class="w"> </span>--format<span class
 </table></div>
 <figure><a href="../art/first-map.svg"><img alt="Each arrow points to the listening end. Follow chat from 8899 to Envoy, then up to the router for policy or down to Gemini for an answer. Redis sits beside the router." height="485" loading="lazy" src="../art/first-map.svg" width="600"/></a><figcaption>Each arrow points to the listening end. Follow chat from 8899 to Envoy, then up to the router for policy or down to Gemini for an answer. Redis sits beside the router.</figcaption></figure>
 <p>Here are the network results from the original run, with the shared stack prefix removed.</p>
-<div class="snippet"><div><span>text</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>Envoy    network
+<div class="snippet" id="example-23"><div><span>Recorded output</span><a aria-label="Source for this result. Inspect published ports and Docker networks" href="../code/00/22.html">Source</a></div><pre tabindex="0"><code>Envoy    network
 Router   data-network  network
 Redis    data-network
 </code></pre></div>
 <p>The router belonged to both the application network and the data network. Envoy shared the first with it. Redis shared the second. Port 50051 and Redis were also published on the Mac in this lab. Their internal callers used the container addresses. A published metrics port tells us where to look, even before we've checked what the metrics report.</p>
 <p>If <code>lsof</code> on the Mac names OrbStack, you've found <a href="https://docs.orbstack.dev/docker/network#port-forwarding">the port forwarder</a>. Keep following the arrow. In the v0.4.0 CLI you can see <a href="https://github.com/vllm-project/semantic-router/blob/6573123715e214a9eaa3ad23372ee5157411e519/src/vllm-sr/cli/container_start.py#L435-L501">where the mappings are chosen</a> and <a href="https://github.com/vllm-project/semantic-router/blob/6573123715e214a9eaa3ad23372ee5157411e519/src/vllm-sr/cli/container_run_command.py#L120-L130">where they turn into Docker's <code>-p</code> arguments</a>.</p>
-<p>If you want to redraw the map for your own stack, the <a href="https://github.com/sharanharsoor/inside-inference/blob/main/tools/opening_figures.py">figure source</a> is plain Python. Start with the <code>first-map</code> drawing and replace the destinations with your ledger.</p>
+<p>If you want to redraw the map for your own stack, the <a href="../code/files/tools/opening_figures.py.html">figure source</a> is plain Python. Start with the <code>first-map</code> drawing and replace the destinations with your ledger.</p>
 <h2 id="send-a-chat-through-the-customers-entrance">Send a chat through the customer's entrance<a aria-label="Link to Send a chat through the customer's entrance" class="anchor" href="#send-a-chat-through-the-customers-entrance">#</a></h2>
 <p>We can finally test both entrances. If you're running the stack, repeat the health check. This <code>GET</code> asks the router for its report.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>curl<span class="w"> </span>--include<span class="w"> </span>--silent<span class="w"> </span>--show-error<span class="w"> </span>--max-time<span class="w"> </span><span class="m">10</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>http://127.0.0.1:8080/health
-</code></pre></div>
+<a class="view-code" href="../code/00/24.html" id="example-24">View code <span>Recheck the running router</span></a>
 <p><strong>The next request can incur a second Gemini charge.</strong> The launcher already sent the direct probe. Now send the same sentence through Envoy on 8899 and let the gateway choose the model with <code>auto</code>. The last line of the output will tell you how many seconds the whole request took.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>curl<span class="w"> </span>--include<span class="w"> </span>--silent<span class="w"> </span>--show-error<span class="w"> </span>--max-time<span class="w"> </span><span class="m">90</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--write-out<span class="w"> </span><span class="s1">'\nTotal seconds %{time_total}\n'</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-H<span class="w"> </span><span class="s1">'Content-Type: application/json'</span><span class="w"> </span>--data-binary<span class="w"> </span>@-<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>http://127.0.0.1:8899/v1/chat/completions<span class="w"> </span><span class="s">&lt;&lt;'JSON'</span>
-<span class="s">{</span>
-<span class="s">  "model": "auto",</span>
-<span class="s">  "messages": [{"role": "user", "content": "Reply with exactly: SR backend connected."}],</span>
-<span class="s">  "stream": false,</span>
-<span class="s">  "reasoning_effort": "none",</span>
-<span class="s">  "max_tokens": 128</span>
-<span class="s">}</span>
-<span class="s">JSON</span>
-</code></pre></div>
-<p>Here <code>--data-binary @-</code> tells <code>curl</code> to read the JSON between the two <code>JSON</code> markers and send it in a <code>POST</code> requesting a new completion. <code>stream: false</code> lets us read the reply all at once. <code>max_tokens</code> puts a ceiling on the output.</p>
+<a class="view-code" href="../code/00/25.html" id="example-25">View code <span>Ask Gemini through Envoy on 8899</span></a>
+<p>To request a new completion, we send a <code>POST</code> to <code>/v1/chat/completions</code>. In the command, <code>--data-binary @-</code> tells <code>curl</code> to send the text between the two <code>JSON</code> markers as the body. We turn streaming off to read the reply all at once and set <code>max_tokens</code> to cap the output at 128 tokens.</p>
 <p>These are the headers I circled in the routed chat on 3 December.</p>
-<div class="snippet"><div><span>http</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="kr">HTTP</span><span class="o">/</span><span class="m">1.1</span> <span class="m">200</span> <span class="ne">OK</span>
+<div class="snippet" id="example-26"><div><span>Recorded output</span><a aria-label="Source for this result. Ask Gemini through Envoy on 8899" href="../code/00/25.html">Source</a></div><pre tabindex="0"><code><span class="kr">HTTP</span><span class="o">/</span><span class="m">1.1</span> <span class="m">200</span> <span class="ne">OK</span>
 <span class="na">x-vsr-response-path</span><span class="o">:</span> <span class="l">upstream</span>
 <span class="na">x-vsr-selected-decision</span><span class="o">:</span> <span class="l">default-route</span>
 <span class="na">x-vsr-selected-confidence</span><span class="o">:</span> <span class="l">0.0000</span>
@@ -308,29 +239,17 @@ Redis    data-network
 <span class="na">x-vsr-routing-latency-ms</span><span class="o">:</span> <span class="l">2.664</span>
 </code></pre></div>
 <p>The confidence field looks alarming. Does a zero mean the model had no idea what to say? The decision was a catch-all with one fixed destination. That number describes a routing result. It says nothing about whether the answer is correct.</p>
-<p>Read the <a href="../lab/inference-results/phase01/hosted-summary.json">saved answer</a> offline and compare it with the direct control. This file keeps the model, text and token counts from 3 December. The headers, timing and log entries on this page come from that day's terminal output.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>python3<span class="w"> </span>-<span class="w"> </span><span class="s">&lt;&lt;'PY'</span>
-<span class="s">import json</span>
-<span class="s">from pathlib import Path</span>
-<span class="s">record = Path("lab/inference-results/phase01/hosted-summary.json")</span>
-<span class="s">chat = json.loads(record.read_text())["chat"]</span>
-<span class="s">print(chat["model"], chat["answer"])</span>
-<span class="s">print(chat["usage"])</span>
-<span class="s">PY</span>
-</code></pre></div>
-<div class="snippet"><div><span>text</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>gemini-2.5-flash-lite SR backend connected.
+<p>Read the <a href="../code/files/lab/inference-results/phase01/hosted-summary.json.html">saved answer</a> offline and compare it with the direct control. This file keeps the model, text and token counts from 3 December. The headers, timing and log entries on this page come from that day's terminal output.</p>
+<a class="view-code" href="../code/00/27.html" id="example-27">View code <span>Read the saved reply and usage</span></a>
+<div class="snippet" id="example-28"><div><span>Offline output</span><a aria-label="Source for this result. Read the saved reply and usage" href="../code/00/27.html">Source</a></div><pre tabindex="0"><code>gemini-2.5-flash-lite SR backend connected.
 {'completion_tokens': 4, 'prompt_tokens': 9, 'total_tokens': 13}
 </code></pre></div>
 <p>Three names, one request. The application asked for <code>auto</code>, the router chose <code>gemini-lab</code>, and the provider reported <code>gemini-2.5-flash-lite</code>. The answer and token counts matched November's control. How do we know Envoy actually contacted Google on 3 December?</p>
 <h3 id="find-the-same-request-in-two-logs">Find the same request in two logs<a aria-label="Link to Find the same request in two logs" class="anchor" href="#find-the-same-request-in-two-logs">#</a></h3>
 <p>Start with <code>x-vsr-response-path: upstream</code>. It tells us to look for a call to the provider. A gateway serving a cached answer could skip that call.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>docker<span class="w"> </span>logs<span class="w"> </span>--tail<span class="w"> </span><span class="m">1000</span><span class="w"> </span>sr-learning-vllm-sr-router-container<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-F<span class="w"> </span><span class="s1">'"routing_decision"'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>tail<span class="w"> </span>-n<span class="w"> </span><span class="m">5</span>
-docker<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>sr-learning-vllm-sr-envoy-container<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>tail<span class="w"> </span>-n<span class="w"> </span><span class="m">10</span><span class="w"> </span>/var/log/envoy_access.log
-</code></pre></div>
+<a class="view-code" href="../code/00/29.html" id="example-29">View code <span>Trace one request across both logs</span></a>
 <p>Match the router's <code>request_id</code> to the identifier in the Envoy access line. Two neighboring timestamps could belong to different customers. Here are the matching fields from the 3 December chat, shortened and aligned. The same identifier is replaced by <code>&lt;id&gt;</code> in both lines.</p>
-<div class="snippet"><div><span>text</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>05:53:51.498   Router   &lt;id&gt;  auto  default-route  gemini-lab
+<div class="snippet" id="example-30"><div><span>Recorded output</span><a aria-label="Source for this result. Trace one request across both logs" href="../code/00/29.html">Source</a></div><pre tabindex="0"><code>05:53:51.498   Router   &lt;id&gt;  auto  default-route  gemini-lab
 05:53:51.482Z  Envoy    &lt;id&gt;  POST /v1beta/openai/chat/completions
                               200  generativelanguage.googleapis.com  :443
 </code></pre></div>
@@ -339,11 +258,10 @@ docker<span class="w"> </span><span class="nb">exec</span><span class="w"> </spa
 <p>The client measured <strong>1.123495 seconds</strong> in this run. Routing took <strong>2.664 milliseconds</strong>. The rest includes the upstream trip and other processing. Subtracting the two wouldn't isolate time spent generating tokens.</p>
 <p>We even saw the return trip fail. A different Gemini model sent an extra <code>message.extra_content</code> field. This router version rejected it while decoding the reply and the client got a 502. The <a href="../notes/pools.html#the-502-that-came-from-the-other-direction">failure investigation</a> shows why an error at the front door can originate on the way back.</p>
 <h2 id="would-you-trust-that-green-light-now">Would you trust that green light now?<a aria-label="Link to Would you trust that green light now?" class="anchor" href="#would-you-trust-that-green-light-now">#</a></h2>
-<p>One last prediction. Suppose the backend stops accepting connections while the router keeps running. What do you expect from the three checks below?</p>
-<p>This offline command reads a <a href="../lab/inference-results/phase09/down.json">later controlled outage</a>. We used a separate local backend for this test. No one shut down Google.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>python3<span class="w"> </span>-B<span class="w"> </span>tools/first_requests.py<span class="w"> </span>outage
-</code></pre></div>
-<div class="snippet"><div><span>text</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>Later outage experiment | phase09/down.json
+<p>One last prediction. Suppose the backend stops accepting connections while the router keeps running. What would you expect from a management check, a direct call to the backend and a chat through Envoy?</p>
+<p>The three results come from a <a href="../code/files/lab/inference-results/phase09/down.json.html">later controlled outage</a>. We used a separate local backend for this test. No one shut down Google.</p>
+<a class="view-code" href="../code/00/31.html" id="example-31">View code <span>Review the recorded backend outage</span></a>
+<div class="snippet" id="example-32"><div><span>Offline output</span><a aria-label="Source for this result. Review the recorded backend outage" href="../code/00/31.html">Source</a></div><pre tabindex="0"><code>Later outage experiment | phase09/down.json
 Management       HTTP 200  healthy
 Direct backend   Connection refused
 Chat via Envoy   HTTP 503
@@ -351,8 +269,7 @@ Chat via Envoy   HTTP 503
 <p>There it is. The receptionist answered. The light didn't work.</p>
 <p>If I had a minute to check the shop now, I'd send a harmless question through the customer's entrance and inspect the answer. If that failed, I'd use the management check, the direct control and the matching log entries to narrow down where. <a href="https://www.rfc-editor.org/rfc/rfc9110.html#section-15.3.1">HTTP 200</a> was telling the truth both times. We had to ask the right question.</p>
 <p>If you started the hosted lab and want to run the order example, <strong>leave the stack running</strong> for Chapter 1. If you're finishing here, use the original shell to stop your stack.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="o">(</span><span class="nb">cd</span><span class="w"> </span><span class="s2">"</span><span class="nv">$SR_LAB_DIR</span><span class="s2">"</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>.venv/bin/vllm-sr<span class="w"> </span>stop<span class="w"> </span>--target<span class="w"> </span>docker<span class="w"> </span>--runtime<span class="w"> </span>docker<span class="o">)</span>
-</code></pre></div>
+<a class="view-code" href="../code/00/33.html" id="example-33">View code <span>Stop the local gateway stack</span></a>
 <h2 id="the-second-message">The second message<a aria-label="Link to The second message" class="anchor" href="#the-second-message">#</a></h2>
 <p>The customer finally types, “Remember my order number. It's ORD-42. Just say ‘Noted.’” The assistant says “Noted.” A moment later the customer asks for the number back.</p>
 <p>Take your finger and trace that second request on our diagram. The new question doesn't contain the number. The first answer doesn't either. <strong>At which arrow could the missing words come back in?</strong> <a href="semantic-router.html">Let's open the envelope.</a></p>

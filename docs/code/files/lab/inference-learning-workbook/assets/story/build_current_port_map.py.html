@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>build_current_port_map.py · Inside Inference</title><meta name="description" content="build_current_port_map.py · Code and data from Inside Inference"><meta name="author" content="Sharan Harsoor">
+<link rel="canonical" href="https://sharanharsoor.github.io/inside-inference/code/files/lab/inference-learning-workbook/assets/story/build_current_port_map.py.html"><meta property="og:title" content="build_current_port_map.py · Inside Inference"><meta property="og:type" content="article"><meta property="og:description" content="build_current_port_map.py · Code and data from Inside Inference">
+<link rel="icon" href="../../../../../../theme/mark.svg"><link rel="preload" href="../../../../../../theme/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../../../theme/reader.css"><link rel="stylesheet" href="../../../../../../theme/code.css">
+<script defer src="../../../../../../theme/read.js"></script></head><body data-root="../../../../../../">
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast wide"><a class="brand" href="../../../../../../index.html"><img width="32" height="32" alt="" src="../../../../../../theme/mark.svg">Inside Inference</a><nav aria-label="Main"><a  href="../../../../../../index.html#chapters">Chapters</a><a  href="../../../../../../field-notes.html">Field notes</a><a  href="../../../../../../laboratory.html">Labs</a><a  href="../../../../../../about.html">About</a></nav>
+<div class="actions"><button data-search title="Search (⌘ K or Ctrl K)" aria-label="Search articles and labs" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg></button><a href="https://github.com/sharanharsoor/inside-inference" aria-label="GitHub repository" title="GitHub"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.45 11.45 0 0 0-3.62 22.31c.57.1.78-.25.78-.55v-2.12c-3.19.69-3.86-1.34-3.86-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.25.73-1.54-2.54-.28-5.22-1.27-5.22-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.15 1.17a11.2 11.2 0 0 1 5.73 0c2.18-1.48 3.14-1.17 3.14-1.17.63 1.58.24 2.74.12 3.03.73.8 1.18 1.82 1.18 3.07 0 4.4-2.68 5.37-5.23 5.65.41.35.78 1.06.78 2.14v3.11c0 .3.2.66.79.55A11.45 11.45 0 0 0 12 .8Z"/></svg></a></div></header>
+<main id="main"><article class="source-page"><nav><a href="../../../../../../labs/semantic-router.html">← Operate the router</a></nav><div class="eyebrow">Complete file</div><h1>build_current_port_map.py</h1>
+            <p>lab/inference-learning-workbook/assets/story/build_current_port_map.py · <a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/assets/story/build_current_port_map.py">GitHub ↗</a></p><div class="snippet"><div><span>build_current_port_map.py</span><a href="../../../../../../lab/inference-learning-workbook/assets/story/build_current_port_map.py" download="build_current_port_map.py">Download</a><button type="button" data-copy hidden>Copy</button></div><pre tabindex="0"><code>"""Render the guided Phase 1 application's current port map.
+
+Writes only sibling Mermaid, SVG and PNG artifacts. The observations supplied
+by the learner are inputs to the drawing, not operations performed by this
+script. No Docker, API, model or credential access occurs here.
+"""
+
+from build_story_figures import Figure, BLUE, GREEN, INK, LINE, MUTED, PALE_BLUE, PALE_NEUTRAL
+
+
+def node(figure, x, y, width, height, title, body, fill=PALE_BLUE):
+    figure.rect(x, y, width, height, fill)
+    figure.text(x + width / 2, y + 23, title, 32, INK, "middle")
+    figure.text(x + width / 2, y + 80, body, 27, MUTED, "middle")
+
+
+def main():
+    f = Figure(1600, 1460, "Your current lab: listeners and outgoing connections",
+               "A client connects to Envoy through host publication 8899, Envoy initiates connections to Router ExtProc 50051 and Gemini HTTPS 443, and an operator connects to Router management through host publication 9080. Router metrics 9190 and ExtProc 50051 are published. The Redis 6379 path is an earlier observation, not a fresh post-recreation storage check. Outgoing source ports are automatic and unmeasured; replies reuse existing connections.")
+    f.text(50, 35, "Your current lab: listeners and outgoing connections", 40)
+    f.text(50, 105, "CLI/Router v0.4.0, Envoy design. Arrows point to destination listeners.", 29, MUTED)
+    f.text(50, 153, "e is a generic source-port placeholder; different connections can use different ports.", 27, MUTED)
+    f.text(50, 220, "On your Mac", 30, BLUE)
+    f.text(750, 220, "Container listeners", 30, BLUE)
+    f.text(1230, 220, "External service", 30, BLUE)
+
+    node(f, 50, 290, 470, 155, "Client", "source e → 127.0.0.1:8899")
+    node(f, 750, 290, 400, 155, "Envoy", "listens on 8899\noutgoing source: e")
+    node(f, 1230, 290, 320, 155, "Gemini", "HTTPS listener 443")
+    f.line([(520, 365), (750, 365)], BLUE, 3, True)
+    f.text(635, 300, "8899 → 8899", 27, BLUE, "middle")
+    f.text(635, 404, "host → container", 26, MUTED, "middle")
+    f.line([(1150, 365), (1230, 365)], BLUE, 3, True)
+    f.text(1190, 490, "e → 443", 27, BLUE, "middle")
+
+    node(f, 50, 680, 470, 155, "You / administration client", "source e → 127.0.0.1:9080")
+    node(f, 750, 650, 400, 290, "Semantic Router", "Management: 9080\nExtProc: 50051\nMetrics: 9190\noutgoing source: e")
+    f.line([(520, 755), (750, 755)], BLUE, 3, True)
+    f.text(635, 690, "9080 → 9080", 27, BLUE, "middle")
+    f.text(635, 795, "host → container", 26, MUTED, "middle")
+    f.line([(845, 445), (845, 650)], BLUE, 3, True)
+    f.text(880, 535, "e → 50051\nvia container DNS", 28, BLUE)
+
+    f.text(50, 900, "Also published on the Mac", 29)
+    f.text(50, 955, "127.0.0.1:50051 → Router:50051", 27, MUTED)
+    f.text(50, 998, "127.0.0.1:9190 → Router:9190", 27, MUTED)
+    f.text(50, 1041, "Metrics publication observed; endpoint not probed.", 26, MUTED)
+    f.text(50, 1110, "Earlier Redis publication only:", 28, MUTED)
+    f.text(50, 1155, "127.0.0.1:6379 → Redis:6379", 27, MUTED)
+
+    node(f, 750, 1080, 400, 125, "Redis", "listener 6379, earlier check", PALE_NEUTRAL)
+    f.line([(845, 940), (845, 1080)], MUTED, 3, True, True)
+    f.text(900, 975, "e → 6379\nResponses storage only", 27, MUTED)
+
+    f.line([(50, 1250), (1550, 1250)], LINE, 2)
+    f.text(50, 1290, "v0.4.0 Envoy lab, 3 Dec 2026: chat 8899 and management 9080 returned HTTP 200.", 29, INK)
+    f.text(50, 1340, "Dashed Redis path: earlier storage evidence, not rechecked after the latest recreation.", 27, MUTED)
+    f.text(50, 1390, "Replies reuse established connections. There is no separate response port.", 27, MUTED)
+    f.save("current-port-map", """
+%% CLI/Router v0.4.0 legacy Envoy design, learner observations dated 3 December 2026.
+flowchart TB
+    subgraph HOST[On the Mac]
+        C[Client: automatic source port e]
+        O[Administration client: automatic source port e]
+        P8899[127.0.0.1:8899 publication]
+        P9080[127.0.0.1:9080 publication]
+        P50051[127.0.0.1:50051 publication]
+        P9190[127.0.0.1:9190 publication, endpoint not probed]
+        P6379[Earlier publication only: 127.0.0.1:6379]
+    end
+    subgraph CONTAINERS[Container listeners]
+        E[Envoy: listener 8899, outgoing source e]
+        R[Router: management9080, ExtProc50051, metrics9190, outgoing source e]
+        D[Redis: listener6379, earlier storage check]
+    end
+    G[Gemini: HTTPS listener443]
+    C --&gt; P8899 --&gt;|host8899 to container8899| E
+    O --&gt; P9080 --&gt;|host9080 to container9080| R
+    P50051 --&gt;|host50051 to container50051| R
+    P9190 --&gt;|host9190 to container9190| R
+    E --&gt;|source e to destination50051 via container DNS| R
+    E --&gt;|source e to destination443| G
+    R -.-&gt;|source e to destination6379, Responses storage only| D
+    P6379 -.-&gt;|earlier publication, not a fresh connectivity test| D
+    NOTE[Arrows show initiation. Replies reuse established connections. e is a generic source-port placeholder; different connections can use different values. Actual source ports were not measured.]
+""")
+
+
+if __name__ == "__main__":
+    main()
+</code></pre></div>
+            <h2 id="uses">Where this file is used</h2><ul><li><a href="../../../../../../labs/semantic-router.html">Operate the router</a></li></ul><p><a href="../../../../../../inside-inference-code.zip">Download all chapters’ code and data (ZIP)</a></p></article></main>
+<footer class="wide"><a class="brand" href="../../../../../../index.html"><img width="32" height="32" alt="" src="../../../../../../theme/mark.svg">Inside Inference</a><span>Written by <a href="https://github.com/sharanharsoor">Sharan Harsoor</a></span><a href="https://github.com/sharanharsoor/inside-inference/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="#main">Back to top ↑</a></footer>
+<dialog aria-label="Search"><form method="dialog"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg><input type="search" placeholder="Search chapters, notes and labs" aria-label="Search chapters, notes and labs" autocomplete="off"><button aria-label="Close search">Esc</button></form><div id="matches" aria-live="polite"></div></dialog>
+</body></html>

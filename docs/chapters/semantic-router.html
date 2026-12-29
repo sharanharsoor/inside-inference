@@ -10,7 +10,7 @@
 <div class="actions"><button data-search title="Search (⌘ K or Ctrl K)" aria-label="Search articles and labs" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg></button><a href="https://github.com/sharanharsoor/inside-inference" aria-label="GitHub repository" title="GitHub"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.45 11.45 0 0 0-3.62 22.31c.57.1.78-.25.78-.55v-2.12c-3.19.69-3.86-1.34-3.86-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.25.73-1.54-2.54-.28-5.22-1.27-5.22-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.15 1.17a11.2 11.2 0 0 1 5.73 0c2.18-1.48 3.14-1.17 3.14-1.17.63 1.58.24 2.74.12 3.03.73.8 1.18 1.82 1.18 3.07 0 4.4-2.68 5.37-5.23 5.65.41.35.78 1.06.78 2.14v3.11c0 .3.2.66.79.55A11.45 11.45 0 0 0 12 .8Z"/></svg></a></div></header>
 <main id="main"><article class="reading">
     <header class="intro"><div class="eyebrow">Chapter 01 &nbsp; / &nbsp; Semantic Router</div><h1>Who remembered the order number?</h1><div class="lede"><p>The assistant remembered <code>ORD-42</code> perfectly. Then we replaced the language model with a few lines of Python that had no memory of the conversation. It remembered just as well.</p></div>
-    <div class="by">Sharan Harsoor &nbsp; · &nbsp; 19 min read · <a href="../labs/semantic-router.html">Run the lab</a></div><details class="toc"><summary>In this article</summary><a href="#the-most-useful-answer-was-noted">The most useful answer was “Noted.”</a><a href="#give-one-turn-a-name">Give one turn a name</a><a href="#find-the-coat">Find the coat</a><a href="#two-things-you-can-do-with-the-same-ticket">Two things you can do with the same ticket</a><a href="#open-the-envelope-at-the-receiving-end">Open the envelope at the receiving end</a><a href="#seven-requests-four-visits">Seven requests, four visits</a><a href="#where-would-you-keep-a-real-customers-history">Where would you keep a real customer&#x27;s history?</a><a href="#what-survives-a-restart">What survives a restart?</a><a href="#one-digit-more">One digit more</a></details></header>
+    <div class="by">Sharan Harsoor &nbsp; · &nbsp; 19 min read · <a href="../labs/semantic-router.html">Run the lab</a> · <a href="../inside-inference-code.zip" download>Code &amp; data (ZIP)</a></div><details class="toc"><summary>In this article</summary><a href="#the-most-useful-answer-was-noted">The most useful answer was “Noted.”</a><a href="#give-one-turn-a-name">Give one turn a name</a><a href="#find-the-coat">Find the coat</a><a href="#two-things-you-can-do-with-the-same-ticket">Two things you can do with the same ticket</a><a href="#open-the-envelope-at-the-receiving-end">Open the envelope at the receiving end</a><a href="#seven-requests-four-visits">Seven requests, four visits</a><a href="#where-would-you-keep-a-real-customers-history">Where would you keep a real customer&#x27;s history?</a><a href="#what-survives-a-restart">What survives a restart?</a><a href="#one-digit-more">One digit more</a></details></header>
     <div class="prose">
 <h2 id="the-most-useful-answer-was-noted">The most useful answer was “Noted.”<a aria-label="Link to The most useful answer was “Noted.”" class="anchor" href="#the-most-useful-answer-was-noted">#</a></h2>
 <p>The customer from <a href="the-request.html">Chapter 0</a> is back. Here's the exchange so far, shortened to fit a phone screen.</p>
@@ -27,89 +27,37 @@
 <li><strong>The shop conversation</strong> ran through Envoy on 8899 to a real Gemini model. It tells us what the customer saw. The hosted commands below are optional and use the running Chapter 0 stack. Each hosted POST can incur a charge. Use only the invented order number.</li>
 <li><strong>The repeat experiment</strong> runs on 9199 with a local Python program standing in for the model. It lets us open the envelope at the receiving end. You can <a href="#open-the-envelope-at-the-receiving-end">jump to that experiment</a> with no provider account.</li>
 </ul>
-<p><strong>Reading offline?</strong> Follow the printed results and run only the commands that start with <code>python3 -B tools/first_requests.py</code>. Use Python 3.9 or later at the root of a <a href="https://github.com/sharanharsoor/inside-inference">full copy of the book</a>. The <a href="#ask-a-new-question-about-a">first offline check</a> comes just after the follow-up question.</p>
+<p><strong>Reading offline?</strong> The printed results tell the whole story. To check them yourself, open the examples that read the saved records with <code>tools/first_requests.py</code>. Use Python 3.9 or later at the root of a <a href="https://github.com/sharanharsoor/inside-inference">full copy of the book</a>. The <a href="#ask-a-new-question-about-a">first offline check</a> comes just after the follow-up question.</p>
 <h3 id="turn-a-the-customer-gives-us-a-fact">Turn A, the customer gives us a fact<a aria-label="Link to Turn A, the customer gives us a fact" class="anchor" href="#turn-a-the-customer-gives-us-a-fact">#</a></h3>
-<p>If you're running the hosted example, use the original Chapter 0 shell with <code>SR_LAB_DIR</code> and <code>SR_BOOK</code> set. We'll save the reply in a fresh private directory. Stop if a command fails. Which words would the gateway need to keep from the request and the reply to reconstruct both sides of the conversation?</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="nv">orders</span><span class="o">=</span><span class="k">$(</span>mktemp<span class="w"> </span>-d<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">SR_LAB_DIR</span><span class="p">:?Use the Chapter 0 shell</span><span class="si">}</span><span class="s2">/orders.XXXXXXXX"</span><span class="k">)</span><span class="w"> </span><span class="o">&amp;&amp;</span>
-<span class="nv">gateway</span><span class="o">=</span>http://127.0.0.1:8899<span class="w"> </span><span class="o">&amp;&amp;</span>
-curl<span class="w"> </span>--fail<span class="w"> </span>--silent<span class="w"> </span>--show-error<span class="w"> </span>--max-time<span class="w"> </span><span class="m">90</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-H<span class="w"> </span><span class="s1">'Content-Type: application/json'</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--output<span class="w"> </span><span class="s2">"</span><span class="nv">$orders</span><span class="s2">/a.json"</span><span class="w"> </span>--write-out<span class="w"> </span><span class="s1">'HTTP %{http_code}\n'</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--data-binary<span class="w"> </span>@-<span class="w"> </span><span class="s2">"</span><span class="nv">$gateway</span><span class="s2">/v1/responses"</span><span class="w"> </span><span class="s">&lt;&lt;'JSON'</span>
-<span class="s">{</span>
-<span class="s">  "model": "auto",</span>
-<span class="s">  "input": "Remember for this conversation: my order number is ORD-42. Reply only: Noted.",</span>
-<span class="s">  "store": true,</span>
-<span class="s">  "stream": false,</span>
-<span class="s">  "max_output_tokens": 128,</span>
-<span class="s">  "reasoning": {"effort": "none"}</span>
-<span class="s">}</span>
-<span class="s">JSON</span>
-</code></pre></div>
+<p>If you're running the hosted example, use the original Chapter 0 shell with <code>SR_LAB_DIR</code> and <code>SR_BOOK</code> set. We'll save the reply in a fresh private directory. Stop if a command fails. The customer gives us <code>ORD-42</code> and asks for just “Noted.” We send those words as <code>input</code> and set <code>store</code> to <code>true</code>. Which words would the gateway need to keep to reconstruct both sides of the conversation?</p>
+<a class="view-code" href="../code/01/01.html" id="example-01">View code <span>Save the first turn through Envoy</span></a>
 <p>Look for HTTP 200 on your run. The original 3 December notes preserved the response bodies for both hosted POSTs but omitted their HTTP status lines. We'll check that the first response completed and that its ID is safe to use in a URL.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="nv">first_id</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>python3<span class="w"> </span>-<span class="w"> </span><span class="s2">"</span><span class="nv">$orders</span><span class="s2">/a.json"</span><span class="w"> </span><span class="s">&lt;&lt;'PY'</span>
-<span class="s">import json, re, sys</span>
-<span class="s">with open(sys.argv[1]) as f:</span>
-<span class="s">    a = json.load(f)</span>
-<span class="s">if a.get("status") != "completed":</span>
-<span class="s">    raise SystemExit("The first response did not complete")</span>
-<span class="s">if not re.fullmatch(r"resp_[A-Za-z0-9_-]+", a.get("id") or ""):</span>
-<span class="s">    raise SystemExit("Unexpected response ID")</span>
-<span class="s">print(a["id"])</span>
-<span class="s">PY</span>
-<span class="k">)</span><span class="s2">"</span><span class="w"> </span><span class="o">&amp;&amp;</span>
-python3<span class="w"> </span>-<span class="w"> </span><span class="s2">"</span><span class="nv">$orders</span><span class="s2">/a.json"</span><span class="w"> </span><span class="s">&lt;&lt;'PY'</span>
-<span class="s">import json, sys</span>
-<span class="s">with open(sys.argv[1]) as f:</span>
-<span class="s">    a = json.load(f)</span>
-<span class="s">print(a["model"], a["status"], a["output_text"])</span>
-<span class="s">print(a["usage"]["input_tokens"], a["usage"]["output_tokens"])</span>
-<span class="s">PY</span>
-</code></pre></div>
-<div class="snippet"><div><span>text</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>gemini-2.5-flash-lite completed Noted.
+<a class="view-code" href="../code/01/02.html" id="example-02">View code <span>Validate and capture the response ID</span></a>
+<div class="snippet" id="example-03"><div><span>Recorded output</span><a aria-label="Source for this result. Validate and capture the response ID" href="../code/01/02.html">Source</a></div><pre tabindex="0"><code>gemini-2.5-flash-lite completed Noted.
 21 3
 </code></pre></div>
 <p>Twenty-one input tokens, three output tokens. The response ID began with <code>resp_</code>. We'll call it <strong>A</strong>. It's different from the request ID we matched in two logs in Chapter 0. A request ID helps an operator trace one trip. This response ID gives a client a reference to a result.</p>
 <p>What did <code>store: true</code> mean? The client asked the gateway to retain this turn. The <strong>server configuration</strong> selected Redis as the place to keep it. The application didn't send a Redis address or a database password.</p>
 <h2 id="find-the-coat">Find the coat<a aria-label="Link to Find the coat" class="anchor" href="#find-the-coat">#</a></h2>
 <p>Let's look at the evidence in increasing order of strength. First we saw Docker report that the Redis container was running. Then we looked at the router's configuration and startup log.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>docker<span class="w"> </span>logs<span class="w"> </span>--tail<span class="w"> </span><span class="m">5000</span><span class="w"> </span>sr-learning-vllm-sr-router-container<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s1">'"(redis_store_initialized|response_api_initialized)"'</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span><span class="p">|</span><span class="w"> </span>tail<span class="w"> </span>-n<span class="w"> </span><span class="m">2</span>
-</code></pre></div>
+<a class="view-code" href="../code/01/04.html" id="example-04">View code <span>Check how the router initialized storage</span></a>
 <p>Selected fields from those events, grouped by event name, looked like this.</p>
-<div class="snippet"><div><span>text</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>redis_store_initialized    key_prefix="sr:"  ttl_seconds=86400
+<div class="snippet" id="example-05"><div><span>Recorded output</span><a aria-label="Source for this result. Check how the router initialized storage" href="../code/01/04.html">Source</a></div><pre tabindex="0"><code>redis_store_initialized    key_prefix="sr:"  ttl_seconds=86400
 response_api_initialized   backend="redis"
 </code></pre></div>
 <p>That tells us the router initialized its response store. We still haven't located <strong>this</strong> customer's turn. We need a read tied to A.</p>
 <p>In the recorded lab the key was <code>sr:response:</code> followed by the response ID. This is an implementation detail for our inspection. An application can use the public gateway API without knowing the key format.</p>
 <h3 id="ask-redis-about-one-key">Ask Redis about one key<a aria-label="Link to Ask Redis about one key" class="anchor" href="#ask-redis-about-one-key">#</a></h3>
-<p>Here's the hosted lab's <a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/assets/phase-01/redis_lab.py">read-only Redis helper</a>. It uses the managed configuration on the host and limits reads to the lab's response keys. It lets us inspect our synthetic example without printing a password or listing anyone else's conversations. Keep that directory private.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="nb">export</span><span class="w"> </span><span class="nv">SR_REDIS_CONFIG_FILE</span><span class="o">=</span><span class="s2">"</span><span class="nv">$SR_LAB_DIR</span><span class="s2">/.vllm-sr/storage-secrets/redis.sr-learning.conf"</span>
-<span class="nv">reader</span><span class="o">=</span><span class="s2">"</span><span class="nv">$SR_BOOK</span><span class="s2">/assets/phase-01/redis_lab.py"</span>
-<span class="nv">key</span><span class="o">=</span><span class="s2">"sr:response:</span><span class="nv">$first_id</span><span class="s2">"</span>
-python3<span class="w"> </span><span class="s2">"</span><span class="nv">$reader</span><span class="s2">"</span><span class="w"> </span>PING<span class="w"> </span><span class="o">&amp;&amp;</span>
-python3<span class="w"> </span><span class="s2">"</span><span class="nv">$reader</span><span class="s2">"</span><span class="w"> </span>TYPE<span class="w"> </span><span class="s2">"</span><span class="nv">$key</span><span class="s2">"</span><span class="w"> </span><span class="o">&amp;&amp;</span>
-python3<span class="w"> </span><span class="s2">"</span><span class="nv">$reader</span><span class="s2">"</span><span class="w"> </span>TTL<span class="w"> </span><span class="s2">"</span><span class="nv">$key</span><span class="s2">"</span>
-</code></pre></div>
-<div class="snippet"><div><span>text</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>PONG
+<p>Here's the hosted lab's <a href="../code/files/lab/inference-learning-workbook/assets/phase-01/redis_lab.py.html">read-only Redis helper</a>. It uses the managed configuration on the host and limits reads to the lab's response keys. It lets us inspect our synthetic example without printing a password or listing anyone else's conversations. Keep that directory private.</p>
+<a class="view-code" href="../code/01/06.html" id="example-06">View code <span>Check the key type and lifetime</span></a>
+<div class="snippet" id="example-07"><div><span>Recorded output</span><a aria-label="Source for this result. Check the key type and lifetime" href="../code/01/06.html">Source</a></div><pre tabindex="0"><code>PONG
 string
 84824
 </code></pre></div>
 <p><code>PONG</code> means that Redis answered the authenticated check. The key existed as a <strong>string</strong>. A string can contain a whole serialized JSON document. The last number is the <strong>time to live</strong>, measured in seconds. The configured lifetime was 86,400 seconds, one day. By the time we looked, 84,824 seconds remained. You'll see a different countdown on your run.</p>
 <p>Why ask for the type before asking for the value? Because <code>GET</code> is how Redis reads a string. Let's decode it and print just the fields we need.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>python3<span class="w"> </span><span class="s2">"</span><span class="nv">$reader</span><span class="s2">"</span><span class="w"> </span>GET<span class="w"> </span><span class="s2">"</span><span class="nv">$key</span><span class="s2">"</span><span class="w"> </span>&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$orders</span><span class="s2">/record.json"</span><span class="w"> </span><span class="o">&amp;&amp;</span>
-python3<span class="w"> </span>-<span class="w"> </span><span class="s2">"</span><span class="nv">$orders</span><span class="s2">/record.json"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$first_id</span><span class="s2">"</span><span class="w"> </span><span class="s">&lt;&lt;'PY'</span>
-<span class="s">import json, sys</span>
-<span class="s">with open(sys.argv[1]) as f:</span>
-<span class="s">    turn = json.load(f)</span>
-<span class="s">print("Same ID", turn["id"] == sys.argv[2])</span>
-<span class="s">print(turn["input"][0]["role"], turn["input"][0]["content"])</span>
-<span class="s">print(turn["output"][0]["role"], turn["output_text"])</span>
-<span class="s">print(turn["model"], turn["status"], turn["usage"]["total_tokens"])</span>
-<span class="s">PY</span>
-</code></pre></div>
-<div class="snippet"><div><span>text</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>Same ID True
+<a class="view-code" href="../code/01/08.html" id="example-08">View code <span>Read the stored turn from Redis</span></a>
+<div class="snippet" id="example-09"><div><span>Recorded output</span><a aria-label="Source for this result. Read the stored turn from Redis" href="../code/01/08.html">Source</a></div><pre tabindex="0"><code>Same ID True
 user Remember for this conversation: my order number is ORD-42. Reply only: Noted.
 assistant Noted.
 gemini-2.5-flash-lite completed 24
@@ -120,61 +68,26 @@ gemini-2.5-flash-lite completed 24
 <h2 id="two-things-you-can-do-with-the-same-ticket">Two things you can do with the same ticket<a aria-label="Link to Two things you can do with the same ticket" class="anchor" href="#two-things-you-can-do-with-the-same-ticket">#</a></h2>
 <p>Suppose the customer reloads the page. We want to show the acknowledgment again. Should we pay a model to come up with another version of “Noted.”?</p>
 <h3 id="read-a-again">Read A again<a aria-label="Link to Read A again" class="anchor" href="#read-a-again">#</a></h3>
-<p>The client can request the saved result through Envoy. No Redis library in the application, no prompt.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>curl<span class="w"> </span>--fail<span class="w"> </span>--silent<span class="w"> </span>--show-error<span class="w"> </span>--max-time<span class="w"> </span><span class="m">15</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--output<span class="w"> </span><span class="s2">"</span><span class="nv">$orders</span><span class="s2">/read.json"</span><span class="w"> </span>--write-out<span class="w"> </span><span class="s1">'HTTP %{http_code}\n'</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span><span class="s2">"</span><span class="nv">$gateway</span><span class="s2">/v1/responses/</span><span class="si">${</span><span class="nv">first_id</span><span class="p">:?Run the Turn A check</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="o">&amp;&amp;</span>
-python3<span class="w"> </span>-<span class="w"> </span><span class="s2">"</span><span class="nv">$orders</span><span class="s2">/read.json"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$first_id</span><span class="s2">"</span><span class="w"> </span><span class="s">&lt;&lt;'PY'</span>
-<span class="s">import json, sys</span>
-<span class="s">with open(sys.argv[1]) as f:</span>
-<span class="s">    saved = json.load(f)</span>
-<span class="s">print(saved["id"] == sys.argv[2], saved["output_text"])</span>
-<span class="s">print(saved["usage"]["input_tokens"], saved["usage"]["output_tokens"])</span>
-<span class="s">PY</span>
-</code></pre></div>
-<div class="snippet"><div><span>text</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>HTTP 200
+<p>The client sends a <code>GET</code> through Envoy, appending A's ID to <code>/v1/responses/</code>. There's no prompt. We'll check that the returned ID matches A, then read the answer and token counts.</p>
+<a class="view-code" href="../code/01/10.html" id="example-10">View code <span>Retrieve the reply through Envoy</span></a>
+<div class="snippet" id="example-11"><div><span>Recorded output</span><a aria-label="Source for this result. Retrieve the reply through Envoy" href="../code/01/10.html">Source</a></div><pre tabindex="0"><code>HTTP 200
 True Noted.
 21 3
 </code></pre></div>
-<p>The same usage numbers appeared again. Does that mean the model processed 24 more tokens? An old receipt still has a price printed on it. To find out whether anyone made another purchase, we'll count calls at the backend in a moment.</p>
+<p><code>True</code> means we got A's ID back. The same usage numbers appeared again. Does that mean the model processed 24 more tokens? An old receipt still has a price printed on it. To find out whether anyone made another purchase, we'll count calls at the backend in a moment.</p>
 <h3 id="ask-a-new-question-about-a">Ask a new question about A<a aria-label="Link to Ask a new question about A" class="anchor" href="#ask-a-new-question-about-a">#</a></h3>
-<p>The customer actually wants their order number. A plain GET can only give us the original result. To ask a new question, we send another POST. This can incur another Gemini charge. The first line checks that we still have A's ID before sending anything. Where is <code>ORD-42</code> in the body?</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>:<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">first_id</span><span class="p">:?Run the Turn A check</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="o">&amp;&amp;</span>
-curl<span class="w"> </span>--fail<span class="w"> </span>--silent<span class="w"> </span>--show-error<span class="w"> </span>--max-time<span class="w"> </span><span class="m">90</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-H<span class="w"> </span><span class="s1">'Content-Type: application/json'</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--output<span class="w"> </span><span class="s2">"</span><span class="nv">$orders</span><span class="s2">/b.json"</span><span class="w"> </span>--write-out<span class="w"> </span><span class="s1">'HTTP %{http_code}\n'</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--data-binary<span class="w"> </span>@-<span class="w"> </span><span class="s2">"</span><span class="nv">$gateway</span><span class="s2">/v1/responses"</span><span class="w"> </span><span class="s">&lt;&lt;JSON &amp;&amp;</span>
-<span class="s">{</span>
-<span class="s">  "model": "auto",</span>
-<span class="s">  "input": "What order number did I mention? Reply with the order number only.",</span>
-<span class="s">  "previous_response_id": "$first_id",</span>
-<span class="s">  "store": true,</span>
-<span class="s">  "stream": false,</span>
-<span class="s">  "max_output_tokens": 128,</span>
-<span class="s">  "reasoning": {"effort": "none"}</span>
-<span class="s">}</span>
-<span class="s">JSON</span>
-python3<span class="w"> </span>-<span class="w"> </span><span class="s2">"</span><span class="nv">$orders</span><span class="s2">/b.json"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$first_id</span><span class="s2">"</span><span class="w"> </span><span class="s">&lt;&lt;'PY'</span>
-<span class="s">import json, sys</span>
-<span class="s">with open(sys.argv[1]) as f:</span>
-<span class="s">    b = json.load(f)</span>
-<span class="s">if b["status"] != "completed" or not b.get("id") or b["id"] == sys.argv[2]:</span>
-<span class="s">    raise SystemExit("Expected a completed response with a new ID")</span>
-<span class="s">print(b["previous_response_id"] == sys.argv[2], b["output_text"])</span>
-<span class="s">print(b["usage"]["input_tokens"], b["usage"]["output_tokens"])</span>
-<span class="s">PY</span>
-</code></pre></div>
-<p>Here are the fields we read from the second response body.</p>
-<div class="snippet"><div><span>text</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>True ORD-42
+<p>The customer asks, “What order number did I mention? Reply with the order number only.” A plain GET can only give us the original result. This time we send a new POST with that one question as <code>input</code> and A's ID as <code>previous_response_id</code>. That's all the conversation we send. This can incur another Gemini charge.</p>
+<a class="view-code" href="../code/01/12.html" id="example-12">View code <span>Ask Gemini using the previous ID</span></a>
+<p>Does the reply point back to A? What does the assistant say this time?</p>
+<div class="snippet" id="example-13"><div><span>Recorded output</span><a aria-label="Source for this result. Ask Gemini using the previous ID" href="../code/01/12.html">Source</a></div><pre tabindex="0"><code>True ORD-42
 40 4
 </code></pre></div>
-<p>The unquoted <code>&lt;&lt;JSON</code> lets the shell insert the ID. The number itself is missing. The new reply has a new ID, <strong>B</strong>, with a link back to A. We asked the gateway to save B too, but we only checked A in Redis. The provider reported 40 input tokens even though the new question sounds short. That's a clue about added context. Token counts can't tell us which words crossed the wire.</p>
+<p><code>True</code> confirms the link back to A. The new reply has its own ID, <strong>B</strong>, and contains the very number missing from our question. If you open the command, the unquoted <code>&lt;&lt;JSON</code> is what lets the shell insert A's ID. We asked the gateway to save B too, but we only checked A in Redis. The provider reported 40 input tokens even though the new question sounds short. That's a clue about added context. Token counts can't tell us which words crossed the wire.</p>
 <figure><a href="../art/order-paths.svg"><img alt="A GET can finish at the router with the saved reply. A linked POST asks the router for context, then Envoy takes the expanded request to a backend for a fresh answer." height="472" loading="lazy" src="../art/order-paths.svg" width="600"/></a><figcaption>A GET can finish at the router with the saved reply. A linked POST asks the router for context, then Envoy takes the expanded request to a backend for a fresh answer.</figcaption></figure>
 <p>The <a href="https://github.com/vllm-project/semantic-router/blob/6573123715e214a9eaa3ad23372ee5157411e519/src/semantic-router/pkg/extproc/req_filter_response_api.go#L102-L181">router's request handler</a> gives us a prediction to test. Look for <code>GetConversationChain</code> on the continuation path. On the read path, the router can return an immediate response through Envoy. Both trips start at the same front door.</p>
-<p><strong>Offline check.</strong> Compare the <a href="../lab/inference-results/phase01/hosted-summary.json">retained fields from the hosted run</a> with the earlier connectivity test. This file omits live identifiers and full customer bodies. The helper checks the recorded ID comparison and the stored input marker.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>python3<span class="w"> </span>-B<span class="w"> </span>tools/first_requests.py<span class="w"> </span>chat
-</code></pre></div>
-<div class="snippet"><div><span>text</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>Hosted run | phase01/hosted-summary.json
+<p><strong>Offline check.</strong> Compare the <a href="../code/files/lab/inference-results/phase01/hosted-summary.json.html">retained fields from the hosted run</a> with the earlier connectivity test. This file omits live identifiers and full customer bodies. The helper checks the recorded ID comparison and the stored input marker.</p>
+<a class="view-code" href="../code/01/14.html" id="example-14">View code <span>Compare the saved Gemini replies</span></a>
+<div class="snippet" id="example-15"><div><span>Offline output</span><a aria-label="Source for this result. Compare the saved Gemini replies" href="../code/01/14.html">Source</a></div><pre tabindex="0"><code>Hosted run | phase01/hosted-summary.json
 Chat reported model gemini-2.5-flash-lite. Counts are in tokens.
 Operation        Input  Output  Reply
 Chat                 9       4  SR backend connected.
@@ -185,27 +98,18 @@ The saved ID matched. The stored input contained the order number.
 To see what reached a separate test backend, try the memory command.
 </code></pre></div>
 <p>If you launched the hosted stack for this chapter, this is the end of its part. Stop only that stack, using the original shell with the Chapter 0 variables.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="o">(</span><span class="nb">cd</span><span class="w"> </span><span class="s2">"</span><span class="nv">$SR_LAB_DIR</span><span class="s2">"</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>.venv/bin/vllm-sr<span class="w"> </span>stop<span class="w"> </span>--target<span class="w"> </span>docker<span class="w"> </span>--runtime<span class="w"> </span>docker<span class="o">)</span>
-</code></pre></div>
+<a class="view-code" href="../code/01/16.html" id="example-16">View code <span>Stop the gateway before local testing</span></a>
 <h2 id="open-the-envelope-at-the-receiving-end">Open the envelope at the receiving end<a aria-label="Link to Open the envelope at the receiving end" class="anchor" href="#open-the-envelope-at-the-receiving-end">#</a></h2>
 <p>Here's the most important change to the experiment. We'll keep the gateway and Redis in the picture, and put our own tiny program where the model service was. Now we can count every visit and inspect the exact messages that arrive. No guessing from a billing field.</p>
 <p>Imagine a clerk who can open one envelope at a time. The clerk is allowed to read every page inside. When the next envelope arrives, the clerk can only use the pages in that envelope. If yesterday's order number comes back, we should be able to point to the page that carried it.</p>
-<p>The <a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/assets/phase-01/retention_control.py">Python handler</a> records each delivery for us. Here's its answer rule, expanded for readability.</p>
-<div class="snippet"><div><span>python</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="n">messages</span> <span class="o">=</span> <span class="n">request</span><span class="p">[</span><span class="s2">"messages"</span><span class="p">]</span>
-<span class="k">if</span> <span class="s2">"Remember"</span> <span class="ow">in</span> <span class="nb">str</span><span class="p">(</span><span class="n">messages</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]):</span>
-    <span class="n">answer</span> <span class="o">=</span> <span class="s2">"Noted."</span>
-<span class="k">elif</span> <span class="s2">"ORD-42"</span> <span class="ow">in</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">messages</span><span class="p">):</span>
-    <span class="n">answer</span> <span class="o">=</span> <span class="s2">"ORD-42"</span>
-<span class="k">else</span><span class="p">:</span>
-    <span class="n">answer</span> <span class="o">=</span> <span class="s2">"UNKNOWN"</span>
-</code></pre></div>
-<p>Yes, the string <code>ORD-42</code> appears in the program. This is a detector. It will report the number only when the incoming messages contain it and the last message isn't the instruction to remember. The independent evidence is the message list it recorded. Its token counts are placeholders. We won't use them.</p>
-<p>The <a href="../lab/inference-learning-workbook/assets/phase-01/retention-8080.yaml">test configuration</a> disables answer caching. These questions take the fallback route to <code>fixture-b</code>, our handler on port 18002. There's no Gemini call here.</p>
+<p>The <a href="../code/files/lab/inference-learning-workbook/assets/phase-01/retention_control.py.html">Python handler</a> records each delivery for us. If the last message contains <code>Remember</code>, the handler says “Noted.” Otherwise it looks for <code>ORD-42</code> anywhere in the incoming messages. It repeats the number if it finds it and says <code>UNKNOWN</code> if it doesn't.</p>
+<a class="view-code" href="../code/01/17.html" id="example-17">View code <span>How the test handler chooses replies</span></a>
+<p>Of course, we wrote <code>ORD-42</code> into that rule. The program is a detector. The independent evidence is the message list it recorded. Its token counts are placeholders. We won't use them.</p>
+<p>The <a href="../code/files/lab/inference-learning-workbook/assets/phase-01/retention-8080.yaml.html">test configuration</a> disables answer caching. These questions take the fallback route to <code>fixture-b</code>, our handler on port 18002. There's no Gemini call here.</p>
 <h3 id="why-did-all-the-ports-change">Why did all the ports change?<a aria-label="Link to Why did all the ports change?" class="anchor" href="#why-did-all-the-ports-change">#</a></h3>
 <p>We ran the repeat in an isolated Docker stack named <code>deep-lab</code>. The launch setting <code>VLLM_SR_PORT_OFFSET=300</code> adds 300 to the <strong>host</strong> side of the Docker mappings. Predict the new public chat entrance by adding 300 to 8899. Now try the same calculation for the port Envoy uses <em>inside Docker</em> to consult the router. Should that one change?</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>python3<span class="w"> </span>-B<span class="w"> </span>tools/first_requests.py<span class="w"> </span>ports
-</code></pre></div>
-<div class="snippet"><div><span>text</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>Saved Docker bindings | phase01/base.json
+<a class="view-code" href="../code/01/18.html" id="example-18">View code <span>Read the recorded Docker port mappings</span></a>
+<div class="snippet" id="example-19"><div><span>Offline output</span><a aria-label="Source for this result. Read the recorded Docker port mappings" href="../code/01/18.html">Source</a></div><pre tabindex="0"><code>Saved Docker bindings | phase01/base.json
 Mac port    Container port    Purpose
 9199        8899              Envoy receives chat
 8380        8080              Router management
@@ -218,29 +122,20 @@ Inside Docker, Envoy uses 50051 and the router uses Redis on 6379.
 This health check sent no chat. Look for a delivery at the handler.
 </code></pre></div>
 <figure><a href="../art/order-stack.svg"><img alt="On the repeat stack the Mac enters at 9199 and 8380. Internal calls still reach the router on 50051 and Redis on 6379. Envoy calls the temporary handler back on the Mac at 18002." height="476" loading="lazy" src="../art/order-stack.svg" width="600"/></a><figcaption>On the repeat stack the Mac enters at 9199 and 8380. Internal calls still reach the router on 50051 and Redis on 6379. Envoy calls the temporary handler back on the Mac at 18002.</figcaption></figure>
-<p>For a compact version of the two traces, the original <a href="../art/sketches/two-networks.mmd">network sketch</a> and <a href="../art/sketches/retrieve-and-continue.mmd">message sequence</a> are available as editable Mermaid diagrams. The <a href="https://github.com/sharanharsoor/inside-inference/blob/main/tools/opening_figures.py">illustrated versions</a> use plain Python.</p>
-<p>The <a href="../lab/inference-results/phase01/base.json">binding record</a> includes a published 50351. Envoy already shares a network with the router, so it can dial the router's own name at 50051. The local handler lives on the other side of the boundary. Envoy reaches the Mac through <code>host.docker.internal:18002</code>. That listener was started by Python independently of the gateway.</p>
+<p>For a compact version of the two traces, the original <a href="../art/sketches/two-networks.mmd">network sketch</a> and <a href="../art/sketches/retrieve-and-continue.mmd">message sequence</a> are available as editable Mermaid diagrams. The <a href="../code/files/tools/opening_figures.py.html">illustrated versions</a> use plain Python.</p>
+<p>The <a href="../code/files/lab/inference-results/phase01/base.json.html">binding record</a> includes a published 50351. Envoy already shares a network with the router, so it can dial the router's own name at 50051. The local handler lives on the other side of the boundary. Envoy reaches the Mac through <code>host.docker.internal:18002</code>. That listener was started by Python independently of the gateway.</p>
 <h3 id="optional-live-repeat-without-a-model-account">Optional live repeat without a model account<a aria-label="Link to Optional live repeat without a model account" class="anchor" href="#optional-live-repeat-without-a-model-account">#</a></h3>
-<p>Use an isolated development machine. We tested Apple Silicon with a local Linux ARM64 Docker engine and OrbStack able to reach a loopback listener on the host. Other Docker networking setups may differ. Run from the repository root in a clean shell. The <a href="https://github.com/sharanharsoor/inside-inference/blob/main/tools/replay_orders.sh">launcher</a> checks the CLI, current Docker engine, stack names and ports. Leave conflicting services in place and use the saved records if those checks fail.</p>
-<p>If you already have the 0.4.0 CLI, export <code>SR_CLI</code> with its absolute path so the launcher can find it. Otherwise create a separate environment with <code>uv</code>.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="nv">cli_home</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>mktemp<span class="w"> </span>-d<span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/order-cli.XXXXXXXX"</span><span class="k">)</span><span class="s2">"</span><span class="w"> </span><span class="o">&amp;&amp;</span>
-uv<span class="w"> </span>venv<span class="w"> </span>--python<span class="w"> </span><span class="m">3</span>.12<span class="w"> </span><span class="s2">"</span><span class="nv">$cli_home</span><span class="s2">/.venv"</span><span class="w"> </span><span class="o">&amp;&amp;</span>
-uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>--python<span class="w"> </span><span class="s2">"</span><span class="nv">$cli_home</span><span class="s2">/.venv/bin/python"</span><span class="w"> </span><span class="s1">'vllm-sr==0.4.0'</span><span class="w"> </span><span class="o">&amp;&amp;</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">SR_CLI</span><span class="o">=</span><span class="s2">"</span><span class="nv">$cli_home</span><span class="s2">/.venv/bin/vllm-sr"</span>
-</code></pre></div>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="nv">ORDER_LAB</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>mktemp<span class="w"> </span>-d<span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/orders.XXXXXXXX"</span><span class="k">)</span><span class="s2">"</span><span class="w"> </span><span class="o">&amp;&amp;</span>
-<span class="nb">export</span><span class="w"> </span>ORDER_LAB<span class="w"> </span><span class="o">&amp;&amp;</span>
-bash<span class="w"> </span>tools/replay_orders.sh<span class="w"> </span>check
-</code></pre></div>
+<p>Use an isolated development machine. We tested Apple Silicon with a local Linux ARM64 Docker engine and OrbStack able to reach a loopback listener on the host. Other Docker networking setups may differ. Run from the repository root in a clean shell. The <a href="../code/files/tools/replay_orders.sh.html">launcher</a> checks the CLI, current Docker engine, stack names and ports. Leave conflicting services in place and use the saved records if those checks fail.</p>
+<p>If you already have the 0.4.0 CLI, export <code>SR_CLI</code> with its absolute path so the launcher can find it. Otherwise create a separate environment with <code>uv</code>. Either way, use a fresh working directory for <code>ORDER_LAB</code> and run the launcher's <code>check</code> stage before starting the stack.</p>
+<a class="view-code" href="../code/01/20.html" id="example-20">View code <span>Install the CLI for local replay</span></a>
+<a class="view-code" href="../code/01/21.html" id="example-21">View code <span>Check the local replay environment</span></a>
 <p>The first start may pull images. Keep the temporary directory private. It holds local service settings and credentials. <code>base</code> brings up the stack, starts the handler, sends all seven requests and stops the handler. The gateway stays up for the restart experiment.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>bash<span class="w"> </span>tools/replay_orders.sh<span class="w"> </span>base
-</code></pre></div>
-<p>If you prefer to issue the underlying commands yourself, the <a href="../lab/inference-learning-workbook/assets/phase-01/receipts.html#repeat-without-any-hosted-account">lab walkthrough</a> explains every stage. The live run writes a fresh <code>$ORDER_LAB/router/retention.json</code>. The next command reads <a href="../lab/inference-results/phase01/retention.json">the book's saved run</a>, so you can follow along even if you skipped the live setup.</p>
+<a class="view-code" href="../code/01/22.html" id="example-22">View code <span>Run seven requests against the handler</span></a>
+<p>If you prefer to issue the underlying commands yourself, the <a href="../lab/inference-learning-workbook/assets/phase-01/receipts.html#repeat-without-any-hosted-account">lab walkthrough</a> explains every stage. The live run writes a fresh <code>$ORDER_LAB/router/retention.json</code>. The table that follows comes from <a href="../code/files/lab/inference-results/phase01/retention.json.html">the book's saved run</a>, so you can follow along even if you skipped the live setup.</p>
 <h2 id="seven-requests-four-visits">Seven requests, four visits<a aria-label="Link to Seven requests, four visits" class="anchor" href="#seven-requests-four-visits">#</a></h2>
 <p>Before reading the result, place a bet. If I set <code>store</code> to <code>false</code> on the new question, can I still use a previously saved turn? And if a request returns a new ID, can I always retrieve it?</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>python3<span class="w"> </span>-B<span class="w"> </span>tools/first_requests.py<span class="w"> </span>memory
-</code></pre></div>
-<div class="snippet"><div><span>text</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>Local test handler | phase01/retention.json
+<a class="view-code" href="../code/01/23.html" id="example-23">View code <span>Count backend visits in saved requests</span></a>
+<div class="snippet" id="example-24"><div><span>Offline output</span><a aria-label="Source for this result. Count backend visits in saved requests" href="../code/01/23.html">Source</a></div><pre tabindex="0"><code>Local test handler | phase01/retention.json
    Operation             HTTP   Backend calls   Reply
 1. Save the first turn   200          1         Noted.
 2. Read the first ID     200          0         Noted.
@@ -255,7 +150,7 @@ Requests 3 and 4 used store=false. Request 4 added the first ID.
 </code></pre></div>
 <p>Start with <strong>requests 1 and 2</strong>. Same answer. One visit, then zero. The first POST gave the handler a sentence and asked it to generate a response. The GET returned a saved record without calling the handler. Now we have a measurement to go with our receipt analogy.</p>
 <p>Next, compare <strong>3 and 4</strong>. Same new question. Both ask the gateway to skip storing the new result. We change just one thing. Request 4 includes the ID from request 1. Here is the next part of the same output, drawn from the handler's <code>messages_seen</code> field.</p>
-<div class="snippet"><div><span>text</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>Messages at the handler for request 3
+<div class="snippet" id="example-25"><div><span>Offline output</span><a aria-label="Source for this result. Count backend visits in saved requests" href="../code/01/23.html">Source</a></div><pre tabindex="0"><code>Messages at the handler for request 3
   user       Which order number did I mention?
 
 Messages at the handler for request 4
@@ -264,9 +159,9 @@ Messages at the handler for request 4
   user       Which order number did I mention?
 </code></pre></div>
 <figure><a href="../art/order-envelope.svg"><img alt="The application sends one new question both times. Adding the first ID lets the gateway put two earlier messages into the second envelope. The handler logs one page versus three." height="458" loading="lazy" src="../art/order-envelope.svg" width="600"/></a><figcaption>The application sends one new question both times. Adding the first ID lets the gateway put two earlier messages into the second envelope. The handler logs one page versus three.</figcaption></figure>
-<p>That's the moment the mystery disappears. The client supplied one sentence and a reference. The handler received three messages. The number was in the <strong>first user message</strong>, exactly where we left it. You can inspect <a href="../lab/inference-results/phase01/retention.json">the complete seven requests</a> and compare <code>request</code> with <code>messages_seen</code> for yourself. This observation is specific to the controlled repeat. We had no equivalent view inside Google.</p>
+<p>That's the moment the mystery disappears. The client supplied one sentence and a reference. The handler received three messages. The number was in the <strong>first user message</strong>, exactly where we left it. You can inspect <a href="../code/files/lab/inference-results/phase01/retention.json.html">the complete seven requests</a> and compare <code>request</code> with <code>messages_seen</code> for yourself. This observation is specific to the controlled repeat. We had no equivalent view inside Google.</p>
 <p><strong>Request 5</strong> is the surprising 404. Request 4 got a perfectly good answer and a new response ID. We then tried to read that new ID. The end of the output explains what we found.</p>
-<div class="snippet"><div><span>text</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>Redis time to live after request 1 was 86,400 seconds.
+<div class="snippet" id="example-26"><div><span>Offline output</span><a aria-label="Source for this result. Count backend visits in saved requests" href="../code/01/23.html">Source</a></div><pre tabindex="0"><code>Redis time to live after request 1 was 86,400 seconds.
 Request 4 returned a new ID. Its key was absent (TTL -2).
 </code></pre></div>
 <p>Redis uses <a href="https://redis.io/docs/latest/commands/ttl/"><code>-2</code> for a missing key</a>. <code>previous_response_id</code> asked for a <strong>read of the past</strong>. <code>store: false</code> declined a <strong>write of the present</strong>. Both instructions took effect. This describes the response store. It makes no promise about access logs or a provider's separate retention policy.</p>
@@ -314,41 +209,32 @@ Request 4 returned a new ID. Its key was absent (TTL -2).
 <p>One last objection. Maybe our old ID worked because the router process was still alive. How could we make that explanation less likely?</p>
 <p>We'll restart the router while keeping Redis available. To make the change visible, we'll move the management listener. Now the two paths we drew in Chapter 0 do useful work. We can verify that the operator's entrance moved, then ask the customer's entrance for the <strong>original</strong> ID.</p>
 <h3 id="plan-the-move-before-making-it">Plan the move before making it<a aria-label="Link to Plan the move before making it" class="anchor" href="#plan-the-move-before-making-it">#</a></h3>
-<p>In the optional live lab, stay in the shell that ran <code>base</code>. Each command here depends on the preceding stage succeeding. The two supplied files differ in the management port. You can see the single-line change before asking the running router about it.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>grep<span class="w"> </span>-n<span class="w"> </span><span class="s1">'port: 808'</span><span class="w"> </span><span class="s2">"</span><span class="nv">$ORDER_LAB</span><span class="s2">/router"</span>/retention-808?.yaml
-bash<span class="w"> </span>tools/replay_orders.sh<span class="w"> </span>plan
-cat<span class="w"> </span><span class="s2">"</span><span class="nv">$ORDER_LAB</span><span class="s2">/router/merge-plan.json"</span>
-</code></pre></div>
-<div class="snippet"><div><span>json</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="p">{</span>
+<p>In the optional live lab, stay in the shell that ran <code>base</code>. Each command here depends on the preceding stage succeeding. The proposed file moves the management port inside the container from 8080 to 8081. Ask the running router to preview that single change with <code>config plan</code>.</p>
+<a class="view-code" href="../code/01/27.html" id="example-27">View code <span>Compare configurations and preview the move</span></a>
+<div class="snippet" id="example-28"><div><span>Recorded output</span><a aria-label="Source for this result. Compare configurations and preview the move" href="../code/01/27.html">Source</a></div><pre tabindex="0"><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">"valid"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"changed"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"mode"</span><span class="p">:</span><span class="w"> </span><span class="s2">"merge"</span>
 <span class="p">}</span>
 </code></pre></div>
-<p>If you want to see the exact call, here is the equivalent command from the <a href="https://github.com/sharanharsoor/inside-inference/blob/main/tools/replay_orders.sh">launcher</a>. It's a preview and safe to repeat <strong>before</strong> the move.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="s2">"</span><span class="nv">$SR_CLI</span><span class="s2">"</span><span class="w"> </span>config<span class="w"> </span>plan<span class="w"> </span>--config<span class="w"> </span><span class="s2">"</span><span class="nv">$ORDER_LAB</span><span class="s2">/router/retention-8081.yaml"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--endpoint<span class="w"> </span>http://127.0.0.1:8380<span class="w"> </span>--mode<span class="w"> </span>merge
-</code></pre></div>
+<p>If you want to see the exact call, here is the equivalent command from the <a href="../code/files/tools/replay_orders.sh.html">launcher</a>. It's a preview and safe to repeat <strong>before</strong> the move.</p>
+<a class="view-code" href="../code/01/29.html" id="example-29">View code <span>Ask the running router for a plan</span></a>
 <p>The launcher ran <code>config plan</code> against the active management address on 8380. Read <code>changed: true</code> as “the candidate would change something.” The launcher probed both ports immediately afterward. It still got a 200 on 8380 and a refused connection on 8381.</p>
 <p>Now we deliberately start the router with the <strong>complete</strong> 8081 file. The launcher's <code>move</code> stage validates the file and runs <code>serve --replace-active-config</code> with it. The earlier merge preview never became a command waiting to execute. Predict what will happen to 8380, 8381 and the chat entrance at 9199.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>bash<span class="w"> </span>tools/replay_orders.sh<span class="w"> </span>move
-</code></pre></div>
+<a class="view-code" href="../code/01/30.html" id="example-30">View code <span>Restart with the new management port</span></a>
 <p>Here are the first few lines from the live repeat.</p>
-<div class="snippet"><div><span>text</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>Starting deep-lab with router management on container port 8081.
+<div class="snippet" id="example-31"><div><span>Recorded output</span><a aria-label="Source for this result. Restart with the new management port" href="../code/01/30.html">Source</a></div><pre tabindex="0"><code>Starting deep-lab with router management on container port 8081.
 Router  Status unknown
 GET /health 8380 ConnectionRefusedError
 GET /health 8381 200
 </code></pre></div>
-<p>Pause on that contradiction. Would you restart the service again because the CLI printed <code>Status unknown</code>? The new port answered. The <a href="../lab/inference-results/phase01/retention-changed.json">seven requests on the moved stack</a> also worked. Let's restore the old listener and check the first ticket before deciding which observation to trust.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>bash<span class="w"> </span>tools/replay_orders.sh<span class="w"> </span>restore
-bash<span class="w"> </span>tools/replay_orders.sh<span class="w"> </span>stop
-</code></pre></div>
+<p>Pause on that contradiction. Would you restart the service again because the CLI printed <code>Status unknown</code>? The new port answered. The <a href="../code/files/lab/inference-results/phase01/retention-changed.json.html">seven requests on the moved stack</a> also worked. Let's restore the old listener and check the first ticket before deciding which observation to trust.</p>
+<a class="view-code" href="../code/01/32.html" id="example-32">View code <span>Restore the port and stop services</span></a>
 <p>The restore stage repeats the seven calls and separately fetches the very first ID from <code>base</code>. The stop stage leaves your private evidence in place. Docker volumes can remain. If you finish early, use the same stop command for the stack you created.</p>
 <p>On our repeat, the unused Redis volume survived shutdown. That matters if you run the exercise twice. The launcher's preflight refuses to borrow a previous stack's storage. You can inspect leftover resources with <code>docker volume ls --filter name=deep-lab</code>. Use a fresh environment if you need to preserve an earlier run.</p>
 <h3 id="compare-the-four-snapshots-offline">Compare the four snapshots offline<a aria-label="Link to Compare the four snapshots offline" class="anchor" href="#compare-the-four-snapshots-offline">#</a></h3>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>python3<span class="w"> </span>-B<span class="w"> </span>tools/first_requests.py<span class="w"> </span>restart
-</code></pre></div>
-<div class="snippet"><div><span>text</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>Management checks | phase01 snapshots and post-restart.json
+<a class="view-code" href="../code/01/33.html" id="example-33">View code <span>Compare the saved restart checks</span></a>
+<div class="snippet" id="example-34"><div><span>Offline output</span><a aria-label="Source for this result. Compare the saved restart checks" href="../code/01/33.html">Source</a></div><pre tabindex="0"><code>Management checks | phase01 snapshots and post-restart.json
 Checkpoint    8380      8381      Router via CLI      Chat port
 Baseline      200       refused   Running             9199
 Plan          200       refused   Running             9199
@@ -359,22 +245,20 @@ Original ID after both restarts | HTTP 200 | Noted.
 These are separate checks. They cannot show continuous uptime.
 </code></pre></div>
 <figure><a href="../art/order-restart.svg"><img alt="Planning leaves the old management listener in place. Activation moves it, and restoration brings it back. The final read uses the original ID, even though each run also creates new ones." height="394" loading="lazy" src="../art/order-restart.svg" width="600"/></a><figcaption>Planning leaves the old management listener in place. Activation moves it, and restoration brings it back. The final read uses the original ID, even though each run also creates new ones.</figcaption></figure>
-<p>Compare <a href="../lab/inference-results/phase01/planned.json">the plan</a>, <a href="../lab/inference-results/phase01/changed.json">the move</a> and <a href="../lab/inference-results/phase01/restored.json">the restoration</a>. A host port of 8381 maps to container port 8081. The gateway still published 9199 at each checkpoint. The <a href="../lab/inference-results/phase01/post-restart.json">final lookup</a> matched the original ID and the original answer. We demonstrated survival across these router restarts with Redis available. Losing the Redis data or waiting a day would test different things.</p>
+<p>Compare <a href="../code/files/lab/inference-results/phase01/planned.json.html">the plan</a>, <a href="../code/files/lab/inference-results/phase01/changed.json.html">the move</a> and <a href="../code/files/lab/inference-results/phase01/restored.json.html">the restoration</a>. A host port of 8381 maps to container port 8081. The gateway still published 9199 at each checkpoint. The <a href="../code/files/lab/inference-results/phase01/post-restart.json.html">final lookup</a> matched the original ID and the original answer. We demonstrated survival across these router restarts with Redis available. Losing the Redis data or waiting a day would test different things.</p>
 <p>I ran the <a href="https://github.com/sharanharsoor/inside-inference/blob/main/examples/order-replay.json">published launcher again from a fresh directory</a>. At each of the three running configurations, seven client requests produced four visits to the handler. Every linked request delivered the same three messages as its manual counterpart. The final GET, counted separately, recovered the original “Noted.” The record keeps the messages and measurements and omits response IDs.</p>
 <h3 id="the-small-bug-hidden-inside-a-successful-experiment">The small bug hidden inside a successful experiment<a aria-label="Link to The small bug hidden inside a successful experiment" class="anchor" href="#the-small-bug-hidden-inside-a-successful-experiment">#</a></h3>
 <p>The CLI result bothered me. The router could be healthy and the tool checking it could be looking in the wrong place. How would you write a test that caught both an old hard-coded default and a new implementation that simply read the most recently edited file?</p>
 <p>Give the test <strong>three different numbers</strong>. Use 8080 as the default, 9095 as the port the running service started with, and 9096 in the editable file. Make the simulated health check succeed only on 9095.</p>
 <p>The <a href="https://github.com/vllm-project/semantic-router/blob/6573123715e214a9eaa3ad23372ee5157411e519/src/vllm-sr/cli/runtime_service_status.py#L52-L57">0.4.0 status check</a> uses the default management port inside the container. Once the listener moves, even a perfectly healthy router can look unreachable to that check.</p>
-<p>That's the idea behind <a href="https://github.com/vllm-project/semantic-router/blob/ef6630708e67e887c50fc720b22873445ca57723/src/vllm-sr/tests/test_core_status.py#L20">the upstream test</a>. The <a href="../lab/inference-results/phase01/regression.json">recorded regression replay</a> shows the earlier implementation passing two cases and failing the custom one. The revision passed all three. The <a href="https://github.com/vllm-project/semantic-router/blob/b7f9e3584b4852011d3fabfcf0c895ec302d1919/src/vllm-sr/cli/runtime_service_status.py#L91-L119">revised status probe</a> first looks for the port recorded at startup. If that record is unavailable, it checks the runtime configuration. The test exercises that fallback. Those test results explain the kind of failure we saw. Our terminal output alone didn't capture the exact URL the old CLI tried.</p>
+<p>That's the idea behind <a href="https://github.com/vllm-project/semantic-router/blob/ef6630708e67e887c50fc720b22873445ca57723/src/vllm-sr/tests/test_core_status.py#L20">the upstream test</a>. The <a href="../code/files/lab/inference-results/phase01/regression.json.html">recorded regression replay</a> shows the earlier implementation passing two cases and failing the custom one. The revision passed all three. The <a href="https://github.com/vllm-project/semantic-router/blob/b7f9e3584b4852011d3fabfcf0c895ec302d1919/src/vllm-sr/cli/runtime_service_status.py#L91-L119">revised status probe</a> first looks for the port recorded at startup. If that record is unavailable, it checks the runtime configuration. The test exercises that fallback. Those test results explain the kind of failure we saw. Our terminal output alone didn't capture the exact URL the old CLI tried.</p>
 <p>If you're following the code, <a href="https://github.com/vllm-project/semantic-router/issues/5643">issue 5643</a> and <a href="https://github.com/vllm-project/semantic-router/pull/5652">PR 5652</a> concern the status check. <a href="https://github.com/vllm-project/semantic-router/issues/5662">Issue 5662</a> and <a href="https://github.com/vllm-project/semantic-router/pull/5846">PR 5846</a> ask a related question about whether a management address belongs to the local stack. We tried that in a <a href="../lab/inference-learning-workbook/assets/phase-01/staging.html">separate staging experiment</a> with two later CLI revisions and a different host offset.</p>
 <p>The revised tool saved a candidate for the next start. Applying it again printed <code>unchanged</code>. Yet health still answered on 8471 and a restart was pending. Only after <code>serve</code> did the listener move to 8470. The router also reported a tracing change, so the port alone can't explain the restart requirement. That one word, <em>unchanged</em>, was as easy to overread as <em>healthy</em> at the beginning of Chapter 0. Which thing was unchanged? The saved file.</p>
 <h2 id="one-digit-more">One digit more<a aria-label="Link to One digit more" class="anchor" href="#one-digit-more">#</a></h2>
 <p>The customer at the shop can now pick up a conversation. You can point to the record that supplied the missing words, the component that assembled them and the request that paid for a new answer.</p>
 <p>Someone proposes a way to save that last call. “If another customer asks almost the same question, why don't we just give them the answer we already have?”</p>
-<p>Write these two questions on separate lines.</p>
-<div class="snippet"><div><span>text</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>What is the total on invoice number 17?
-What is the total on invoice number 18?
-</code></pre></div>
+<p>Write “What is the total on invoice number 17?” on one line. Copy the question onto the next line and change <code>17</code> to <code>18</code>.</p>
+<a class="view-code" href="../code/01/35.html" id="example-35">View code <span>Compare invoices 17 and 18</span></a>
 <p>Almost all the words match. Only one digit changes. This time the most useful number to watch is the one our clerk counted. <strong>Did the second question ever reach the backend?</strong></p>
 <p><a href="model-selection.html">Chapter 2 opens the invoice ledger.</a></p>
 </div><section class="related"><h2>Keep exploring</h2><p><a href="../labs/semantic-router.html">Operate the router</a> <span class="arrow" aria-hidden="true">→</span></p><p><a href="../lab/inference-learning-workbook/assets/phase-01/receipts.html">The same request after a restart</a> <span class="arrow" aria-hidden="true">→</span></p><p><a href="../lab/inference-learning-workbook/assets/phase-01/staging.html">When is a saved change actually live?</a> <span class="arrow" aria-hidden="true">→</span></p><p><a href="../notes/ports.html">Which command opened the port?</a> <span class="arrow" aria-hidden="true">→</span></p><p><a href="../notes/pools.html">Did either model get the question?</a> <span class="arrow" aria-hidden="true">→</span></p><p><a href="../notes/reading.html">Where to look when the diagram ends</a> <span class="arrow" aria-hidden="true">→</span></p></section>

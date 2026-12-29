@@ -1,0 +1,10 @@
+export WORKBOOK_DIR="$PWD"
+export LEARN_ROOT="$HOME/Projects/learning/inference-lab"
+export PHASE3="$LEARN_ROOT/inference-foundations"
+export ENGINE_LAB="$LEARN_ROOT/engine-lab"
+export LAB7="$WORKBOOK_DIR/assets/phase-07"
+export PY3="$PHASE3/.venv/bin/python"
+mkdir -p "$LEARN_ROOT/phase-07"
+export RUN7="$(mktemp -d "$LEARN_ROOT/phase-07/run-XXXXXX")"
+printf 'Saving this run under %s\n' "$RUN7"
+python3 -B "$LAB7/test_verification.py" -v

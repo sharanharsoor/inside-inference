@@ -1,0 +1,5531 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>preempt48.json · Inside Inference</title><meta name="description" content="preempt48.json · Code and data from Inside Inference"><meta name="author" content="Sharan Harsoor">
+<link rel="canonical" href="https://sharanharsoor.github.io/inside-inference/code/files/lab/inference-results/phase05/preempt48.json.html"><meta property="og:title" content="preempt48.json · Inside Inference"><meta property="og:type" content="article"><meta property="og:description" content="preempt48.json · Code and data from Inside Inference">
+<link rel="icon" href="../../../../../theme/mark.svg"><link rel="preload" href="../../../../../theme/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../../theme/reader.css"><link rel="stylesheet" href="../../../../../theme/code.css">
+<script defer src="../../../../../theme/read.js"></script></head><body data-root="../../../../../">
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast wide"><a class="brand" href="../../../../../index.html"><img width="32" height="32" alt="" src="../../../../../theme/mark.svg">Inside Inference</a><nav aria-label="Main"><a  href="../../../../../index.html#chapters">Chapters</a><a  href="../../../../../field-notes.html">Field notes</a><a  href="../../../../../laboratory.html">Labs</a><a  href="../../../../../about.html">About</a></nav>
+<div class="actions"><button data-search title="Search (⌘ K or Ctrl K)" aria-label="Search articles and labs" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg></button><a href="https://github.com/sharanharsoor/inside-inference" aria-label="GitHub repository" title="GitHub"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.45 11.45 0 0 0-3.62 22.31c.57.1.78-.25.78-.55v-2.12c-3.19.69-3.86-1.34-3.86-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.25.73-1.54-2.54-.28-5.22-1.27-5.22-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.15 1.17a11.2 11.2 0 0 1 5.73 0c2.18-1.48 3.14-1.17 3.14-1.17.63 1.58.24 2.74.12 3.03.73.8 1.18 1.82 1.18 3.07 0 4.4-2.68 5.37-5.23 5.65.41.35.78 1.06.78 2.14v3.11c0 .3.2.66.79.55A11.45 11.45 0 0 0 12 .8Z"/></svg></a></div></header>
+<main id="main"><article class="source-page"><nav><a href="../../../../../lab/inference-learning-workbook/assets/phase-05/active-pressure.html">← 5.5B. What if both customers are still typing?</a></nav><div class="eyebrow">Complete file</div><h1>preempt48.json</h1>
+            <p>lab/inference-results/phase05/preempt48.json · <a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-results/phase05/preempt48.json">GitHub ↗</a></p><div class="snippet"><div><span>preempt48.json</span><a href="../../../../../lab/inference-results/phase05/preempt48.json" download="preempt48.json">Download</a><button type="button" data-copy hidden>Copy</button></div><pre tabindex="0"><code>{
+  "utc": "2026-12-29T11:24:43.223905+00:00",
+  "config": {
+    "kv_cache_memory_bytes": "50331648",
+    "kv_cache_size_tokens": "4096",
+    "block_size": "32",
+    "enable_prefix_caching": "True"
+  },
+  "results": [
+    {
+      "config": {
+        "kv_cache_memory_bytes": "50331648",
+        "kv_cache_size_tokens": "4096",
+        "block_size": "32",
+        "enable_prefix_caching": "True"
+      },
+      "requests": [
+        {
+          "request_id": "cmpl-b4dd02ef30c7b9a6",
+          "marker": 60,
+          "elapsed_ms": 7400.91,
+          "usage": {
+            "prompt_tokens": 1280,
+            "total_tokens": 1296,
+            "completion_tokens": 16,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "created_cache_tokens": null,
+              "multimodal_tokens": null
+            },
+            "completion_tokens_details": null
+          },
+          "finish": "length"
+        },
+        {
+          "request_id": "cmpl-ae9fa2c40b47cf4e",
+          "marker": 61,
+          "elapsed_ms": 7510.1,
+          "usage": {
+            "prompt_tokens": 1280,
+            "total_tokens": 1296,
+            "completion_tokens": 16,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "created_cache_tokens": null,
+              "multimodal_tokens": null
+            },
+            "completion_tokens_details": null
+          },
+          "finish": "length"
+        }
+      ],
+      "requested_output": 16,
+      "delta": {
+        "num_preemptions_total": 0.0,
+        "prompt_tokens_total": 2560.0,
+        "generation_tokens_total": 32.0,
+        "prefix_cache_hits_total": 0.0,
+        "request_prefill_kv_computed_tokens_sum": 2560.0
+      },
+      "peak": {
+        "num_requests_running": 2.0,
+        "num_requests_waiting": 1.0,
+        "kv_cache_usage_perc": 0.6456692913385826
+      },
+      "after": {
+        "num_requests_running": 0.0,
+        "num_requests_waiting": 0.0,
+        "kv_cache_usage_perc": 0.0,
+        "prefix_cache_hits_total": 0.0,
+        "num_preemptions_total": 0.0,
+        "prompt_tokens_total": 2560.0,
+        "generation_tokens_total": 32.0,
+        "request_prefill_kv_computed_tokens_sum": 2560.0
+      },
+      "samples": [
+        {
+          "ms": 9,
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.0,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 91,
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.0,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 178,
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.0,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 259,
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.0,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 338,
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.0,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 426,
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.0,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 516,
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.0,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 601,
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.0,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 684,
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.0,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 769,
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.0,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 853,
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.0,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 938,
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.0,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 1022,
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.0,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 1107,
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.0,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 1191,
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.0,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 1273,
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.0,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 1355,
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.0,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 1436,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.12598425196850394,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 1518,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.12598425196850394,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 1600,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.12598425196850394,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 1680,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.12598425196850394,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 1763,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.12598425196850394,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 1844,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.12598425196850394,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 1933,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.12598425196850394,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 2017,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.12598425196850394,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 2102,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.12598425196850394,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 2189,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.12598425196850394,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 2272,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.12598425196850394,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 2357,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.12598425196850394,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 2436,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.12598425196850394,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 2518,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.12598425196850394,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 2597,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.12598425196850394,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 2680,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.12598425196850394,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 2761,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.12598425196850394,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 2840,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.25196850393700787,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 2925,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.25196850393700787,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 3006,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.25196850393700787,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 3088,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.25196850393700787,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 3168,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.25196850393700787,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 3256,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.25196850393700787,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 3337,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.25196850393700787,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 3421,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.25196850393700787,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 3506,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.25196850393700787,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 3592,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.25196850393700787,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 3675,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.25196850393700787,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 3762,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.25196850393700787,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 3843,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.25196850393700787,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 3924,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.25196850393700787,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 4008,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.25196850393700787,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 4089,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.25196850393700787,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 4182,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.3779527559055118,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 4266,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.3779527559055118,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 4347,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.3779527559055118,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 4428,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.3779527559055118,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 4512,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.3779527559055118,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 4596,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.3779527559055118,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 4679,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.3779527559055118,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 4760,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.3779527559055118,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 4844,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.3779527559055118,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 4927,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.3779527559055118,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 5011,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.3779527559055118,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 5094,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.3779527559055118,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 5173,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.3779527559055118,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 5254,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.3779527559055118,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 5333,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.3779527559055118,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 5417,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.3779527559055118,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 5501,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.5118110236220472,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 5582,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.5118110236220472,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 5687,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.5118110236220472,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 5771,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.5118110236220472,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 5854,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.5118110236220472,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 5936,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.5118110236220472,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 6019,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.5118110236220472,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 6100,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.5118110236220472,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 6183,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.5118110236220472,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 6268,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.5118110236220472,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 6351,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.5118110236220472,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 6435,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.5118110236220472,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 6516,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.5118110236220472,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 6596,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.5118110236220472,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 6681,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.5118110236220472,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 6761,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.5118110236220472,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 6846,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.5118110236220472,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 6929,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6377952755905512,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 7010,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6456692913385826,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 7093,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6456692913385826,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 7176,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6456692913385826,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 7257,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6456692913385826,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 7341,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6456692913385826,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 7422,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.3228346456692913,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 7507,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.3228346456692913,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 7586,
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.0,
+          "num_preemptions_total": 0.0
+        }
+      ]
+    },
+    {
+      "config": {
+        "kv_cache_memory_bytes": "50331648",
+        "kv_cache_size_tokens": "4096",
+        "block_size": "32",
+        "enable_prefix_caching": "True"
+      },
+      "requests": [
+        {
+          "request_id": "cmpl-af11c996e64fc411",
+          "marker": 62,
+          "elapsed_ms": 15754.51,
+          "usage": {
+            "prompt_tokens": 1280,
+            "total_tokens": 1408,
+            "completion_tokens": 128,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "created_cache_tokens": null,
+              "multimodal_tokens": null
+            },
+            "completion_tokens_details": null
+          },
+          "finish": "length"
+        },
+        {
+          "request_id": "cmpl-bc77a491c8cbb525",
+          "marker": 63,
+          "elapsed_ms": 15530.29,
+          "usage": {
+            "prompt_tokens": 1280,
+            "total_tokens": 1408,
+            "completion_tokens": 128,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "created_cache_tokens": null,
+              "multimodal_tokens": null
+            },
+            "completion_tokens_details": null
+          },
+          "finish": "length"
+        }
+      ],
+      "requested_output": 128,
+      "delta": {
+        "num_preemptions_total": 0.0,
+        "prompt_tokens_total": 2560.0,
+        "generation_tokens_total": 256.0,
+        "prefix_cache_hits_total": 0.0,
+        "request_prefill_kv_computed_tokens_sum": 2560.0
+      },
+      "peak": {
+        "num_requests_running": 2.0,
+        "num_requests_waiting": 1.0,
+        "kv_cache_usage_perc": 0.6929133858267716
+      },
+      "after": {
+        "num_requests_running": 0.0,
+        "num_requests_waiting": 0.0,
+        "kv_cache_usage_perc": 0.0,
+        "prefix_cache_hits_total": 0.0,
+        "num_preemptions_total": 0.0,
+        "prompt_tokens_total": 5120.0,
+        "generation_tokens_total": 288.0,
+        "request_prefill_kv_computed_tokens_sum": 5120.0
+      },
+      "samples": [
+        {
+          "ms": 6,
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.0,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 91,
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.0,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 171,
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.0,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 254,
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.0,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 336,
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.0,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 420,
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.0,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 504,
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.0,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 586,
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.0,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 669,
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.0,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 752,
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.0,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 833,
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.0,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 914,
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.0,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 998,
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.0,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 1079,
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.0,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 1160,
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.0,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 1240,
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.0,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 1321,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.12598425196850394,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 1407,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.12598425196850394,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 1490,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.12598425196850394,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 1571,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.12598425196850394,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 1653,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.12598425196850394,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 1736,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.12598425196850394,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 1822,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.12598425196850394,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 1907,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.12598425196850394,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 1990,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.12598425196850394,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 2073,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.12598425196850394,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 2161,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.12598425196850394,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 2242,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.12598425196850394,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 2325,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.12598425196850394,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 2411,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.12598425196850394,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 2497,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.12598425196850394,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 2577,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.12598425196850394,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 2660,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.12598425196850394,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 2743,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.12598425196850394,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 2825,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.25196850393700787,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 2906,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.25196850393700787,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 2990,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.25196850393700787,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 3072,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.25196850393700787,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 3155,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.25196850393700787,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 3238,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.25196850393700787,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 3325,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.25196850393700787,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 3409,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.25196850393700787,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 3491,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.25196850393700787,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 3572,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.25196850393700787,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 3661,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.25196850393700787,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 3745,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.25196850393700787,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 3829,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.25196850393700787,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 3910,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.25196850393700787,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 3991,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.25196850393700787,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 4077,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.25196850393700787,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 4159,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.25196850393700787,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 4246,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.3779527559055118,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 4326,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.3779527559055118,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 4409,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.3779527559055118,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 4494,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.3779527559055118,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 4575,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.3779527559055118,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 4662,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.3779527559055118,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 4745,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.3779527559055118,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 4837,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.3779527559055118,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 4922,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.3779527559055118,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 5011,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.3779527559055118,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 5094,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.3779527559055118,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 5176,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.3779527559055118,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 5261,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.3779527559055118,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 5343,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.3779527559055118,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 5427,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.3779527559055118,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 5510,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.3779527559055118,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 5614,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.3779527559055118,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 5702,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.3779527559055118,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 5788,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.5118110236220472,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 5872,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.5118110236220472,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 5957,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.5118110236220472,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 6044,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.5118110236220472,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 6129,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.5118110236220472,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 6215,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.5118110236220472,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 6299,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.5118110236220472,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 6385,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.5118110236220472,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 6468,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.5118110236220472,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 6550,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.5118110236220472,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 6633,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.5118110236220472,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 6712,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.5118110236220472,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 6794,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.5118110236220472,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 6878,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.5118110236220472,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 6962,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.5118110236220472,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 7048,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.5118110236220472,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 7131,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.5118110236220472,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 7213,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.5118110236220472,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 7299,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.5118110236220472,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 7379,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.5118110236220472,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 7462,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6377952755905512,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 7546,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6456692913385826,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 7628,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6456692913385826,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 7714,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6456692913385826,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 7799,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6456692913385826,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 7879,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6456692913385826,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 7965,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6456692913385826,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 8047,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6456692913385826,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 8132,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6456692913385826,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 8213,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6456692913385826,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 8297,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6456692913385826,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 8381,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6456692913385826,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 8468,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6456692913385826,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 8550,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6456692913385826,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 8636,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6456692913385826,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 8721,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6456692913385826,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 8802,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6456692913385826,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 8885,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6456692913385826,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 8972,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6456692913385826,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 9055,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6456692913385826,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 9137,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6456692913385826,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 9221,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6456692913385826,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 9306,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6456692913385826,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 9387,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6456692913385826,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 9471,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6456692913385826,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 9554,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6456692913385826,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 9637,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6535433070866141,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 9719,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6535433070866141,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 9804,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6614173228346456,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 9889,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6614173228346456,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 9971,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6614173228346456,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 10052,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6614173228346456,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 10134,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6614173228346456,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 10216,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6614173228346456,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 10299,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6614173228346456,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 10380,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6614173228346456,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 10463,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6614173228346456,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 10543,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6614173228346456,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 10624,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6614173228346456,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 10704,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6614173228346456,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 10787,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6614173228346456,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 10869,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6614173228346456,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 10951,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6614173228346456,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 11033,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6614173228346456,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 11113,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6614173228346456,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 11199,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6614173228346456,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 11286,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6614173228346456,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 11367,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6614173228346456,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 11448,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6614173228346456,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 11532,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6614173228346456,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 11615,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6692913385826771,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 11696,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6692913385826771,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 11778,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6692913385826771,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 11864,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6771653543307087,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 11951,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6771653543307087,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 12032,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6771653543307087,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 12113,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6771653543307087,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 12196,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6771653543307087,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 12279,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6771653543307087,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 12364,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6771653543307087,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 12444,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6771653543307087,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 12526,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6771653543307087,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 12607,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6771653543307087,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 12688,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6771653543307087,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 12768,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6771653543307087,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 12854,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6771653543307087,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 12937,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6771653543307087,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 13019,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6771653543307087,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 13100,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6771653543307087,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 13181,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6771653543307087,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 13266,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6771653543307087,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 13348,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6771653543307087,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 13429,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6771653543307087,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 13513,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6771653543307087,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 13594,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6850393700787402,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 13698,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6850393700787402,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 13779,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6850393700787402,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 13862,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6929133858267716,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 13950,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6929133858267716,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 14034,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6929133858267716,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 14120,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6929133858267716,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 14205,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6929133858267716,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 14289,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6929133858267716,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 14371,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6929133858267716,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 14454,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6929133858267716,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 14540,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6929133858267716,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 14625,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6929133858267716,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 14709,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6929133858267716,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 14790,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6929133858267716,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 14873,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6929133858267716,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 14959,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6929133858267716,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 15045,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6929133858267716,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 15129,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6929133858267716,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 15214,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6929133858267716,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 15299,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6929133858267716,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 15380,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6929133858267716,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 15461,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6929133858267716,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 15544,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.3464566929133859,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 15628,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.3464566929133859,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 15716,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.3464566929133859,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 15799,
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.0,
+          "num_preemptions_total": 0.0
+        }
+      ]
+    },
+    {
+      "config": {
+        "kv_cache_memory_bytes": "50331648",
+        "kv_cache_size_tokens": "4096",
+        "block_size": "32",
+        "enable_prefix_caching": "True"
+      },
+      "requests": [
+        {
+          "request_id": "cmpl-895a077c58e06af9",
+          "marker": 64,
+          "elapsed_ms": 15862.34,
+          "usage": {
+            "prompt_tokens": 1280,
+            "total_tokens": 1408,
+            "completion_tokens": 128,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "created_cache_tokens": null,
+              "multimodal_tokens": null
+            },
+            "completion_tokens_details": null
+          },
+          "finish": "length"
+        },
+        {
+          "request_id": "cmpl-a584c96964cf09f2",
+          "marker": 65,
+          "elapsed_ms": 16001.04,
+          "usage": {
+            "prompt_tokens": 1280,
+            "total_tokens": 1408,
+            "completion_tokens": 128,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "created_cache_tokens": null,
+              "multimodal_tokens": null
+            },
+            "completion_tokens_details": null
+          },
+          "finish": "length"
+        }
+      ],
+      "requested_output": 128,
+      "delta": {
+        "num_preemptions_total": 0.0,
+        "prompt_tokens_total": 2560.0,
+        "generation_tokens_total": 256.0,
+        "prefix_cache_hits_total": 0.0,
+        "request_prefill_kv_computed_tokens_sum": 2560.0
+      },
+      "peak": {
+        "num_requests_running": 2.0,
+        "num_requests_waiting": 1.0,
+        "kv_cache_usage_perc": 0.6929133858267716
+      },
+      "after": {
+        "num_requests_running": 0.0,
+        "num_requests_waiting": 0.0,
+        "kv_cache_usage_perc": 0.0,
+        "prefix_cache_hits_total": 0.0,
+        "num_preemptions_total": 0.0,
+        "prompt_tokens_total": 7680.0,
+        "generation_tokens_total": 544.0,
+        "request_prefill_kv_computed_tokens_sum": 7680.0
+      },
+      "samples": [
+        {
+          "ms": 13,
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.0,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 95,
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.0,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 183,
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.0,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 267,
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.0,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 353,
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.0,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 434,
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.0,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 519,
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.0,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 603,
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.0,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 683,
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.0,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 767,
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.0,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 852,
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.0,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 934,
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.0,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 1019,
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.0,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 1100,
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.0,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 1184,
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.0,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 1270,
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.0,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 1353,
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.0,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 1440,
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.0,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 1525,
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.0,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 1607,
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.0,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 1690,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.12598425196850394,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 1776,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.12598425196850394,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 1862,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.12598425196850394,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 1956,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.12598425196850394,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 2046,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.12598425196850394,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 2132,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.12598425196850394,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 2220,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.12598425196850394,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 2307,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.12598425196850394,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 2395,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.12598425196850394,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 2480,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.12598425196850394,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 2565,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.12598425196850394,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 2649,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.12598425196850394,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 2736,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.12598425196850394,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 2821,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.12598425196850394,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 2903,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.12598425196850394,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 2988,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.12598425196850394,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 3071,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.12598425196850394,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 3152,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.12598425196850394,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 3236,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.12598425196850394,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 3321,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.12598425196850394,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 3403,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.25196850393700787,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 3484,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.25196850393700787,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 3568,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.25196850393700787,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 3653,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.25196850393700787,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 3738,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.25196850393700787,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 3825,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.25196850393700787,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 3908,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.25196850393700787,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 3988,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.25196850393700787,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 4072,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.25196850393700787,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 4155,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.25196850393700787,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 4243,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.25196850393700787,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 4327,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.25196850393700787,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 4412,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.25196850393700787,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 4498,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.25196850393700787,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 4582,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.25196850393700787,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 4663,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.25196850393700787,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 4749,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.25196850393700787,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 4837,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.25196850393700787,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 4919,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.25196850393700787,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 5003,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.25196850393700787,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 5088,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.3779527559055118,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 5177,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.3779527559055118,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 5260,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.3779527559055118,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 5355,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.3779527559055118,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 5440,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.3779527559055118,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 5525,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.3779527559055118,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 5612,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.3779527559055118,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 5695,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.3779527559055118,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 5777,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.3779527559055118,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 5863,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.3779527559055118,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 5949,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.3779527559055118,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 6034,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.3779527559055118,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 6118,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.3779527559055118,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 6203,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.3779527559055118,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 6286,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.3779527559055118,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 6370,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.3779527559055118,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 6454,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.3779527559055118,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 6543,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.3779527559055118,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 6632,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.3779527559055118,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 6719,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.5118110236220472,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 6802,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.5118110236220472,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 6884,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.5118110236220472,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 6971,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.5118110236220472,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 7056,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.5118110236220472,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 7141,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.5118110236220472,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 7226,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.5118110236220472,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 7310,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.5118110236220472,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 7391,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.5118110236220472,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 7475,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.5118110236220472,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 7560,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.5118110236220472,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 7644,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.5118110236220472,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 7728,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.5118110236220472,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 7812,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.5118110236220472,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 7895,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.5118110236220472,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 7980,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.5118110236220472,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 8063,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.5118110236220472,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 8147,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.5118110236220472,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 8233,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.5118110236220472,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 8316,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6377952755905512,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 8404,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6377952755905512,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 8487,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6456692913385826,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 8571,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6456692913385826,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 8657,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6456692913385826,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 8739,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6456692913385826,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 8820,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6456692913385826,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 8902,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6456692913385826,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 8986,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6456692913385826,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 9071,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6456692913385826,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 9152,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6456692913385826,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 9232,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6456692913385826,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 9312,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6456692913385826,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 9393,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6456692913385826,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 9474,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6456692913385826,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 9558,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6456692913385826,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 9641,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6456692913385826,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 9725,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6456692913385826,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 9806,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6456692913385826,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 9889,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6456692913385826,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 9977,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6456692913385826,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 10061,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6456692913385826,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 10143,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6535433070866141,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 10224,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6535433070866141,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 10310,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6614173228346456,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 10391,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6614173228346456,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 10476,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6614173228346456,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 10558,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6614173228346456,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 10640,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6614173228346456,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 10722,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6614173228346456,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 10804,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6614173228346456,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 10889,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6614173228346456,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 10971,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6614173228346456,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 11051,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6614173228346456,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 11131,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6614173228346456,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 11212,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6614173228346456,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 11292,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6614173228346456,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 11375,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6614173228346456,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 11459,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6614173228346456,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 11540,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6614173228346456,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 11623,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6614173228346456,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 11704,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6614173228346456,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 11785,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6614173228346456,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 11872,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6614173228346456,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 11958,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6614173228346456,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 12040,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6614173228346456,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 12122,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6614173228346456,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 12209,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6614173228346456,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 12289,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6614173228346456,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 12379,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6614173228346456,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 12460,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6692913385826771,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 12546,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6692913385826771,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 12627,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6692913385826771,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 12711,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6771653543307087,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 12793,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6771653543307087,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 12874,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6771653543307087,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 12954,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6771653543307087,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 13034,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6771653543307087,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 13116,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6771653543307087,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 13196,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6771653543307087,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 13280,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6771653543307087,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 13362,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6771653543307087,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 13442,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6771653543307087,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 13522,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6771653543307087,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 13607,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6771653543307087,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 13691,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6771653543307087,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 13771,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6771653543307087,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 13856,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6771653543307087,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 13938,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6771653543307087,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 14020,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6771653543307087,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 14105,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6771653543307087,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 14187,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6771653543307087,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 14269,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6850393700787402,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 14352,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6929133858267716,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 14437,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6929133858267716,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 14518,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6929133858267716,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 14598,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6929133858267716,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 14680,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6929133858267716,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 14764,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6929133858267716,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 14854,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6929133858267716,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 14937,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6929133858267716,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 15018,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6929133858267716,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 15101,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6929133858267716,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 15181,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6929133858267716,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 15266,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6929133858267716,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 15353,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6929133858267716,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 15435,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6929133858267716,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 15518,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6929133858267716,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 15602,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6929133858267716,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 15685,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6929133858267716,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 15767,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6929133858267716,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 15852,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6929133858267716,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 15932,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.3464566929133859,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 16013,
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.0,
+          "num_preemptions_total": 0.0
+        }
+      ]
+    },
+    {
+      "config": {
+        "kv_cache_memory_bytes": "50331648",
+        "kv_cache_size_tokens": "4096",
+        "block_size": "32",
+        "enable_prefix_caching": "True"
+      },
+      "requests": [
+        {
+          "request_id": "cmpl-9f942cb6b91434c1",
+          "marker": 66,
+          "elapsed_ms": 13378.27,
+          "usage": {
+            "prompt_tokens": 1280,
+            "total_tokens": 1408,
+            "completion_tokens": 128,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "created_cache_tokens": null,
+              "multimodal_tokens": null
+            },
+            "completion_tokens_details": null
+          },
+          "finish": "length"
+        },
+        {
+          "request_id": "cmpl-96693520447962ce",
+          "marker": 67,
+          "elapsed_ms": 13233.05,
+          "usage": {
+            "prompt_tokens": 1280,
+            "total_tokens": 1408,
+            "completion_tokens": 128,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "created_cache_tokens": null,
+              "multimodal_tokens": null
+            },
+            "completion_tokens_details": null
+          },
+          "finish": "length"
+        }
+      ],
+      "requested_output": 128,
+      "delta": {
+        "num_preemptions_total": 0.0,
+        "prompt_tokens_total": 2560.0,
+        "generation_tokens_total": 256.0,
+        "prefix_cache_hits_total": 0.0,
+        "request_prefill_kv_computed_tokens_sum": 2560.0
+      },
+      "peak": {
+        "num_requests_running": 2.0,
+        "num_requests_waiting": 1.0,
+        "kv_cache_usage_perc": 0.6929133858267716
+      },
+      "after": {
+        "num_requests_running": 0.0,
+        "num_requests_waiting": 0.0,
+        "kv_cache_usage_perc": 0.0,
+        "prefix_cache_hits_total": 0.0,
+        "num_preemptions_total": 0.0,
+        "prompt_tokens_total": 10240.0,
+        "generation_tokens_total": 800.0,
+        "request_prefill_kv_computed_tokens_sum": 10240.0
+      },
+      "samples": [
+        {
+          "ms": 9,
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.0,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 92,
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.0,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 177,
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.0,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 260,
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.0,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 343,
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.0,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 427,
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.0,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 512,
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.0,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 592,
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.0,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 677,
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.0,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 758,
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.0,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 846,
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.0,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 928,
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.0,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 1013,
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.0,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 1098,
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.0,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 1179,
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.0,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 1264,
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.0,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 1347,
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.0,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 1429,
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.0,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 1512,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.12598425196850394,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 1598,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.12598425196850394,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 1682,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.12598425196850394,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 1766,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.12598425196850394,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 1850,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.12598425196850394,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 1936,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.12598425196850394,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 2020,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.12598425196850394,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 2106,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.12598425196850394,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 2191,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.12598425196850394,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 2270,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.12598425196850394,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 2361,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.12598425196850394,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 2444,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.12598425196850394,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 2528,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.12598425196850394,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 2615,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.12598425196850394,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 2703,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.12598425196850394,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 2788,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.12598425196850394,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 2874,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.12598425196850394,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 2958,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.12598425196850394,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 3044,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.12598425196850394,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 3126,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.25196850393700787,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 3208,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.25196850393700787,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 3293,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.25196850393700787,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 3373,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.25196850393700787,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 3460,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.25196850393700787,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 3550,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.25196850393700787,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 3632,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.25196850393700787,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 3713,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.25196850393700787,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 3802,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.25196850393700787,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 3890,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.25196850393700787,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 3971,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.25196850393700787,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 4053,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.25196850393700787,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 4133,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.25196850393700787,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 4213,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.25196850393700787,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 4295,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.25196850393700787,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 4380,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.25196850393700787,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 4463,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.25196850393700787,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 4549,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.25196850393700787,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 4633,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.25196850393700787,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 4716,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.3779527559055118,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 4799,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.3779527559055118,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 4883,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.3779527559055118,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 4966,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.3779527559055118,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 5046,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.3779527559055118,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 5130,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.3779527559055118,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 5214,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.3779527559055118,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 5295,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.3779527559055118,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 5381,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.3779527559055118,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 5462,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.3779527559055118,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 5542,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.3779527559055118,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 5627,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.3779527559055118,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 5719,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.3779527559055118,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 5803,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.3779527559055118,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 5884,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.3779527559055118,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 5966,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.3779527559055118,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 6045,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.3779527559055118,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 6129,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.3779527559055118,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 6212,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.5118110236220472,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 6298,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.5118110236220472,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 6382,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.5118110236220472,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 6465,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.5118110236220472,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 6548,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.5118110236220472,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 6630,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.5118110236220472,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 6713,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.5118110236220472,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 6793,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.5118110236220472,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 6877,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.5118110236220472,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 6960,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.5118110236220472,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 7044,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.5118110236220472,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 7134,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.5118110236220472,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 7218,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.5118110236220472,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 7300,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.5118110236220472,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 7383,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.5118110236220472,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 7465,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.5118110236220472,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 7547,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.5118110236220472,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 7629,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.5118110236220472,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 7711,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.5118110236220472,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 7794,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6377952755905512,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 7874,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6456692913385826,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 7956,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6456692913385826,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 8038,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6456692913385826,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 8118,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6456692913385826,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 8198,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6456692913385826,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 8280,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6456692913385826,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 8363,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6456692913385826,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 8443,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6456692913385826,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 8524,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6456692913385826,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 8603,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6456692913385826,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 8686,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6456692913385826,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 8771,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6456692913385826,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 8851,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6456692913385826,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 8935,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6456692913385826,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 9015,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6456692913385826,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 9095,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6456692913385826,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 9176,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6535433070866141,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 9257,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6614173228346456,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 9342,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6614173228346456,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 9424,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6614173228346456,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 9504,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6614173228346456,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 9585,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6614173228346456,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 9665,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6614173228346456,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 9746,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6614173228346456,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 9826,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6614173228346456,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 9908,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6614173228346456,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 9988,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6614173228346456,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 10073,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6614173228346456,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 10155,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6614173228346456,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 10235,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6614173228346456,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 10317,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6614173228346456,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 10396,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6614173228346456,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 10479,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6692913385826771,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 10558,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6692913385826771,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 10641,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6771653543307087,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 10725,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6771653543307087,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 10806,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6771653543307087,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 10886,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6771653543307087,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 10967,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6771653543307087,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 11048,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6771653543307087,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 11132,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6771653543307087,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 11212,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6771653543307087,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 11293,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6771653543307087,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 11374,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6771653543307087,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 11456,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6771653543307087,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 11536,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6771653543307087,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 11616,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6771653543307087,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 11701,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6771653543307087,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 11782,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6771653543307087,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 11863,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6771653543307087,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 11943,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6771653543307087,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 12024,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6850393700787402,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 12107,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6929133858267716,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 12191,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6929133858267716,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 12272,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6929133858267716,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 12352,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6929133858267716,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 12436,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6929133858267716,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 12516,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6929133858267716,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 12600,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6929133858267716,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 12684,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6929133858267716,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 12767,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6929133858267716,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 12852,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6929133858267716,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 12935,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6929133858267716,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 13019,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6929133858267716,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 13104,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6929133858267716,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 13183,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6929133858267716,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 13267,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.3464566929133859,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 13347,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.3464566929133859,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 13426,
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.0,
+          "num_preemptions_total": 0.0
+        }
+      ]
+    },
+    {
+      "config": {
+        "kv_cache_memory_bytes": "50331648",
+        "kv_cache_size_tokens": "4096",
+        "block_size": "32",
+        "enable_prefix_caching": "True"
+      },
+      "requests": [
+        {
+          "request_id": "cmpl-95df334473f9ef0d",
+          "marker": 68,
+          "elapsed_ms": 8064.22,
+          "usage": {
+            "prompt_tokens": 1280,
+            "total_tokens": 1296,
+            "completion_tokens": 16,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "created_cache_tokens": null,
+              "multimodal_tokens": null
+            },
+            "completion_tokens_details": null
+          },
+          "finish": "length"
+        },
+        {
+          "request_id": "cmpl-8999b1f4a55c9bf3",
+          "marker": 69,
+          "elapsed_ms": 8195.62,
+          "usage": {
+            "prompt_tokens": 1280,
+            "total_tokens": 1296,
+            "completion_tokens": 16,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "created_cache_tokens": null,
+              "multimodal_tokens": null
+            },
+            "completion_tokens_details": null
+          },
+          "finish": "length"
+        }
+      ],
+      "requested_output": 16,
+      "delta": {
+        "num_preemptions_total": 0.0,
+        "prompt_tokens_total": 2560.0,
+        "generation_tokens_total": 32.0,
+        "prefix_cache_hits_total": 0.0,
+        "request_prefill_kv_computed_tokens_sum": 2560.0
+      },
+      "peak": {
+        "num_requests_running": 2.0,
+        "num_requests_waiting": 1.0,
+        "kv_cache_usage_perc": 0.6456692913385826
+      },
+      "after": {
+        "num_requests_running": 0.0,
+        "num_requests_waiting": 0.0,
+        "kv_cache_usage_perc": 0.0,
+        "prefix_cache_hits_total": 0.0,
+        "num_preemptions_total": 0.0,
+        "prompt_tokens_total": 12800.0,
+        "generation_tokens_total": 832.0,
+        "request_prefill_kv_computed_tokens_sum": 12800.0
+      },
+      "samples": [
+        {
+          "ms": 6,
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.0,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 92,
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.0,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 173,
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.0,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 256,
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.0,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 341,
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.0,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 423,
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.0,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 511,
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.0,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 591,
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.0,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 676,
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.0,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 759,
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.0,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 841,
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.0,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 921,
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.0,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 1002,
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.0,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 1085,
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.0,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 1167,
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.0,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 1246,
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.0,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 1332,
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.0,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 1417,
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.0,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 1500,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.12598425196850394,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 1583,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.12598425196850394,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 1665,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.12598425196850394,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 1745,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.12598425196850394,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 1834,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.12598425196850394,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 1917,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.12598425196850394,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 1998,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.12598425196850394,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 2082,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.12598425196850394,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 2166,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.12598425196850394,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 2250,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.12598425196850394,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 2334,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.12598425196850394,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 2418,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.12598425196850394,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 2499,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.12598425196850394,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 2580,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.12598425196850394,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 2665,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.12598425196850394,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 2749,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.12598425196850394,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 2833,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.12598425196850394,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 2917,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.25196850393700787,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 3002,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.25196850393700787,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 3081,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.25196850393700787,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 3165,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.25196850393700787,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 3245,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.25196850393700787,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 3325,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.25196850393700787,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 3407,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.25196850393700787,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 3490,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.25196850393700787,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 3578,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.25196850393700787,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 3662,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.25196850393700787,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 3741,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.25196850393700787,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 3825,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.25196850393700787,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 3907,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.25196850393700787,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 3991,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.25196850393700787,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 4076,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.25196850393700787,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 4157,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.25196850393700787,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 4236,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.25196850393700787,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 4320,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "kv_cache_usage_perc": 0.25196850393700787,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 4399,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.3779527559055118,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 4484,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.3779527559055118,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 4568,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.3779527559055118,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 4651,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.3779527559055118,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 4732,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.3779527559055118,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 4813,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.3779527559055118,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 4892,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.3779527559055118,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 4974,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.3779527559055118,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 5054,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.3779527559055118,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 5139,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.3779527559055118,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 5224,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.3779527559055118,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 5315,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.3779527559055118,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 5399,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.3779527559055118,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 5483,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.3779527559055118,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 5566,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.3779527559055118,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 5649,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.3779527559055118,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 5732,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.3779527559055118,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 5817,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.3779527559055118,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 5902,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.5118110236220472,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 5984,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.5118110236220472,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 6070,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.5118110236220472,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 6151,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.5118110236220472,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 6233,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.5118110236220472,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 6317,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.5118110236220472,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 6402,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.5118110236220472,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 6490,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.5118110236220472,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 6575,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.5118110236220472,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 6658,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.5118110236220472,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 6739,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.5118110236220472,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 6819,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.5118110236220472,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 6905,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.5118110236220472,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 6994,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.5118110236220472,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 7079,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.5118110236220472,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 7163,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.5118110236220472,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 7248,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.5118110236220472,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 7331,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.5118110236220472,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 7415,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.5118110236220472,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 7500,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6377952755905512,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 7586,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6456692913385826,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 7668,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6456692913385826,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 7750,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6456692913385826,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 7831,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6456692913385826,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 7915,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6456692913385826,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 7996,
+          "num_requests_running": 2.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.6456692913385826,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 8076,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.3228346456692913,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 8161,
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.3228346456692913,
+          "num_preemptions_total": 0.0
+        },
+        {
+          "ms": 8243,
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "kv_cache_usage_perc": 0.0,
+          "num_preemptions_total": 0.0
+        }
+      ]
+    }
+  ]
+}
+</code></pre></div>
+            <h2 id="uses">Where this file is used</h2><ul><li><a href="../../../../../lab/inference-learning-workbook/assets/phase-05/active-pressure.html">5.5B. What if both customers are still typing?</a></li></ul><p><a href="../../../../../inside-inference-code.zip">Download all chapters’ code and data (ZIP)</a></p></article></main>
+<footer class="wide"><a class="brand" href="../../../../../index.html"><img width="32" height="32" alt="" src="../../../../../theme/mark.svg">Inside Inference</a><span>Written by <a href="https://github.com/sharanharsoor">Sharan Harsoor</a></span><a href="https://github.com/sharanharsoor/inside-inference/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="#main">Back to top ↑</a></footer>
+<dialog aria-label="Search"><form method="dialog"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg><input type="search" placeholder="Search chapters, notes and labs" aria-label="Search chapters, notes and labs" autocomplete="off"><button aria-label="Close search">Esc</button></form><div id="matches" aria-live="polite"></div></dialog>
+</body></html>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="346" viewBox="0 0 600 346" role="img" aria-labelledby="title desc">
+<title id="title">Two ways to choose hash</title>
+<desc id="desc">Call two has 39 positions available either way. In the second run only A needs a new set of keys and values.</desc>
+<rect width="600" height="346" fill="#fffefa"/>
+<text x="25" y="32" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">CALL 2    /    WE JUST CHOSE A</text>
+<text x="26" y="71" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="20" text-anchor="start">Start over</text>
+<text x="574" y="71" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" text-anchor="end">39 fresh inputs</text>
+<rect x="25" y="86" width="335" height="58" rx="7" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="192" y="122" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="19" text-anchor="middle">Read all 38 again</text>
+<rect x="368" y="86" width="52" height="58" rx="7" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="394" y="122" fill="#a8361b" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="22" text-anchor="middle">A</text>
+<path d="M430 115 H466" fill="none" stroke="#1c302f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M456 109 L466 115 l-10 6" fill="none" stroke="#1c302f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<text x="572" y="122" fill="#1c302f" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="21" text-anchor="end">&#x27; hash&#x27;</text>
+<text x="26" y="199" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="20" text-anchor="start">Keep the previous work</text>
+<text x="574" y="199" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" text-anchor="end">1 fresh input</text>
+<rect x="25" y="214" width="335" height="58" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="192" y="250" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="19" text-anchor="middle">Reuse 38 sets of K and V</text>
+<rect x="368" y="214" width="52" height="58" rx="7" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="394" y="250" fill="#a8361b" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="22" text-anchor="middle">A</text>
+<path d="M430 243 H466" fill="none" stroke="#1c302f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M456 237 L466 243 l-10 6" fill="none" stroke="#1c302f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<text x="572" y="250" fill="#1c302f" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="21" text-anchor="end">&#x27; hash&#x27;</text>
+<path d="M25 294H575" fill="none" stroke="#c6cdc7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<text x="300" y="325" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="19" text-anchor="middle">Both choose the same next token, ID 15345.</text>
+</svg>

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Retrieve the reply through Envoy · Inside Inference</title><meta name="description" content="Retrieve the reply through Envoy · Code and data from Inside Inference"><meta name="author" content="Sharan Harsoor">
+<link rel="canonical" href="https://sharanharsoor.github.io/inside-inference/code/01/10.html"><meta property="og:title" content="Retrieve the reply through Envoy · Inside Inference"><meta property="og:type" content="article"><meta property="og:description" content="Retrieve the reply through Envoy · Code and data from Inside Inference">
+<link rel="icon" href="../../theme/mark.svg"><link rel="preload" href="../../theme/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../theme/reader.css"><link rel="stylesheet" href="../../theme/code.css">
+<script defer src="../../theme/read.js"></script></head><body data-root="../../">
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast wide"><a class="brand" href="../../index.html"><img width="32" height="32" alt="" src="../../theme/mark.svg">Inside Inference</a><nav aria-label="Main"><a  href="../../index.html#chapters">Chapters</a><a  href="../../field-notes.html">Field notes</a><a  href="../../laboratory.html">Labs</a><a  href="../../about.html">About</a></nav>
+<div class="actions"><button data-search title="Search (⌘ K or Ctrl K)" aria-label="Search articles and labs" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg></button><a href="https://github.com/sharanharsoor/inside-inference" aria-label="GitHub repository" title="GitHub"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.45 11.45 0 0 0-3.62 22.31c.57.1.78-.25.78-.55v-2.12c-3.19.69-3.86-1.34-3.86-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.25.73-1.54-2.54-.28-5.22-1.27-5.22-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.15 1.17a11.2 11.2 0 0 1 5.73 0c2.18-1.48 3.14-1.17 3.14-1.17.63 1.58.24 2.74.12 3.03.73.8 1.18 1.82 1.18 3.07 0 4.4-2.68 5.37-5.23 5.65.41.35.78 1.06.78 2.14v3.11c0 .3.2.66.79.55A11.45 11.45 0 0 0 12 .8Z"/></svg></a></div></header>
+<main id="main"><article class="source-page"><nav><a href="../../chapters/semantic-router.html#example-10">← Chapter 1 · Return to the example</a></nav><div class="eyebrow">Live command</div><h1>Retrieve the reply through Envoy</h1>
+            <p>This command needs the setup described in the chapter. Keep the same terminal for commands that share variables.</p><div class="snippet"><div><span>10.sh</span><a href="../../commands/01/10.sh" download="commands-01-10.sh">Download</a><button type="button" data-copy hidden>Copy</button></div><pre tabindex="0"><code>curl --fail --silent --show-error --max-time 15 \
+  --output "$orders/read.json" --write-out 'HTTP %{http_code}\n' \
+  "$gateway/v1/responses/${first_id:?Run the Turn A check}" &amp;&amp;
+python3 - "$orders/read.json" "$first_id" &lt;&lt;'PY'
+import json, sys
+with open(sys.argv[1]) as f:
+    saved = json.load(f)
+print(saved["id"] == sys.argv[2], saved["output_text"])
+print(saved["usage"]["input_tokens"], saved["usage"]["output_tokens"])
+PY
+</code></pre></div><h2 id="files">Files and instructions</h2><ul><li><a href="../../chapters/semantic-router.html#turn-a-the-customer-gives-us-a-fact">Turn a the customer gives us a fact</a></li><li><a href="../../labs/semantic-router.html#retrieve-the-saved-answer-without-generating-again">Retrieve the saved answer without generating again</a></li><li><a href="../files/lab/inference-results/phase01/hosted-summary.json.html">hosted-summary.json</a></li></ul>
+            <p><a href="../../inside-inference-code.zip">Download all chapters’ code and data (ZIP)</a></p><nav><a href="../../chapters/semantic-router.html#example-10">← Chapter 1 · Return to the example</a><ul><li><a href="08.html">Previous · Read the stored turn from Redis</a></li><li><a href="12.html">Next · Ask Gemini using the previous ID</a></li></ul></nav></article></main>
+<footer class="wide"><a class="brand" href="../../index.html"><img width="32" height="32" alt="" src="../../theme/mark.svg">Inside Inference</a><span>Written by <a href="https://github.com/sharanharsoor">Sharan Harsoor</a></span><a href="https://github.com/sharanharsoor/inside-inference/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="#main">Back to top ↑</a></footer>
+<dialog aria-label="Search"><form method="dialog"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg><input type="search" placeholder="Search chapters, notes and labs" aria-label="Search chapters, notes and labs" autocomplete="off"><button aria-label="Close search">Esc</button></form><div id="matches" aria-live="polite"></div></dialog>
+</body></html>

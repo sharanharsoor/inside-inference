@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>draw_scaling.py · Inside Inference</title><meta name="description" content="draw_scaling.py · Code and data from Inside Inference"><meta name="author" content="Sharan Harsoor">
+<link rel="canonical" href="https://sharanharsoor.github.io/inside-inference/code/files/lab/inference-learning-workbook/assets/phase-08/draw_scaling.py.html"><meta property="og:title" content="draw_scaling.py · Inside Inference"><meta property="og:type" content="article"><meta property="og:description" content="draw_scaling.py · Code and data from Inside Inference">
+<link rel="icon" href="../../../../../../theme/mark.svg"><link rel="preload" href="../../../../../../theme/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../../../theme/reader.css"><link rel="stylesheet" href="../../../../../../theme/code.css">
+<script defer src="../../../../../../theme/read.js"></script></head><body data-root="../../../../../../">
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast wide"><a class="brand" href="../../../../../../index.html"><img width="32" height="32" alt="" src="../../../../../../theme/mark.svg">Inside Inference</a><nav aria-label="Main"><a  href="../../../../../../index.html#chapters">Chapters</a><a  href="../../../../../../field-notes.html">Field notes</a><a  href="../../../../../../laboratory.html">Labs</a><a  href="../../../../../../about.html">About</a></nav>
+<div class="actions"><button data-search title="Search (⌘ K or Ctrl K)" aria-label="Search articles and labs" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg></button><a href="https://github.com/sharanharsoor/inside-inference" aria-label="GitHub repository" title="GitHub"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.45 11.45 0 0 0-3.62 22.31c.57.1.78-.25.78-.55v-2.12c-3.19.69-3.86-1.34-3.86-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.25.73-1.54-2.54-.28-5.22-1.27-5.22-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.15 1.17a11.2 11.2 0 0 1 5.73 0c2.18-1.48 3.14-1.17 3.14-1.17.63 1.58.24 2.74.12 3.03.73.8 1.18 1.82 1.18 3.07 0 4.4-2.68 5.37-5.23 5.65.41.35.78 1.06.78 2.14v3.11c0 .3.2.66.79.55A11.45 11.45 0 0 0 12 .8Z"/></svg></a></div></header>
+<main id="main"><article class="source-page"><nav><a href="../../../../../../labs/llm-d.html">← Route across replicas</a></nav><div class="eyebrow">Complete file</div><h1>draw_scaling.py</h1>
+            <p>lab/inference-learning-workbook/assets/phase-08/draw_scaling.py · <a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/assets/phase-08/draw_scaling.py">GitHub ↗</a></p><div class="snippet"><div><span>draw_scaling.py</span><a href="../../../../../../lab/inference-learning-workbook/assets/phase-08/draw_scaling.py" download="draw_scaling.py">Download</a><button type="button" data-copy hidden>Copy</button></div><pre tabindex="0"><code>"""Plot measured HPA samples. Never draw missing queue telemetry as zero."""
+import json
+from html import escape
+from pathlib import Path
+import sys
+
+capture = json.loads(Path(sys.argv[1]).read_text())
+m = capture['milestones']
+rows = [r for r in capture['timeline'] if r['s'] &gt;= m['burst'] - 1.0]
+end = rows[-1]['s']
+x = lambda t: 190 + max(0, t - m['burst']) / (end - m['burst']) * 858
+svg = ['''&lt;svg xmlns="http://www.w3.org/2000/svg" width="1100" height="556" viewBox="0 0 1100 556" role="img" aria-labelledby="t d"&gt;
+&lt;title id="t"&gt;The queue drained while the autoscaler lost its signal&lt;/title&gt;
+&lt;desc id="d"&gt;Samples from a Kubernetes horizontal autoscaler. Six clients caused the pool to grow from one ready Pod to two. Capacity stayed high during a telemetry outage and fell once queue readings returned.&lt;/desc&gt;
+&lt;rect width="1100" height="556" rx="13" fill="#f8f7f2"/&gt;
+&lt;g font-family="Inter, Arial, sans-serif"&gt;''']
+
+
+def label(a,b,s,size=17,weight=500,color='#162e39',anchor='start'):
+    svg.append(f'&lt;text x="{a:.1f}" y="{b:.1f}" font-size="{size}" fill="{color}" font-weight="{weight}" text-anchor="{anchor}"&gt;{escape(str(s))}&lt;/text&gt;')
+
+
+def line(a,b,c,d,color,width=1):
+    svg.append(f'&lt;path d="M{a:.1f},{b:.1f} L{c:.1f},{d:.1f}" fill="none" stroke="{color}" stroke-width="{width}"/&gt;')
+
+
+def dot(t,y,color):
+    svg.append(f'&lt;circle cx="{x(t):.1f}" cy="{y:.1f}" r="4" fill="{color}"/&gt;')
+
+
+label(34,49,"Capacity stayed high while the signal was missing",31,700)
+label(34,82,"Observed samples from one autoscaling run with six synthetic clients",20)
+left,right=x(m['metric_unavailable']),x(m['metric_restored'])
+svg.append(f'&lt;rect x="{left:.1f}" y="132" width="{right-left:.1f}" height="290" fill="#f6ddcb"/&gt;')
+label((left+right)/2,157,'Unavailable',16,700,'#80451e','middle')
+for t in range(0,int(end-m['burst'])+1,10):
+    xx=x(m['burst']+t)
+    line(xx,165,xx,422,'#d2d8d4')
+    label(xx,450,str(t),16,500,'#394e53','middle')
+for title,key,zero,step,maximum,color in (
+        ('Outstanding','external_metric',249,13,6,'#104a76'),
+        ('Desired Pods','deployment_desired',380,43,2,'#6e45a2'),
+        ('Ready Pods','ready',467,43,2,'#116653')):
+    label(24,zero-step*maximum+15,title,18,650,color)
+    for tick in ([0,3,6] if maximum==6 else [1,2]):
+        y=zero-step*tick
+        line(190,y,1048,y,'#b6c1bd')
+        label(173,y+6,tick,17,600,color,'end')
+    prior=None
+    for row in rows:
+        value=row.get(key)
+        if value is None:
+            prior=None
+            continue
+        xx=x(row['s'])
+        yy=zero-step*value
+        if prior:
+            line(prior[0],prior[1],xx,prior[1],color,2)
+            line(xx,prior[1],xx,yy,color,2)
+        dot(row['s'],yy,color)
+        prior=xx,yy
+label(617,482,'Seconds after the load driver started',18,550,'#31464e','middle')
+label(34,528,"Each dot is an observation. The gap means no readable metric. The first zero after it means idle.",18)
+svg.append('&lt;/g&gt;&lt;/svg&gt;')
+Path(sys.argv[2]).write_text('\n'.join(svg)+'\n')
+</code></pre></div>
+            <h2 id="uses">Where this file is used</h2><ul><li><a href="../../../../../../labs/llm-d.html">Route across replicas</a></li></ul><p><a href="../../../../../../inside-inference-code.zip">Download all chapters’ code and data (ZIP)</a></p></article></main>
+<footer class="wide"><a class="brand" href="../../../../../../index.html"><img width="32" height="32" alt="" src="../../../../../../theme/mark.svg">Inside Inference</a><span>Written by <a href="https://github.com/sharanharsoor">Sharan Harsoor</a></span><a href="https://github.com/sharanharsoor/inside-inference/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="#main">Back to top ↑</a></footer>
+<dialog aria-label="Search"><form method="dialog"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg><input type="search" placeholder="Search chapters, notes and labs" aria-label="Search chapters, notes and labs" autocomplete="off"><button aria-label="Close search">Esc</button></form><div id="matches" aria-live="polite"></div></dialog>
+</body></html>

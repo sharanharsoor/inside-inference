@@ -1,0 +1,5 @@
+# billing-route
+configuration: {enabled: false}
+---
+# fallback-route
+configuration: {enabled: true, mode: exact, scope: global, ttl_seconds: 120}

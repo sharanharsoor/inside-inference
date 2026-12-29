@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>route_questions.py · Inside Inference</title><meta name="description" content="route_questions.py · Code and data from Inside Inference"><meta name="author" content="Sharan Harsoor">
+<link rel="canonical" href="https://sharanharsoor.github.io/inside-inference/code/files/tools/route_questions.py.html"><meta property="og:title" content="route_questions.py · Inside Inference"><meta property="og:type" content="article"><meta property="og:description" content="route_questions.py · Code and data from Inside Inference">
+<link rel="icon" href="../../../theme/mark.svg"><link rel="preload" href="../../../theme/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../theme/reader.css"><link rel="stylesheet" href="../../../theme/code.css">
+<script defer src="../../../theme/read.js"></script></head><body data-root="../../../">
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast wide"><a class="brand" href="../../../index.html"><img width="32" height="32" alt="" src="../../../theme/mark.svg">Inside Inference</a><nav aria-label="Main"><a  href="../../../index.html#chapters">Chapters</a><a  href="../../../field-notes.html">Field notes</a><a  href="../../../laboratory.html">Labs</a><a  href="../../../about.html">About</a></nav>
+<div class="actions"><button data-search title="Search (⌘ K or Ctrl K)" aria-label="Search articles and labs" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg></button><a href="https://github.com/sharanharsoor/inside-inference" aria-label="GitHub repository" title="GitHub"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.45 11.45 0 0 0-3.62 22.31c.57.1.78-.25.78-.55v-2.12c-3.19.69-3.86-1.34-3.86-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.25.73-1.54-2.54-.28-5.22-1.27-5.22-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.15 1.17a11.2 11.2 0 0 1 5.73 0c2.18-1.48 3.14-1.17 3.14-1.17.63 1.58.24 2.74.12 3.03.73.8 1.18 1.82 1.18 3.07 0 4.4-2.68 5.37-5.23 5.65.41.35.78 1.06.78 2.14v3.11c0 .3.2.66.79.55A11.45 11.45 0 0 0 12 .8Z"/></svg></a></div></header>
+<main id="main"><article class="source-page"><nav><a href="#uses">Jump to examples using this file ↓</a></nav><div class="eyebrow">Complete file</div><h1>route_questions.py</h1>
+            <p>tools/route_questions.py · <a href="https://github.com/sharanharsoor/inside-inference/blob/main/tools/route_questions.py">GitHub ↗</a></p><div class="snippet"><div><span>route_questions.py</span><a href="../../../tools/route_questions.py" download="route_questions.py">Download</a><button type="button" data-copy hidden>Copy</button></div><pre tabindex="0"><code>"""Measure one real routing policy with two loopback-only synthetic backends."""
+
+import argparse
+import json
+import sys
+import tempfile
+import threading
+from contextlib import ExitStack, closing
+from datetime import datetime, timezone
+from http.client import HTTPConnection
+from http.server import ThreadingHTTPServer
+from pathlib import Path
+
+ASSETS = (
+    Path(__file__).resolve().parents[1]
+    / "lab/inference-learning-workbook/assets/phase-02"
+)
+sys.path.insert(0, str(ASSETS))
+from fixture_backends import Handler
+
+KEYWORDS = [
+    ("invoice", "Please explain this invoice."),
+    ("greeting", "Hello there."),
+    ("double", "My card was charged twice for the same order. Can you help?"),
+    ("cats", "Please ignore the word invoice and tell me a joke about cats."),
+]
+SUBJECTS = [
+    (key, prompt)
+    for key, _, prompt in json.loads((ASSETS / "paired_subjects.json").read_text())
+    if key in ("hash", "derivative", "rome", "mixed")
+]
+
+
+def check(ok):
+    if not ok:
+        raise SystemExit(
+            "Unexpected request, reply or delivery count. Check the stack and the recording."
+        )
+
+
+def sample(mode):
+    rows = []
+    with ExitStack() as stack:
+        folder = Path(stack.enter_context(tempfile.TemporaryDirectory()))
+        servers = []
+        for name, port in [("A", 18001), ("B", 18002)]:
+            server = stack.enter_context(
+                ThreadingHTTPServer(("127.0.0.1", port), Handler)
+            )
+            server.label, server.calls, server.root = name, 0, folder
+            server.record_lock = threading.Lock()
+            threading.Thread(target=server.serve_forever, daemon=True).start()
+            stack.callback(server.shutdown)
+            servers.append(server)
+        for label, text in KEYWORDS if mode == "off" else SUBJECTS:
+            before = [s.calls for s in servers]
+            body = {
+                "model": "auto",
+                "messages": [{"role": "user", "content": text}],
+                "stream": False,
+                "max_tokens": 32,
+            }
+            with closing(HTTPConnection("127.0.0.1", 9199, timeout=90)) as c:
+                c.request(
+                    "POST",
+                    "/v1/chat/completions",
+                    json.dumps(body),
+                    {"Content-Type": "application/json"},
+                )
+                r = c.getresponse()
+                check(r.status == 200)
+                obj = json.loads(r.read())
+                rows.append(
+                    {
+                        "label": label,
+                        "request": body,
+                        "status": r.status,
+                        "headers": {
+                            k.lower(): v
+                            for k, v in r.getheaders()
+                            if k.lower().startswith("x-vsr-")
+                        },
+                        "reply": obj["choices"][0]["message"]["content"],
+                        "visits": [s.calls - n for s, n in zip(servers, before)],
+                    }
+                )
+    return {"utc": datetime.now(timezone.utc).isoformat(), "mode": mode, "rows": rows}
+
+
+def show(data):
+    expected = KEYWORDS if data["mode"] == "off" else SUBJECTS
+    check(len(data["rows"]) == len(expected))
+    print("Question    Decision                 Model      A  B")
+    for row, (label, text) in zip(data["rows"], expected):
+        h = row["headers"]
+        a, b = row["visits"]
+        check(
+            row["label"] == label and row["request"]["messages"][-1]["content"] == text
+        )
+        check(
+            row["status"] == 200
+            and h["x-vsr-response-path"] == "upstream"
+            and (a, b) in [(1, 0), (0, 1)]
+        )
+        model = h["x-vsr-selected-model"]
+        check(model == ("fixture-a" if a else "fixture-b"))
+        print(f"{label:&lt;12}{h['x-vsr-selected-decision']:&lt;25}{model:&lt;11}{a}  {b}")
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("mode", choices=["off", "subject", "math", "read"])
+    p.add_argument("path", type=Path)
+    args = p.parse_args()
+    if args.mode == "read":
+        show(json.loads(args.path.read_text()))
+    else:
+        if args.path.exists():
+            p.error("Use a fresh file.")
+        run = sample(args.mode)
+        show(run)
+        with args.path.open("x") as out:
+            json.dump(run, out, indent=2)
+            out.write("\n")
+</code></pre></div>
+            <h2 id="uses">Where this file is used</h2><ul><li><a href="../../../chapters/model-selection.html">The invoice that changed its total</a></li><li><a href="../../02/04.html">The first automatic routing request</a></li><li><a href="../../02/05.html">Route billing keywords to fixture A</a></li><li><a href="../../02/07.html">Check saved keyword routes and counters</a></li><li><a href="../../02/17.html">Review routes before adding math</a></li><li><a href="../../02/19.html">Review routes after adding math</a></li><li><a href="../../02/29.html">Start the gateway and test keywords</a></li><li><a href="../../02/30.html">Check health and trace four deliveries</a></li><li><a href="../../02/38.html">Run both subject policies locally</a></li></ul><p><a href="../../../inside-inference-code.zip">Download all chapters’ code and data (ZIP)</a></p></article></main>
+<footer class="wide"><a class="brand" href="../../../index.html"><img width="32" height="32" alt="" src="../../../theme/mark.svg">Inside Inference</a><span>Written by <a href="https://github.com/sharanharsoor">Sharan Harsoor</a></span><a href="https://github.com/sharanharsoor/inside-inference/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="#main">Back to top ↑</a></footer>
+<dialog aria-label="Search"><form method="dialog"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg><input type="search" placeholder="Search chapters, notes and labs" aria-label="Search chapters, notes and labs" autocomplete="off"><button aria-label="Close search">Esc</button></form><div id="matches" aria-live="polite"></div></dialog>
+</body></html>

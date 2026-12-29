@@ -1,0 +1,5 @@
+uname -m | tee "$PHASE0_EVIDENCE/host-architecture.txt"
+sysctl -n machdep.cpu.brand_string | tee "$PHASE0_EVIDENCE/chip.txt"
+sysctl -n hw.memsize | tee "$PHASE0_EVIDENCE/memory-bytes.txt"
+sw_vers | tee "$PHASE0_EVIDENCE/macos.txt"
+df -h "$INFERENCE_LAB" | tee "$PHASE0_EVIDENCE/disk.txt"

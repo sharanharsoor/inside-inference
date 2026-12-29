@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="348" viewBox="0 0 600 348" role="img" aria-labelledby="title desc">
+<title id="title">The question mark changes</title>
+<desc id="desc">The chats agree through the first digit. Their next digits differ. A later identical question mark receives a different context.</desc>
+<rect width="600" height="348" fill="#fffefa"/>
+<text x="27" y="35" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">33 SHARED POSITIONS</text>
+<text x="359" y="35" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">8 TO RECOMPUTE</text>
+<rect x="25" y="99" width="230" height="73" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="140" y="129" fill="#09665e" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="19" text-anchor="middle">… invoice number</text>
+<text x="140" y="155" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">space, then 1</text>
+<path d="M255 135 Q280 135 280 87H301" fill="none" stroke="#1c302f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<rect x="301" y="58" width="61" height="58" rx="7" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="331.5" y="94" fill="#1c302f" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="20" text-anchor="middle">7</text>
+<rect x="372" y="58" width="62" height="58" rx="7" fill="#f5ebd6" stroke="#c6cdc7" stroke-width="1.5"/>
+<text x="403.0" y="94" fill="#1c302f" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="20" text-anchor="middle">?</text>
+<rect x="444" y="58" width="130" height="58" rx="7" fill="#fffefa" stroke="#c6cdc7" stroke-width="1.5"/>
+<text x="509.0" y="94" fill="#1c302f" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="20" text-anchor="middle">6 more</text>
+<path d="M255 135 Q280 135 280 185H301" fill="none" stroke="#1c302f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<rect x="301" y="156" width="61" height="58" rx="7" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="331.5" y="192" fill="#1c302f" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="20" text-anchor="middle">8</text>
+<rect x="372" y="156" width="62" height="58" rx="7" fill="#f5ebd6" stroke="#c6cdc7" stroke-width="1.5"/>
+<text x="403.0" y="192" fill="#1c302f" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="20" text-anchor="middle">?</text>
+<rect x="444" y="156" width="130" height="58" rx="7" fill="#fffefa" stroke="#c6cdc7" stroke-width="1.5"/>
+<text x="509.0" y="192" fill="#1c302f" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="20" text-anchor="middle">6 more</text>
+<path d="M403 215 V247 m-6 -10 l6 10 l6 -10" fill="none" stroke="#1c302f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<text x="27" y="273" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="22" text-anchor="start">Same token, same position</text>
+<text x="27" y="302" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" text-anchor="start">Layer 0    The question mark has identical K and V.</text>
+<text x="27" y="329" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" text-anchor="start">Layer 1    Both now depend on which digit came before.</text>
+</svg>

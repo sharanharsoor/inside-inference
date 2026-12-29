@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>radix_pressure.py · Inside Inference</title><meta name="description" content="radix_pressure.py · Code and data from Inside Inference"><meta name="author" content="Sharan Harsoor">
+<link rel="canonical" href="https://sharanharsoor.github.io/inside-inference/code/files/lab/inference-learning-workbook/assets/phase-06/radix_pressure.py.html"><meta property="og:title" content="radix_pressure.py · Inside Inference"><meta property="og:type" content="article"><meta property="og:description" content="radix_pressure.py · Code and data from Inside Inference">
+<link rel="icon" href="../../../../../../theme/mark.svg"><link rel="preload" href="../../../../../../theme/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../../../theme/reader.css"><link rel="stylesheet" href="../../../../../../theme/code.css">
+<script defer src="../../../../../../theme/read.js"></script></head><body data-root="../../../../../../">
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast wide"><a class="brand" href="../../../../../../index.html"><img width="32" height="32" alt="" src="../../../../../../theme/mark.svg">Inside Inference</a><nav aria-label="Main"><a  href="../../../../../../index.html#chapters">Chapters</a><a  href="../../../../../../field-notes.html">Field notes</a><a  href="../../../../../../laboratory.html">Labs</a><a  href="../../../../../../about.html">About</a></nav>
+<div class="actions"><button data-search title="Search (⌘ K or Ctrl K)" aria-label="Search articles and labs" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg></button><a href="https://github.com/sharanharsoor/inside-inference" aria-label="GitHub repository" title="GitHub"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.45 11.45 0 0 0-3.62 22.31c.57.1.78-.25.78-.55v-2.12c-3.19.69-3.86-1.34-3.86-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.25.73-1.54-2.54-.28-5.22-1.27-5.22-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.15 1.17a11.2 11.2 0 0 1 5.73 0c2.18-1.48 3.14-1.17 3.14-1.17.63 1.58.24 2.74.12 3.03.73.8 1.18 1.82 1.18 3.07 0 4.4-2.68 5.37-5.23 5.65.41.35.78 1.06.78 2.14v3.11c0 .3.2.66.79.55A11.45 11.45 0 0 0 12 .8Z"/></svg></a></div></header>
+<main id="main"><article class="source-page"><nav><a href="#uses">Jump to examples using this file ↓</a></nav><div class="eyebrow">Complete file</div><h1>radix_pressure.py</h1>
+            <p>lab/inference-learning-workbook/assets/phase-06/radix_pressure.py · <a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/assets/phase-06/radix_pressure.py">GitHub ↗</a></p><div class="snippet"><div><span>radix_pressure.py</span><a href="../../../../../../lab/inference-learning-workbook/assets/phase-06/radix_pressure.py" download="radix_pressure.py">Download</a><button type="button" data-copy hidden>Copy</button></div><pre tabindex="0"><code>"""Measure SGLang LRU evictions in two dedicated, short-lived loopback servers."""
+import argparse
+from datetime import datetime, timezone
+from hashlib import sha256
+import json
+import os
+from pathlib import Path
+import secrets
+import signal
+import socket
+import subprocess
+import sys
+
+from engine_lab import cli, settings, wait_ready
+from probes import request, write
+
+CAPACITIES = (256, 512)
+N = 96
+TARGETS = ("evicted_tokens_total", "eviction_duration_seconds_count",
+           "cached_tokens_total", "num_requests_total")
+
+
+def check(condition, why):
+    if not condition:
+        raise ValueError(why)
+
+
+def prompts(tokenizer):
+    def encode(text):
+        return tokenizer.encode(text, add_special_tokens=False).ids
+    sequence = encode(" A red box contains three blue tokens." * 20)
+    labels = {k:encode(k) for k in "ABC"}
+    check(len({tuple(v) for v in labels.values()}) == 3 and all(len(v)==1 for v in labels.values()),
+          "Need three distinct single-token labels")
+    plan = {k:v+sequence[:N-1] for k,v in labels.items()}
+    check(all(len(v) == N for v in plan.values()), "Unexpected prompt length")
+    return plan
+
+
+def counters(port):
+    result = {}
+    for line in request(port, "/metrics").splitlines():
+        name = line.split("{",1)[0].removeprefix("sglang:")
+        if name in TARGETS and line.startswith("sglang:"):
+            result[name] = result.get(name,0) + float(line.rsplit("}",1)[1].split()[0])
+    return result
+
+
+def trial(port, alias, ids, capacity, folder):
+    served = json.loads(request(port, "/v1/models"))["data"]
+    check(len(served)==1 and served[0]["id"]==alias, "Refusing to touch an unrelated server")
+    info = json.loads(request(port, "/server_info"))
+    fields = ("version","device","dtype","max_total_tokens","page_size","max_running_requests",
+              "radix_eviction_policy","disable_radix_cache","enable_cache_report",
+              "attention_backend","chunked_prefill_size","context_length")
+    cfg = {k:info.get(k) for k in fields}
+    write(folder, "configuration", cfg)
+    print(cfg, flush=True)
+    check(cfg["max_total_tokens"] == capacity and cfg["page_size"] == 1 and
+          cfg["radix_eviction_policy"] == "lru" and cfg["disable_radix_cache"] is False,
+          "Unexpected cache configuration")
+    with (folder/"events.jsonl").open("x") as stream:
+        for keep, lose in (("A","B"), ("B","A")):
+            # This endpoint belongs exclusively to the just-created disposable process.
+            check(request(port, "/flush_cache?timeout=5", {}).startswith("Cache flushed."),
+                  "Could not clear the isolated server")
+            for step, name in enumerate(("A", "B", keep, "C", keep, lose, lose),1):
+                payload = {"model":alias, "prompt":ids[name], "temperature":0, "max_tokens":1,
+                           "ignore_eos":True, "stream":False}
+                before = counters(port)
+                response = json.loads(request(port, "/v1/completions",payload))
+                after = counters(port)
+                usage = response["usage"]
+                delta = {k:after[k]-before.get(k,0) for k in after}
+                row = dict(capacity=capacity, touched=keep, step=step, key=name,
+                           prompt=usage["prompt_tokens"], generated=usage["completion_tokens"],
+                           cached=usage["prompt_tokens_details"]["cached_tokens"], delta=delta,
+                           finish=response["choices"][0]["finish_reason"])
+                print(json.dumps(row),file=stream,flush=True)
+                print(row,flush=True)
+                check(row["prompt"] == N and row["generated"]==1 and delta.get("num_requests_total")==1,
+                      "Incomplete request or unexpected traffic")
+
+
+def run_server(root, model, port, capacity, ids, probe=trial):
+    folder = root/str(capacity)
+    folder.mkdir()
+    alias = "radix-lab-" + secrets.token_hex(8)
+    options = settings(model, "cpu", True)
+    options.update(context_length=192, max_total_tokens=capacity, max_running_requests=1,
+                   served_model_name=alias, chunked_prefill_size=128, log_schedule_decisions=True,
+                   radix_eviction_policy="lru")
+    with socket.socket() as check_sock:
+        check_sock.bind(("127.0.0.1",port))
+    command = [sys.executable, "-m", "sglang.launch_server", "--host", "127.0.0.1",
+               "--port",str(port),"--enable-metrics", *cli(options)]
+    with (folder/"server.log").open("x") as log:
+        process = subprocess.Popen(command,stdout=log,stderr=log,start_new_session=True)
+        try:
+            wait_ready(process,port)
+            probe(port,alias,ids,capacity,folder)
+        finally:
+            for sig in (signal.SIGINT,signal.SIGTERM,signal.SIGKILL):
+                if process.poll() is not None:
+                    break
+                try:
+                    os.killpg(process.pid,sig)
+                    process.wait(timeout=12)
+                except ProcessLookupError:
+                    break
+                except subprocess.TimeoutExpired:
+                    pass
+            process.wait(timeout=5)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--model", type=Path, required=True)
+    parser.add_argument("--port",type=int,default=18024)
+    parser.add_argument("--out",type=Path,required=True)
+    args=parser.parse_args()
+    check(1024 &lt; args.port &lt; 65535, "Two adjacent unprivileged ports required")
+    model=args.model.resolve()
+    check((model/"model.safetensors").is_file(), "Use the local CPU Qwen checkpoint")
+    os.environ.update(HF_HUB_OFFLINE="1",TOKENIZERS_PARALLELISM="false",SGLANG_USE_CPU_ENGINE="1",
+                      SGLANG_USE_MLX="0",OMP_NUM_THREADS="2",TORCH_COMPILE_DISABLE="1",
+                      TORCHDYNAMO_DISABLE="1",PYTHONUNBUFFERED="1")
+    from tokenizers import Tokenizer
+    ids = prompts(Tokenizer.from_file(str(model/"tokenizer.json")))
+    args.out.mkdir(parents=True,exist_ok=False)
+    write(args.out,"plan",{"started_utc":datetime.now(timezone.utc).isoformat(),
+                           "ids":ids,"threads":2,
+                           "tokenizer_sha256":sha256((model/"tokenizer.json").read_bytes()).hexdigest()})
+    for offset,cap in enumerate(CAPACITIES):
+        run_server(args.out,model,args.port+offset,cap,ids)
+    print("Both dedicated services stopped. Review the traces before interpreting the results.")
+
+
+if __name__ == "__main__":
+    main()
+</code></pre></div>
+            <h2 id="uses">Where this file is used</h2><ul><li><a href="../../../../../../chapters/sglang.html">The branch SGLang lets go</a></li><li><a href="../../../../../../labs/sglang.html">Trace a radix cache</a></li></ul><p><a href="../../../../../../inside-inference-code.zip">Download all chapters’ code and data (ZIP)</a></p></article></main>
+<footer class="wide"><a class="brand" href="../../../../../../index.html"><img width="32" height="32" alt="" src="../../../../../../theme/mark.svg">Inside Inference</a><span>Written by <a href="https://github.com/sharanharsoor">Sharan Harsoor</a></span><a href="https://github.com/sharanharsoor/inside-inference/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="#main">Back to top ↑</a></footer>
+<dialog aria-label="Search"><form method="dialog"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg><input type="search" placeholder="Search chapters, notes and labs" aria-label="Search chapters, notes and labs" autocomplete="off"><button aria-label="Close search">Esc</button></form><div id="matches" aria-live="polite"></div></dialog>
+</body></html>

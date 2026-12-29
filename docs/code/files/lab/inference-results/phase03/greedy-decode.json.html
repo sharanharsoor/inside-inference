@@ -1,0 +1,729 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>greedy-decode.json · Inside Inference</title><meta name="description" content="greedy-decode.json · Code and data from Inside Inference"><meta name="author" content="Sharan Harsoor">
+<link rel="canonical" href="https://sharanharsoor.github.io/inside-inference/code/files/lab/inference-results/phase03/greedy-decode.json.html"><meta property="og:title" content="greedy-decode.json · Inside Inference"><meta property="og:type" content="article"><meta property="og:description" content="greedy-decode.json · Code and data from Inside Inference">
+<link rel="icon" href="../../../../../theme/mark.svg"><link rel="preload" href="../../../../../theme/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../../theme/reader.css"><link rel="stylesheet" href="../../../../../theme/code.css">
+<script defer src="../../../../../theme/read.js"></script></head><body data-root="../../../../../">
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast wide"><a class="brand" href="../../../../../index.html"><img width="32" height="32" alt="" src="../../../../../theme/mark.svg">Inside Inference</a><nav aria-label="Main"><a  href="../../../../../index.html#chapters">Chapters</a><a  href="../../../../../field-notes.html">Field notes</a><a  href="../../../../../laboratory.html">Labs</a><a  href="../../../../../about.html">About</a></nav>
+<div class="actions"><button data-search title="Search (⌘ K or Ctrl K)" aria-label="Search articles and labs" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg></button><a href="https://github.com/sharanharsoor/inside-inference" aria-label="GitHub repository" title="GitHub"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.45 11.45 0 0 0-3.62 22.31c.57.1.78-.25.78-.55v-2.12c-3.19.69-3.86-1.34-3.86-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.25.73-1.54-2.54-.28-5.22-1.27-5.22-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.15 1.17a11.2 11.2 0 0 1 5.73 0c2.18-1.48 3.14-1.17 3.14-1.17.63 1.58.24 2.74.12 3.03.73.8 1.18 1.82 1.18 3.07 0 4.4-2.68 5.37-5.23 5.65.41.35.78 1.06.78 2.14v3.11c0 .3.2.66.79.55A11.45 11.45 0 0 0 12 .8Z"/></svg></a></div></header>
+<main id="main"><article class="source-page"><nav><a href="#uses">Jump to examples using this file ↓</a></nav><div class="eyebrow">Complete file</div><h1>greedy-decode.json</h1>
+            <p>lab/inference-results/phase03/greedy-decode.json · <a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-results/phase03/greedy-decode.json">GitHub ↗</a></p><div class="snippet"><div><span>greedy-decode.json</span><a href="../../../../../lab/inference-results/phase03/greedy-decode.json" download="greedy-decode.json">Download</a><button type="button" data-copy hidden>Copy</button></div><pre tabindex="0"><code>{
+  "observed_at_utc": "2026-12-15T10:42:25.381179+00:00",
+  "tokenizer_checkpoint_revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+  "decoding": "greedy_argmax",
+  "use_cache": false,
+  "max_new_tokens": 100,
+  "generated_token_ids": [
+    49,
+    15345,
+    3252,
+    28,
+    597,
+    1343,
+    347,
+    253,
+    15345,
+    4141,
+    355,
+    15345,
+    3252,
+    28,
+    314,
+    253,
+    940,
+    2678,
+    338,
+    7821,
+    1646,
+    29,
+    3221,
+    9180,
+    281,
+    253,
+    970,
+    338,
+    2518,
+    327,
+    3758,
+    17990,
+    6558,
+    30,
+    1550,
+    253,
+    17990,
+    4149,
+    28,
+    260,
+    15345,
+    1517,
+    281,
+    260,
+    15345,
+    3252,
+    13313,
+    253,
+    2116,
+    4218,
+    327,
+    971,
+    1646,
+    28,
+    527,
+    314,
+    804,
+    288,
+    4141,
+    260,
+    1646,
+    288,
+    253,
+    1678,
+    22305,
+    281,
+    260,
+    3252,
+    30,
+    198,
+    198,
+    4590,
+    506,
+    638,
+    253,
+    15345,
+    3252,
+    18819,
+    21750,
+    42,
+    1116,
+    33,
+    30,
+    1903,
+    37519,
+    11956,
+    20137,
+    4253,
+    378,
+    15345,
+    1517,
+    281,
+    260,
+    15345,
+    3252,
+    13313,
+    253,
+    2116,
+    4218,
+    327
+  ],
+  "generated_text": "A hash table, also known as a hash map or hash table, is a data structure that stores key-value pairs in a way that allows for efficient collision resolution. When a collision occurs, the hash function in the hash table generates a unique index for each key, which is used to map the key to a specific slot in the table.\n\nHere's how a hash table handles collisions:\n\n1. **Hash Function Generation**: The hash function in the hash table generates a unique index for",
+  "stop_reason": "max_new_tokens",
+  "steps": [
+    {
+      "step": 1,
+      "input_tokens": 38,
+      "selected_token_id": 49,
+      "selected_token_text": "A"
+    },
+    {
+      "step": 2,
+      "input_tokens": 39,
+      "selected_token_id": 15345,
+      "selected_token_text": " hash"
+    },
+    {
+      "step": 3,
+      "input_tokens": 40,
+      "selected_token_id": 3252,
+      "selected_token_text": " table"
+    },
+    {
+      "step": 4,
+      "input_tokens": 41,
+      "selected_token_id": 28,
+      "selected_token_text": ","
+    },
+    {
+      "step": 5,
+      "input_tokens": 42,
+      "selected_token_id": 597,
+      "selected_token_text": " also"
+    },
+    {
+      "step": 6,
+      "input_tokens": 43,
+      "selected_token_id": 1343,
+      "selected_token_text": " known"
+    },
+    {
+      "step": 7,
+      "input_tokens": 44,
+      "selected_token_id": 347,
+      "selected_token_text": " as"
+    },
+    {
+      "step": 8,
+      "input_tokens": 45,
+      "selected_token_id": 253,
+      "selected_token_text": " a"
+    },
+    {
+      "step": 9,
+      "input_tokens": 46,
+      "selected_token_id": 15345,
+      "selected_token_text": " hash"
+    },
+    {
+      "step": 10,
+      "input_tokens": 47,
+      "selected_token_id": 4141,
+      "selected_token_text": " map"
+    },
+    {
+      "step": 11,
+      "input_tokens": 48,
+      "selected_token_id": 355,
+      "selected_token_text": " or"
+    },
+    {
+      "step": 12,
+      "input_tokens": 49,
+      "selected_token_id": 15345,
+      "selected_token_text": " hash"
+    },
+    {
+      "step": 13,
+      "input_tokens": 50,
+      "selected_token_id": 3252,
+      "selected_token_text": " table"
+    },
+    {
+      "step": 14,
+      "input_tokens": 51,
+      "selected_token_id": 28,
+      "selected_token_text": ","
+    },
+    {
+      "step": 15,
+      "input_tokens": 52,
+      "selected_token_id": 314,
+      "selected_token_text": " is"
+    },
+    {
+      "step": 16,
+      "input_tokens": 53,
+      "selected_token_id": 253,
+      "selected_token_text": " a"
+    },
+    {
+      "step": 17,
+      "input_tokens": 54,
+      "selected_token_id": 940,
+      "selected_token_text": " data"
+    },
+    {
+      "step": 18,
+      "input_tokens": 55,
+      "selected_token_id": 2678,
+      "selected_token_text": " structure"
+    },
+    {
+      "step": 19,
+      "input_tokens": 56,
+      "selected_token_id": 338,
+      "selected_token_text": " that"
+    },
+    {
+      "step": 20,
+      "input_tokens": 57,
+      "selected_token_id": 7821,
+      "selected_token_text": " stores"
+    },
+    {
+      "step": 21,
+      "input_tokens": 58,
+      "selected_token_id": 1646,
+      "selected_token_text": " key"
+    },
+    {
+      "step": 22,
+      "input_tokens": 59,
+      "selected_token_id": 29,
+      "selected_token_text": "-"
+    },
+    {
+      "step": 23,
+      "input_tokens": 60,
+      "selected_token_id": 3221,
+      "selected_token_text": "value"
+    },
+    {
+      "step": 24,
+      "input_tokens": 61,
+      "selected_token_id": 9180,
+      "selected_token_text": " pairs"
+    },
+    {
+      "step": 25,
+      "input_tokens": 62,
+      "selected_token_id": 281,
+      "selected_token_text": " in"
+    },
+    {
+      "step": 26,
+      "input_tokens": 63,
+      "selected_token_id": 253,
+      "selected_token_text": " a"
+    },
+    {
+      "step": 27,
+      "input_tokens": 64,
+      "selected_token_id": 970,
+      "selected_token_text": " way"
+    },
+    {
+      "step": 28,
+      "input_tokens": 65,
+      "selected_token_id": 338,
+      "selected_token_text": " that"
+    },
+    {
+      "step": 29,
+      "input_tokens": 66,
+      "selected_token_id": 2518,
+      "selected_token_text": " allows"
+    },
+    {
+      "step": 30,
+      "input_tokens": 67,
+      "selected_token_id": 327,
+      "selected_token_text": " for"
+    },
+    {
+      "step": 31,
+      "input_tokens": 68,
+      "selected_token_id": 3758,
+      "selected_token_text": " efficient"
+    },
+    {
+      "step": 32,
+      "input_tokens": 69,
+      "selected_token_id": 17990,
+      "selected_token_text": " collision"
+    },
+    {
+      "step": 33,
+      "input_tokens": 70,
+      "selected_token_id": 6558,
+      "selected_token_text": " resolution"
+    },
+    {
+      "step": 34,
+      "input_tokens": 71,
+      "selected_token_id": 30,
+      "selected_token_text": "."
+    },
+    {
+      "step": 35,
+      "input_tokens": 72,
+      "selected_token_id": 1550,
+      "selected_token_text": " When"
+    },
+    {
+      "step": 36,
+      "input_tokens": 73,
+      "selected_token_id": 253,
+      "selected_token_text": " a"
+    },
+    {
+      "step": 37,
+      "input_tokens": 74,
+      "selected_token_id": 17990,
+      "selected_token_text": " collision"
+    },
+    {
+      "step": 38,
+      "input_tokens": 75,
+      "selected_token_id": 4149,
+      "selected_token_text": " occurs"
+    },
+    {
+      "step": 39,
+      "input_tokens": 76,
+      "selected_token_id": 28,
+      "selected_token_text": ","
+    },
+    {
+      "step": 40,
+      "input_tokens": 77,
+      "selected_token_id": 260,
+      "selected_token_text": " the"
+    },
+    {
+      "step": 41,
+      "input_tokens": 78,
+      "selected_token_id": 15345,
+      "selected_token_text": " hash"
+    },
+    {
+      "step": 42,
+      "input_tokens": 79,
+      "selected_token_id": 1517,
+      "selected_token_text": " function"
+    },
+    {
+      "step": 43,
+      "input_tokens": 80,
+      "selected_token_id": 281,
+      "selected_token_text": " in"
+    },
+    {
+      "step": 44,
+      "input_tokens": 81,
+      "selected_token_id": 260,
+      "selected_token_text": " the"
+    },
+    {
+      "step": 45,
+      "input_tokens": 82,
+      "selected_token_id": 15345,
+      "selected_token_text": " hash"
+    },
+    {
+      "step": 46,
+      "input_tokens": 83,
+      "selected_token_id": 3252,
+      "selected_token_text": " table"
+    },
+    {
+      "step": 47,
+      "input_tokens": 84,
+      "selected_token_id": 13313,
+      "selected_token_text": " generates"
+    },
+    {
+      "step": 48,
+      "input_tokens": 85,
+      "selected_token_id": 253,
+      "selected_token_text": " a"
+    },
+    {
+      "step": 49,
+      "input_tokens": 86,
+      "selected_token_id": 2116,
+      "selected_token_text": " unique"
+    },
+    {
+      "step": 50,
+      "input_tokens": 87,
+      "selected_token_id": 4218,
+      "selected_token_text": " index"
+    },
+    {
+      "step": 51,
+      "input_tokens": 88,
+      "selected_token_id": 327,
+      "selected_token_text": " for"
+    },
+    {
+      "step": 52,
+      "input_tokens": 89,
+      "selected_token_id": 971,
+      "selected_token_text": " each"
+    },
+    {
+      "step": 53,
+      "input_tokens": 90,
+      "selected_token_id": 1646,
+      "selected_token_text": " key"
+    },
+    {
+      "step": 54,
+      "input_tokens": 91,
+      "selected_token_id": 28,
+      "selected_token_text": ","
+    },
+    {
+      "step": 55,
+      "input_tokens": 92,
+      "selected_token_id": 527,
+      "selected_token_text": " which"
+    },
+    {
+      "step": 56,
+      "input_tokens": 93,
+      "selected_token_id": 314,
+      "selected_token_text": " is"
+    },
+    {
+      "step": 57,
+      "input_tokens": 94,
+      "selected_token_id": 804,
+      "selected_token_text": " used"
+    },
+    {
+      "step": 58,
+      "input_tokens": 95,
+      "selected_token_id": 288,
+      "selected_token_text": " to"
+    },
+    {
+      "step": 59,
+      "input_tokens": 96,
+      "selected_token_id": 4141,
+      "selected_token_text": " map"
+    },
+    {
+      "step": 60,
+      "input_tokens": 97,
+      "selected_token_id": 260,
+      "selected_token_text": " the"
+    },
+    {
+      "step": 61,
+      "input_tokens": 98,
+      "selected_token_id": 1646,
+      "selected_token_text": " key"
+    },
+    {
+      "step": 62,
+      "input_tokens": 99,
+      "selected_token_id": 288,
+      "selected_token_text": " to"
+    },
+    {
+      "step": 63,
+      "input_tokens": 100,
+      "selected_token_id": 253,
+      "selected_token_text": " a"
+    },
+    {
+      "step": 64,
+      "input_tokens": 101,
+      "selected_token_id": 1678,
+      "selected_token_text": " specific"
+    },
+    {
+      "step": 65,
+      "input_tokens": 102,
+      "selected_token_id": 22305,
+      "selected_token_text": " slot"
+    },
+    {
+      "step": 66,
+      "input_tokens": 103,
+      "selected_token_id": 281,
+      "selected_token_text": " in"
+    },
+    {
+      "step": 67,
+      "input_tokens": 104,
+      "selected_token_id": 260,
+      "selected_token_text": " the"
+    },
+    {
+      "step": 68,
+      "input_tokens": 105,
+      "selected_token_id": 3252,
+      "selected_token_text": " table"
+    },
+    {
+      "step": 69,
+      "input_tokens": 106,
+      "selected_token_id": 30,
+      "selected_token_text": "."
+    },
+    {
+      "step": 70,
+      "input_tokens": 107,
+      "selected_token_id": 198,
+      "selected_token_text": "\n"
+    },
+    {
+      "step": 71,
+      "input_tokens": 108,
+      "selected_token_id": 198,
+      "selected_token_text": "\n"
+    },
+    {
+      "step": 72,
+      "input_tokens": 109,
+      "selected_token_id": 4590,
+      "selected_token_text": "Here"
+    },
+    {
+      "step": 73,
+      "input_tokens": 110,
+      "selected_token_id": 506,
+      "selected_token_text": "'s"
+    },
+    {
+      "step": 74,
+      "input_tokens": 111,
+      "selected_token_id": 638,
+      "selected_token_text": " how"
+    },
+    {
+      "step": 75,
+      "input_tokens": 112,
+      "selected_token_id": 253,
+      "selected_token_text": " a"
+    },
+    {
+      "step": 76,
+      "input_tokens": 113,
+      "selected_token_id": 15345,
+      "selected_token_text": " hash"
+    },
+    {
+      "step": 77,
+      "input_tokens": 114,
+      "selected_token_id": 3252,
+      "selected_token_text": " table"
+    },
+    {
+      "step": 78,
+      "input_tokens": 115,
+      "selected_token_id": 18819,
+      "selected_token_text": " handles"
+    },
+    {
+      "step": 79,
+      "input_tokens": 116,
+      "selected_token_id": 21750,
+      "selected_token_text": " collisions"
+    },
+    {
+      "step": 80,
+      "input_tokens": 117,
+      "selected_token_id": 42,
+      "selected_token_text": ":"
+    },
+    {
+      "step": 81,
+      "input_tokens": 118,
+      "selected_token_id": 1116,
+      "selected_token_text": "\n\n"
+    },
+    {
+      "step": 82,
+      "input_tokens": 119,
+      "selected_token_id": 33,
+      "selected_token_text": "1"
+    },
+    {
+      "step": 83,
+      "input_tokens": 120,
+      "selected_token_id": 30,
+      "selected_token_text": "."
+    },
+    {
+      "step": 84,
+      "input_tokens": 121,
+      "selected_token_id": 1903,
+      "selected_token_text": " **"
+    },
+    {
+      "step": 85,
+      "input_tokens": 122,
+      "selected_token_id": 37519,
+      "selected_token_text": "Hash"
+    },
+    {
+      "step": 86,
+      "input_tokens": 123,
+      "selected_token_id": 11956,
+      "selected_token_text": " Function"
+    },
+    {
+      "step": 87,
+      "input_tokens": 124,
+      "selected_token_id": 20137,
+      "selected_token_text": " Generation"
+    },
+    {
+      "step": 88,
+      "input_tokens": 125,
+      "selected_token_id": 4253,
+      "selected_token_text": "**:"
+    },
+    {
+      "step": 89,
+      "input_tokens": 126,
+      "selected_token_id": 378,
+      "selected_token_text": " The"
+    },
+    {
+      "step": 90,
+      "input_tokens": 127,
+      "selected_token_id": 15345,
+      "selected_token_text": " hash"
+    },
+    {
+      "step": 91,
+      "input_tokens": 128,
+      "selected_token_id": 1517,
+      "selected_token_text": " function"
+    },
+    {
+      "step": 92,
+      "input_tokens": 129,
+      "selected_token_id": 281,
+      "selected_token_text": " in"
+    },
+    {
+      "step": 93,
+      "input_tokens": 130,
+      "selected_token_id": 260,
+      "selected_token_text": " the"
+    },
+    {
+      "step": 94,
+      "input_tokens": 131,
+      "selected_token_id": 15345,
+      "selected_token_text": " hash"
+    },
+    {
+      "step": 95,
+      "input_tokens": 132,
+      "selected_token_id": 3252,
+      "selected_token_text": " table"
+    },
+    {
+      "step": 96,
+      "input_tokens": 133,
+      "selected_token_id": 13313,
+      "selected_token_text": " generates"
+    },
+    {
+      "step": 97,
+      "input_tokens": 134,
+      "selected_token_id": 253,
+      "selected_token_text": " a"
+    },
+    {
+      "step": 98,
+      "input_tokens": 135,
+      "selected_token_id": 2116,
+      "selected_token_text": " unique"
+    },
+    {
+      "step": 99,
+      "input_tokens": 136,
+      "selected_token_id": 4218,
+      "selected_token_text": " index"
+    },
+    {
+      "step": 100,
+      "input_tokens": 137,
+      "selected_token_id": 327,
+      "selected_token_text": " for"
+    }
+  ]
+}
+</code></pre></div>
+            <h2 id="uses">Where this file is used</h2><ul><li><a href="../../../../../chapters/attention.html">The missing fiftieth token</a></li><li><a href="../../../../03/09.html">Compare the two decoders</a></li><li><a href="../../../../../labs/attention.html">Build a decoder</a></li></ul><p><a href="../../../../../inside-inference-code.zip">Download all chapters’ code and data (ZIP)</a></p></article></main>
+<footer class="wide"><a class="brand" href="../../../../../index.html"><img width="32" height="32" alt="" src="../../../../../theme/mark.svg">Inside Inference</a><span>Written by <a href="https://github.com/sharanharsoor">Sharan Harsoor</a></span><a href="https://github.com/sharanharsoor/inside-inference/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="#main">Back to top ↑</a></footer>
+<dialog aria-label="Search"><form method="dialog"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg><input type="search" placeholder="Search chapters, notes and labs" aria-label="Search chapters, notes and labs" autocomplete="off"><button aria-label="Close search">Esc</button></form><div id="matches" aria-live="polite"></div></dialog>
+</body></html>

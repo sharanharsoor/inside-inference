@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>kind_lab.py · Inside Inference</title><meta name="description" content="kind_lab.py · Code and data from Inside Inference"><meta name="author" content="Sharan Harsoor">
+<link rel="canonical" href="https://sharanharsoor.github.io/inside-inference/code/files/lab/inference-learning-workbook/assets/phase-08/kind_lab.py.html"><meta property="og:title" content="kind_lab.py · Inside Inference"><meta property="og:type" content="article"><meta property="og:description" content="kind_lab.py · Code and data from Inside Inference">
+<link rel="icon" href="../../../../../../theme/mark.svg"><link rel="preload" href="../../../../../../theme/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../../../theme/reader.css"><link rel="stylesheet" href="../../../../../../theme/code.css">
+<script defer src="../../../../../../theme/read.js"></script></head><body data-root="../../../../../../">
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast wide"><a class="brand" href="../../../../../../index.html"><img width="32" height="32" alt="" src="../../../../../../theme/mark.svg">Inside Inference</a><nav aria-label="Main"><a  href="../../../../../../index.html#chapters">Chapters</a><a  href="../../../../../../field-notes.html">Field notes</a><a  href="../../../../../../laboratory.html">Labs</a><a  href="../../../../../../about.html">About</a></nav>
+<div class="actions"><button data-search title="Search (⌘ K or Ctrl K)" aria-label="Search articles and labs" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg></button><a href="https://github.com/sharanharsoor/inside-inference" aria-label="GitHub repository" title="GitHub"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.45 11.45 0 0 0-3.62 22.31c.57.1.78-.25.78-.55v-2.12c-3.19.69-3.86-1.34-3.86-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.25.73-1.54-2.54-.28-5.22-1.27-5.22-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.15 1.17a11.2 11.2 0 0 1 5.73 0c2.18-1.48 3.14-1.17 3.14-1.17.63 1.58.24 2.74.12 3.03.73.8 1.18 1.82 1.18 3.07 0 4.4-2.68 5.37-5.23 5.65.41.35.78 1.06.78 2.14v3.11c0 .3.2.66.79.55A11.45 11.45 0 0 0 12 .8Z"/></svg></a></div></header>
+<main id="main"><article class="source-page"><nav><a href="#uses">Jump to examples using this file ↓</a></nav><div class="eyebrow">Complete file</div><h1>kind_lab.py</h1>
+            <p>lab/inference-learning-workbook/assets/phase-08/kind_lab.py · <a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/assets/phase-08/kind_lab.py">GitHub ↗</a></p><div class="snippet"><div><span>kind_lab.py</span><a href="../../../../../../lab/inference-learning-workbook/assets/phase-08/kind_lab.py" download="kind_lab.py">Download</a><button type="button" data-copy hidden>Copy</button></div><pre tabindex="0"><code>"""Run a disposable, local Kind lab with tightly scoped cleanup and a fresh kubeconfig."""
+import argparse
+import json
+import os
+import re
+import secrets
+import select
+import signal
+import subprocess as sp
+import sys
+import tarfile
+import tempfile
+import time
+import urllib.request
+from pathlib import Path
+
+ASSETS = Path(__file__).resolve().parent
+NODE = 'kindest/node@sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5'
+PYTHON = 'python:3.11-slim'
+NS = 'inference-bridge'
+NAME = 'p8-' + secrets.token_hex(5)
+IMAGE = 'local/phase8-sim:' + NAME
+CTX = 'kind-' + NAME
+parser = argparse.ArgumentParser()
+parser.add_argument('binary_directory', type=Path)
+parser.add_argument('output', type=Path)
+parser.add_argument('--autoscale', action='store_true', help='Run the isolated HPA exercise')
+args = parser.parse_args()
+BIN = args.binary_directory.resolve()
+data = {'kind_cluster': NAME, 'node_image': NODE, 'image': IMAGE, 'cleaned_up': False}
+
+
+def save(stage, result):
+    print(stage, json.dumps(result), flush=True)
+    data[stage] = result
+    args.output.write_text(json.dumps(data, indent=2) + '\n')
+
+
+def run(*cmd, body=None, timeout=180):
+    return sp.run(cmd, input=body, stdout=sp.PIPE, text=True,
+                  check=True, timeout=timeout).stdout.strip()
+
+
+def k(*args, body=None):
+    return run(*kc, '-n', NS, *args, body=body)
+
+
+def wait_for(action, expected, seconds=50):
+    deadline = time.monotonic()+seconds
+    while True:
+        value = action()
+        if expected(value):
+            return value
+        if time.monotonic() &gt; deadline:
+            raise RuntimeError(f'Condition timed out, last value {value}')
+        time.sleep(.5)
+
+
+def endpoints(svc):
+    result = json.loads(k('get','endpointslices','-l',f'kubernetes.io/service-name={svc}','-o','json'))
+    return sorted(e['targetRef']['name'] for item in result['items'] for e in item.get('endpoints',[]) or []
+                  if e['conditions'].get('ready') and not e['conditions'].get('terminating'))
+
+
+def pods(name):
+    obj = json.loads(k('get','pods','-l',f'app={name}','-o','json'))
+    return sorted([dict(name=p['metadata']['name'], uid=p['metadata']['uid'],
+                        image=p['status']['containerStatuses'][0]['imageID'])
+                   for p in obj['items'] if not p['metadata'].get('deletionTimestamp')],key=lambda x:x['name'])
+
+
+def bridge_request():
+    script = """
+import json, urllib.request
+try:
+    with urllib.request.urlopen('http://inference-bridge/',timeout=3) as resp:
+        print(json.dumps(dict(status=resp.status,pod=json.load(resp)['pod'])))
+except OSError as exc:
+    print(json.dumps(dict(status=0,error=type(exc).__name__)))
+"""
+    return json.loads(k('exec','deploy/inference-bridge','--','python','-c',script))
+
+
+def tunnel():
+    proc = sp.Popen([*kc, '-n', NS, 'port-forward', '--address=127.0.0.1',
+                     'service/inference-bridge', ':80'],stdout=sp.PIPE,text=True)
+    try:
+        if not select.select([proc.stdout],[],[],20)[0]:
+            raise TimeoutError('No port-forward')
+        line = proc.stdout.readline()
+        port = re.search('127[.]0[.]0[.]1:([0-9]+)',line)[1]
+        direct = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+        return [json.load(direct.open('http://127.0.0.1:'+port+'/',timeout=4))['pod'] for _ in range(3)]
+    finally:
+        proc.terminate()
+        proc.wait(timeout=10)
+
+
+def sample(label, count):
+    # The in-cluster client opens a fresh TCP connection for every request.
+    script = """
+import json, sys, urllib.request
+rows=[]
+for i in range(int(sys.argv[2])):
+    rid=sys.argv[1]+str(i+1)
+    msg='one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen '+rid
+    body=json.dumps(dict(prompt=msg,model='phase8-synthetic-workbook-only',max_tokens=32)).encode()
+    req=urllib.request.Request('http://replica:8000/v1/completions',data=body,
+        headers={'Content-Type':'application/json','X-Request-ID':rid})
+    with urllib.request.urlopen(req,timeout=6) as r:
+        obj=json.load(r)
+        assert r.status==200 and obj['choices'][0]['text']==msg and r.headers['X-Request-ID']==rid
+        rows.append(dict(id=rid,pod=r.headers['X-Inference-Pod'],echo=True,status=r.status))
+print(json.dumps(rows))
+"""
+    results = json.loads(k('exec','deploy/inference-bridge','--','python','-c',script,label,str(count)))
+    save(label, results)
+    return results
+
+
+def collect_metrics(label):
+    # Resolve the simulator Pods from the isolated test namespace.
+    pods = json.loads(k("get", "pods", "-l", "app=replica", "-o", "json"))
+    addresses = {p["metadata"]["name"]: p["status"]["podIP"] for p in pods["items"]
+                 if not p["metadata"].get("deletionTimestamp")}
+    script = """
+import json, sys, urllib.request
+out = {}
+for pod, ip in json.loads(sys.argv[1]).items():
+    with urllib.request.urlopen("http://"+ip+":8000/metrics", timeout=5) as resp:
+        lines = resp.read().decode().splitlines()
+    out[pod] = {s.split("{")[0]: float(s.split()[-1]) for s in lines if
+                s.startswith(("vllm:prefix_cache_", "vllm:num_requests_"))}
+print(json.dumps(out))
+"""
+    save(label, json.loads(k("exec", "deploy/inference-bridge", "--", "python", "-c", script,
+                             json.dumps(addresses))))
+
+
+def rollout(name):
+    k('rollout','status','deploy/'+name,'--timeout=110s')
+
+
+def load_image(image):
+    archive = tmp/(image.replace('/','_')+'.tar')
+    try:
+        run('docker','image','save','--platform=linux/arm64','-o',str(archive),image)
+        run(kind,'load','image-archive','--name',NAME,str(archive))
+    except sp.CalledProcessError:
+        run(kind,'load','docker-image','--name',NAME,image)
+
+
+def experiment():
+    run(kind,'create','cluster','--name',NAME,'--kubeconfig',config,'--image',NODE,
+        '--wait','145s',timeout=260)
+    assert run(kubectl,'--kubeconfig',config,'config','current-context')==CTX
+    node = json.loads(run(*kc,'get','node','-o','json'))['items'][0]
+    assert node['metadata']['name']==NAME+'-control-plane'
+    assert node['status']['nodeInfo']['architecture']=='arm64'
+    save('node', {x:node['status']['nodeInfo'][x] for x in ('kubeletVersion','architecture','operatingSystem')})
+    run(*kc,'create','namespace',NS)
+    load_image(PYTHON)
+    load_image(IMAGE)
+    k('apply','--dry-run=server','-k',str(ASSETS/'base'))
+    k('apply','-k',str(ASSETS/'base'))
+    rollout('inference-bridge')
+    base=wait_for(lambda:endpoints('inference-bridge'),lambda r:len(r)==2)
+    save('bridge',pods('inference-bridge'))
+    if args.autoscale:
+        import queue_lab
+        queue_lab.exercise(sys.modules[__name__])
+        return
+    save('one_tunnel',tunnel())
+    healthy=wait_for(bridge_request,lambda r:r['status']==200)
+    assert healthy['pod'] in base
+    save('healthy',healthy)
+    k('apply','-k',str(ASSETS/'broken'))
+    wait_for(lambda:endpoints('inference-bridge'),lambda r:len(r)==0)
+    failed=wait_for(bridge_request,lambda r:r['status']==0)
+    save('broken',dict(request=failed,ready_endpoints=endpoints('inference-bridge'),
+                       unchanged_pods=pods('inference-bridge')==data['bridge']))
+    k('apply','-k',str(ASSETS/'base'))
+    wait_for(lambda:endpoints('inference-bridge'),lambda r:r==base)
+    save('repaired',wait_for(bridge_request,lambda r:r['status']==200))
+    spec=(ASSETS/'sim.yaml').read_text().replace('LOCAL_SIM_IMAGE',IMAGE)
+    k('apply','-f','-',body=spec)
+    rollout('replica')
+    wait_for(lambda:endpoints('replica'),lambda r:len(r)==1)
+    save('initial_sim',pods('replica'))
+    sample('solo',1)
+    k('scale','deploy/replica','--replicas=2')
+    rollout('replica')
+    ready=wait_for(lambda:endpoints('replica'),lambda r:len(r)==2)
+    save('pool',pods('replica'))
+    rows=sample('pair',10)
+    assert all(r['pod'] in ready for r in rows)
+    save('distinct_backends',len(set(r['pod'] for r in rows)))
+    collect_metrics('metrics_after_pair')
+    save('pause_seconds',5)
+    time.sleep(5)
+    settled=sample('settled',10)
+    assert all(row['pod'] in ready for row in settled)
+    collect_metrics('metrics_after_settled')
+    k('delete','pod',ready[0],'--wait=false')
+    after=wait_for(lambda:endpoints('replica'),lambda r:ready[0] not in r and len(r)&gt;=1)
+    save('during_replacement',after)
+    try:
+        sample('during',1)
+    except sp.CalledProcessError as exc:
+        save('during', {'request_failed': True, 'command_exit': exc.returncode})
+    wait_for(lambda:endpoints('replica'),lambda r:ready[0] not in r and len(r)==2)
+    save('replaced',pods('replica'))
+    sample('healed',1)
+    k('rollout','restart','deploy/replica')
+    rollout('replica')
+    changed=wait_for(lambda:endpoints('replica'),
+                     lambda r:len(r)==2 and not set(r)&amp;set(x['name'] for x in data['replaced']))
+    save('rolled',pods('replica'))
+    time.sleep(2)
+    assert sample('afterrollout',1)[0]['pod'] in changed
+
+
+def terminate(_signum,_frame):
+    raise InterruptedError('Lab interrupted')
+
+
+signal.signal(signal.SIGTERM,terminate)
+with tempfile.TemporaryDirectory(dir=BIN.parent,prefix=NAME+'-') as work:
+    tmp=Path(work)
+    config=str(tmp/'config')
+    (tmp/'docker').mkdir()
+    os.environ.pop('DOCKER_CONTEXT',None)
+    os.environ.update(KUBECONFIG=config,KIND_EXPERIMENTAL_PROVIDER='docker',
+                      DOCKER_HOST='unix:///var/run/docker.sock', DOCKER_CONFIG=str(tmp/'docker'))
+    kind=str(BIN/'kind')
+    kubectl=str(BIN/'kubectl')
+    kc=[kubectl,'--kubeconfig',config,'--context',CTX,'--cache-dir',str(tmp/'cache')]
+    save('kind',run(kind,'version'))
+    save('kubectl',run(kubectl,'version','--client'))
+    assert not run('docker', 'ps', '-aq', '--filter', 'label=io.x-k8s.kind.cluster='+NAME)
+    assert not run('docker', 'image', 'ls', '-q', IMAGE)
+    for image in (NODE,PYTHON):
+        arch=run('docker','image','inspect','--format','{{.Os}}/{{.Architecture}}',image)
+        if arch!='linux/arm64':
+            raise RuntimeError('Expected Linux ARM64 image '+image)
+    pack=tmp/'simulator.tar'
+    with tarfile.open(pack,mode='w') as f:
+        names = ['simulator-linux']
+        if args.autoscale:
+            names.append('queue-adapter-linux')
+        for name in names:
+            binary = BIN / name
+            header = tarfile.TarInfo(name)
+            header.size = binary.stat().st_size
+            header.mode = 0o755
+            with binary.open('rb') as stream:
+                f.addfile(header, stream)
+    save('image_digest',run('docker','image','import','--platform=linux/arm64',str(pack),IMAGE))
+    try:
+        experiment()
+    except BaseException:
+        if Path(config).is_file():
+            if args.autoscale:
+                for extra in [('logs','deploy/queue-adapter','--tail=20'),('describe','hpa','queue-lab')]:
+                    try:
+                        print(k(*extra)[-2300:])
+                    except sp.CalledProcessError:
+                        pass
+            for command in [('get','pods'),('get','events','--sort-by=.metadata.creationTimestamp'),
+                            ('logs','deploy/replica','--tail=20')]:
+                try:
+                    print(k(*command)[-2500:])
+                except sp.CalledProcessError:
+                    pass
+        raise
+    finally:
+        run(kind,'delete','cluster','--name',NAME,'--kubeconfig',config)
+        run('docker','image','rm',IMAGE)
+        assert not run('docker','ps','-aq','--filter','label=io.x-k8s.kind.cluster='+NAME)
+        save('cleaned_up',True)
+</code></pre></div>
+            <h2 id="uses">Where this file is used</h2><ul><li><a href="../../../../../../chapters/llm-d.html">The replica that forgot the prompt</a></li><li><a href="../../../../../../labs/llm-d.html">Route across replicas</a></li></ul><p><a href="../../../../../../inside-inference-code.zip">Download all chapters’ code and data (ZIP)</a></p></article></main>
+<footer class="wide"><a class="brand" href="../../../../../../index.html"><img width="32" height="32" alt="" src="../../../../../../theme/mark.svg">Inside Inference</a><span>Written by <a href="https://github.com/sharanharsoor">Sharan Harsoor</a></span><a href="https://github.com/sharanharsoor/inside-inference/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="#main">Back to top ↑</a></footer>
+<dialog aria-label="Search"><form method="dialog"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg><input type="search" placeholder="Search chapters, notes and labs" aria-label="Search chapters, notes and labs" autocomplete="off"><button aria-label="Close search">Esc</button></form><div id="matches" aria-live="polite"></div></dialog>
+</body></html>

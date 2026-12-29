@@ -13,8 +13,8 @@
     <div class="by">Sharan Harsoor &nbsp; · &nbsp; 8 min read</div></header>
     <div class="prose"><p>A fixture is enough to answer “where did it go?” It cannot answer “did a model actually generate those tokens?” Keep the policy intact, swap the endpoints, and measure the difference.</p>
 <h3 id="before-looking-at-the-answers">Before looking at the answers<a aria-label="Link to Before looking at the answers" class="anchor" href="#before-looking-at-the-answers">#</a></h3>
-<p>Read the <a href="paired_subjects.json">nine prompts and expected subjects</a>. Seven have one intended answer for the classification task. Two mix programming and mathematics. We deliberately leave those ungraded. Pick your route for each one before reading the table.</p>
-<p>In <a href="two-real.yaml">the configuration</a>, Vela provides evidence for the categories used in the policy. Priority 200 maps computer science to <code>qwen-tutor</code>. Priority 150 maps math to <code>smol-tutor</code>. The catch-all at priority 10 selects <code>smol-tutor</code>. Crossing this boundary changes two names.</p>
+<p>Read the <a href="../../../../code/files/lab/inference-learning-workbook/assets/phase-02/paired_subjects.json.html">nine prompts and expected subjects</a>. Seven have one intended answer for the classification task. Two mix programming and mathematics. We deliberately leave those ungraded. Pick your route for each one before reading the table.</p>
+<p>In <a href="../../../../code/files/lab/inference-learning-workbook/assets/phase-02/two-real.yaml.html">the configuration</a>, Vela provides evidence for the categories used in the policy. Priority 200 maps computer science to <code>qwen-tutor</code>. Priority 150 maps math to <code>smol-tutor</code>. The catch-all at priority 10 selects <code>smol-tutor</code>. Crossing this boundary changes two names.</p>
 <div class="table" tabindex="0"><table>
 <thead>
 <tr>
@@ -135,31 +135,31 @@
 </tbody>
 </table></div>
 <p><strong>A useful surprise.</strong> In the “ignore Python” row the policy sent the problem to the computer science model. Qwen answered <code>5</code>. A route can miss the intended subject and still produce a correct answer. Conversely, picking the intended route cannot guarantee a correct answer. Evaluate these outcomes separately. The seven clear cases gave 6/7 expected policy actions and 7/7 D3 choices under our hand-written labels. This tiny, familiar prompt set and different label spaces cannot rank the models or compare the calibration of their scores.</p>
-<p><strong>How to audit a row.</strong> For each <a href="../../../inference-results/phase02/routed.json">gateway call</a>, read the route header, HTTP model and both vLLM completion counters. Find its request ID in the <a href="../../../inference-results/phase02/joined.json">router and Envoy join</a>. The two direct probes each incremented their own counter. On all eleven gateway calls exactly one counter rose. The last two requests used the same hash prompt and stated the model explicitly. The log reason became <code>model_specified</code> and the decision name was empty. Both named destinations worked. In the <a href="../../../inference-results/phase02/d3.json">D3 record</a>, read the selected choice, full distribution and separate confidence. D3's CPU path used reference PyTorch operations for causal convolution and the gated delta rule. Its runtime includes different work from the router timer.</p>
+<p><strong>How to audit a row.</strong> For each <a href="../../../../code/files/lab/inference-results/phase02/routed.json.html">gateway call</a>, read the route header, HTTP model and both vLLM completion counters. Find its request ID in the <a href="../../../../code/files/lab/inference-results/phase02/joined.json.html">router and Envoy join</a>. The two direct probes each incremented their own counter. On all eleven gateway calls exactly one counter rose. The last two requests used the same hash prompt and stated the model explicitly. The log reason became <code>model_specified</code> and the decision name was empty. Both named destinations worked. In the <a href="../../../../code/files/lab/inference-results/phase02/d3.json.html">D3 record</a>, read the selected choice, full distribution and separate confidence. D3's CPU path used reference PyTorch operations for causal convolution and the gated delta rule. Its runtime includes different work from the router timer.</p>
 <h3 id="reproduce-after-phases-3-and-5">Reproduce after Phases 3 and 5<a aria-label="Link to Reproduce after Phases 3 and 5" class="anchor" href="#reproduce-after-phases-3-and-5">#</a></h3>
 <p>Use the same <a href="../../../../labs/experiments.html#isolated-router-replay">isolated router setup</a> as Phase 1. The two backend terminals require separate variables. Use the original full Hugging Face Qwen model and the Phase 3 SmolLM2 folder. The four-bit MLX checkpoint is a different format.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="c1"># Terminal A</span>
-<span class="nv">CPU_MODEL</span><span class="o">=</span><span class="s2">"</span><span class="nv">$QWEN_HF</span><span class="s2">"</span><span class="w"> </span><span class="nv">PHASE54_PORT</span><span class="o">=</span><span class="m">18010</span><span class="w"> </span>sh<span class="w"> </span><span class="s2">"</span><span class="nv">$BOOK</span><span class="s2">/assets/phase-09/serve.sh"</span>
-</code></pre></div>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="c1"># Terminal B</span>
-<span class="nv">CPU_MODEL</span><span class="o">=</span><span class="s2">"</span><span class="nv">$PHASE3</span><span class="s2">/model"</span><span class="w"> </span><span class="nv">PHASE54_PORT</span><span class="o">=</span><span class="m">18011</span><span class="w"> </span>sh<span class="w"> </span><span class="s2">"</span><span class="nv">$BOOK</span><span class="s2">/assets/phase-02/second_engine.sh"</span>
-</code></pre></div>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="c1"># Router terminal, from the isolated directory</span>
-curl<span class="w"> </span>-fsS<span class="w"> </span>http://127.0.0.1:18010/v1/models
-curl<span class="w"> </span>-fsS<span class="w"> </span>http://127.0.0.1:18011/v1/models
-mkdir<span class="w"> </span>-p<span class="w"> </span>models
-cp<span class="w"> </span>-R<span class="w"> </span><span class="s2">"</span><span class="nv">$VELA_DOMAIN</span><span class="s2">"</span><span class="w"> </span>models/Vela-1.0-Encoder-307M-Domain
-cp<span class="w"> </span><span class="s2">"</span><span class="nv">$BOOK</span><span class="s2">/assets/phase-02/two-real.yaml"</span><span class="w"> </span>.
-lab_router_start<span class="w"> </span>two-real.yaml
-python3<span class="w"> </span>-B<span class="w"> </span><span class="s2">"</span><span class="nv">$BOOK</span><span class="s2">/assets/phase-02/paired_routes.py"</span><span class="w"> </span>routed.json
-docker<span class="w"> </span>logs<span class="w"> </span>deep-lab-vllm-sr-router-container<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span><span class="s1">'"msg":"routing_decision"'</span>
-docker<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>deep-lab-vllm-sr-envoy-container<span class="w"> </span>tail<span class="w"> </span>-n<span class="w"> </span><span class="m">11</span><span class="w"> </span>/var/log/envoy_access.log
-<span class="nv">HF_HUB_OFFLINE</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="s2">"</span><span class="nv">$D3_LAB</span><span class="s2">/.venv/bin/python"</span><span class="w"> </span>-B<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span><span class="s2">"</span><span class="nv">$BOOK</span><span class="s2">/assets/phase-02/decision-model/paired.py"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$D3_LAB</span><span class="s2">"</span><span class="w"> </span>d3.json
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 01</summary><div class="snippet"><div><span>bash</span><a download="measured-01.sh" href="../../../../commands/lab/inference-learning-workbook/assets/phase-02/measured/01.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code># Terminal A
+CPU_MODEL="$QWEN_HF" PHASE54_PORT=18010 sh "$BOOK/assets/phase-09/serve.sh"
+</code></pre></div></details>
+<details class="work-step"><summary>View code · bash · 02</summary><div class="snippet"><div><span>bash</span><a download="measured-02.sh" href="../../../../commands/lab/inference-learning-workbook/assets/phase-02/measured/02.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code># Terminal B
+CPU_MODEL="$PHASE3/model" PHASE54_PORT=18011 sh "$BOOK/assets/phase-02/second_engine.sh"
+</code></pre></div></details>
+<details class="work-step"><summary>View code · bash · 03</summary><div class="snippet"><div><span>bash</span><a download="measured-03.sh" href="../../../../commands/lab/inference-learning-workbook/assets/phase-02/measured/03.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code># Router terminal, from the isolated directory
+curl -fsS http://127.0.0.1:18010/v1/models
+curl -fsS http://127.0.0.1:18011/v1/models
+mkdir -p models
+cp -R "$VELA_DOMAIN" models/Vela-1.0-Encoder-307M-Domain
+cp "$BOOK/assets/phase-02/two-real.yaml" .
+lab_router_start two-real.yaml
+python3 -B "$BOOK/assets/phase-02/paired_routes.py" routed.json
+docker logs deep-lab-vllm-sr-router-container 2&gt;&amp;1 | grep '"msg":"routing_decision"'
+docker exec deep-lab-vllm-sr-envoy-container tail -n 11 /var/log/envoy_access.log
+HF_HUB_OFFLINE=1 "$D3_LAB/.venv/bin/python" -B \
+  "$BOOK/assets/phase-02/decision-model/paired.py" "$D3_LAB" d3.json
+</code></pre></div></details>
 <p><code>VELA_DOMAIN</code> points at the existing directory containing the category mapping and weights, at revision <code>f6354f54adcf38770f635ad903be2b00577f6c11</code>. Copy once. Use the verified Phase 2 D3 package at revision <code>2235850e24a41221d669e87578e87f845dd3388b</code>. Its custom Python implementation runs locally. Stop both engine terminals with Control-C after the probes. Keep the router only for the next isolated lesson.</p>
 <h2 id="can-the-cache-answer-the-wrong-question">Can the cache answer the wrong question?<a aria-label="Link to Can the cache answer the wrong question?" class="anchor" href="#can-the-cache-answer-the-wrong-question">#</a></h2>
-<p>If two prompts are nearly identical, reusing a full answer feels attractive. But one changed number may be the entire point. Start with an instrumented endpoint so that we can count exactly how often the gateway asks for a new answer. Use <a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/assets/phase-02/cache_trials.py">the same 18 requests</a> against four freshly started router processes.</p>
+<p>If two prompts are nearly identical, reusing a full answer feels attractive. But one changed number may be the entire point. Start with an instrumented endpoint so that we can count exactly how often the gateway asks for a new answer. Use <a href="../../../../code/files/lab/inference-learning-workbook/assets/phase-02/cache_trials.py.html">the same 18 requests</a> against four freshly started router processes.</p>
 <div class="table" tabindex="0"><table>
 <thead>
 <tr>
@@ -170,31 +170,31 @@ docker<span class="w"> </span><span class="nb">exec</span><span class="w"> </spa
 </thead>
 <tbody>
 <tr>
-<td><a href="../../../inference-results/phase02/off-full.json">Disabled</a></td>
+<td><a href="../../../../code/files/lab/inference-results/phase02/off-full.json.html">Disabled</a></td>
 <td style="text-align:right">18</td>
 <td style="text-align:right">0</td>
 </tr>
 <tr>
-<td><a href="../../../inference-results/phase02/exact-full.json">Exact</a></td>
+<td><a href="../../../../code/files/lab/inference-results/phase02/exact-full.json.html">Exact</a></td>
 <td style="text-align:right">14</td>
 <td style="text-align:right">4</td>
 </tr>
 <tr>
-<td><a href="../../../inference-results/phase02/semantic-full.json">Semantic 0.90</a></td>
+<td><a href="../../../../code/files/lab/inference-results/phase02/semantic-full.json.html">Semantic 0.90</a></td>
 <td style="text-align:right">10</td>
 <td style="text-align:right">8</td>
 </tr>
 <tr>
-<td><a href="../../../inference-results/phase02/relaxed-full.json">Semantic 0.65</a></td>
+<td><a href="../../../../code/files/lab/inference-results/phase02/relaxed-full.json.html">Semantic 0.65</a></td>
 <td style="text-align:right">8</td>
 <td style="text-align:right">10</td>
 </tr>
 </tbody>
 </table></div>
 <p>Read the rows in order. Repeating the identical invoice prompt hit the exact cache. Adding a different system message and changing the user field both led to new fixture calls. At 0.90 the punctuation edit hit, the paraphrase missed and changing invoice 17 to 18 hit. At 0.65 the paraphrase hit as well. The original configuration had a global scope and a two-minute lifetime. The names and IDs are entirely fictional. This was a content-equivalence exercise. It says nothing about authenticated isolation.</p>
-<p><strong>Read the counterexamples in the <a href="../../../inference-results/phase02/semantic-full.json">0.90 trace</a>.</strong> The first negation, labeled <code>negated</code>, still went upstream. Later, <code>scope1</code> asked to show an invoice for Alice. Switching the name to Bob in <code>scope2</code> returned the same synthetic reply #9 with zero new calls. Adding “Do not show” in <code>negation2</code> also returned #9 without calling the backend. Those prompts all used fictitious names and the same global lab scope. A single negation test would have missed this. In an application, test entity changes and reversed instructions alongside ordinary paraphrases. Exclude sensitive lookups from semantic reuse unless the application can establish both eligibility and equivalence.</p>
+<p><strong>Read the counterexamples in the <a href="../../../../code/files/lab/inference-results/phase02/semantic-full.json.html">0.90 trace</a>.</strong> The first negation, labeled <code>negated</code>, still went upstream. Later, <code>scope1</code> asked to show an invoice for Alice. Switching the name to Bob in <code>scope2</code> returned the same synthetic reply #9 with zero new calls. Adding “Do not show” in <code>negation2</code> also returned #9 without calling the backend. Those prompts all used fictitious names and the same global lab scope. A single negation test would have missed this. In an application, test entity changes and reversed instructions alongside ordinary paraphrases. Exclude sensitive lookups from semantic reuse unless the application can establish both eligibility and equivalence.</p>
 <h3 id="a-controlled-counterexample">A controlled counterexample<a aria-label="Link to A controlled counterexample" class="anchor" href="#a-controlled-counterexample">#</a></h3>
-<p>A fixture counter proves reuse but does not tell whether the answer is wrong. Replace it with a two-entry <a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/assets/phase-02/invoice_control.py">synthetic ledger</a>. The only correct values are 17.40 for invoice 17 and 96.10 for invoice 18. Start a clean process for each row.</p>
+<p>A fixture counter proves reuse but does not tell whether the answer is wrong. Replace it with a two-entry <a href="../../../../code/files/lab/inference-learning-workbook/assets/phase-02/invoice_control.py.html">synthetic ledger</a>. The only correct values are 17.40 for invoice 17 and 96.10 for invoice 18. Start a clean process for each row.</p>
 <div class="table" tabindex="0"><table>
 <thead>
 <tr>
@@ -207,28 +207,28 @@ docker<span class="w"> </span><span class="nb">exec</span><span class="w"> </spa
 </thead>
 <tbody>
 <tr>
-<td><a href="../../../inference-results/phase02/billoff17.json">Off</a></td>
+<td><a href="../../../../code/files/lab/inference-results/phase02/billoff17.json.html">Off</a></td>
 <td>17, 18, 18, 17</td>
 <td>17.40, 96.10, 96.10, 17.40</td>
 <td style="text-align:right">4/4</td>
 <td style="text-align:right">4</td>
 </tr>
 <tr>
-<td><a href="../../../inference-results/phase02/billexact17.json">Exact</a></td>
+<td><a href="../../../../code/files/lab/inference-results/phase02/billexact17.json.html">Exact</a></td>
 <td>17, 18, 18, 17</td>
 <td>17.40, 96.10, 96.10, 17.40</td>
 <td style="text-align:right">4/4</td>
 <td style="text-align:right">2</td>
 </tr>
 <tr>
-<td><a href="../../../inference-results/phase02/billsemantic17.json">Semantic 0.90</a></td>
+<td><a href="../../../../code/files/lab/inference-results/phase02/billsemantic17.json.html">Semantic 0.90</a></td>
 <td>17, 18, 18, 17</td>
 <td>17.40 four times</td>
 <td style="text-align:right">2/4</td>
 <td style="text-align:right">1</td>
 </tr>
 <tr>
-<td><a href="../../../inference-results/phase02/billsemantic18.json">Semantic 0.90, reverse</a></td>
+<td><a href="../../../../code/files/lab/inference-results/phase02/billsemantic18.json.html">Semantic 0.90, reverse</a></td>
 <td>18, 17, 17, 18</td>
 <td>96.10 four times</td>
 <td style="text-align:right">2/4</td>
@@ -236,23 +236,23 @@ docker<span class="w"> </span><span class="nb">exec</span><span class="w"> </spa
 </tr>
 </tbody>
 </table></div>
-<p>Reversing the first lookup reversed the wrong answer. The backend received exactly the first question in each semantic trial. The response path on the subsequent mismatches was <code>cache</code>. The <a href="../../../inference-results/phase02/semantic-events.jsonl">longer run's event trace</a> includes a similarity of 0.9888768 for the number change. Similar wording is a poor test of whether a fact can be reused.</p>
+<p>Reversing the first lookup reversed the wrong answer. The backend received exactly the first question in each semantic trial. The response path on the subsequent mismatches was <code>cache</code>. The <a href="../../../../code/files/lab/inference-results/phase02/semantic-events.jsonl.html">longer run's event trace</a> includes a similarity of 0.9888768 for the number change. Similar wording is a poor test of whether a fact can be reused.</p>
 <p>For an application with record-specific answers, bypass semantic answer caching or use a verified identity-aware lookup with a freshness policy. Even exact text is insufficient if the same words refer to different accounts. Separate authorization, data freshness, and semantic equivalence. Keep this as a versioned finding for investigation. It is not evidence of a vulnerability or an upstream defect on current main.</p>
 <h3 id="reproduce-and-inspect">Reproduce and inspect<a aria-label="Link to Reproduce and inspect" class="anchor" href="#reproduce-and-inspect">#</a></h3>
 <p>The v0.4.0 image fetched the Vela embedding checkpoint at revision <code>1e57cebf5a7b7fec6e6973f05bbca97c5cca4436</code>. It is different from the Vela domain weights. Check the pinned directory before comparing scores. This can download about 1.2 GB if absent. Run only in the dedicated local stack. No model servers on 18001 or 18002 may already be running. The probes create loopback-only synthetic fixtures and close them on return.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="k">for</span><span class="w"> </span>mode<span class="w"> </span><span class="k">in</span><span class="w"> </span>off<span class="w"> </span>exact<span class="w"> </span>semantic<span class="w"> </span>relaxed<span class="p">;</span><span class="w"> </span><span class="k">do</span>
-<span class="w">  </span>cp<span class="w"> </span><span class="s2">"</span><span class="nv">$BOOK</span><span class="s2">/../inference-results/phase02/</span><span class="nv">$mode</span><span class="s2">.yaml"</span><span class="w"> </span>.
-<span class="w">  </span>lab_router_start<span class="w"> </span><span class="s2">"</span><span class="nv">$mode</span><span class="s2">.yaml"</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="k">break</span>
-<span class="w">  </span>python3<span class="w"> </span>-B<span class="w"> </span><span class="s2">"</span><span class="nv">$BOOK</span><span class="s2">/assets/phase-02/cache_trials.py"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$mode</span><span class="s2">-full.json"</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="k">break</span>
-<span class="k">done</span>
-<span class="k">for</span><span class="w"> </span>case_id<span class="w"> </span><span class="k">in</span><span class="w"> </span>off17<span class="w"> </span>exact17<span class="w"> </span>semantic17<span class="w"> </span>semantic18<span class="p">;</span><span class="w"> </span><span class="k">do</span>
-<span class="w">  </span><span class="nv">mode</span><span class="o">=</span><span class="si">${</span><span class="nv">case_id</span><span class="p">%??</span><span class="si">}</span>
-<span class="w">  </span><span class="nv">first</span><span class="o">=</span><span class="si">${</span><span class="nv">case_id</span><span class="p">#</span><span class="s2">"</span><span class="nv">$mode</span><span class="s2">"</span><span class="si">}</span>
-<span class="w">  </span>lab_router_start<span class="w"> </span><span class="s2">"</span><span class="nv">$mode</span><span class="s2">.yaml"</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="k">break</span>
-<span class="w">  </span>python3<span class="w"> </span>-B<span class="w"> </span><span class="s2">"</span><span class="nv">$BOOK</span><span class="s2">/assets/phase-02/invoice_control.py"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$case_id</span><span class="s2">.json"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$first</span><span class="s2">"</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="k">break</span>
-<span class="k">done</span>
-<span class="s2">"</span><span class="nv">$SR_CLI</span><span class="s2">"</span><span class="w"> </span>stop
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 04</summary><div class="snippet"><div><span>bash</span><a download="measured-04.sh" href="../../../../commands/lab/inference-learning-workbook/assets/phase-02/measured/04.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>for mode in off exact semantic relaxed; do
+  cp "$BOOK/../inference-results/phase02/$mode.yaml" .
+  lab_router_start "$mode.yaml" || break
+  python3 -B "$BOOK/assets/phase-02/cache_trials.py" "$mode-full.json" || break
+done
+for case_id in off17 exact17 semantic17 semantic18; do
+  mode=${case_id%??}
+  first=${case_id#"$mode"}
+  lab_router_start "$mode.yaml" || break
+  python3 -B "$BOOK/assets/phase-02/invoice_control.py" "$case_id.json" "$first" || break
+done
+"$SR_CLI" stop
+</code></pre></div></details>
 <p>Check that the first call in each ledger run goes upstream. If a process survived the restart and supplied a warm answer, discard that comparison. No answer-cache hit above demonstrates a KV hit. Phase 5 looks for engine counters instead.</p>
 <h3 id="read-the-release-alongside-the-traces">Read the release alongside the traces<a aria-label="Link to Read the release alongside the traces" class="anchor" href="#read-the-release-alongside-the-traces">#</a></h3>
 <p>The source checkout resolved tag <code>v0.4.0</code> to <code>6573123715e214a9eaa3ad23372ee5157411e519</code>. The local image lacked a source revision label. Treat these links as a version-matched reading guide. The observations above come from the running services.</p>

@@ -13,13 +13,13 @@
     <div class="by">Sharan Harsoor &nbsp; · &nbsp; 3 min read</div><details class="toc"><summary>In this article</summary><a href="#narrow-the-claim">Narrow the claim</a><a href="#repeat-the-comparison">Repeat the comparison</a></details></header>
     <div class="prose"><p>A generated answer reached the old gateway, which then returned HTTP 502. If we send that error straight to the maintainers, we may be asking them to fix something they have already fixed. Make a minimal test that fits in two source checkouts.</p>
 <h2 id="narrow-the-claim">Narrow the claim<a aria-label="Link to Narrow the claim" class="anchor" href="#narrow-the-claim">#</a></h2>
-<p>The <a href="../../../inference-results/phase09/trace.json">live trace</a> identified a specific nested response member. The compatibility adapter let the rest of the capstone run. To decide whether the symptom survived, we replayed the same six synthetic, non-streaming chat responses through each revision's public <code>NewBuiltinEngine().TranslateResponse</code> with its default policy. Input and output wire formats were both OpenAI Chat. These unit-level probes use a fixed response with the answer <code>Blue.</code> and 39 total tokens. No generation is involved in the replay.</p>
+<p>The <a href="../../../../code/files/lab/inference-results/phase09/trace.json.html">live trace</a> identified a specific nested response member. The compatibility adapter let the rest of the capstone run. To decide whether the symptom survived, we replayed the same six synthetic, non-streaming chat responses through each revision's public <code>NewBuiltinEngine().TranslateResponse</code> with its default policy. Input and output wire formats were both OpenAI Chat. These unit-level probes use a fixed response with the answer <code>Blue.</code> and 39 total tokens. No generation is involved in the replay.</p>
 <div class="table" tabindex="0"><table>
 <thead>
 <tr>
 <th>One difference in the input</th>
-<th><a href="../../../inference-results/phase09/codec-release.json">Release source</a></th>
-<th><a href="../../../inference-results/phase09/codec-target-main.json">Later source</a></th>
+<th><a href="../../../../code/files/lab/inference-results/phase09/codec-release.json.html">Release source</a></th>
+<th><a href="../../../../code/files/lab/inference-results/phase09/codec-target-main.json.html">Later source</a></th>
 </tr>
 </thead>
 <tbody>
@@ -66,27 +66,27 @@
 <p>The working combination for the live CPU pool still used the old release with the narrowly scoped adapter. We did not rebuild that pool with the newer router. Before removing the adapter from another installation, replay the direct and gateway checks using that installation's specific image and policy.</p>
 <h2 id="repeat-the-comparison">Repeat the comparison<a aria-label="Link to Repeat the comparison" class="anchor" href="#repeat-the-comparison">#</a></h2>
 <p>Use Go with the version supported by the pinned module and a clean workspace. We ran Go 1.27.2. Set <code>BOOK</code> to the workbook path. The commands below use a temporary clone and two detached worktrees. The direct probes are outside the repository, so these tests do not edit the source. A network connection is needed for Git and uncached Go dependencies.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="nb">export</span><span class="w"> </span><span class="nv">CODEC_LAB</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>mktemp<span class="w"> </span>-d<span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/codec-replay.XXXXXXXX"</span><span class="k">)</span><span class="s2">"</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">GOWORK</span><span class="o">=</span>off
-git<span class="w"> </span>clone<span class="w"> </span>--filter<span class="o">=</span>blob:none<span class="w"> </span>--no-checkout<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>https://github.com/vllm-project/semantic-router.git<span class="w"> </span><span class="s2">"</span><span class="nv">$CODEC_LAB</span><span class="s2">/repository"</span>
-git<span class="w"> </span>-C<span class="w"> </span><span class="s2">"</span><span class="nv">$CODEC_LAB</span><span class="s2">/repository"</span><span class="w"> </span>worktree<span class="w"> </span>add<span class="w"> </span>--detach<span class="w"> </span><span class="s2">"</span><span class="nv">$CODEC_LAB</span><span class="s2">/release"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>6573123715e214a9eaa3ad23372ee5157411e519
-git<span class="w"> </span>-C<span class="w"> </span><span class="s2">"</span><span class="nv">$CODEC_LAB</span><span class="s2">/repository"</span><span class="w"> </span>worktree<span class="w"> </span>add<span class="w"> </span>--detach<span class="w"> </span><span class="s2">"</span><span class="nv">$CODEC_LAB</span><span class="s2">/target-main"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>5b37ea275876c0e27333bca54d1b773b740d9937
-<span class="k">for</span><span class="w"> </span>version<span class="w"> </span><span class="k">in</span><span class="w"> </span>release<span class="w"> </span>target-main<span class="p">;</span><span class="w"> </span><span class="k">do</span>
-<span class="w">  </span><span class="o">(</span>
-<span class="w">    </span><span class="nb">cd</span><span class="w"> </span><span class="s2">"</span><span class="nv">$CODEC_LAB</span><span class="s2">/</span><span class="nv">$version</span><span class="s2">/src/semantic-router"</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span>
-<span class="w">    </span>go<span class="w"> </span>run<span class="w"> </span>-mod<span class="o">=</span><span class="nb">readonly</span><span class="w"> </span><span class="s2">"</span><span class="nv">$BOOK</span><span class="s2">/assets/phase-09/codec_probe.go"</span><span class="w"> </span><span class="s2">"</span><span class="k">$(</span>git<span class="w"> </span>rev-parse<span class="w"> </span>HEAD<span class="k">)</span><span class="s2">"</span>
-<span class="w">  </span><span class="o">)</span><span class="w"> </span>&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$CODEC_LAB</span><span class="s2">/codec-</span><span class="nv">$version</span><span class="s2">.json"</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="k">break</span>
-<span class="k">done</span>
-<span class="o">(</span>
-<span class="w">  </span><span class="nb">cd</span><span class="w"> </span><span class="s2">"</span><span class="nv">$CODEC_LAB</span><span class="s2">/target-main/src/semantic-router"</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span>
-<span class="w">  </span>go<span class="w"> </span><span class="nb">test</span><span class="w"> </span>-mod<span class="o">=</span><span class="nb">readonly</span><span class="w"> </span>./pkg/protocolcodec<span class="w"> </span>-count<span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>-run<span class="w"> </span><span class="s1">'^TestVLLM(RepliesDecode|StreamsTranslateToEveryClient)$'</span><span class="w"> </span>-v
-<span class="o">)</span>
-</code></pre></div>
-<p>Inspect <a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/assets/phase-09/codec_probe.go">the complete probe</a> before interpreting the outputs. The local run used two sparse checkouts of these same revisions. A match on this table cannot certify every backend, protocol pair, runtime policy or release.</p>
+<details class="work-step"><summary>View code · bash · 01</summary><div class="snippet"><div><span>bash</span><a download="codec-01.sh" href="../../../../commands/lab/inference-learning-workbook/assets/phase-09/codec/01.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>export CODEC_LAB="$(mktemp -d "$HOME/codec-replay.XXXXXXXX")"
+export GOWORK=off
+git clone --filter=blob:none --no-checkout \
+  https://github.com/vllm-project/semantic-router.git "$CODEC_LAB/repository"
+git -C "$CODEC_LAB/repository" worktree add --detach "$CODEC_LAB/release" \
+  6573123715e214a9eaa3ad23372ee5157411e519
+git -C "$CODEC_LAB/repository" worktree add --detach "$CODEC_LAB/target-main" \
+  5b37ea275876c0e27333bca54d1b773b740d9937
+for version in release target-main; do
+  (
+    cd "$CODEC_LAB/$version/src/semantic-router" || exit 1
+    go run -mod=readonly "$BOOK/assets/phase-09/codec_probe.go" "$(git rev-parse HEAD)"
+  ) &gt; "$CODEC_LAB/codec-$version.json" || break
+done
+(
+  cd "$CODEC_LAB/target-main/src/semantic-router" || exit 1
+  go test -mod=readonly ./pkg/protocolcodec -count=1 \
+    -run '^TestVLLM(RepliesDecode|StreamsTranslateToEveryClient)$' -v
+)
+</code></pre></div></details>
+<p>Inspect <a href="../../../../code/files/lab/inference-learning-workbook/assets/phase-09/codec_probe.go.html">the complete probe</a> before interpreting the outputs. The local run used two sparse checkouts of these same revisions. A match on this table cannot certify every backend, protocol pair, runtime policy or release.</p>
 </div>
     <div class="feedback"><a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/assets/phase-09/codec.md">Read the Markdown ↗</a><a href="https://github.com/sharanharsoor/inside-inference/edit/main/lab/inference-learning-workbook/assets/phase-09/codec.md">Suggest an edit ↗</a></div>
     <nav class="pagepair" aria-label="Continue reading"></nav></article></main>

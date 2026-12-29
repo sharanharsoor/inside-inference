@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>invoice_update.py · Inside Inference</title><meta name="description" content="invoice_update.py · Code and data from Inside Inference"><meta name="author" content="Sharan Harsoor">
+<link rel="canonical" href="https://sharanharsoor.github.io/inside-inference/code/files/tools/invoice_update.py.html"><meta property="og:title" content="invoice_update.py · Inside Inference"><meta property="og:type" content="article"><meta property="og:description" content="invoice_update.py · Code and data from Inside Inference">
+<link rel="icon" href="../../../theme/mark.svg"><link rel="preload" href="../../../theme/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../theme/reader.css"><link rel="stylesheet" href="../../../theme/code.css">
+<script defer src="../../../theme/read.js"></script></head><body data-root="../../../">
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast wide"><a class="brand" href="../../../index.html"><img width="32" height="32" alt="" src="../../../theme/mark.svg">Inside Inference</a><nav aria-label="Main"><a  href="../../../index.html#chapters">Chapters</a><a  href="../../../field-notes.html">Field notes</a><a  href="../../../laboratory.html">Labs</a><a  href="../../../about.html">About</a></nav>
+<div class="actions"><button data-search title="Search (⌘ K or Ctrl K)" aria-label="Search articles and labs" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg></button><a href="https://github.com/sharanharsoor/inside-inference" aria-label="GitHub repository" title="GitHub"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.45 11.45 0 0 0-3.62 22.31c.57.1.78-.25.78-.55v-2.12c-3.19.69-3.86-1.34-3.86-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.25.73-1.54-2.54-.28-5.22-1.27-5.22-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.15 1.17a11.2 11.2 0 0 1 5.73 0c2.18-1.48 3.14-1.17 3.14-1.17.63 1.58.24 2.74.12 3.03.73.8 1.18 1.82 1.18 3.07 0 4.4-2.68 5.37-5.23 5.65.41.35.78 1.06.78 2.14v3.11c0 .3.2.66.79.55A11.45 11.45 0 0 0 12 .8Z"/></svg></a></div></header>
+<main id="main"><article class="source-page"><nav><a href="#uses">Jump to examples using this file ↓</a></nav><div class="eyebrow">Complete file</div><h1>invoice_update.py</h1>
+            <p>tools/invoice_update.py · <a href="https://github.com/sharanharsoor/inside-inference/blob/main/tools/invoice_update.py">GitHub ↗</a></p><div class="snippet"><div><span>invoice_update.py</span><a href="../../../tools/invoice_update.py" download="invoice_update.py">Download</a><button type="button" data-copy hidden>Copy</button></div><pre tabindex="0"><code>"""Run or read the six-request invoice update experiment."""
+
+import argparse
+import json
+import threading
+import time
+from contextlib import ExitStack, closing
+from datetime import datetime, timezone
+from http.client import HTTPConnection
+from http.server import BaseHTTPRequestHandler, HTTPServer
+from pathlib import Path
+
+MODES = ("off", "exact", "semantic", "strict", "selective")
+CHAT = "/v1/chat/completions"
+FIRST = "What is the total on invoice number 17?"
+SECOND = "What is the total on invoice number 18?"
+FAQ = "What is the shop's return window?"
+PROMPTS = (FIRST, SECOND, SECOND, SECOND, FAQ, FAQ)
+EXPECTED = ("17.40", "96.10", "96.10", "93.10", "30 days", "30 days")
+OPTIONS = {"model": "auto", "stream": False, "temperature": 0, "max_tokens": 32}
+
+
+def utc():
+    return datetime.now(timezone.utc).isoformat()
+
+
+def check(condition, message):
+    if not condition:
+        raise SystemExit(message)
+
+
+class Fixture(BaseHTTPRequestHandler):
+    """Answer only this experiment's synthetic questions."""
+
+    def log_message(self, *args):
+        pass
+
+    def do_POST(self):
+        try:
+            body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+            prompt = body["messages"][-1]["content"]
+            answer = self.server.answers[prompt]
+        except (KeyError, IndexError, TypeError, ValueError):
+            return self.send_error(400)
+        if self.path != CHAT:
+            return self.send_error(404)
+        self.server.calls.append(
+            {
+                "utc": utc(),
+                "backend": self.server.name,
+                "prompt": prompt,
+                "answer": answer,
+            }
+        )
+        reply = {
+            "id": "chatcmpl-fixture",
+            "object": "chat.completion",
+            "created": int(time.time()),
+            "model": body["model"],
+            "choices": [
+                {
+                    "index": 0,
+                    "finish_reason": "stop",
+                    "message": {"role": "assistant", "content": answer},
+                }
+            ],
+            "usage": {"prompt_tokens": 1, "completion_tokens": 1, "total_tokens": 2},
+        }
+        raw = json.dumps(reply).encode()
+        self.send_response(200)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(raw)))
+        self.end_headers()
+        self.wfile.write(raw)
+
+
+def ask(prompt):
+    request = dict(OPTIONS, messages=[{"role": "user", "content": prompt}])
+    with closing(HTTPConnection("127.0.0.1", 9199, timeout=30)) as client:
+        client.request(
+            "POST", CHAT, json.dumps(request), {"Content-Type": "application/json"}
+        )
+        response = client.getresponse()
+        check(response.status == 200, f"Gateway returned HTTP {response.status}.")
+        content = json.loads(response.read())["choices"][0]["message"]["content"]
+        return {
+            "status": response.status,
+            "route": response.getheader("x-vsr-selected-decision"),
+            "model": response.getheader("x-vsr-selected-model"),
+            "source": response.getheader("x-vsr-response-path"),
+            "actual": content,
+        }
+
+
+def collect(mode, ledger, calls):
+    result = {"mode": mode, "utc": utc(), "options": OPTIONS, "rows": []}
+    for number, (prompt, expected) in enumerate(zip(PROMPTS, EXPECTED), 1):
+        if number == 4:
+            ledger[SECOND] = "93.10"
+            result["update_utc"] = utc()
+        before = len(calls)
+        start = utc()
+        reply = ask(prompt)
+        visits = calls[before:]
+        result["rows"].append(
+            dict(
+                utc=start,
+                completed_utc=utc(),
+                prompt=prompt,
+                expected=expected,
+                correct=reply["actual"] == expected,
+                calls=len(visits),
+                received_by_backend=visits,
+                **reply,
+            )
+        )
+    return result
+
+
+def validate(result):
+    """Check the recorded observations without prescribing a cache policy."""
+    rows = result["rows"]
+    check(
+        result["mode"] in MODES and result["options"] == OPTIONS,
+        "Unknown experiment mode or request options.",
+    )
+    check(len(rows) == 6, "Expected six completed requests.")
+    previous = result["utc"]
+    for number, (row, prompt, expected) in enumerate(zip(rows, PROMPTS, EXPECTED), 1):
+        if number == 4:
+            check(
+                previous &lt;= result["update_utc"] &lt;= row["utc"],
+                "The price must change between requests 3 and 4.",
+            )
+        check(previous &lt;= row["utc"] &lt;= row["completed_utc"], "Request times disagree.")
+        previous = row["completed_utc"]
+        check(
+            row["prompt"] == prompt and row["expected"] == expected,
+            "The prompts or expected values changed.",
+        )
+        check(
+            row["actual"] in EXPECTED and row["correct"] == (row["actual"] == expected),
+            "Unexpected reply or incorrect verdict.",
+        )
+        route, model, backend = (
+            ("fallback-route", "fixture-b", "shop")
+            if prompt == FAQ
+            else ("billing-route", "fixture-a", "ledger")
+        )
+        check(
+            row["status"] == 200 and row["route"] == route,
+            f"Unexpected HTTP status or route on request {number}.",
+        )
+        visits = row["received_by_backend"]
+        check(row["calls"] == len(visits), "Backend count disagrees with its log.")
+        if row["source"] == "cache":
+            check(
+                not visits and row["model"] in (None, model),
+                "The cache hit disagrees with the backend observations.",
+            )
+        else:
+            check(
+                row["source"] == "upstream"
+                and row["model"] == model
+                and len(visits) == 1,
+                "Expected a single visit to the selected backend.",
+            )
+            visit = visits[0]
+            check(
+                visit["backend"] == backend
+                and visit["prompt"] == prompt
+                and visit["answer"] == expected == row["actual"]
+                and row["utc"] &lt;= visit["utc"] &lt;= row["completed_utc"],
+                "The fixture log disagrees with the gateway reply.",
+            )
+
+
+def run(mode, output):
+    check(not output.exists(), "Choose a new output file for this run.")
+    check(output.parent.is_dir(), "Create the output directory before starting.")
+    ledger = {FIRST: "17.40", SECOND: "96.10"}
+    calls = []
+    with ExitStack() as stack:
+        for port, name, answers in [
+            (18001, "ledger", ledger),
+            (18002, "shop", {FAQ: "30 days"}),
+        ]:
+            server = stack.enter_context(HTTPServer(("127.0.0.1", port), Fixture))
+            server.name, server.answers, server.calls = name, answers, calls
+            threading.Thread(target=server.serve_forever, daemon=True).start()
+            stack.callback(server.shutdown)
+        result = collect(mode, ledger, calls)
+    validate(result)
+    with output.open("x", encoding="utf-8") as file:
+        json.dump(result, file, indent=2)
+        file.write("\n")
+    return result
+
+
+def cell(row):
+    value = "30d" if row["actual"] == "30 days" else row["actual"]
+    return (
+        value
+        + ("*" if row["source"] == "cache" else "")
+        + ("" if row["correct"] else "!")
+    )
+
+
+def report(results):
+    for result in results:
+        validate(result)
+    print("Mode        #17     #18     Repeat  Updated FAQ 1   FAQ 2   Calls Right")
+    for result in sorted(results, key=lambda item: MODES.index(item["mode"])):
+        rows = result["rows"]
+        cells = "".join(f"{cell(row):&lt;8}" for row in rows)
+        calls = sum(row["calls"] for row in rows)
+        right = sum(row["correct"] for row in rows)
+        print(f"{result['mode']:&lt;12}{cells}{calls:&gt;4}  {right}/6")
+    print("\n* cache hit    ! wrong answer    30d = 30 days")
+    print("Invoice 18 should read 96.10 on Repeat and 93.10 on Updated.")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(required=True, dest="command")
+    live = commands.add_parser(
+        "run", help="Use an already configured fresh gateway on 9199."
+    )
+    live.add_argument(
+        "mode", choices=MODES, help="Label only. Configure the gateway first."
+    )
+    live.add_argument("output", type=Path, help="A new JSON file.")
+    offline = commands.add_parser("read", help="Compare saved runs offline.")
+    offline.add_argument("files", nargs="+", type=Path)
+    args = parser.parse_args()
+    if args.command == "run":
+        report([run(args.mode, args.output)])
+    else:
+        report([json.loads(path.read_text(encoding="utf-8")) for path in args.files])
+</code></pre></div>
+            <h2 id="uses">Where this file is used</h2><ul><li><a href="../../../chapters/model-selection.html">The invoice that changed its total</a></li><li><a href="../../02/14.html">Review cached replies after the credit</a></li><li><a href="../../02/16.html">Disable reuse for billing questions</a></li><li><a href="../../02/36.html">Test five policies as totals change</a></li></ul><p><a href="../../../inside-inference-code.zip">Download all chapters’ code and data (ZIP)</a></p></article></main>
+<footer class="wide"><a class="brand" href="../../../index.html"><img width="32" height="32" alt="" src="../../../theme/mark.svg">Inside Inference</a><span>Written by <a href="https://github.com/sharanharsoor">Sharan Harsoor</a></span><a href="https://github.com/sharanharsoor/inside-inference/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="#main">Back to top ↑</a></footer>
+<dialog aria-label="Search"><form method="dialog"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg><input type="search" placeholder="Search chapters, notes and labs" aria-label="Search chapters, notes and labs" autocomplete="off"><button aria-label="Close search">Esc</button></form><div id="matches" aria-live="polite"></div></dialog>
+</body></html>

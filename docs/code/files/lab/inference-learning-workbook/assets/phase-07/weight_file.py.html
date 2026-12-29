@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>weight_file.py · Inside Inference</title><meta name="description" content="weight_file.py · Code and data from Inside Inference"><meta name="author" content="Sharan Harsoor">
+<link rel="canonical" href="https://sharanharsoor.github.io/inside-inference/code/files/lab/inference-learning-workbook/assets/phase-07/weight_file.py.html"><meta property="og:title" content="weight_file.py · Inside Inference"><meta property="og:type" content="article"><meta property="og:description" content="weight_file.py · Code and data from Inside Inference">
+<link rel="icon" href="../../../../../../theme/mark.svg"><link rel="preload" href="../../../../../../theme/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../../../theme/reader.css"><link rel="stylesheet" href="../../../../../../theme/code.css">
+<script defer src="../../../../../../theme/read.js"></script></head><body data-root="../../../../../../">
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast wide"><a class="brand" href="../../../../../../index.html"><img width="32" height="32" alt="" src="../../../../../../theme/mark.svg">Inside Inference</a><nav aria-label="Main"><a  href="../../../../../../index.html#chapters">Chapters</a><a  href="../../../../../../field-notes.html">Field notes</a><a  href="../../../../../../laboratory.html">Labs</a><a  href="../../../../../../about.html">About</a></nav>
+<div class="actions"><button data-search title="Search (⌘ K or Ctrl K)" aria-label="Search articles and labs" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg></button><a href="https://github.com/sharanharsoor/inside-inference" aria-label="GitHub repository" title="GitHub"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.45 11.45 0 0 0-3.62 22.31c.57.1.78-.25.78-.55v-2.12c-3.19.69-3.86-1.34-3.86-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.25.73-1.54-2.54-.28-5.22-1.27-5.22-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.15 1.17a11.2 11.2 0 0 1 5.73 0c2.18-1.48 3.14-1.17 3.14-1.17.63 1.58.24 2.74.12 3.03.73.8 1.18 1.82 1.18 3.07 0 4.4-2.68 5.37-5.23 5.65.41.35.78 1.06.78 2.14v3.11c0 .3.2.66.79.55A11.45 11.45 0 0 0 12 .8Z"/></svg></a></div></header>
+<main id="main"><article class="source-page"><nav><a href="../../../../../../chapters/speculative-decoding.html">← When guessing costs more than thinking</a></nav><div class="eyebrow">Complete file</div><h1>weight_file.py</h1>
+            <p>lab/inference-learning-workbook/assets/phase-07/weight_file.py · <a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/assets/phase-07/weight_file.py">GitHub ↗</a></p><div class="snippet"><div><span>weight_file.py</span><a href="../../../../../../lab/inference-learning-workbook/assets/phase-07/weight_file.py" download="weight_file.py">Download</a><button type="button" data-copy hidden>Copy</button></div><pre tabindex="0"><code>"""Read the Phase 4 checkpoint header and compare weights with estimated KV payload."""
+import argparse
+from collections import Counter
+import json
+import math
+from pathlib import Path
+import struct
+
+
+def account(model):
+    config = json.loads((model / "config.json").read_text())
+    target = model / "model.safetensors"
+    size = target.stat().st_size
+    with target.open("rb") as stream:
+        length = struct.unpack("&lt;Q", stream.read(8))[0]
+        if length &gt; min(size - 8, 10_000_000):
+            raise ValueError("Check the model file and header length.")
+        header = json.loads(stream.read(length))
+    header.pop("__metadata__", None)
+    bits = config["quantization"]["bits"]
+    group = config["quantization"]["group_size"]
+    if (bits, group) != (4, 64):
+        raise ValueError("This example expects the 4-bit, group-64 MLX snapshot.")
+    sizes = Counter()
+    cursor = 0
+    for name, row in sorted(header.items(), key=lambda item: item[1]["data_offsets"][0]):
+        begin, end = row["data_offsets"]
+        if begin != cursor or end &lt; begin:
+            raise ValueError("Invalid tensor offsets.")
+        cursor = end
+        if row["dtype"] == "U32" and name.endswith(".weight"):
+            category = "packed_weights"
+            expected_shape = [row["shape"][0], row["shape"][1] * 32 // bits // group]
+            for suffix in ("scales", "biases"):
+                partner = header[name.rsplit(".", 1)[0] + "." + suffix]
+                if partner["shape"] != expected_shape or partner["dtype"] != "F16":
+                    raise ValueError("Unexpected group metadata layout.")
+        elif name.endswith(".scales"):
+            category = "scales"
+        elif name.endswith(".biases"):
+            category = "group_biases"
+        else:
+            category = "other_parameters"
+        if math.prod(row["shape"]) * {"U32": 4, "F16": 2}[row["dtype"]] != end - begin:
+            raise ValueError("Unexpected tensor size.")
+        sizes[category] += end - begin
+    sizes["header_and_length"] = length + 8
+    if sum(sizes.values()) != size:
+        raise ValueError("Accounted bytes do not match the file size.")
+    packed_count = sizes["packed_weights"] * 8 // bits
+    metadata_bytes = sizes["scales"] + sizes["group_biases"]
+    kv_heads = config["num_key_value_heads"]
+    layers = config["num_hidden_layers"]
+    head_dim = config["hidden_size"] // config["num_attention_heads"]
+    kv_bytes = 2 * layers * kv_heads * head_dim * 2
+    return {
+        "scope": "One safetensors file. Header and file size checked. No tensor data or timing read.",
+        "file_bytes": size, "file_components": dict(sizes), "tensors": len(header),
+        "bits": bits, "group_size": group, "packed_weight_count": packed_count,
+        "bits_per_packed_weight_with_group_metadata": bits + 8 * metadata_bytes / packed_count,
+        "first_query_weight": header["model.layers.0.self_attn.q_proj.weight"],
+        "kv_assumptions": {"layers": layers, "kv_heads": kv_heads, "head_dim": head_dim,
+                           "bytes_per_element": 2, "bytes_per_token": kv_bytes,
+                           "layout": "Dense K and V, no padding or sharing, 10 GiB/s assumed"},
+        "ideal_transfer": [
+            {"positions": n, "payload_bytes": n * kv_bytes,
+             "payload_MiB": n * kv_bytes / (2 ** 20),
+             "payload_ms": n * kv_bytes / (10 * 2 ** 30) * 1000}
+            for n in (64, 65, 1024, 2048)
+        ]
+    }
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--model", type=Path, required=True)
+    print(json.dumps(account(parser.parse_args().model), indent=2))
+</code></pre></div>
+            <h2 id="uses">Where this file is used</h2><ul><li><a href="../../../../../../chapters/speculative-decoding.html">When guessing costs more than thinking</a></li></ul><p><a href="../../../../../../inside-inference-code.zip">Download all chapters’ code and data (ZIP)</a></p></article></main>
+<footer class="wide"><a class="brand" href="../../../../../../index.html"><img width="32" height="32" alt="" src="../../../../../../theme/mark.svg">Inside Inference</a><span>Written by <a href="https://github.com/sharanharsoor">Sharan Harsoor</a></span><a href="https://github.com/sharanharsoor/inside-inference/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="#main">Back to top ↑</a></footer>
+<dialog aria-label="Search"><form method="dialog"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg><input type="search" placeholder="Search chapters, notes and labs" aria-label="Search chapters, notes and labs" autocomplete="off"><button aria-label="Close search">Esc</button></form><div id="matches" aria-live="polite"></div></dialog>
+</body></html>

@@ -32,32 +32,32 @@ writer exits before reader starts                   v
 <p><strong>Why leave out position 37?</strong> The cache contains the attention state for earlier positions. It does not contain the final vocabulary scores. Holding back one prompt token gives the receiver an input whose forward pass produces the scores for the first answer token. No answer token crosses the boundary. This is one deliberate handoff design. Other protocols can send a sampled first token alongside a fully populated prompt cache.</p>
 <h4 id="run-the-handoff">Run the handoff<a aria-label="Link to Run the handoff" class="anchor" href="#run-the-handoff">#</a></h4>
 <p>Open a terminal in the workbook root containing <code>assets/</code>. The script uses the local Phase 3 Python environment, checkpoint and tokenizer evidence. It checks the prompt against the original token IDs. A new directory on every run prevents mixing results.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="nb">export</span><span class="w"> </span><span class="nv">WORKBOOK</span><span class="o">=</span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">"</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">LEARN_ROOT</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/Projects/learning/inference-lab"</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">PHASE3</span><span class="o">=</span><span class="s2">"</span><span class="nv">$LEARN_ROOT</span><span class="s2">/inference-foundations"</span>
-mkdir<span class="w"> </span>-p<span class="w"> </span><span class="s2">"</span><span class="nv">$LEARN_ROOT</span><span class="s2">/engine-lab/evidence/kv"</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">HANDOFF</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>mktemp<span class="w"> </span>-d<span class="w"> </span><span class="s2">"</span><span class="nv">$LEARN_ROOT</span><span class="s2">/engine-lab/evidence/kv/transfer-XXXXXX"</span><span class="k">)</span><span class="s2">"</span>
-<span class="nv">HF_HUB_OFFLINE</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="s2">"</span><span class="nv">$PHASE3</span><span class="s2">/.venv/bin/python"</span><span class="w"> </span>-B<span class="w"> </span><span class="s2">"</span><span class="nv">$WORKBOOK</span><span class="s2">/assets/phase-05/transfer.py"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--phase3<span class="w"> </span><span class="s2">"</span><span class="nv">$PHASE3</span><span class="s2">"</span><span class="w"> </span>--out<span class="w"> </span><span class="s2">"</span><span class="nv">$HANDOFF</span><span class="s2">"</span>
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 02</summary><div class="snippet"><div><span>bash</span><a download="transfer-02.sh" href="../../../../commands/lab/inference-learning-workbook/assets/phase-05/transfer/02.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>export WORKBOOK="$PWD"
+export LEARN_ROOT="$HOME/Projects/learning/inference-lab"
+export PHASE3="$LEARN_ROOT/inference-foundations"
+mkdir -p "$LEARN_ROOT/engine-lab/evidence/kv"
+export HANDOFF="$(mktemp -d "$LEARN_ROOT/engine-lab/evidence/kv/transfer-XXXXXX")"
+HF_HUB_OFFLINE=1 "$PHASE3/.venv/bin/python" -B "$WORKBOOK/assets/phase-05/transfer.py" \
+  --phase3 "$PHASE3" --out "$HANDOFF"
+</code></pre></div></details>
 <p>The parent launches the writer and waits for a clean exit before launching the reader. The two child processes load the same local weights independently. The reader reconstructs a <a href="https://huggingface.co/docs/transformers/en/cache_explanation">Transformers cache</a> from the <a href="https://huggingface.co/docs/safetensors/en/api/torch">Safetensors file</a>, consumes one fresh position at a time and checks each prediction against a separate full-prefix calculation. The script removes its temporary tensor bundle and keeps the report.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>python3<span class="w"> </span>-<span class="w"> </span><span class="s2">"</span><span class="nv">$HANDOFF</span><span class="s2">/roundtrip.json"</span><span class="w"> </span><span class="s">&lt;&lt;'PY'</span>
-<span class="s">import json, sys</span>
-<span class="s">report = json.load(open(sys.argv[1]))</span>
-<span class="s">writer, reader = report["writer"], report["reader"]</span>
-<span class="s">print("Writer and reader PIDs", writer["writer_pid"], reader["reader_pid"])</span>
-<span class="s">print("Writer exited first", report["writer_exited_before_reader_launch"])</span>
-<span class="s">print("Bytes in tensors and file", writer["tensor_payload_bytes"], writer["safetensors_file_bytes"])</span>
-<span class="s">print("Rejected controls", reader["rejected_controls"])</span>
-<span class="s">print("step  KV before  fresh  KV after  reference  selected token ID")</span>
-<span class="s">for row in reader["trace"]:</span>
-<span class="s">    print(row["step"], row["cached_before"], row["new_input_positions"],</span>
-<span class="s">          row["cached_after"], row["reference_positions"], row["selected_id"], sep="\t")</span>
-<span class="s">print("Identical token IDs", reader["restored_ids"] == reader["reference_ids"])</span>
-<span class="s">print("Largest logit gap", reader["max_abs_logit_difference"])</span>
-<span class="s">print("Text", reader["decoded_text"])</span>
-<span class="s">PY</span>
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 03</summary><div class="snippet"><div><span>bash</span><a download="transfer-03.sh" href="../../../../commands/lab/inference-learning-workbook/assets/phase-05/transfer/03.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>python3 - "$HANDOFF/roundtrip.json" &lt;&lt;'PY'
+import json, sys
+report = json.load(open(sys.argv[1]))
+writer, reader = report["writer"], report["reader"]
+print("Writer and reader PIDs", writer["writer_pid"], reader["reader_pid"])
+print("Writer exited first", report["writer_exited_before_reader_launch"])
+print("Bytes in tensors and file", writer["tensor_payload_bytes"], writer["safetensors_file_bytes"])
+print("Rejected controls", reader["rejected_controls"])
+print("step  KV before  fresh  KV after  reference  selected token ID")
+for row in reader["trace"]:
+    print(row["step"], row["cached_before"], row["new_input_positions"],
+          row["cached_after"], row["reference_positions"], row["selected_id"], sep="\t")
+print("Identical token IDs", reader["restored_ids"] == reader["reference_ids"])
+print("Largest logit gap", reader["max_abs_logit_difference"])
+print("Text", reader["decoded_text"])
+PY
+</code></pre></div></details>
 <h4 id="read-the-evidence-in-order">Read the evidence in order<a aria-label="Link to Read the evidence in order" class="anchor" href="#read-the-evidence-in-order">#</a></h4>
 <ol>
 <li><strong>Check the process boundary.</strong> The recorded run used writer PID 869 and reader PID 898. Your IDs will differ. The launch order matters more than the numbers. The writer had already exited, so its Python objects were unavailable to the reader.</li>

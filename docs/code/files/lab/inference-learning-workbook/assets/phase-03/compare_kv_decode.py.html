@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>compare_kv_decode.py · Inside Inference</title><meta name="description" content="compare_kv_decode.py · Code and data from Inside Inference"><meta name="author" content="Sharan Harsoor">
+<link rel="canonical" href="https://sharanharsoor.github.io/inside-inference/code/files/lab/inference-learning-workbook/assets/phase-03/compare_kv_decode.py.html"><meta property="og:title" content="compare_kv_decode.py · Inside Inference"><meta property="og:type" content="article"><meta property="og:description" content="compare_kv_decode.py · Code and data from Inside Inference">
+<link rel="icon" href="../../../../../../theme/mark.svg"><link rel="preload" href="../../../../../../theme/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../../../theme/reader.css"><link rel="stylesheet" href="../../../../../../theme/code.css">
+<script defer src="../../../../../../theme/read.js"></script></head><body data-root="../../../../../../">
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast wide"><a class="brand" href="../../../../../../index.html"><img width="32" height="32" alt="" src="../../../../../../theme/mark.svg">Inside Inference</a><nav aria-label="Main"><a  href="../../../../../../index.html#chapters">Chapters</a><a  href="../../../../../../field-notes.html">Field notes</a><a  href="../../../../../../laboratory.html">Labs</a><a  href="../../../../../../about.html">About</a></nav>
+<div class="actions"><button data-search title="Search (⌘ K or Ctrl K)" aria-label="Search articles and labs" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg></button><a href="https://github.com/sharanharsoor/inside-inference" aria-label="GitHub repository" title="GitHub"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.45 11.45 0 0 0-3.62 22.31c.57.1.78-.25.78-.55v-2.12c-3.19.69-3.86-1.34-3.86-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.25.73-1.54-2.54-.28-5.22-1.27-5.22-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.15 1.17a11.2 11.2 0 0 1 5.73 0c2.18-1.48 3.14-1.17 3.14-1.17.63 1.58.24 2.74.12 3.03.73.8 1.18 1.82 1.18 3.07 0 4.4-2.68 5.37-5.23 5.65.41.35.78 1.06.78 2.14v3.11c0 .3.2.66.79.55A11.45 11.45 0 0 0 12 .8Z"/></svg></a></div></header>
+<main id="main"><article class="source-page"><nav><a href="#uses">Jump to examples using this file ↓</a></nav><div class="eyebrow">Complete file</div><h1>compare_kv_decode.py</h1>
+            <p>lab/inference-learning-workbook/assets/phase-03/compare_kv_decode.py · <a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/assets/phase-03/compare_kv_decode.py">GitHub ↗</a></p><div class="snippet"><div><span>compare_kv_decode.py</span><a href="../../../../../../lab/inference-learning-workbook/assets/phase-03/compare_kv_decode.py" download="compare_kv_decode.py">Download</a><button type="button" data-copy hidden>Copy</button></div><pre tabindex="0"><code>"""Learner-run comparison of full-prefix and KV-cached greedy decoding."""
+
+import argparse
+import json
+from datetime import datetime, timezone
+from pathlib import Path
+
+import torch
+import transformers
+from transformers import AutoModelForCausalLM, AutoTokenizer
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--lab", type=Path, required=True)
+    parser.add_argument("--max-new-tokens", type=int, default=12)
+    args = parser.parse_args()
+    if args.max_new_tokens &lt; 1:
+        parser.error("--max-new-tokens must be positive")
+    root = args.lab.expanduser().resolve()
+    previous = json.loads((root / "evidence" / "tokenization.json").read_text())
+    torch.set_num_threads(4)
+    tokenizer = AutoTokenizer.from_pretrained(
+        root / "model", local_files_only=True, trust_remote_code=False
+    )
+    prefix = tokenizer.apply_chat_template(
+        previous["messages"], tokenize=True, add_generation_prompt=True,
+        return_tensors="pt", return_dict=False,
+    )
+    if prefix[0].tolist() != previous["chat_ids"]:
+        raise RuntimeError("The input differs from the saved tokenizer checkpoint.")
+    print("Loading one CPU float32 model for both decoding paths...", flush=True)
+    model = AutoModelForCausalLM.from_pretrained(
+        root / "model", local_files_only=True, trust_remote_code=False,
+        dtype=torch.float32, attn_implementation="eager",
+    ).to("cpu").eval()
+    print("Both paths run for validation. Their input totals are counted separately.")
+    cache = None
+    pending_token = None
+    rows = []
+    generated = []
+    stop_reason = "max_new_tokens"
+    with torch.inference_mode():
+        for step in range(args.max_new_tokens):
+            # Do not pass a cache to this independent full-prefix reference.
+            reference = model(input_ids=prefix, use_cache=False)
+            fresh_input = prefix if cache is None else pending_token
+            cached = model(
+                input_ids=fresh_input, past_key_values=cache,
+                attention_mask=torch.ones_like(prefix), use_cache=True,
+            )
+            cache = cached.past_key_values
+            reference_logits = reference.logits[:, -1, :]
+            cached_logits = cached.logits[:, -1, :]
+            try:
+                torch.testing.assert_close(
+                    cached_logits, reference_logits, atol=1e-4, rtol=1e-4
+                )
+            except AssertionError as error:
+                raise RuntimeError(f"Logits comparison failed at step {step + 1}") from error
+            reference_id = reference_logits.argmax(dim=-1, keepdim=True)
+            cached_id = cached_logits.argmax(dim=-1, keepdim=True)
+            if not torch.equal(reference_id, cached_id):
+                raise RuntimeError(f"Greedy token IDs differ at step {step + 1}")
+            token_id = int(cached_id.item())
+            row = {
+                "step": step + 1,
+                "uncached_input_tokens": int(prefix.shape[1]),
+                "cached_fresh_input_tokens": int(fresh_input.shape[1]),
+                "kv_tokens_after_forward": int(cache.get_seq_length()),
+                "selected_token_id": token_id,
+                "selected_token_text": tokenizer.decode([token_id]),
+                "max_abs_logit_difference": float((cached_logits - reference_logits).abs().max()),
+                "first_layer_K_shape": list(cache.layers[0].keys.shape),
+                "first_layer_V_shape": list(cache.layers[0].values.shape),
+            }
+            rows.append(row)
+            print(json.dumps(row, ensure_ascii=False), flush=True)
+            generated.append(token_id)
+            prefix = torch.cat([prefix, cached_id], dim=-1)
+            pending_token = cached_id
+            if token_id == tokenizer.eos_token_id:
+                stop_reason = "eos_token"
+                break
+    summary = {
+        "observed_at_utc": datetime.now(timezone.utc).isoformat(),
+        "tokenizer_checkpoint_revision": previous["revision"],
+        "torch": torch.__version__,
+        "transformers": transformers.__version__,
+        "device": "cpu",
+        "dtype": "torch.float32",
+        "uncached_input_positions_total": sum(row["uncached_input_tokens"] for row in rows),
+        "cached_fresh_input_positions_total": sum(row["cached_fresh_input_tokens"] for row in rows),
+        "forward_calls_per_path": len(rows),
+        "all_step_logits_close": True,
+        "all_step_greedy_tokens_match": True,
+        "final_cache_tokens": int(cache.get_seq_length()),
+        "final_prompt_plus_output_tokens": int(prefix.shape[1]),
+        "generated_token_ids": generated,
+        "generated_text": tokenizer.decode(generated, skip_special_tokens=True),
+        "stop_reason": stop_reason,
+        "steps": rows,
+    }
+    destination = root / "evidence" / "kv-decode-comparison.json"
+    destination.write_text(json.dumps(summary, indent=2, ensure_ascii=False) + "\n")
+    print("\nRESULT:", json.dumps({key: value for key, value in summary.items() if key != "steps"}, indent=2))
+    print("Saved:", destination)
+    print("Input-position counts are not FLOP counts or a speed benchmark.")
+
+
+if __name__ == "__main__":
+    main()
+</code></pre></div>
+            <h2 id="uses">Where this file is used</h2><ul><li><a href="../../../../../03/09.html">Compare the two decoders</a></li><li><a href="../../../../../03/20.html">Compare decoders and inspect call 13</a></li><li><a href="../../../../../../notes/heads.html">Nine readers, three sets of notes</a></li></ul><p><a href="../../../../../../inside-inference-code.zip">Download all chapters’ code and data (ZIP)</a></p></article></main>
+<footer class="wide"><a class="brand" href="../../../../../../index.html"><img width="32" height="32" alt="" src="../../../../../../theme/mark.svg">Inside Inference</a><span>Written by <a href="https://github.com/sharanharsoor">Sharan Harsoor</a></span><a href="https://github.com/sharanharsoor/inside-inference/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="#main">Back to top ↑</a></footer>
+<dialog aria-label="Search"><form method="dialog"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg><input type="search" placeholder="Search chapters, notes and labs" aria-label="Search chapters, notes and labs" autocomplete="off"><button aria-label="Close search">Esc</button></form><div id="matches" aria-live="polite"></div></dialog>
+</body></html>

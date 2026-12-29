@@ -14,9 +14,9 @@
     <div class="prose">
 <h2 id="a-python-question-with-two-good-answers">A Python question with two good answers<a aria-label="Link to A Python question with two good answers" class="anchor" href="#a-python-question-with-two-good-answers">#</a></h2>
 <p>A student asks for a Python function that computes the derivative of x squared. You have a programming tutor and a math tutor. Which should get the question?</p>
-<p>We sent that sentence through a live gateway using <a href="https://huggingface.co/vllm-sr/Vela-1.0-Encoder-307M-Domain">Vela Domain</a>, a classifier trained to recognize 14 subjects. The <a href="../lab/inference-learning-workbook/assets/phase-02/two-real.yaml">gateway policy</a> chose computer science and sent the request to Qwen. In a separate experiment we gave the same sentence to D3.1 Nano and asked it to choose the primary subject from three descriptions. It chose math.</p>
+<p>We sent that sentence through a live gateway using <a href="https://huggingface.co/vllm-sr/Vela-1.0-Encoder-307M-Domain">Vela Domain</a>, a classifier trained to recognize 14 subjects. The <a href="../code/files/lab/inference-learning-workbook/assets/phase-02/two-real.yaml.html">gateway policy</a> chose computer science and sent the request to Qwen. In a separate experiment we gave the same sentence to D3.1 Nano and asked it to choose the primary subject from three descriptions. It chose math.</p>
 <p>The difference is quite reasonable. A programming teacher can ask whether the function works for negative numbers. A calculus teacher can ask whether the student knows why the derivative is 2x. We had deliberately left that prompt ungraded. What surprised us was how decisively the three-way model seemed to favor math, until we read one field farther down.</p>
-<p>Here are the <a href="../lab/inference-results/phase02/d3.json">recorded D3.1 Nano results</a> for three requests, rounded for display.</p>
+<p>Here are the <a href="../code/files/lab/inference-results/phase02/d3.json.html">recorded D3.1 Nano results</a> for three requests, rounded for display.</p>
 <div class="table" tabindex="0"><table>
 <thead>
 <tr>
@@ -49,25 +49,25 @@
 </table></div>
 <p>Why does the second row put 96% of its probability on math while reporting confidence below 85%?</p>
 <h2 id="two-numbers-from-one-distribution">Two numbers from one distribution<a aria-label="Link to Two numbers from one distribution" class="anchor" href="#two-numbers-from-one-distribution">#</a></h2>
-<p>A <strong>decision model</strong> takes a situation and a question with a defined answer format. We gave D3.1 Nano the student's words as the situation, called <code>state</code> in its interface. The question included a short explanation of what counts as computer science, math or other. The <a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/assets/phase-02/decision-model/paired.py">experiment code</a> calls <code>system_one</code> and saves the resulting distribution, a probability for each option. The program never asks D3 to write the function.</p>
+<p>A <strong>decision model</strong> takes a situation and a question with a defined answer format. We gave D3.1 Nano the student's words as the situation, called <code>state</code> in its interface. The question included a short explanation of what counts as computer science, math or other. The <a href="../code/files/lab/inference-learning-workbook/assets/phase-02/decision-model/paired.py.html">experiment code</a> calls <code>system_one</code> and saves the resulting distribution, a probability for each option. The program never asks D3 to write the function.</p>
 <p>The winning probability is the largest of those three numbers. To understand the other field, look for <code>_confidence</code> in the <a href="https://huggingface.co/vllm-sr/d3.1-nano/blob/main/d3_runtime.py">published D3.1 runtime</a>. For these choices it uses <strong>Shannon entropy</strong>, a measure of how spread out the probabilities are. A three-way tie has the greatest possible entropy, log(3). Put all the weight on one choice and entropy falls to zero. Divide by that maximum, then subtract from one, and you get a measure of concentration.</p>
 <p>You can check the arithmetic without installing a model. From the lab directory, run this against the archived records.</p>
-<div class="snippet"><div><span>python</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="n">isclose</span><span class="p">,</span> <span class="n">log</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<details class="work-step"><summary>View code · python · 01</summary><div class="snippet"><div><span>python</span><a download="decisions-01.py" href="../commands/notes/decisions/01.py">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>import json
+from math import isclose, log
+from pathlib import Path
 
-<span class="n">rows</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="s2">"inference-results/phase02/d3.json"</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">())[</span><span class="s2">"rows"</span><span class="p">]</span>
-<span class="n">by_top</span> <span class="o">=</span> <span class="n">by_confidence</span> <span class="o">=</span> <span class="mi">0</span>
-<span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">:</span>
-    <span class="n">answer</span> <span class="o">=</span> <span class="n">row</span><span class="p">[</span><span class="s2">"response"</span><span class="p">]</span>
-    <span class="n">p</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">answer</span><span class="p">[</span><span class="s2">"probabilities"</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
-    <span class="n">entropy</span> <span class="o">=</span> <span class="o">-</span><span class="nb">sum</span><span class="p">(</span><span class="n">x</span> <span class="o">*</span> <span class="n">log</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">p</span> <span class="k">if</span> <span class="n">x</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span>
-    <span class="n">confidence</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">entropy</span> <span class="o">/</span> <span class="n">log</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">p</span><span class="p">))</span>
-    <span class="k">assert</span> <span class="n">isclose</span><span class="p">(</span><span class="n">confidence</span><span class="p">,</span> <span class="n">answer</span><span class="p">[</span><span class="s2">"confidence"</span><span class="p">],</span> <span class="n">abs_tol</span><span class="o">=</span><span class="mf">1e-12</span><span class="p">)</span>
-    <span class="n">by_top</span> <span class="o">+=</span> <span class="nb">max</span><span class="p">(</span><span class="n">p</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mf">0.95</span>
-    <span class="n">by_confidence</span> <span class="o">+=</span> <span class="n">confidence</span> <span class="o">&gt;=</span> <span class="mf">0.95</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">by_top</span><span class="p">,</span> <span class="n">by_confidence</span><span class="p">)</span>
-</code></pre></div>
+rows = json.loads(Path("inference-results/phase02/d3.json").read_text())["rows"]
+by_top = by_confidence = 0
+for row in rows:
+    answer = row["response"]
+    p = list(answer["probabilities"].values())
+    entropy = -sum(x * log(x) for x in p if x &gt; 0)
+    confidence = 1 - entropy / log(len(p))
+    assert isclose(confidence, answer["confidence"], abs_tol=1e-12)
+    by_top += max(p) &gt;= 0.95
+    by_confidence += confidence &gt;= 0.95
+print(by_top, by_confidence)
+</code></pre></div></details>
 <p>All nine values matched within rounding error. The output was <code>8 6</code>. The imagined rules disagree on the derivative function and on an addition problem that mentions Python. We applied those cutoffs after the fact. Neither controlled the live gateway.</p>
 <p>Even a very concentrated prediction can be wrong. <strong>Calibration</strong> asks whether expressed probabilities match observed frequencies over many comparable cases. If we collect predictions near 0.9, do roughly nine out of ten come true? <a href="https://proceedings.mlr.press/v70/guo17a.html">Guo and colleagues</a> explain why a classifier's accuracy and calibration deserve separate checks. Here we would also have to specify the event. Agreement with a subject label and a student's success with the answer are two different events.</p>
 <h2 id="how-much-work-hides-behind-one-call">How much work hides behind one call?<a aria-label="Link to How much work hides behind one call?" class="anchor" href="#how-much-work-hides-behind-one-call">#</a></h2>

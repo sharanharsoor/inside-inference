@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>queue_lab.py · Inside Inference</title><meta name="description" content="queue_lab.py · Code and data from Inside Inference"><meta name="author" content="Sharan Harsoor">
+<link rel="canonical" href="https://sharanharsoor.github.io/inside-inference/code/files/lab/inference-learning-workbook/assets/phase-08/queue_lab.py.html"><meta property="og:title" content="queue_lab.py · Inside Inference"><meta property="og:type" content="article"><meta property="og:description" content="queue_lab.py · Code and data from Inside Inference">
+<link rel="icon" href="../../../../../../theme/mark.svg"><link rel="preload" href="../../../../../../theme/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../../../theme/reader.css"><link rel="stylesheet" href="../../../../../../theme/code.css">
+<script defer src="../../../../../../theme/read.js"></script></head><body data-root="../../../../../../">
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast wide"><a class="brand" href="../../../../../../index.html"><img width="32" height="32" alt="" src="../../../../../../theme/mark.svg">Inside Inference</a><nav aria-label="Main"><a  href="../../../../../../index.html#chapters">Chapters</a><a  href="../../../../../../field-notes.html">Field notes</a><a  href="../../../../../../laboratory.html">Labs</a><a  href="../../../../../../about.html">About</a></nav>
+<div class="actions"><button data-search title="Search (⌘ K or Ctrl K)" aria-label="Search articles and labs" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg></button><a href="https://github.com/sharanharsoor/inside-inference" aria-label="GitHub repository" title="GitHub"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.45 11.45 0 0 0-3.62 22.31c.57.1.78-.25.78-.55v-2.12c-3.19.69-3.86-1.34-3.86-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.25.73-1.54-2.54-.28-5.22-1.27-5.22-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.15 1.17a11.2 11.2 0 0 1 5.73 0c2.18-1.48 3.14-1.17 3.14-1.17.63 1.58.24 2.74.12 3.03.73.8 1.18 1.82 1.18 3.07 0 4.4-2.68 5.37-5.23 5.65.41.35.78 1.06.78 2.14v3.11c0 .3.2.66.79.55A11.45 11.45 0 0 0 12 .8Z"/></svg></a></div></header>
+<main id="main"><article class="source-page"><nav><a href="../../../../../../labs/llm-d.html">← Route across replicas</a></nav><div class="eyebrow">Complete file</div><h1>queue_lab.py</h1>
+            <p>lab/inference-learning-workbook/assets/phase-08/queue_lab.py · <a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/assets/phase-08/queue_lab.py">GitHub ↗</a></p><div class="snippet"><div><span>queue_lab.py</span><a href="../../../../../../lab/inference-learning-workbook/assets/phase-08/queue_lab.py" download="queue_lab.py">Download</a><button type="button" data-copy hidden>Copy</button></div><pre tabindex="0"><code>"""Real HPA signal, temporary outage and recovery in an isolated Kind cluster."""
+import json
+import subprocess as sp
+import threading
+import time
+
+BASE = "/apis/external.metrics.k8s.io/v1beta1/namespaces/inference-bridge/sim_outstanding"
+CERT = """import urllib.request,base64
+with urllib.request.urlopen('http://queue-adapter:9091/cert', timeout=5) as response:
+    print(base64.b64encode(response.read()).decode())"""
+
+
+def exercise(lab):
+    k = lab.k
+    sim = (lab.ASSETS / "sim.yaml").read_text().replace("LOCAL_SIM_IMAGE",lab.IMAGE)
+    sim = sim.replace("--mode=echo","--mode=echo\n            - --max-num-seqs=1\n            - --time-to-first-token=450ms")
+    k("apply","-f","-",body=sim)
+    k("apply","-f","-",body=(lab.ASSETS / "queue.yaml").read_text().replace("LOCAL_SIM_IMAGE",lab.IMAGE))
+    lab.rollout("replica")
+    lab.rollout("queue-adapter")
+    lab.wait_for(lambda: lab.endpoints("replica"),lambda r:len(r)==1)
+    lab.wait_for(lambda: lab.endpoints("queue-source"),lambda r:len(r)==1)
+    time.sleep(3)
+    ca = k("exec","deploy/inference-bridge","--","python","-c",CERT)
+    # The test adapter generates its own ephemeral certificate in RAM.
+    # The only material registered with Kubernetes here is the public certificate.
+    spec = {"apiVersion":"apiregistration.k8s.io/v1", "kind":"APIService",
+            "metadata":{"name":"v1beta1.external.metrics.k8s.io"},
+            "spec":{"service":{"name":"queue-adapter","namespace":lab.NS,"port":443},
+                    "group":"external.metrics.k8s.io","version":"v1beta1",
+                    "groupPriorityMinimum":100, "versionPriority":100, "caBundle":ca}}
+    lab.run(*lab.kc,"create","-f","-",body=json.dumps(spec))
+    lab.run(*lab.kc,"wait","--for=condition=Available","apiservice/v1beta1.external.metrics.k8s.io","--timeout=55s")
+    lab.save("before",lab.pods("replica"))
+    first = lab.sample("initial",1)[0]["pod"]
+    k("apply","-f",str(lab.ASSETS/"hpa.yaml"))
+    data = lab.data
+    data["parameters"] = {"clients":6,"burst_seconds":46,"simulated_delay_ms":450,
+        "max_num_seqs":1,"min_replicas":1,"max_replicas":2,"average_target":2,
+        "metric":"sum of running and waiting on all discovered replicas","down_stabilization_seconds":15}
+    data["timeline"] = []
+    data["clients"] = []
+    data["milestones"] = {}
+    origin = time.monotonic()
+
+    def stamp():
+        return round(time.monotonic()-origin,3)
+
+    def mark(name):
+        data["milestones"].setdefault(name,stamp())
+        print("Milestone",name,data["milestones"][name],flush=True)
+
+    def observe():
+        api = sp.run([*lab.kc,"--request-timeout=5s","get","--raw",BASE],
+                     timeout=9,text=True,capture_output=True)
+        total = int(json.loads(api.stdout)["items"][0]["value"]) if api.returncode==0 else None
+        hpa = json.loads(k("get","hpa","queue-lab","-o","json")).get("status",{})
+        status = next((c for c in hpa.get("conditions",[]) if c["type"]=="ScalingActive"),{})
+        deploy = json.loads(k("get","deploy/replica","-o","json"))
+        current_metric = hpa.get("currentMetrics") or [{}]
+        row = {"s":stamp(),"external_metric":total,"active":status.get("status"),
+               "reason":status.get("reason"),"hpa_target":hpa.get("desiredReplicas"),
+               "hpa_average":current_metric[0].get("external",{}).get("current",{}).get("averageValue"),
+               "deployment_desired":deploy["spec"]["replicas"],"ready":deploy["status"].get("readyReplicas",0),
+               "traffic_endpoints":lab.endpoints("replica"),
+               "metric_endpoints":lab.endpoints("queue-source")}
+        data["timeline"].append(row)
+        print("State",row,flush=True)
+        lab.args.output.write_text(json.dumps(data,indent=2)+"\n")
+        return row
+
+    def until(predicate,limit):
+        stop=time.monotonic()+limit
+        while True:
+            state=observe()
+            if predicate(state):
+                return state
+            if time.monotonic()&gt;stop:
+                raise TimeoutError(f"HPA wait failed at {state}")
+            time.sleep(1.6)
+
+    def selector(value):
+        k("patch","svc/queue-source","--type=merge","-p",json.dumps({"spec":{"selector":{"app":value}}}))
+
+    def collect(proc):
+        for line in proc.stdout:
+            row=json.loads(line)
+            row["observed_s"]=stamp()
+            data["clients"].append(row)
+            if row.get("pod") and row["pod"]!=first and "additional_reply" not in data["milestones"]:
+                mark("additional_reply")
+
+    until(lambda r:r["active"]=="True" and r["external_metric"]==0 and r["ready"]==1,65)
+    mark("idle")
+    cmd=[*lab.kc,"-n",lab.NS,"exec","-i","deploy/inference-bridge","--","python","-u","-","46"]
+    proc=sp.Popen(cmd,stdin=sp.PIPE,stdout=sp.PIPE,text=True)
+    mark("burst")
+    proc.stdin.write((lab.ASSETS/"queue_clients.py").read_text())
+    proc.stdin.close()
+    reader=threading.Thread(target=collect,args=(proc,),daemon=True)
+    reader.start()
+    try:
+        until(lambda r:(r["external_metric"] or 0)&gt;2,16)
+        mark("load_observed")
+        until(lambda r:r["deployment_desired"]==2 and r["hpa_target"]==2,35)
+        mark("scale_up")
+        until(lambda r:r["ready"]==2 and len(r["traffic_endpoints"])==2,32)
+        mark("ready_two")
+        until(lambda r:"additional_reply" in data["milestones"],22)
+        lab.collect_metrics("during_load")
+        mark("hide_signal")
+        selector("lab-no-match")
+        until(lambda r:not r["metric_endpoints"] and r["external_metric"] is None,20)
+        mark("metric_unavailable")
+        until(lambda r:r["active"]=="False" and r["deployment_desired"]==2,42)
+        mark("hpa_lost_signal")
+        until(lambda r:proc.poll() is not None,60)
+        reader.join(timeout=4)
+        if proc.wait(timeout=4)!=0 or reader.is_alive():
+            raise RuntimeError("Client process failed to finish")
+        mark("drained")
+        lab.collect_metrics("drained_metrics")
+        lab.sample("during_outage",1)
+        # Keep the outage long enough for a controller sync after load drains.
+        hold=stamp()
+        until(lambda r:r["s"]-hold&gt;=17 and r["active"]=="False" and r["ready"]==2,35)
+        mark("restore_signal")
+        selector("replica")
+        until(lambda r:r["external_metric"]==0,20)
+        mark("metric_restored")
+        until(lambda r:r["active"]=="True" and r["hpa_target"]==1 and r["deployment_desired"]==1,65)
+        mark("scale_down")
+        until(lambda r:r["ready"]==1 and len(r["traffic_endpoints"])==1,38)
+        mark("ready_one")
+        time.sleep(3)
+        lab.sample("recovered",1)
+        lab.save("final",lab.pods("replica"))
+        events=json.loads(k("get","events","--field-selector","involvedObject.name=queue-lab","-o","json"))["items"]
+        lab.save("hpa_events", [dict(reason=e["reason"],count=e.get("count",1),
+                    rescale=e["message"] if e["reason"]=="SuccessfulRescale" else None) for e in events])
+        assert data["clients"] and any(r.get("pod")!=first and r.get("echo") for r in data["clients"])
+        assert len(data["final"])==1 and all(m["vllm:num_requests_waiting"]==m["vllm:num_requests_running"]==0
+                                       for m in data["drained_metrics"].values())
+    finally:
+        if proc.poll() is None:
+            proc.terminate()
+            proc.wait(timeout=6)
+</code></pre></div>
+            <h2 id="uses">Where this file is used</h2><ul><li><a href="../../../../../../labs/llm-d.html">Route across replicas</a></li></ul><p><a href="../../../../../../inside-inference-code.zip">Download all chapters’ code and data (ZIP)</a></p></article></main>
+<footer class="wide"><a class="brand" href="../../../../../../index.html"><img width="32" height="32" alt="" src="../../../../../../theme/mark.svg">Inside Inference</a><span>Written by <a href="https://github.com/sharanharsoor">Sharan Harsoor</a></span><a href="https://github.com/sharanharsoor/inside-inference/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="#main">Back to top ↑</a></footer>
+<dialog aria-label="Search"><form method="dialog"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg><input type="search" placeholder="Search chapters, notes and labs" aria-label="Search chapters, notes and labs" autocomplete="off"><button aria-label="Close search">Esc</button></form><div id="matches" aria-live="polite"></div></dialog>
+</body></html>

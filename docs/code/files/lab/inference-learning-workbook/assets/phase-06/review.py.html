@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>review.py · Inside Inference</title><meta name="description" content="review.py · Code and data from Inside Inference"><meta name="author" content="Sharan Harsoor">
+<link rel="canonical" href="https://sharanharsoor.github.io/inside-inference/code/files/lab/inference-learning-workbook/assets/phase-06/review.py.html"><meta property="og:title" content="review.py · Inside Inference"><meta property="og:type" content="article"><meta property="og:description" content="review.py · Code and data from Inside Inference">
+<link rel="icon" href="../../../../../../theme/mark.svg"><link rel="preload" href="../../../../../../theme/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../../../theme/reader.css"><link rel="stylesheet" href="../../../../../../theme/code.css">
+<script defer src="../../../../../../theme/read.js"></script></head><body data-root="../../../../../../">
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast wide"><a class="brand" href="../../../../../../index.html"><img width="32" height="32" alt="" src="../../../../../../theme/mark.svg">Inside Inference</a><nav aria-label="Main"><a  href="../../../../../../index.html#chapters">Chapters</a><a  href="../../../../../../field-notes.html">Field notes</a><a  href="../../../../../../laboratory.html">Labs</a><a  href="../../../../../../about.html">About</a></nav>
+<div class="actions"><button data-search title="Search (⌘ K or Ctrl K)" aria-label="Search articles and labs" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg></button><a href="https://github.com/sharanharsoor/inside-inference" aria-label="GitHub repository" title="GitHub"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.45 11.45 0 0 0-3.62 22.31c.57.1.78-.25.78-.55v-2.12c-3.19.69-3.86-1.34-3.86-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.25.73-1.54-2.54-.28-5.22-1.27-5.22-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.15 1.17a11.2 11.2 0 0 1 5.73 0c2.18-1.48 3.14-1.17 3.14-1.17.63 1.58.24 2.74.12 3.03.73.8 1.18 1.82 1.18 3.07 0 4.4-2.68 5.37-5.23 5.65.41.35.78 1.06.78 2.14v3.11c0 .3.2.66.79.55A11.45 11.45 0 0 0 12 .8Z"/></svg></a></div></header>
+<main id="main"><article class="source-page"><nav><a href="../../../../../../labs/sglang.html">← Trace a radix cache</a></nav><div class="eyebrow">Complete file</div><h1>review.py</h1>
+            <p>lab/inference-learning-workbook/assets/phase-06/review.py · <a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/assets/phase-06/review.py">GitHub ↗</a></p><div class="snippet"><div><span>review.py</span><a href="../../../../../../lab/inference-learning-workbook/assets/phase-06/review.py" download="review.py">Download</a><button type="button" data-copy hidden>Copy</button></div><pre tabindex="0"><code>"""Check the provenance and request counts before printing the Phase 6 comparison."""
+import argparse
+from collections import Counter
+import json
+from pathlib import Path
+from statistics import median
+
+
+def read(folder, name):
+    return json.loads((folder / (name + ".json")).read_text())
+
+
+def lines(folder, name):
+    return [json.loads(row) for row in (folder / (name + ".jsonl")).read_text().splitlines()]
+
+
+def require(flag, msg):
+    if not flag:
+        raise ValueError(msg)
+
+
+def check_structure(folder):
+    rows = read(folder, "structure")
+    expected = {(mode, trial) for mode in (False, True) for trial in range(1,4)}
+    require(len(rows) == 6 and {(e["schema"], e["trial"]) for e in rows} == expected,
+            "Expected three plain and three constrained responses")
+    for e in rows:
+        require("error" not in e and bool(e["finish"]), "Inspect structured-output errors")
+        try:
+            payload = json.loads(e["text"])
+        except json.JSONDecodeError:
+            payload = None
+        matches = (isinstance(payload, dict) and set(payload) == {"city", "country"} and
+                   all(isinstance(x, str) for x in payload.values()))
+        correct = matches and [payload[k].casefold() for k in ("city","country")] == ["paris","france"]
+        require(e["valid"] == matches and e["correct"] == correct, "Recheck structured grading")
+    return rows
+
+
+def review(folder, expected, control):
+    rows = lines(folder, "prefix")
+    require(len(rows) == 21, "One warmup plus twenty measured requests expected")
+    require(len({row["label"] for row in rows}) == 21, "Repeated request labels")
+    meta = read(folder, "metadata")
+    for k in ("tokenizer_sha256", "prompt_plan_sha256"):
+        require(meta[k] == expected[k], f"Unmatched {k}")
+    require(meta["control"] == control, "Unexpected cache setting")
+    if meta["engine"] == "sglang":
+        require(meta["disable_radix_cache"] == control and meta["enable_cache_report"],
+                "Unexpected SGLang server configuration")
+    observed, missing = {}, []
+    for row in rows:
+        k = row["label"]
+        require(row["http"] == 200 and row["generated"] == 16, "Incomplete stream")
+        if k == "warmup":
+            continue
+        require(row["prompt"] == expected["lengths"][k], "Unexpected input token count")
+        expected_hits = 1024 if not control and k.endswith("-warm") else 0
+        require(row["cached"] == expected_hits, f"Inspect {k}, received {row['cached']} cached")
+        if meta["engine"] == "sglang":
+            require(row.get("deltas",{}).get("time_to_first_token_seconds_count") == 1,
+                    "Expected one isolated TTFT observation per request")
+            delta = row["deltas"].get("cached_tokens_total")
+            if delta is None:
+                # The counter first appeared on the first positive cache hit.
+                require(expected_hits == 0, f"No counter evidence for {k}")
+                missing.append(k)
+            else:
+                require(delta == expected_hits, f"API and metrics disagree for {k}")
+        observed.setdefault(k.split("-", 1)[1], []).append(row)
+    prefix = {}
+    for k, items in observed.items():
+        require(len(items) == 5, f"Wrong number of requests for {k}")
+        prefix[k] = {key:round(median(x[key] for x in items),3)
+                     for key in ("prompt", "cached", "first_ms", "total_ms", "server_ttft_ms")
+                     if all(key in x for x in items)}
+    output = {"metadata":meta, "prefix_medians":prefix}
+    if meta["engine"] == "sglang":
+        output["without_cached_token_counter"] = missing
+    if control:
+        return output
+    workloads, streams = read(folder, "workload"), lines(folder, "workload")
+    require(len(workloads) == 9 and len(streams) == 72, "Missing trial or stream")
+    groups = {}
+    for c in (1, 2, 4):
+        runs = [r for r in workloads if r["concurrency"] == c]
+        require(sorted(x["trial"] for x in runs) == [1,2,3], "Expected three distinct trials")
+        for r in runs:
+            group = [s for s in streams if s["trial"] == r["trial"] and s["concurrency"] == c]
+            require(len(group) == r["success"] == 8, "Bad group size")
+            require(all(s["http"] == 200 and s["generated"] == 16 and s["prompt"] == 1033
+                        for s in group), "Unmatched workload")
+        groups[str(c)] = {k:round(median(x[k] for x in runs),3)
+            for k in ["success", "wall_s", "first_ms", "total_ms", "tokens_per_s"]}
+    output.update(total_streams=len(streams), total_generated=sum(s["generated"] for s in streams),
+                  cached_per_workload_request=dict(Counter(s["cached"] for s in streams)),
+                  medians_of_three_trials=groups)
+    return output
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    for name in ("replay", "online", "control", "vllm", "output"):
+        p.add_argument("--" + name, type=Path, required=True)
+    opts = p.parse_args()
+    ref = json.loads(opts.replay.read_text())
+    require(len(ref["rows"]) == 63, "Expected 63 replay checks")
+    ref["lengths"] = {row["label"]:row["tokens"] for row in ref["rows"]}
+    require(len(ref["lengths"]) == 21, "Expected 21 distinct prompts")
+    for row in ref["rows"]:
+        require(row["tokens"] == ref["lengths"][row["label"]],"Inconsistent prompt lengths")
+        expected_hits = 1024 if row["mode"] == "on" and row["label"].endswith("-warm") else 0
+        require(row["hits"] == expected_hits, "Unexpected simulated hit count")
+    out = {"sglang":review(opts.online, ref, False), "control":review(opts.control, ref, True),
+           "vllm":review(opts.vllm, ref, False), "structure":check_structure(opts.online)}
+    with opts.output.open("x") as f:
+        print(json.dumps(out, indent=2), file=f)
+    print(json.dumps(out, indent=2))
+</code></pre></div>
+            <h2 id="uses">Where this file is used</h2><ul><li><a href="../../../../../../labs/sglang.html">Trace a radix cache</a></li></ul><p><a href="../../../../../../inside-inference-code.zip">Download all chapters’ code and data (ZIP)</a></p></article></main>
+<footer class="wide"><a class="brand" href="../../../../../../index.html"><img width="32" height="32" alt="" src="../../../../../../theme/mark.svg">Inside Inference</a><span>Written by <a href="https://github.com/sharanharsoor">Sharan Harsoor</a></span><a href="https://github.com/sharanharsoor/inside-inference/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="#main">Back to top ↑</a></footer>
+<dialog aria-label="Search"><form method="dialog"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg><input type="search" placeholder="Search chapters, notes and labs" aria-label="Search chapters, notes and labs" autocomplete="off"><button aria-label="Close search">Esc</button></form><div id="matches" aria-live="polite"></div></dialog>
+</body></html>

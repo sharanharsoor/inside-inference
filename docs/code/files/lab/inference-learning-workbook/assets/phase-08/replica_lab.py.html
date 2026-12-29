@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>replica_lab.py · Inside Inference</title><meta name="description" content="replica_lab.py · Code and data from Inside Inference"><meta name="author" content="Sharan Harsoor">
+<link rel="canonical" href="https://sharanharsoor.github.io/inside-inference/code/files/lab/inference-learning-workbook/assets/phase-08/replica_lab.py.html"><meta property="og:title" content="replica_lab.py · Inside Inference"><meta property="og:type" content="article"><meta property="og:description" content="replica_lab.py · Code and data from Inside Inference">
+<link rel="icon" href="../../../../../../theme/mark.svg"><link rel="preload" href="../../../../../../theme/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../../../theme/reader.css"><link rel="stylesheet" href="../../../../../../theme/code.css">
+<script defer src="../../../../../../theme/read.js"></script></head><body data-root="../../../../../../">
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast wide"><a class="brand" href="../../../../../../index.html"><img width="32" height="32" alt="" src="../../../../../../theme/mark.svg">Inside Inference</a><nav aria-label="Main"><a  href="../../../../../../index.html#chapters">Chapters</a><a  href="../../../../../../field-notes.html">Field notes</a><a  href="../../../../../../laboratory.html">Labs</a><a  href="../../../../../../about.html">About</a></nav>
+<div class="actions"><button data-search title="Search (⌘ K or Ctrl K)" aria-label="Search articles and labs" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg></button><a href="https://github.com/sharanharsoor/inside-inference" aria-label="GitHub repository" title="GitHub"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.45 11.45 0 0 0-3.62 22.31c.57.1.78-.25.78-.55v-2.12c-3.19.69-3.86-1.34-3.86-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.25.73-1.54-2.54-.28-5.22-1.27-5.22-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.15 1.17a11.2 11.2 0 0 1 5.73 0c2.18-1.48 3.14-1.17 3.14-1.17.63 1.58.24 2.74.12 3.03.73.8 1.18 1.82 1.18 3.07 0 4.4-2.68 5.37-5.23 5.65.41.35.78 1.06.78 2.14v3.11c0 .3.2.66.79.55A11.45 11.45 0 0 0 12 .8Z"/></svg></a></div></header>
+<main id="main"><article class="source-page"><nav><a href="#uses">Jump to examples using this file ↓</a></nav><div class="eyebrow">Complete file</div><h1>replica_lab.py</h1>
+            <p>lab/inference-learning-workbook/assets/phase-08/replica_lab.py · <a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/assets/phase-08/replica_lab.py">GitHub ↗</a></p><div class="snippet"><div><span>replica_lab.py</span><a href="../../../../../../lab/inference-learning-workbook/assets/phase-08/replica_lab.py" download="replica_lab.py">Download</a><button type="button" data-copy hidden>Copy</button></div><pre tabindex="0"><code>"""Run two real llm-d-inference-sim processes behind two small teaching pickers."""
+import argparse
+import json
+import select
+import subprocess
+import time
+from contextlib import contextmanager
+from pathlib import Path
+
+
+def prompt(group, suffix):
+    # Sixteen prefix words and a new word for each request, two complete blocks.
+    first = 'X' if group == 'Z' else group
+    words = [f'{first}{i}' for i in range(8)] + [f'{group}{i}' for i in range(8, 16)]
+    return ' '.join(words + [f'tail{suffix}'])
+
+
+class Replica:
+    def __init__(self, binary, name, delay):
+        self.name = name
+        self.proc = subprocess.Popen(
+            [str(binary.resolve()), '--model=lab', '--mode=echo', '--enable-request-id-headers',
+             '--enable-kvcache', '--block-size=8', '--kv-cache-size=2', '--enable-sleep-mode',
+             '--max-num-seqs=1', '--hash-seed=42', '--seed=42', f'--time-to-first-token={delay}ms'],
+            stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True,
+            env={'POD_NAME': name, 'POD_IP':'127.0.0.1', 'VLLM_SERVER_DEV_MODE': '1', 'GOMAXPROCS': '2'})
+        self.history = set()
+
+    def close(self):
+        self.proc.stdin.close()
+        try:
+            code = self.proc.wait(timeout=6)
+        except subprocess.TimeoutExpired:
+            self.proc.kill()
+            self.proc.wait()
+            raise
+        if code:
+            raise RuntimeError(f'Simulator {self.name} exited with status {code}')
+
+    def call(self, path, method='GET', rid='', payload=None, action=''):
+        q = dict(Method=method, Path=path, ID=rid, Action=action,
+                 Body=json.dumps(payload) if payload else '')
+        self.proc.stdin.write(json.dumps(q)+'\n')
+        self.proc.stdin.flush()
+        if not select.select([self.proc.stdout], [], [], 8)[0]:
+            raise TimeoutError(path)
+        line = self.proc.stdout.readline()
+        if not line:
+            raise RuntimeError('Simulator stopped before replying')
+        r = json.loads(line)
+        if action != 'background' and r['Status'] != 200:
+            raise RuntimeError(r)
+        return r
+
+    def metrics(self):
+        data = self.call('/metrics')['Body']
+        keys = {'running': 'num_requests_running', 'waiting': 'num_requests_waiting',
+                'hits': 'prefix_cache_hits', 'queries': 'prefix_cache_queries'}
+        values = {}
+        for key, metric in keys.items():
+            found = [l for l in data.splitlines() if l.startswith('vllm:' + metric)]
+            if found:
+                assert len(found) == 1, found
+                values[key] = int(float(found[0].split()[-1]))
+            elif key in ('hits', 'queries'):
+                # This build creates the counter series when the first request arrives.
+                values[key] = 0
+            else:
+                raise RuntimeError(f'Missing metric {metric}')
+        return values
+
+    def observe(self, predicate):
+        deadline = time.monotonic() + 2
+        while time.monotonic() &lt; deadline:
+            counters = self.metrics()
+            if predicate(counters):
+                return counters
+            time.sleep(.01)
+        raise RuntimeError(f'Telemetry timeout on {self.name}: {counters}')
+
+    def complete(self, group, rid, action=''):
+        body = {'prompt': prompt(group, rid), 'model': 'lab', 'max_tokens': 32, 'stream': False}
+        r = self.call('/v1/completions', 'POST', rid, body, action)
+        if action == 'background':
+            assert r['started'] == rid
+            return
+        payload = json.loads(r['Body'])
+        assert payload['choices'][0]['text'] == body['prompt'], payload
+        assert payload['usage']['prompt_tokens'] == 17, payload
+        assert r['ID'] == rid and r['Pod'] == self.name, r
+        return {'id': rid, 'group': group, 'pod_header': r['Pod'], 'http': r['Status'],
+                'echo_matches': True, 'prompt_tokens': payload['usage']['prompt_tokens']}
+
+    def request(self, group, rid):
+        before = self.metrics()
+        row = self.complete(group, rid)
+        after = self.observe(lambda m: m['queries'] == before['queries'] + 17)
+        # The counter updater writes queries and hits individually.
+        time.sleep(.01)
+        after = self.metrics()
+        self.history.add(group)
+        return dict(row, before=before, after=after, hits=after['hits']-before['hits'])
+
+
+@contextmanager
+def pair(binary, delay=0):
+    servers = []
+    try:
+        for name in ['A', 'B']:
+            s = Replica(binary, name, delay)
+            servers.append(s)
+            assert s.call('/ready')['Status'] == 200
+            models = json.loads(s.call('/v1/models')['Body'])
+            assert models['data'][0]['id'] == 'lab', models
+        yield servers
+    finally:
+        for s in servers:
+            if s.proc.poll() is None:
+                s.close()
+
+
+def compare(binary, policy):
+    rows = []
+    with pair(binary) as replicas:
+        for i, group in enumerate('XXYYXXYYXY'):
+            # Break equal affinity by fewer assignments, then by the rotating order.
+            order = [replicas[i%2], replicas[(i+1)%2]]
+            if policy == 'affinity':
+                order.sort(key=lambda r: (group not in r.history,
+                             sum(row['pod_header'] == r.name for row in rows)))
+            server = order[0]
+            expected = 16 if group in server.history else 0
+            row = server.request(group, f'{policy}{i+1}')
+            rows.append(dict(row, predicted_hits=expected))
+    observed = [r['hits'] for r in rows]
+    assert observed == ([0]*9+[16] if policy=='roundrobin' else [0,16,0,16,16,16,16,16,16,16]), observed
+    return {'policy':policy, 'rows':rows, 'hits':sum(observed),
+            'queried':sum(row['prompt_tokens'] for row in rows)}
+
+
+def pressure(binary, use_load):
+    with pair(binary, 300) as (a,b):
+        warm = a.request('X', 'warm')
+        a.complete('X','hold1','background')
+        a.observe(lambda m: m['running'] == 1)
+        a.complete('X','hold2','background')
+        busy = a.observe(lambda m: m['running'] == m['waiting'] == 1)
+        idle = b.metrics()
+        # Each outstanding request is assigned a teaching penalty of 12 units.
+        scores = {s.name: (12*(m['running']+m['waiting']) if use_load else 0)
+                  + (0 if 'X' in s.history else 16)
+                  for s,m in [(a,busy),(b,idle)]}
+        selected = min((a,b), key=lambda s: scores[s.name])
+        # With blind placement the probe shares A's counters with queued traffic.
+        # Attribute the total to the group rather than just that request.
+        start = time.perf_counter()
+        chosen = selected.complete('X','probe')
+        elapsed = round(1000*(time.perf_counter()-start),2)
+        held = [a.complete('X',rid,'finish') for rid in ['hold1','hold2']]
+        drained = a.observe(lambda m: m['running'] == m['waiting'] == 0)
+        b_done = b.metrics()
+        assert chosen['pod_header']==('B' if use_load else 'A')
+        assert drained['queries'] == (51 if use_load else 68)
+        assert drained['hits'] == (32 if use_load else 48) and b_done['hits']==0
+        return {'warm':warm,'load':{'A':busy,'B':idle}, 'cost':scores,
+                'used_load':use_load,'probe_elapsed_ms':elapsed,'configured_delay_ms':300,
+                'chosen':chosen,'background':held,'drained':{'A':drained,'B':b_done}}
+
+
+def transitions(binary):
+    with pair(binary) as (a,b):
+        rows = [a.request(g, f'case{i}') for i,g in enumerate('XXZZYX')]
+        assert [r['hits'] for r in rows] == [0,16,8,16,0,0], rows
+        a.call('/sleep','POST')
+        sleeping = json.loads(a.call('/is_sleeping')['Body'])['is_sleeping']
+        ready = a.call('/ready')['Status']
+        assert sleeping and ready == 200
+        diverted = b.request('X','divert')
+        a.call('/wake_up','POST')
+        assert not json.loads(a.call('/is_sleeping')['Body'])['is_sleeping']
+        awake = a.request('X','awake')
+        assert awake['hits'] == 0
+        a.close()
+        survivor = b.request('X','alone')
+        assert survivor['hits'] == 16
+        replacement = Replica(binary,'A2',0)
+        try:
+            assert replacement.call('/ready')['Status']==200
+            after = [replacement.request('X',rid) for rid in ['restart','repeat']]
+        finally:
+            replacement.close()
+        assert [r['hits'] for r in after] == [0,16]
+    return dict(prefix=rows,sleeping=sleeping,ready_during_sleep=ready,diverted=diverted,
+                awake=awake,survivor=survivor,replacement=after)
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser()
+    parser.add_argument('binary',type=Path)
+    parser.add_argument('output',type=Path)
+    args = parser.parse_args()
+    results = {'simulator':'llm-d-inference-sim v0.8.2','mode':'echo','tokens_per_block':8,
+               'blocks_per_replica':2,'transport':'in-memory HTTP per process, JSON lines over pipes',
+               'picker':'workbook example, no upstream EPP'}
+    for policy in ('roundrobin','affinity'):
+        r = compare(args.binary,policy)
+        results[policy] = r
+        print(policy, ''.join(row['pod_header'] for row in r['rows']), r['hits'], '/', r['queried'])
+    for policy in ('load','blind'):
+        result = pressure(args.binary, policy=='load')
+        results[policy]=result
+        print(policy, result['cost'], 'chosen', result['chosen']['pod_header'], result['probe_elapsed_ms'], 'ms')
+    results['recovery'] = transitions(args.binary)
+    print('prefix test hits', [r['hits'] for r in results['recovery']['prefix']])
+    print('replacement hits', [r['hits'] for r in results['recovery']['replacement']])
+    args.output.write_text(json.dumps(results,indent=2)+'\n')
+</code></pre></div>
+            <h2 id="uses">Where this file is used</h2><ul><li><a href="../../../../../../chapters/llm-d.html">The replica that forgot the prompt</a></li><li><a href="../../../../../../labs/llm-d.html">Route across replicas</a></li></ul><p><a href="../../../../../../inside-inference-code.zip">Download all chapters’ code and data (ZIP)</a></p></article></main>
+<footer class="wide"><a class="brand" href="../../../../../../index.html"><img width="32" height="32" alt="" src="../../../../../../theme/mark.svg">Inside Inference</a><span>Written by <a href="https://github.com/sharanharsoor">Sharan Harsoor</a></span><a href="https://github.com/sharanharsoor/inside-inference/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="#main">Back to top ↑</a></footer>
+<dialog aria-label="Search"><form method="dialog"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg><input type="search" placeholder="Search chapters, notes and labs" aria-label="Search chapters, notes and labs" autocomplete="off"><button aria-label="Close search">Esc</button></form><div id="matches" aria-live="polite"></div></dialog>
+</body></html>

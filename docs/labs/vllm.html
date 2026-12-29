@@ -10,7 +10,7 @@
 <div class="actions"><button data-search title="Search (⌘ K or Ctrl K)" aria-label="Search articles and labs" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg></button><a href="https://github.com/sharanharsoor/inside-inference" aria-label="GitHub repository" title="GitHub"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.45 11.45 0 0 0-3.62 22.31c.57.1.78-.25.78-.55v-2.12c-3.19.69-3.86-1.34-3.86-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.25.73-1.54-2.54-.28-5.22-1.27-5.22-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.15 1.17a11.2 11.2 0 0 1 5.73 0c2.18-1.48 3.14-1.17 3.14-1.17.63 1.58.24 2.74.12 3.03.73.8 1.18 1.82 1.18 3.07 0 4.4-2.68 5.37-5.23 5.65.41.35.78 1.06.78 2.14v3.11c0 .3.2.66.79.55A11.45 11.45 0 0 0 12 .8Z"/></svg></a></div></header>
 <main id="main"><article class="reading">
     <header class="intro"><div class="eyebrow">Lab 04 &nbsp; / &nbsp; vLLM</div><h1>Serve concurrent requests</h1><div class="lede"></div>
-    <div class="by">Sharan Harsoor &nbsp; · &nbsp; 49 min read · <a href="../chapters/vllm.html">Read the chapter</a></div><details class="toc"><summary>In this article</summary><a href="#what-you-will-understand">What you will understand</a><a href="#execution-lanes-and-evidence-boundary">Execution lanes and evidence boundary</a><a href="#guided-checkpoint-41-from-a-generation-loop-to-an-engine">Guided checkpoint 4.1: from a generation loop to an engine</a><a href="#41a-what-vllm-does-in-our-application">4.1a: What vLLM does in our application</a><a href="#41b-release-versions-hardware-targets-and-plugins">4.1b: Release versions, hardware targets and plugins</a><a href="#41c-software-packages-and-operating-system-processes">4.1c: Software packages and operating-system processes</a><a href="#41d-who-provides-mlx-and-why-python-can-coordinate-fast-inference">4.1d: Who provides MLX, and why Python can coordinate fast inference</a><a href="#41-prepare-a-separate-workspace-and-inventory">4.1 Prepare a separate workspace and inventory</a><a href="#42-clone-and-pin-the-source-you-will-study">4.2 Clone and pin the source you will study</a><a href="#43-install-the-native-mac-lane-in-its-own-environment">4.3 Install the native Mac lane in its own environment</a><a href="#44-pin-and-download-a-small-model">4.4 Pin and download a small model</a><a href="#45-start-one-model-with-bounded-memory">4.5 Start one model, with bounded memory</a><a href="#46-trace-the-exact-runtime-python-package">4.6 Trace the exact runtime Python package</a><a href="#47-concurrency-creates-queues">4.7 Concurrency creates queues</a><a href="#48-long-prompts-compete-with-decoding">4.8 Long prompts compete with decoding</a><a href="#49-failure-cancellation-and-recovery">4.9 Failure, cancellation, and recovery</a><a href="#optional-linux-cuda-lane">Optional Linux CUDA lane</a><a href="#if-something-fails">If something fails</a><a href="#completion-checkpoint">Completion checkpoint</a></details></header>
+    <div class="by">Sharan Harsoor &nbsp; · &nbsp; 49 min read · <a href="../chapters/vllm.html">Read the chapter</a> · <a href="../inside-inference-code.zip" download>Code &amp; data (ZIP)</a></div><details class="toc"><summary>In this article</summary><a href="#what-you-will-understand">What you will understand</a><a href="#execution-lanes-and-evidence-boundary">Execution lanes and evidence boundary</a><a href="#guided-checkpoint-41-from-a-generation-loop-to-an-engine">Guided checkpoint 4.1: from a generation loop to an engine</a><a href="#41a-what-vllm-does-in-our-application">4.1a: What vLLM does in our application</a><a href="#41b-release-versions-hardware-targets-and-plugins">4.1b: Release versions, hardware targets and plugins</a><a href="#41c-software-packages-and-operating-system-processes">4.1c: Software packages and operating-system processes</a><a href="#41d-who-provides-mlx-and-why-python-can-coordinate-fast-inference">4.1d: Who provides MLX, and why Python can coordinate fast inference</a><a href="#41-prepare-a-separate-workspace-and-inventory">4.1 Prepare a separate workspace and inventory</a><a href="#42-clone-and-pin-the-source-you-will-study">4.2 Clone and pin the source you will study</a><a href="#43-install-the-native-mac-lane-in-its-own-environment">4.3 Install the native Mac lane in its own environment</a><a href="#44-pin-and-download-a-small-model">4.4 Pin and download a small model</a><a href="#45-start-one-model-with-bounded-memory">4.5 Start one model, with bounded memory</a><a href="#46-trace-the-exact-runtime-python-package">4.6 Trace the exact runtime Python package</a><a href="#47-concurrency-creates-queues">4.7 Concurrency creates queues</a><a href="#48-long-prompts-compete-with-decoding">4.8 Long prompts compete with decoding</a><a href="#49-failure-cancellation-and-recovery">4.9 Failure, cancellation, and recovery</a><a href="#optional-linux-cuda-lane">Optional Linux CUDA lane</a><a href="#if-something-fails">If something fails</a><a href="#completion-checkpoint">Completion checkpoint</a></details></header>
     <div class="prose"><p>Prepared on 1 December 2026. Previous: <a href="attention.html">Phase 3</a>. Next: <a href="kv-cache.html">Phase 5</a>.</p>
 <h2 id="what-you-will-understand">What you will understand<a aria-label="Link to What you will understand" class="anchor" href="#what-you-will-understand">#</a></h2>
 <p>vLLM is an inference and serving engine for trained models. It tokenizes inputs, schedules model work, manages KV memory, runs model computations, and returns generated tokens. This phase follows one request through that machinery and then introduces a small competing workload.</p>
@@ -55,28 +55,28 @@ when discussing performance or kernel internals. These primary pages were
 checked on 17 December 2026. The device probe and generation each have their own evidence below.</p>
 <p>First create the independent workspace and collect the hardware facts that
 will guide the later installation and model size:</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="nb">export</span><span class="w"> </span><span class="nv">ENGINE_LAB</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/Projects/learning/inference-lab/engine-lab"</span>
-mkdir<span class="w"> </span>-p<span class="w"> </span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/src"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/evidence"</span>
-uname<span class="w"> </span>-m
-sw_vers<span class="w"> </span>-productVersion
-system_profiler<span class="w"> </span>SPHardwareDataType<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s1">'Model Name:|Chip:|Memory:'</span>
-df<span class="w"> </span>-h<span class="w"> </span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">"</span>
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 01</summary><div class="snippet"><div><span>bash</span><a download="vllm-01.sh" href="../commands/labs/vllm/01.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>export ENGINE_LAB="$HOME/Projects/learning/inference-lab/engine-lab"
+mkdir -p "$ENGINE_LAB/src" "$ENGINE_LAB/evidence"
+uname -m
+sw_vers -productVersion
+system_profiler SPHardwareDataType | grep -E 'Model Name:|Chip:|Memory:'
+df -h "$ENGINE_LAB"
+</code></pre></div></details>
 <p>Next retrieve the core engine and Apple plugin. Cloning retrieves source for
 study; it does not install or launch either runtime. The guards preserve an
 existing checkout. If a target exists but is not a Git checkout, the SHA command
 will fail visibly rather than replacing the directory.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>!<span class="w"> </span>-e<span class="w"> </span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/src/vllm"</span><span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
-<span class="w">  </span>git<span class="w"> </span>clone<span class="w"> </span>--filter<span class="o">=</span>blob:none<span class="w"> </span>https://github.com/vllm-project/vllm.git<span class="w"> </span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/src/vllm"</span>
-<span class="k">fi</span>
-<span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>!<span class="w"> </span>-e<span class="w"> </span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/src/vllm-metal"</span><span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
-<span class="w">  </span>git<span class="w"> </span>clone<span class="w"> </span>--filter<span class="o">=</span>blob:none<span class="w"> </span>https://github.com/vllm-project/vllm-metal.git<span class="w"> </span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/src/vllm-metal"</span>
-<span class="k">fi</span>
-git<span class="w"> </span>-C<span class="w"> </span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/src/vllm"</span><span class="w"> </span>rev-parse<span class="w"> </span>HEAD<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span><span class="p">|</span><span class="w"> </span>tee<span class="w"> </span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/evidence/vllm-study-sha.txt"</span>
-git<span class="w"> </span>-C<span class="w"> </span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/src/vllm-metal"</span><span class="w"> </span>rev-parse<span class="w"> </span>HEAD<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span><span class="p">|</span><span class="w"> </span>tee<span class="w"> </span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/evidence/metal-study-sha.txt"</span>
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 02</summary><div class="snippet"><div><span>bash</span><a download="vllm-02.sh" href="../commands/labs/vllm/02.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>if [ ! -e "$ENGINE_LAB/src/vllm" ]; then
+  git clone --filter=blob:none https://github.com/vllm-project/vllm.git "$ENGINE_LAB/src/vllm"
+fi
+if [ ! -e "$ENGINE_LAB/src/vllm-metal" ]; then
+  git clone --filter=blob:none https://github.com/vllm-project/vllm-metal.git "$ENGINE_LAB/src/vllm-metal"
+fi
+git -C "$ENGINE_LAB/src/vllm" rev-parse HEAD \
+  | tee "$ENGINE_LAB/evidence/vllm-study-sha.txt"
+git -C "$ENGINE_LAB/src/vllm-metal" rev-parse HEAD \
+  | tee "$ENGINE_LAB/evidence/metal-study-sha.txt"
+</code></pre></div></details>
 <p>Keep these two source revisions with the runtime version. A cloned repository can differ from the code in an installed wheel. The following checkpoints distinguish source inspection, a small device test and actual model serving.</p>
 <h2 id="41a-what-vllm-does-in-our-application">4.1a: What vLLM does in our application<a aria-label="Link to 4.1a: What vLLM does in our application" class="anchor" href="#41a-what-vllm-does-in-our-application">#</a></h2>
 <p>vLLM provides model inference and serving that applications can call. A loaded
@@ -240,33 +240,33 @@ probe checked matrix multiplication. Section 4.5 records the subsequent
 model load and successful chat response.</p>
 <h2 id="41-prepare-a-separate-workspace-and-inventory">4.1 Prepare a separate workspace and inventory<a aria-label="Link to 4.1 Prepare a separate workspace and inventory" class="anchor" href="#41-prepare-a-separate-workspace-and-inventory">#</a></h2>
 <p>Run these yourself. They do not change the Semantic Router stack.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="nb">export</span><span class="w"> </span><span class="nv">LEARN_ROOT</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/Projects/learning/inference-lab"</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">ENGINE_LAB</span><span class="o">=</span><span class="s2">"</span><span class="nv">$LEARN_ROOT</span><span class="s2">/engine-lab"</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">WORKBOOK</span><span class="o">=</span><span class="nv">$HOME</span>/inference-learning-workbook
-mkdir<span class="w"> </span>-p<span class="w"> </span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/src"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/models"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/evidence"</span>
-uname<span class="w"> </span>-m
-sw_vers<span class="w"> </span>-productVersion
-df<span class="w"> </span>-h<span class="w"> </span><span class="s2">"</span><span class="nv">$LEARN_ROOT</span><span class="s2">"</span>
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 03</summary><div class="snippet"><div><span>bash</span><a download="vllm-03.sh" href="../commands/labs/vllm/03.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>export LEARN_ROOT="$HOME/Projects/learning/inference-lab"
+export ENGINE_LAB="$LEARN_ROOT/engine-lab"
+export WORKBOOK=$HOME/inference-learning-workbook
+mkdir -p "$ENGINE_LAB/src" "$ENGINE_LAB/models" "$ENGINE_LAB/evidence"
+uname -m
+sw_vers -productVersion
+df -h "$LEARN_ROOT"
+</code></pre></div></details>
 <p>Expected on your Mac: <code>arm64</code>, an actual macOS version, and enough free disk. If macOS is below 15, stop the Metal installation branch. Upgrading your OS is a separate decision. The small CPU exercises in Phase 3 remain available.</p>
 <h2 id="42-clone-and-pin-the-source-you-will-study">4.2 Clone and pin the source you will study<a aria-label="Link to 4.2 Clone and pin the source you will study" class="anchor" href="#42-clone-and-pin-the-source-you-will-study">#</a></h2>
 <p>Cloning code does not install the engine. The first clone selects the repository's current default branch; recording and detaching its SHA makes that particular source reading reproducible. No later command here pulls a new revision automatically.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>!<span class="w"> </span>-d<span class="w"> </span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/src/vllm/.git"</span><span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
-<span class="w">  </span>git<span class="w"> </span>clone<span class="w"> </span>--filter<span class="o">=</span>blob:none<span class="w"> </span>https://github.com/vllm-project/vllm.git<span class="w"> </span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/src/vllm"</span>
-<span class="k">fi</span>
-<span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>!<span class="w"> </span>-d<span class="w"> </span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/src/vllm-metal/.git"</span><span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
-<span class="w">  </span>git<span class="w"> </span>clone<span class="w"> </span>--filter<span class="o">=</span>blob:none<span class="w"> </span>https://github.com/vllm-project/vllm-metal.git<span class="w"> </span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/src/vllm-metal"</span>
-<span class="k">fi</span>
-git<span class="w"> </span>-C<span class="w"> </span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/src/vllm"</span><span class="w"> </span>rev-parse<span class="w"> </span>HEAD<span class="w"> </span>&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/evidence/vllm-study-sha.txt"</span>
-git<span class="w"> </span>-C<span class="w"> </span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/src/vllm-metal"</span><span class="w"> </span>rev-parse<span class="w"> </span>HEAD<span class="w"> </span>&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/evidence/metal-installer-sha.txt"</span>
-git<span class="w"> </span>-C<span class="w"> </span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/src/vllm"</span><span class="w"> </span>switch<span class="w"> </span>--detach<span class="w"> </span><span class="s2">"</span><span class="k">$(</span>cat<span class="w"> </span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/evidence/vllm-study-sha.txt"</span><span class="k">)</span><span class="s2">"</span>
-git<span class="w"> </span>-C<span class="w"> </span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/src/vllm-metal"</span><span class="w"> </span>switch<span class="w"> </span>--detach<span class="w"> </span><span class="s2">"</span><span class="k">$(</span>cat<span class="w"> </span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/evidence/metal-installer-sha.txt"</span><span class="k">)</span><span class="s2">"</span>
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 04</summary><div class="snippet"><div><span>bash</span><a download="vllm-04.sh" href="../commands/labs/vllm/04.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>if [ ! -d "$ENGINE_LAB/src/vllm/.git" ]; then
+  git clone --filter=blob:none https://github.com/vllm-project/vllm.git "$ENGINE_LAB/src/vllm"
+fi
+if [ ! -d "$ENGINE_LAB/src/vllm-metal/.git" ]; then
+  git clone --filter=blob:none https://github.com/vllm-project/vllm-metal.git "$ENGINE_LAB/src/vllm-metal"
+fi
+git -C "$ENGINE_LAB/src/vllm" rev-parse HEAD &gt; "$ENGINE_LAB/evidence/vllm-study-sha.txt"
+git -C "$ENGINE_LAB/src/vllm-metal" rev-parse HEAD &gt; "$ENGINE_LAB/evidence/metal-installer-sha.txt"
+git -C "$ENGINE_LAB/src/vllm" switch --detach "$(cat "$ENGINE_LAB/evidence/vllm-study-sha.txt")"
+git -C "$ENGINE_LAB/src/vllm-metal" switch --detach "$(cat "$ENGINE_LAB/evidence/metal-installer-sha.txt")"
+</code></pre></div></details>
 <p>Map current files by searching instead of trusting old paths:</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>grep<span class="w"> </span>-rnE<span class="w"> </span><span class="s1">'class Scheduler|class .*ModelRunner|class EngineCore'</span><span class="w"> </span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/src/vllm/vllm/v1"</span><span class="w"> </span>&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/evidence/vllm-code-map.txt"</span>
-grep<span class="w"> </span>-rnE<span class="w"> </span><span class="s1">'def create_chat_completion|class OpenAIServing'</span><span class="w"> </span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/src/vllm/vllm/entrypoints"</span><span class="w"> </span>&gt;&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/evidence/vllm-code-map.txt"</span>
-grep<span class="w"> </span>-rnE<span class="w"> </span><span class="s1">'block_table|KVCacheManager|allocate_slots'</span><span class="w"> </span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/src/vllm/vllm/v1"</span><span class="w"> </span>&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/evidence/vllm-kv-map.txt"</span>
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 05</summary><div class="snippet"><div><span>bash</span><a download="vllm-05.sh" href="../commands/labs/vllm/05.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>grep -rnE 'class Scheduler|class .*ModelRunner|class EngineCore' "$ENGINE_LAB/src/vllm/vllm/v1" &gt; "$ENGINE_LAB/evidence/vllm-code-map.txt"
+grep -rnE 'def create_chat_completion|class OpenAIServing' "$ENGINE_LAB/src/vllm/vllm/entrypoints" &gt;&gt; "$ENGINE_LAB/evidence/vllm-code-map.txt"
+grep -rnE 'block_table|KVCacheManager|allocate_slots' "$ENGINE_LAB/src/vllm/vllm/v1" &gt; "$ENGINE_LAB/evidence/vllm-kv-map.txt"
+</code></pre></div></details>
 <p>Open one hit per layer. Write down the input and output of API handling, scheduler selection, KV allocation, and model execution. Search nearby tests for each symbol. A source hit identifies code to investigate; it does not establish that your eventual runtime selected that implementation.</p>
 <h2 id="43-install-the-native-mac-lane-in-its-own-environment">4.3 Install the native Mac lane in its own environment<a aria-label="Link to 4.3 Install the native Mac lane in its own environment" class="anchor" href="#43-install-the-native-mac-lane-in-its-own-environment">#</a></h2>
 <p>This checkpoint installs the runtime and records what actually resolved. Model
@@ -293,33 +293,33 @@ The installer fetches its shared helper from upstream main on that branch;
 copying the pinned script does not fully pin that helper or transitive packages.
 We preserve the installer digest and resolved environment as evidence.</p>
 <h3 id="a-prepare-the-environment-and-standalone-installer">A. Prepare the environment and standalone installer<a aria-label="Link to A. Prepare the environment and standalone installer" class="anchor" href="#a-prepare-the-environment-and-standalone-installer">#</a></h3>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="nb">export</span><span class="w"> </span><span class="nv">ENGINE_LAB</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/Projects/learning/inference-lab/engine-lab"</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">WORKBOOK</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/inference-learning-workbook"</span>
-uv<span class="w"> </span>--version
-mkdir<span class="w"> </span>-p<span class="w"> </span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/release-installer"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/evidence"</span>
-cp<span class="w"> </span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/src/vllm-metal/install.sh"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/release-installer/install.sh"</span>
-shasum<span class="w"> </span>-a<span class="w"> </span><span class="m">256</span><span class="w"> </span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/release-installer/install.sh"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/evidence/metal-installer-sha256.txt"</span>
-<span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>!<span class="w"> </span>-d<span class="w"> </span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/.venv-metal313"</span><span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
-<span class="w">  </span>uv<span class="w"> </span>venv<span class="w"> </span>--python<span class="w"> </span><span class="m">3</span>.13<span class="w"> </span>--seed<span class="w"> </span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/.venv-metal313"</span>
-<span class="k">fi</span>
-<span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/.venv-metal313/bin/python"</span><span class="w"> </span>--version
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 06</summary><div class="snippet"><div><span>bash</span><a download="vllm-06.sh" href="../commands/labs/vllm/06.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>export ENGINE_LAB="$HOME/Projects/learning/inference-lab/engine-lab"
+export WORKBOOK="$HOME/inference-learning-workbook"
+uv --version
+mkdir -p "$ENGINE_LAB/release-installer" "$ENGINE_LAB/evidence"
+cp "$ENGINE_LAB/src/vllm-metal/install.sh" "$ENGINE_LAB/release-installer/install.sh"
+shasum -a 256 "$ENGINE_LAB/release-installer/install.sh" \
+  &gt; "$ENGINE_LAB/evidence/metal-installer-sha256.txt"
+if [ ! -d "$ENGINE_LAB/.venv-metal313" ]; then
+  uv venv --python 3.13 --seed "$ENGINE_LAB/.venv-metal313"
+fi
+"$ENGINE_LAB/.venv-metal313/bin/python" --version
+</code></pre></div></details>
 <p>The helper environment's minor version must be 3.13; its patch should meet the
 recorded baseline. Do not delete an existing environment merely to activate it.
 If a preparation command fails, retain the error before proceeding.</p>
 <h3 id="b-install-the-stable-coreplugin-pair">B. Install the stable core/plugin pair<a aria-label="Link to B. Install the stable core/plugin pair" class="anchor" href="#b-install-the-stable-coreplugin-pair">#</a></h3>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="o">(</span>
-<span class="w">  </span><span class="nb">set</span><span class="w"> </span>-e
-<span class="w">  </span><span class="nb">set</span><span class="w"> </span>-o<span class="w"> </span>pipefail
-<span class="w">  </span><span class="nb">command</span><span class="w"> </span>-v<span class="w"> </span>uv<span class="w"> </span>&gt;/dev/null
-<span class="w">  </span><span class="nb">test</span><span class="w"> </span>!<span class="w"> </span>-e<span class="w"> </span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/release-installer/scripts/lib.sh"</span>
-<span class="w">  </span><span class="nv">VLLM_METAL_PYTHON</span><span class="o">=</span><span class="m">3</span>.13<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span><span class="nv">VLLM_METAL_VENV</span><span class="o">=</span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/.venv-metal313"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>bash<span class="w"> </span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/release-installer/install.sh"</span><span class="w"> </span>--stable<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>tee<span class="w"> </span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/evidence/metal-install.log"</span>
-<span class="o">)</span>
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 07</summary><div class="snippet"><div><span>bash</span><a download="vllm-07.sh" href="../commands/labs/vllm/07.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>(
+  set -e
+  set -o pipefail
+  command -v uv &gt;/dev/null
+  test ! -e "$ENGINE_LAB/release-installer/scripts/lib.sh"
+  VLLM_METAL_PYTHON=3.13 \
+  VLLM_METAL_VENV="$ENGINE_LAB/.venv-metal313" \
+    bash "$ENGINE_LAB/release-installer/install.sh" --stable \
+    2&gt;&amp;1 | tee "$ENGINE_LAB/evidence/metal-install.log"
+)
+</code></pre></div></details>
 <p>The subshell keeps failure-handling settings local, and pipefail preserves an
 installer failure through tee. The installer activates the target venv in its
 child shell; it does not activate it in your parent terminal. We therefore use
@@ -328,15 +328,15 @@ that does not guarantee every transitive dependency will avoid a source build.
 Failed installs can leave a partly populated target venv and a useful log.</p>
 <h3 id="c-record-versions-and-check-the-cli">C. Record versions and check the CLI<a aria-label="Link to C. Record versions and check the CLI" class="anchor" href="#c-record-versions-and-check-the-cli">#</a></h3>
 <p>After the installer reports completion:</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="nv">VLLM_PYTHON</span><span class="o">=</span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/.venv-metal313/bin/python"</span>
-<span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/.venv-metal313/bin/vllm"</span><span class="w"> </span>--version
-uv<span class="w"> </span>pip<span class="w"> </span>freeze<span class="w"> </span>--python<span class="w"> </span><span class="s2">"</span><span class="nv">$VLLM_PYTHON</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/evidence/metal-environment.txt"</span>
-<span class="s2">"</span><span class="nv">$VLLM_PYTHON</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$WORKBOOK</span><span class="s2">/assets/engine-labs/inspect_runtime.py"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--output<span class="w"> </span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/evidence/metal-runtime.json"</span>
-<span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/.venv-metal313/bin/vllm"</span><span class="w"> </span>serve<span class="w"> </span>--help<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/evidence/metal-serve-help.txt"</span>
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 08</summary><div class="snippet"><div><span>bash</span><a download="vllm-08.sh" href="../commands/labs/vllm/08.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>VLLM_PYTHON="$ENGINE_LAB/.venv-metal313/bin/python"
+"$ENGINE_LAB/.venv-metal313/bin/vllm" --version
+uv pip freeze --python "$VLLM_PYTHON" \
+  &gt; "$ENGINE_LAB/evidence/metal-environment.txt"
+"$VLLM_PYTHON" "$WORKBOOK/assets/engine-labs/inspect_runtime.py" \
+  --output "$ENGINE_LAB/evidence/metal-runtime.json"
+"$ENGINE_LAB/.venv-metal313/bin/vllm" serve --help \
+  &gt; "$ENGINE_LAB/evidence/metal-serve-help.txt"
+</code></pre></div></details>
 <p>The metadata helper reads installed distribution information without importing
 a model or executing inference. A successful CLI/metadata check establishes
 those surfaces only. Model loading, Metal execution and an actual generated
@@ -349,7 +349,7 @@ was read without importing the engine or executing a model. It records native
 arm64 Python 3.13.16, vLLM 0.35.0+cpu, Metal 0.35.0, MLX 0.32.5,
 mlx-lm 0.32.3.dev12+g4cfc64784 (commit 4cfc6478473b0668ede3eb0cc93f2a9181a15052),
 Torch 2.16.0.dev20261130 and Transformers 5.25.1.
-<a href="../lab/inference-learning-workbook/assets/phase-04/installed-runtime.json">Preserved runtime metadata</a>.</p>
+<a href="../code/files/lab/inference-learning-workbook/assets/phase-04/installed-runtime.json.html">Preserved runtime metadata</a>.</p>
 <p>The installer log confirms that it created the 3.13.16 environment after the
 initial exact 3.13.18 creation failed. It later installed the core and plugin,
 then applied the plugin's own requirements-torch.txt. That installed file
@@ -372,17 +372,17 @@ proves that every later engine path works. At this checkpoint we had only inspec
 <p>This next probe imports the platform, prints its actual class,
 checks Metal availability, and explicitly executes a 2x2 MLX matrix product on
 the GPU. It does not download weights, load a model or start a server.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/.venv-metal313/bin/python"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span><span class="s2">"</span><span class="nv">$WORKBOOK</span><span class="s2">/assets/engine-labs/check_metal_runtime.py"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--output<span class="w"> </span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/evidence/metal-device-check.json"</span>
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 09</summary><div class="snippet"><div><span>bash</span><a download="vllm-09.sh" href="../commands/labs/vllm/09.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>"$ENGINE_LAB/.venv-metal313/bin/python" \
+  "$WORKBOOK/assets/engine-labs/check_metal_runtime.py" \
+  --output "$ENGINE_LAB/evidence/metal-device-check.json"
+</code></pre></div></details>
 <p>If WORKBOOK is not set in the terminal, set it to the workbook root first.
 The expected matrix product is [[7,10],[15,22]]. Look for the selected class
 vllm_metal.platform.MetalPlatform and the actual operation result. A passing result establishes platform registration and one GPU operation. Actual model generation is tested separately.</p>
 <p>Observed result at 15:54:51.291306 UTC on 17 December 2026: platform
 vllm_metal.platform.MetalPlatform was selected, MLX reported Metal available,
 and the explicitly requested GPU matrix product returned [[7,10],[15,22]].
-See the <a href="../lab/inference-learning-workbook/assets/phase-04/metal-device-check.json">saved device probe</a>. Platform registration and this tiny GPU operation
+See the <a href="../code/files/lab/inference-learning-workbook/assets/phase-04/metal-device-check.json.html">saved device probe</a>. Platform registration and this tiny GPU operation
 passed. The subsequent model run tested generation and API serving separately. The
 earlier Torch dependency metadata conflict remains recorded separately.</p>
 <h2 id="44-pin-and-download-a-small-model">4.4 Pin and download a small model<a aria-label="Link to 4.4 Pin and download a small model" class="anchor" href="#44-pin-and-download-a-small-model">#</a></h2>
@@ -394,24 +394,24 @@ The <a href="../lab/inference-learning-workbook/assets/phase-04/first-chat-and-i
 <p>The suffix 4bit describes weight quantization, not the KV cache dtype. The
 download creates files on disk; only the later serve command loads them into
 the inference runtime. Restore terminal variables without reinstalling:</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="nb">export</span><span class="w"> </span><span class="nv">ENGINE_LAB</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/Projects/learning/inference-lab/engine-lab"</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">WORKBOOK</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/inference-learning-workbook"</span>
-<span class="nv">VLLM_PYTHON</span><span class="o">=</span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/.venv-metal313/bin/python"</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">MODEL_DIR</span><span class="o">=</span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/models/qwen05-mlx"</span>
-mkdir<span class="w"> </span>-p<span class="w"> </span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/models"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/evidence"</span>
-<span class="s2">"</span><span class="nv">$VLLM_PYTHON</span><span class="s2">"</span><span class="w"> </span>--version
+<details class="work-step"><summary>View code · bash · 10</summary><div class="snippet"><div><span>bash</span><a download="vllm-10.sh" href="../commands/labs/vllm/10.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>export ENGINE_LAB="$HOME/Projects/learning/inference-lab/engine-lab"
+export WORKBOOK="$HOME/inference-learning-workbook"
+VLLM_PYTHON="$ENGINE_LAB/.venv-metal313/bin/python"
+export MODEL_DIR="$ENGINE_LAB/models/qwen05-mlx"
+mkdir -p "$ENGINE_LAB/models" "$ENGINE_LAB/evidence"
+"$VLLM_PYTHON" --version
 
-<span class="s2">"</span><span class="nv">$VLLM_PYTHON</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$WORKBOOK</span><span class="s2">/assets/engine-labs/model_snapshot.py"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--repo<span class="w"> </span>mlx-community/Qwen2.5-0.5B-Instruct-4bit<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--output<span class="w"> </span><span class="s2">"</span><span class="nv">$MODEL_DIR</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--manifest<span class="w"> </span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/evidence/qwen05-mlx-model.json"</span>
-</code></pre></div>
+"$VLLM_PYTHON" "$WORKBOOK/assets/engine-labs/model_snapshot.py" \
+  --repo mlx-community/Qwen2.5-0.5B-Instruct-4bit \
+  --output "$MODEL_DIR" \
+  --manifest "$ENGINE_LAB/evidence/qwen05-mlx-model.json"
+</code></pre></div></details>
 <p>The helper resolves the model commit, checks file sizes, and downloads that exact commit without an HF token. It records download completion separately from successful model loading. If rerunning later, pass <code>--revision</code> with the recorded revision; the default <code>main</code> may have moved. A receipt naming a different commit causes a stop instead of silently mixing revisions.</p>
 <h2 id="45-start-one-model-with-bounded-memory">4.5 Start one model, with bounded memory<a aria-label="Link to 4.5 Start one model, with bounded memory" class="anchor" href="#45-start-one-model-with-bounded-memory">#</a></h2>
 <p><strong>Online generation passed on 24 December.</strong> See <a href="../lab/inference-learning-workbook/assets/phase-04/first-chat-and-ipc.html">the queue request, two processes and their Unix sockets</a>.
 The <a href="../lab/inference-learning-workbook/assets/phase-04/distributed-request.html">distributed walkthrough</a> follows
 the same question through replicas, a remote engine and a split model.
-The <a href="../lab/inference-learning-workbook/assets/phase-04/qwen05-mlx-model.json">download receipt</a>
+The <a href="../code/files/lab/inference-learning-workbook/assets/phase-04/qwen05-mlx-model.json.html">download receipt</a>
 records revision <code>a5339a4131f135d0fdc6a5c8b5bbed2753bbe0f3</code>. All five flags
 appeared in the saved help. The <a href="../lab/inference-learning-workbook/assets/phase-04/first-startup.txt">first launch log</a>
 shows why the initial requests timed out. Startup began at 21:59:53 and the
@@ -430,29 +430,29 @@ kernels only. It says nothing about whether MLX can use the Apple GPU.
 The <a href="https://docs.vllm.ai/projects/vllm-metal/en/latest/">Metal plugin</a> uses MLX
 for this lab. Leave dependencies unchanged and check actual startup next.</p>
 <p>Use <strong>Terminal A</strong>, and leave it in the foreground so <code>Ctrl-C</code> stops exactly the server you launched. First verify the flags exist in your installed help:</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/.venv-metal313/bin/vllm"</span><span class="w"> </span>serve<span class="w"> </span>--help<span class="o">=</span>all<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/evidence/metal-serve-help-all.txt"</span>
-grep<span class="w"> </span>-E<span class="w"> </span>--<span class="w"> </span><span class="s1">'--max-model-len|--max-num-seqs|--max-num-batched-tokens|--kv-cache-memory-bytes|--enable-prefix-caching'</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/evidence/metal-serve-help-all.txt"</span>
-lsof<span class="w"> </span>-nP<span class="w"> </span>-iTCP:8010<span class="w"> </span>-sTCP:LISTEN
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 11</summary><div class="snippet"><div><span>bash</span><a download="vllm-11.sh" href="../commands/labs/vllm/11.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>"$ENGINE_LAB/.venv-metal313/bin/vllm" serve --help=all \
+  &gt; "$ENGINE_LAB/evidence/metal-serve-help-all.txt"
+grep -E -- '--max-model-len|--max-num-seqs|--max-num-batched-tokens|--kv-cache-memory-bytes|--enable-prefix-caching' \
+  "$ENGINE_LAB/evidence/metal-serve-help-all.txt"
+lsof -nP -iTCP:8010 -sTCP:LISTEN
+</code></pre></div></details>
 <p>The earlier serve --help receipt is abbreviated and cannot establish absence
 of flags. The full help command above is the appropriate check. No listener
 output on 8010 is the desired starting state; lsof then normally exits 1.
 If occupied, identify its owner; do not kill it blindly. Choose another explicit
 port and update every client command if necessary. If the download failed or
 the flag check has no matches, stop before launching and inspect that error.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="o">(</span>
-<span class="w">  </span><span class="nb">set</span><span class="w"> </span>-o<span class="w"> </span>pipefail
-<span class="w">  </span><span class="nb">unset</span><span class="w"> </span>VLLM_PYTHON
-<span class="w">  </span><span class="nv">VLLM_METAL_BACKEND</span><span class="o">=</span>mlx<span class="w"> </span><span class="nv">VLLM_MLX_DEVICE</span><span class="o">=</span>gpu<span class="w"> </span><span class="nv">HF_HUB_OFFLINE</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
-<span class="w">    </span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/.venv-metal313/bin/vllm"</span><span class="w"> </span>serve<span class="w"> </span><span class="s2">"</span><span class="nv">$MODEL_DIR</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">      </span>--host<span class="w"> </span><span class="m">127</span>.0.0.1<span class="w"> </span>--port<span class="w"> </span><span class="m">8010</span><span class="w"> </span>--served-model-name<span class="w"> </span>lab-engine<span class="w"> </span><span class="se">\</span>
-<span class="w">      </span>--max-model-len<span class="w"> </span><span class="m">2048</span><span class="w"> </span>--max-num-seqs<span class="w"> </span><span class="m">4</span><span class="w"> </span>--max-num-batched-tokens<span class="w"> </span><span class="m">512</span><span class="w"> </span><span class="se">\</span>
-<span class="w">      </span>--kv-cache-memory-bytes<span class="w"> </span><span class="m">268435456</span><span class="w"> </span>--enable-prefix-caching<span class="w"> </span><span class="se">\</span>
-<span class="w">      </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>tee<span class="w"> </span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/evidence/vllm-metal-server.log"</span>
-<span class="o">)</span>
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 12</summary><div class="snippet"><div><span>bash</span><a download="vllm-12.sh" href="../commands/labs/vllm/12.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>(
+  set -o pipefail
+  unset VLLM_PYTHON
+  VLLM_METAL_BACKEND=mlx VLLM_MLX_DEVICE=gpu HF_HUB_OFFLINE=1 \
+    "$ENGINE_LAB/.venv-metal313/bin/vllm" serve "$MODEL_DIR" \
+      --host 127.0.0.1 --port 8010 --served-model-name lab-engine \
+      --max-model-len 2048 --max-num-seqs 4 --max-num-batched-tokens 512 \
+      --kv-cache-memory-bytes 268435456 --enable-prefix-caching \
+      2&gt;&amp;1 | tee "$ENGINE_LAB/evidence/vllm-metal-server.log"
+)
+</code></pre></div></details>
 <p>The server binds only to this Mac's loopback interface. The client-visible
 model alias is lab-engine. The 2,048-token limit covers the prompt and output;
 four sequences bounds active requests, and 512 limits the scheduler's per-step
@@ -468,42 +468,42 @@ avoid passing it to vLLM as an unknown setting. This leaves the parent shell
 alone. Use <strong>Terminal B</strong> for the checks below. Metal's current
 documentation describes the KV controls; installed help/source and actual
 startup determine this run. <a href="https://docs.vllm.ai/projects/vllm-metal/en/latest/configuration/">Metal memory configuration</a></p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="nb">export</span><span class="w"> </span><span class="nv">ENGINE_LAB</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/Projects/learning/inference-lab/engine-lab"</span>
-<span class="nv">VLLM_PYTHON</span><span class="o">=</span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/.venv-metal313/bin/python"</span>
-<span class="o">(</span>
-<span class="w">  </span><span class="nb">set</span><span class="w"> </span>-e
-<span class="w">  </span>curl<span class="w"> </span>--noproxy<span class="w"> </span><span class="s1">'*'</span><span class="w"> </span>--fail<span class="w"> </span>--silent<span class="w"> </span>--show-error<span class="w"> </span>--max-time<span class="w"> </span><span class="m">10</span><span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--output<span class="w"> </span>/dev/null<span class="w"> </span>--write-out<span class="w"> </span><span class="s1">'Health HTTP %{http_code}\n'</span><span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>http://127.0.0.1:8010/health
-<span class="w">  </span>curl<span class="w"> </span>--noproxy<span class="w"> </span><span class="s1">'*'</span><span class="w"> </span>--fail<span class="w"> </span>--silent<span class="w"> </span>--show-error<span class="w"> </span>--max-time<span class="w"> </span><span class="m">10</span><span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--output<span class="w"> </span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/evidence/vllm-models.json"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>http://127.0.0.1:8010/v1/models
-<span class="w">  </span><span class="s2">"</span><span class="nv">$VLLM_PYTHON</span><span class="s2">"</span><span class="w"> </span>-m<span class="w"> </span>json.tool<span class="w"> </span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/evidence/vllm-models.json"</span>
-<span class="o">)</span>
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 13</summary><div class="snippet"><div><span>bash</span><a download="vllm-13.sh" href="../commands/labs/vllm/13.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>export ENGINE_LAB="$HOME/Projects/learning/inference-lab/engine-lab"
+VLLM_PYTHON="$ENGINE_LAB/.venv-metal313/bin/python"
+(
+  set -e
+  curl --noproxy '*' --fail --silent --show-error --max-time 10 \
+    --output /dev/null --write-out 'Health HTTP %{http_code}\n' \
+    http://127.0.0.1:8010/health
+  curl --noproxy '*' --fail --silent --show-error --max-time 10 \
+    --output "$ENGINE_LAB/evidence/vllm-models.json" \
+    http://127.0.0.1:8010/v1/models
+  "$VLLM_PYTHON" -m json.tool "$ENGINE_LAB/evidence/vllm-models.json"
+)
+</code></pre></div></details>
 <p>Continue only when health returns 200 and the model list includes <code>lab-engine</code>.
 If curl reports 000, no HTTP status arrived. Check <code>lsof -nP -iTCP:8010 -sTCP:LISTEN</code>
 and the last lines of the launch log. An empty input or a missing output file
 can cause a secondary Python error. The subshell above stops at a failed request.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="k">if</span><span class="w"> </span>curl<span class="w"> </span>--noproxy<span class="w"> </span><span class="s1">'*'</span><span class="w"> </span>--fail-with-body<span class="w"> </span>--silent<span class="w"> </span>--show-error<span class="w"> </span>--connect-timeout<span class="w"> </span><span class="m">5</span><span class="w"> </span>--max-time<span class="w"> </span><span class="m">120</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--dump-header<span class="w"> </span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/evidence/vllm-first.headers.txt"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--output<span class="w"> </span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/evidence/vllm-first.response.json"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--write-out<span class="w"> </span><span class="s1">'HTTP %{http_code}\nTotal seconds: %{time_total}\n'</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-H<span class="w"> </span><span class="s1">'Content-Type: application/json'</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--data-binary<span class="w"> </span>@-<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>http://127.0.0.1:8010/v1/chat/completions<span class="w"> </span><span class="s">&lt;&lt;'JSON'</span>
-<span class="s">{</span>
-<span class="s">  "model": "lab-engine",</span>
-<span class="s">  "messages": [{"role": "user", "content": "Explain a queue in two sentences."}],</span>
-<span class="s">  "temperature": 0,</span>
-<span class="s">  "max_tokens": 96,</span>
-<span class="s">  "stream": false</span>
-<span class="s">}</span>
-<span class="s">JSON</span>
-<span class="k">then</span>
-<span class="w">  </span><span class="s2">"</span><span class="nv">$VLLM_PYTHON</span><span class="s2">"</span><span class="w"> </span>-m<span class="w"> </span>json.tool<span class="w"> </span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/evidence/vllm-first.response.json"</span>
-<span class="k">fi</span>
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 14</summary><div class="snippet"><div><span>bash</span><a download="vllm-14.sh" href="../commands/labs/vllm/14.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>if curl --noproxy '*' --fail-with-body --silent --show-error --connect-timeout 5 --max-time 120 \
+  --dump-header "$ENGINE_LAB/evidence/vllm-first.headers.txt" \
+  --output "$ENGINE_LAB/evidence/vllm-first.response.json" \
+  --write-out 'HTTP %{http_code}\nTotal seconds: %{time_total}\n' \
+  -H 'Content-Type: application/json' \
+  --data-binary @- \
+  http://127.0.0.1:8010/v1/chat/completions &lt;&lt;'JSON'
+{
+  "model": "lab-engine",
+  "messages": [{"role": "user", "content": "Explain a queue in two sentences."}],
+  "temperature": 0,
+  "max_tokens": 96,
+  "stream": false
+}
+JSON
+then
+  "$VLLM_PYTHON" -m json.tool "$ENGINE_LAB/evidence/vllm-first.response.json"
+fi
+</code></pre></div></details>
 <p>Success requires HTTP 200 and actual nonempty generated message content.
 Inspect usage and finish_reason: stop means a stopping condition was reached;
 length means the token cap was reached and is not by itself a server failure.
@@ -513,11 +513,11 @@ recorded Torch metadata conflict has not been repaired or dismissed.</p>
 <p>At the later streaming checkpoint, the existing helper can make an additional
 request and record client timing. It is separate from the first nonstreaming
 request above:</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>python3<span class="w"> </span><span class="s2">"</span><span class="nv">$WORKBOOK</span><span class="s2">/assets/engine-labs/http_probe.py"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--base-url<span class="w"> </span>http://127.0.0.1:8010<span class="w"> </span>--model<span class="w"> </span>lab-engine<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--prompt<span class="w"> </span><span class="s1">'Explain a queue in two sentences.'</span><span class="w"> </span>--max-tokens<span class="w"> </span><span class="m">48</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--label<span class="w"> </span>vllm-metal-first<span class="w"> </span>--output<span class="w"> </span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/evidence/vllm-first.jsonl"</span>
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 15</summary><div class="snippet"><div><span>bash</span><a download="vllm-15.sh" href="../commands/labs/vllm/15.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>python3 "$WORKBOOK/assets/engine-labs/http_probe.py" \
+  --base-url http://127.0.0.1:8010 --model lab-engine \
+  --prompt 'Explain a queue in two sentences.' --max-tokens 48 \
+  --label vllm-metal-first --output "$ENGINE_LAB/evidence/vllm-first.jsonl"
+</code></pre></div></details>
 <p>Success requires an actual generated response in the JSONL file with no recorded error. Health and a listed model do not prove generation. Read the saved output, usage, finish reason, and timings.</p>
 <h3 id="compare-with-offline-generation">Compare with offline generation<a aria-label="Link to Compare with offline generation" class="anchor" href="#compare-with-offline-generation">#</a></h3>
 <p>Can the same model answer the same question while the HTTP server is stopped?
@@ -531,20 +531,20 @@ Offline   Python script       -&gt; LLM.chat  -&gt; EngineCore -&gt; MLX -&gt; Q
 <p>If the lab server is still running, press Control-C once in its original
 terminal. Wait for the prompt to return so the two model copies do not
 compete for memory. Check the port before starting the script.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="nb">export</span><span class="w"> </span><span class="nv">ENGINE_LAB</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/Projects/learning/inference-lab/engine-lab"</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">SR_BOOK</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/inference-learning-workbook"</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">VLLM_PYTHON</span><span class="o">=</span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/.venv-metal313/bin/python"</span>
-lsof<span class="w"> </span>-nP<span class="w"> </span>-iTCP:8010<span class="w"> </span>-sTCP:LISTEN
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 17</summary><div class="snippet"><div><span>bash</span><a download="vllm-17.sh" href="../commands/labs/vllm/17.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>export ENGINE_LAB="$HOME/Projects/learning/inference-lab/engine-lab"
+export SR_BOOK="$HOME/inference-learning-workbook"
+export VLLM_PYTHON="$ENGINE_LAB/.venv-metal313/bin/python"
+lsof -nP -iTCP:8010 -sTCP:LISTEN
+</code></pre></div></details>
 <p>Expect no listener. If a process is listed, identify it before continuing.
-Read <a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/assets/engine-labs/offline_chat.py">offline_chat.py</a> and run it as a
+Read <a href="../code/files/lab/inference-learning-workbook/assets/engine-labs/offline_chat.py.html">offline_chat.py</a> and run it as a
 file so the macOS worker can safely import it. The environment settings
 below apply only to this invocation. <code>HF_HUB_OFFLINE=1</code> disables Hub access
 separately from the choice to invoke the model through Python.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>cat<span class="w"> </span><span class="s2">"</span><span class="nv">$SR_BOOK</span><span class="s2">/assets/engine-labs/offline_chat.py"</span>
-env<span class="w"> </span>-u<span class="w"> </span>VLLM_PYTHON<span class="w"> </span><span class="nv">HF_HUB_OFFLINE</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="nv">VLLM_METAL_BACKEND</span><span class="o">=</span>mlx<span class="w"> </span><span class="nv">VLLM_MLX_DEVICE</span><span class="o">=</span>gpu<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span><span class="s2">"</span><span class="nv">$VLLM_PYTHON</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$SR_BOOK</span><span class="s2">/assets/engine-labs/offline_chat.py"</span><span class="w"> </span>--lab<span class="w"> </span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">"</span>
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 18</summary><div class="snippet"><div><span>bash</span><a download="vllm-18.sh" href="../commands/labs/vllm/18.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>cat "$SR_BOOK/assets/engine-labs/offline_chat.py"
+env -u VLLM_PYTHON HF_HUB_OFFLINE=1 VLLM_METAL_BACKEND=mlx VLLM_MLX_DEVICE=gpu \
+  "$VLLM_PYTHON" "$SR_BOOK/assets/engine-labs/offline_chat.py" --lab "$ENGINE_LAB"
+</code></pre></div></details>
 <p>Look for a nonempty answer and a timestamped JSON file in the lab's
 <code>evidence</code> directory. Compare the prompt count with the HTTP run's 37.
 If it differs, inspect chat templating and tokenizer settings first.
@@ -624,15 +624,15 @@ Inside EngineCore      schedule -&gt; execute -&gt; update request state
 from the lab environment. A source clone can be at a different revision.
 The commands only read files. The line ranges refer to these builds.</p>
 <h3 id="a-where-did-syncmpclient-come-from">A. Where did SyncMPClient come from?<a aria-label="Link to A. Where did SyncMPClient come from?" class="anchor" href="#a-where-did-syncmpclient-come-from">#</a></h3>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="nb">export</span><span class="w"> </span><span class="nv">ENGINE_LAB</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/Projects/learning/inference-lab/engine-lab"</span>
-<span class="nv">site_dir</span><span class="o">=</span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/.venv-metal313/lib/python3.13/site-packages"</span>
-<span class="nv">vllm_dir</span><span class="o">=</span><span class="s2">"</span><span class="nv">$site_dir</span><span class="s2">/vllm"</span>
-<span class="nv">metal_dir</span><span class="o">=</span><span class="s2">"</span><span class="nv">$site_dir</span><span class="s2">/vllm_metal"</span>
+<details class="work-step"><summary>View code · bash · 20</summary><div class="snippet"><div><span>bash</span><a download="vllm-20.sh" href="../commands/labs/vllm/20.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>export ENGINE_LAB="$HOME/Projects/learning/inference-lab/engine-lab"
+site_dir="$ENGINE_LAB/.venv-metal313/lib/python3.13/site-packages"
+vllm_dir="$site_dir/vllm"
+metal_dir="$site_dir/vllm_metal"
 
-grep<span class="w"> </span>-nF<span class="w"> </span><span class="s1">'LLMEngine.from_engine_args'</span><span class="w"> </span><span class="s2">"</span><span class="nv">$vllm_dir</span><span class="s2">/entrypoints/llm.py"</span>
-grep<span class="w"> </span>-nE<span class="w"> </span><span class="s1">'make_client\(|asyncio_mode=False|VLLM_ENABLE_V1_MULTIPROCESSING'</span><span class="w"> </span><span class="s2">"</span><span class="nv">$vllm_dir</span><span class="s2">/v1/engine/llm_engine.py"</span>
-sed<span class="w"> </span>-n<span class="w"> </span><span class="s1">'142,150p'</span><span class="w"> </span><span class="s2">"</span><span class="nv">$vllm_dir</span><span class="s2">/v1/engine/core_client.py"</span>
-</code></pre></div>
+grep -nF 'LLMEngine.from_engine_args' "$vllm_dir/entrypoints/llm.py"
+grep -nE 'make_client\(|asyncio_mode=False|VLLM_ENABLE_V1_MULTIPROCESSING' "$vllm_dir/v1/engine/llm_engine.py"
+sed -n '142,150p' "$vllm_dir/v1/engine/core_client.py"
+</code></pre></div></details>
 <p>Follow <code>multiprocess_mode and not asyncio_mode</code>. This is the branch that
 returns the client seen in the offline log. The attribute called
 <code>self.engine_core</code> on <code>LLMEngine</code> holds the client in this configuration.
@@ -660,24 +660,24 @@ The numbers come from our run. The code below explains the path.</p>
     end</pre></details></figcaption></figure><p><strong>Follow the send path.</strong> The <code>LLM</code> class inherits <code>_run_chat</code> from
 <code>OfflineInferenceMixin</code>. The renderer prepares the conversation, then
 the engine client sends the request.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="nv">vllm_dir</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/Projects/learning/inference-lab/engine-lab/.venv-metal313/lib/python3.13/site-packages/vllm"</span>
-grep<span class="w"> </span>-nE<span class="w"> </span><span class="s1">'def chat\(|return self\._run_chat\('</span><span class="w"> </span><span class="s2">"</span><span class="nv">$vllm_dir</span><span class="s2">/entrypoints/llm.py"</span>
-grep<span class="w"> </span>-nE<span class="w"> </span><span class="s1">'renderer\.render_chat\(|self\._add_chat_requests\(|self\.llm_engine\.add_request\('</span><span class="w"> </span><span class="s2">"</span><span class="nv">$vllm_dir</span><span class="s2">/entrypoints/common/offline.py"</span>
-sed<span class="w"> </span>-n<span class="w"> </span><span class="s1">'1551,1575p'</span><span class="w"> </span><span class="s2">"</span><span class="nv">$vllm_dir</span><span class="s2">/renderers/base.py"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s1">'render_messages|tokenize_prompts|process_for_engine'</span>
-grep<span class="w"> </span>-nF<span class="w"> </span><span class="s1">'self.engine_core.add_request(request)'</span><span class="w"> </span><span class="s2">"</span><span class="nv">$vllm_dir</span><span class="s2">/v1/engine/llm_engine.py"</span>
-sed<span class="w"> </span>-n<span class="w"> </span><span class="s1">'1102,1105p'</span><span class="w"> </span><span class="s2">"</span><span class="nv">$vllm_dir</span><span class="s2">/v1/engine/core_client.py"</span>
-sed<span class="w"> </span>-n<span class="w"> </span><span class="s1">'1082,1089p'</span><span class="w"> </span><span class="s2">"</span><span class="nv">$vllm_dir</span><span class="s2">/v1/engine/core_client.py"</span>
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 21</summary><div class="snippet"><div><span>bash</span><a download="vllm-21.sh" href="../commands/labs/vllm/21.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>vllm_dir="$HOME/Projects/learning/inference-lab/engine-lab/.venv-metal313/lib/python3.13/site-packages/vllm"
+grep -nE 'def chat\(|return self\._run_chat\(' "$vllm_dir/entrypoints/llm.py"
+grep -nE 'renderer\.render_chat\(|self\._add_chat_requests\(|self\.llm_engine\.add_request\(' "$vllm_dir/entrypoints/common/offline.py"
+sed -n '1551,1575p' "$vllm_dir/renderers/base.py" | grep -E 'render_messages|tokenize_prompts|process_for_engine'
+grep -nF 'self.engine_core.add_request(request)' "$vllm_dir/v1/engine/llm_engine.py"
+sed -n '1102,1105p' "$vllm_dir/v1/engine/core_client.py"
+sed -n '1082,1089p' "$vllm_dir/v1/engine/core_client.py"
+</code></pre></div></details>
 <p>Read the two client methods in call order. <code>add_request</code> passes an <code>ADD</code>
 message to <code>_send_input</code>, which encodes it and calls <code>send_multipart</code>.
 The prepared request can include token IDs, a request ID and sampling
 settings. The original client HTTP JSON plays no role in this offline call.</p>
 <p><strong>Follow the return path.</strong> Look for a receiver thread writing to a queue
 and the synchronous caller reading from it.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>sed<span class="w"> </span>-n<span class="w"> </span><span class="s1">'1030,1079p'</span><span class="w"> </span><span class="s2">"</span><span class="nv">$vllm_dir</span><span class="s2">/v1/engine/core_client.py"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s1">'recv_multipart|put_nowait\(outputs\)|Thread\(|outputs_queue.get\('</span>
-grep<span class="w"> </span>-nE<span class="w"> </span><span class="s1">'engine_core\.get_output\(|output_processor\.process_outputs\('</span><span class="w"> </span><span class="s2">"</span><span class="nv">$vllm_dir</span><span class="s2">/v1/engine/llm_engine.py"</span>
-sed<span class="w"> </span>-n<span class="w"> </span><span class="s1">'610,615p'</span><span class="w"> </span><span class="s2">"</span><span class="nv">$vllm_dir</span><span class="s2">/entrypoints/common/offline.py"</span>
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 22</summary><div class="snippet"><div><span>bash</span><a download="vllm-22.sh" href="../commands/labs/vllm/22.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>sed -n '1030,1079p' "$vllm_dir/v1/engine/core_client.py" | grep -E 'recv_multipart|put_nowait\(outputs\)|Thread\(|outputs_queue.get\('
+grep -nE 'engine_core\.get_output\(|output_processor\.process_outputs\(' "$vllm_dir/v1/engine/llm_engine.py"
+sed -n '610,615p' "$vllm_dir/entrypoints/common/offline.py"
+</code></pre></div></details>
 <p>The caller's <code>LLMEngine.step()</code> collects and processes outputs. EngineCore
 has its own scheduling loop. The caller can wait for the completed answer
 while a separate thread receives messages. The 57 completion tokens alone
@@ -702,24 +702,24 @@ and revisits it over multiple scheduling steps.</p>
 vLLM and Metal 0.35.0 files in the Mac lab. The helper adds line numbers
 and selects the requested excerpts. It reads the source with the server
 stopped. The diagram describes source paths, not a recorded execution trace.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="nv">site_dir</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/Projects/learning/inference-lab/engine-lab/.venv-metal313/lib/python3.13/site-packages"</span>
-<span class="nv">v1</span><span class="o">=</span><span class="s2">"</span><span class="nv">$site_dir</span><span class="s2">/vllm/v1"</span>
-<span class="nv">core</span><span class="o">=</span><span class="s2">"</span><span class="nv">$v1</span><span class="s2">/engine/core.py"</span>
-<span class="nv">sched</span><span class="o">=</span><span class="s2">"</span><span class="nv">$v1</span><span class="s2">/core/sched/scheduler.py"</span>
-<span class="nv">metal</span><span class="o">=</span><span class="s2">"</span><span class="nv">$site_dir</span><span class="s2">/vllm_metal/v1"</span>
-vllm_lines<span class="o">()</span><span class="w"> </span><span class="o">{</span><span class="w"> </span>nl<span class="w"> </span>-ba<span class="w"> </span><span class="s2">"</span><span class="nv">$1</span><span class="s2">"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sed<span class="w"> </span>-n<span class="w"> </span><span class="s2">"</span><span class="nv">$2</span><span class="s2">"</span><span class="p">;</span><span class="w"> </span><span class="o">}</span>
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 23</summary><div class="snippet"><div><span>bash</span><a download="vllm-23.sh" href="../commands/labs/vllm/23.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>site_dir="$HOME/Projects/learning/inference-lab/engine-lab/.venv-metal313/lib/python3.13/site-packages"
+v1="$site_dir/vllm/v1"
+core="$v1/engine/core.py"
+sched="$v1/core/sched/scheduler.py"
+metal="$site_dir/vllm_metal/v1"
+vllm_lines() { nl -ba "$1" | sed -n "$2"; }
+</code></pre></div></details>
 <p><strong>1. Follow the two queues.</strong> The socket thread decodes a message and
 puts it into the input queue. The loop dispatches the request to the
 scheduler. The scheduler's ordinary waiting queue holds work awaiting
 admission. A message can have arrived while the request is still waiting
 for capacity.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>vllm_lines<span class="w"> </span><span class="s2">"</span><span class="nv">$core</span><span class="s2">"</span><span class="w"> </span><span class="s1">'2310p;2316p;2320,2323p;2355,2356p'</span>
-vllm_lines<span class="w"> </span><span class="s2">"</span><span class="nv">$core</span><span class="s2">"</span><span class="w"> </span><span class="s1">'1860,1868p;1906,1907p;2042,2046p'</span>
-vllm_lines<span class="w"> </span><span class="s2">"</span><span class="nv">$core</span><span class="s2">"</span><span class="w"> </span><span class="s1">'601p'</span>
-vllm_lines<span class="w"> </span><span class="s2">"</span><span class="nv">$sched</span><span class="s2">"</span><span class="w"> </span><span class="s1">'3203p;3224,3225p'</span>
-vllm_lines<span class="w"> </span><span class="s2">"</span><span class="nv">$sched</span><span class="s2">"</span><span class="w"> </span><span class="s1">'2917p;2931,2932p'</span>
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 24</summary><div class="snippet"><div><span>bash</span><a download="vllm-24.sh" href="../commands/labs/vllm/24.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>vllm_lines "$core" '2310p;2316p;2320,2323p;2355,2356p'
+vllm_lines "$core" '1860,1868p;1906,1907p;2042,2046p'
+vllm_lines "$core" '601p'
+vllm_lines "$sched" '3203p;3224,3225p'
+vllm_lines "$sched" '2917p;2931,2932p'
+</code></pre></div></details>
 <h4 id="queue-ownership-and-scheduling">Queue ownership and scheduling<a aria-label="Link to Queue ownership and scheduling" class="anchor" href="#queue-ownership-and-scheduling">#</a></h4>
 <p>The input queue hands work between threads. The scheduler's queues
 track which requests can make progress. Each iteration, the scheduler
@@ -755,10 +755,10 @@ KV space.</p>
 </tr>
 </tbody>
 </table></div>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>vllm_lines<span class="w"> </span><span class="s2">"</span><span class="nv">$core</span><span class="s2">"</span><span class="w"> </span><span class="s1">'1391,1392p'</span>
-vllm_lines<span class="w"> </span><span class="s2">"</span><span class="nv">$sched</span><span class="s2">"</span><span class="w"> </span><span class="s1">'244p;247p;258p;269p'</span>
-vllm_lines<span class="w"> </span><span class="s2">"</span><span class="nv">$v1</span><span class="s2">/core/sched/request_queue.py"</span><span class="w"> </span><span class="s1">'76,85p;141,152p;258,264p'</span>
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 25</summary><div class="snippet"><div><span>bash</span><a download="vllm-25.sh" href="../commands/labs/vllm/25.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>vllm_lines "$core" '1391,1392p'
+vllm_lines "$sched" '244p;247p;258p;269p'
+vllm_lines "$v1/core/sched/request_queue.py" '76,85p;141,152p;258,264p'
+</code></pre></div></details>
 <p>The first-come, first-served queue calls <code>append</code> and <code>popleft</code>. The
 order in which requests start can differ from the order in which they
 finish. A request stays active as generation progresses. The caller sends
@@ -779,9 +779,9 @@ budget. With no prefix reuse or competing work, processing the 37 prompt
 positions can produce the first output token. Ordinary decode then has
 one more position to process. The logged 57 completion tokens tell us
 how long the answer was, not the exact number of scheduler iterations.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>vllm_lines<span class="w"> </span><span class="s2">"</span><span class="nv">$sched</span><span class="s2">"</span><span class="w"> </span><span class="s1">'735,746p;759,761p'</span>
-vllm_lines<span class="w"> </span><span class="s2">"</span><span class="nv">$sched</span><span class="s2">"</span><span class="w"> </span><span class="s1">'1521,1524p;1629,1631p;1653,1656p;1795,1799p'</span>
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 26</summary><div class="snippet"><div><span>bash</span><a download="vllm-26.sh" href="../commands/labs/vllm/26.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>vllm_lines "$sched" '735,746p;759,761p'
+vllm_lines "$sched" '1521,1524p;1629,1631p;1653,1656p;1795,1799p'
+</code></pre></div></details>
 <p>For a newly admitted request, look for <code>allocate_slots</code>, the move to
 <code>running</code> and the count in <code>num_scheduled_tokens</code>. Reserving KV slots
 assigns storage. The model execution fills that storage with keys and
@@ -789,12 +789,12 @@ values. The scheduler passes the work plan in <code>SchedulerOutput</code>.</p>
 <p><strong>3. Cross from vLLM core into Metal.</strong> Read the simple <code>step()</code> first.
 Line 275 selects between it and the queued variant. Both contain the same
 major operations. Having two definitions does not imply two forward passes.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>vllm_lines<span class="w"> </span><span class="s2">"</span><span class="nv">$core</span><span class="s2">"</span><span class="w"> </span><span class="s1">'274,276p;720,728p;734,736p'</span>
-vllm_lines<span class="w"> </span><span class="s2">"</span><span class="nv">$v1</span><span class="s2">/executor/uniproc_executor.py"</span><span class="w"> </span><span class="s1">'119,127p'</span>
-grep<span class="w"> </span>-nF<span class="w"> </span><span class="s1">'run_method(self.driver_worker'</span><span class="w"> </span><span class="s2">"</span><span class="nv">$v1</span><span class="s2">/executor/uniproc_executor.py"</span>
-grep<span class="w"> </span>-nF<span class="w"> </span><span class="s1">'return self.worker.execute_model'</span><span class="w"> </span><span class="s2">"</span><span class="nv">$v1</span><span class="s2">/worker/worker_base.py"</span>
-vllm_lines<span class="w"> </span><span class="s2">"</span><span class="nv">$metal</span><span class="s2">/worker.py"</span><span class="w"> </span><span class="s1">'346,348p;357,363p'</span>
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 27</summary><div class="snippet"><div><span>bash</span><a download="vllm-27.sh" href="../commands/labs/vllm/27.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>vllm_lines "$core" '274,276p;720,728p;734,736p'
+vllm_lines "$v1/executor/uniproc_executor.py" '119,127p'
+grep -nF 'run_method(self.driver_worker' "$v1/executor/uniproc_executor.py"
+grep -nF 'return self.worker.execute_model' "$v1/worker/worker_base.py"
+vllm_lines "$metal/worker.py" '346,348p;357,363p'
+</code></pre></div></details>
 <p>The single-device <code>uni</code> executor uses a local method call to a worker
 wrapper. The wrapper calls <code>MetalWorker</code>, which forwards the work to
 <code>MetalModelRunner</code>. The name <code>collective_rpc</code> in this executor does not
@@ -804,10 +804,10 @@ imply another network connection. For the queued alternative, inspect
 path, the runner starts the forward pass. The <code>None</code> on line 3257 signals
 that sampling is pending. The second call selects tokens from the same
 forward pass. Some steps can defer synchronization.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>vllm_lines<span class="w"> </span><span class="s2">"</span><span class="nv">$metal</span><span class="s2">/model_runner.py"</span><span class="w"> </span><span class="s1">'3244,3257p;3280,3293p'</span>
-vllm_lines<span class="w"> </span><span class="s2">"</span><span class="nv">$sched</span><span class="s2">"</span><span class="w"> </span><span class="s1">'2563,2568p'</span>
-vllm_lines<span class="w"> </span><span class="s2">"</span><span class="nv">$core</span><span class="s2">"</span><span class="w"> </span><span class="s1">'1933,1936p;2393p;2416,2419p'</span>
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 28</summary><div class="snippet"><div><span>bash</span><a download="vllm-28.sh" href="../commands/labs/vllm/28.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>vllm_lines "$metal/model_runner.py" '3244,3257p;3280,3293p'
+vllm_lines "$sched" '2563,2568p'
+vllm_lines "$core" '1933,1936p;2393p;2416,2419p'
+</code></pre></div></details>
 <p>The scheduler updates the request with the new IDs and checks stopping
 conditions. EngineCore queues available outputs for the sending thread.
 That completes the path back to the receiver thread we read in 4.6B.</p>
@@ -840,37 +840,37 @@ Decode requests       0          1          1          2          1
 <p><strong>Terminal 1.</strong> Use the same local model and limits as in 4.5. Start with
 port 8010 free. If your earlier server owns the port, stop it in its own
 terminal with Control-C. Leave unrelated listeners alone.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="nb">export</span><span class="w"> </span><span class="nv">ENGINE_LAB</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/Projects/learning/inference-lab/engine-lab"</span>
-lsof<span class="w"> </span>-nP<span class="w"> </span>-iTCP:8010<span class="w"> </span>-sTCP:LISTEN
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 30</summary><div class="snippet"><div><span>bash</span><a download="vllm-30.sh" href="../commands/labs/vllm/30.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>export ENGINE_LAB="$HOME/Projects/learning/inference-lab/engine-lab"
+lsof -nP -iTCP:8010 -sTCP:LISTEN
+</code></pre></div></details>
 <p>With no listener, start the instrumented server. The new
 <a href="https://docs.vllm.ai/en/latest/cli/serve/#--enable-logging-iteration-details">iteration logging option</a>
 records the number of context (prefill) and generation (decode) requests
 per step. The log is append-only for this exercise.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="o">(</span>
-<span class="w">  </span><span class="nb">set</span><span class="w"> </span>-o<span class="w"> </span>pipefail
-<span class="w">  </span><span class="nb">unset</span><span class="w"> </span>VLLM_PYTHON
-<span class="w">  </span><span class="nv">HF_HUB_OFFLINE</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="nv">VLLM_METAL_BACKEND</span><span class="o">=</span>mlx<span class="w"> </span><span class="nv">VLLM_MLX_DEVICE</span><span class="o">=</span>gpu<span class="w"> </span><span class="nv">PYTHONUNBUFFERED</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
-<span class="w">    </span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/.venv-metal313/bin/vllm"</span><span class="w"> </span>serve<span class="w"> </span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/models/qwen05-mlx"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">      </span>--host<span class="w"> </span><span class="m">127</span>.0.0.1<span class="w"> </span>--port<span class="w"> </span><span class="m">8010</span><span class="w"> </span>--served-model-name<span class="w"> </span>lab-engine<span class="w"> </span><span class="se">\</span>
-<span class="w">      </span>--max-model-len<span class="w"> </span><span class="m">2048</span><span class="w"> </span>--max-num-seqs<span class="w"> </span><span class="m">4</span><span class="w"> </span>--max-num-batched-tokens<span class="w"> </span><span class="m">512</span><span class="w"> </span><span class="se">\</span>
-<span class="w">      </span>--kv-cache-memory-bytes<span class="w"> </span><span class="m">268435456</span><span class="w"> </span>--enable-prefix-caching<span class="w"> </span><span class="se">\</span>
-<span class="w">      </span>--enable-logging-iteration-details<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>tee<span class="w"> </span>-a<span class="w"> </span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/evidence/phase47-server.log"</span>
-<span class="o">)</span>
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 31</summary><div class="snippet"><div><span>bash</span><a download="vllm-31.sh" href="../commands/labs/vllm/31.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>(
+  set -o pipefail
+  unset VLLM_PYTHON
+  HF_HUB_OFFLINE=1 VLLM_METAL_BACKEND=mlx VLLM_MLX_DEVICE=gpu PYTHONUNBUFFERED=1 \
+    "$ENGINE_LAB/.venv-metal313/bin/vllm" serve "$ENGINE_LAB/models/qwen05-mlx" \
+      --host 127.0.0.1 --port 8010 --served-model-name lab-engine \
+      --max-model-len 2048 --max-num-seqs 4 --max-num-batched-tokens 512 \
+      --kv-cache-memory-bytes 268435456 --enable-prefix-caching \
+      --enable-logging-iteration-details 2&gt;&amp;1 | tee -a "$ENGINE_LAB/evidence/phase47-server.log"
+)
+</code></pre></div></details>
 <p>Wait for <code>Application startup complete.</code> and keep this terminal running.</p>
 <p><strong>Terminal 2.</strong> Keep the server free of other traffic. The
-<a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/assets/engine-labs/continuous_batching.py">two-request client</a> checks
+<a href="../code/files/lab/inference-learning-workbook/assets/engine-labs/continuous_batching.py.html">two-request client</a> checks
 health and the model alias. It starts A, then sends B on a second
 connection after seeing A's first nonempty text. A role-only stream event
 does not trigger B. The caps are 256 and 24 output tokens. Ignoring the
 end-of-sequence token helps maintain this length difference for the demo.
 Read the schedule, regardless of the quality of the generated text.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="nb">export</span><span class="w"> </span><span class="nv">ENGINE_LAB</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/Projects/learning/inference-lab/engine-lab"</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">SR_BOOK</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/inference-learning-workbook"</span>
-<span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/.venv-metal313/bin/python"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span><span class="s2">"</span><span class="nv">$SR_BOOK</span><span class="s2">/assets/engine-labs/continuous_batching.py"</span><span class="w"> </span>--lab<span class="w"> </span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">"</span>
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 32</summary><div class="snippet"><div><span>bash</span><a download="vllm-32.sh" href="../commands/labs/vllm/32.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>export ENGINE_LAB="$HOME/Projects/learning/inference-lab/engine-lab"
+export SR_BOOK="$HOME/inference-learning-workbook"
+"$ENGINE_LAB/.venv-metal313/bin/python" \
+  "$SR_BOOK/assets/engine-labs/continuous_batching.py" --lab "$ENGINE_LAB"
+</code></pre></div></details>
 <p>Read two kinds of evidence in the timestamped <code>evidence/phase47-batching-*.json</code>.</p>
 <ol>
 <li>The client timestamps show when A first produced text and when B was
@@ -963,34 +963,34 @@ time, but does not count toward that request's measured latency.</p>
 <p><strong>Terminal 1.</strong> Stop the 4.7A server with Control-C. Restart it without
 the cost of printing a line for every step. Keep the server running
 through all three measurements and avoid other traffic.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="nb">export</span><span class="w"> </span><span class="nv">ENGINE_LAB</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/Projects/learning/inference-lab/engine-lab"</span>
-<span class="o">(</span>
-<span class="w">  </span><span class="nb">set</span><span class="w"> </span>-o<span class="w"> </span>pipefail
-<span class="w">  </span><span class="nb">unset</span><span class="w"> </span>VLLM_PYTHON
-<span class="w">  </span><span class="nv">HF_HUB_OFFLINE</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="nv">VLLM_METAL_BACKEND</span><span class="o">=</span>mlx<span class="w"> </span><span class="nv">VLLM_MLX_DEVICE</span><span class="o">=</span>gpu<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/.venv-metal313/bin/vllm"</span><span class="w"> </span>serve<span class="w"> </span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/models/qwen05-mlx"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">      </span>--host<span class="w"> </span><span class="m">127</span>.0.0.1<span class="w"> </span>--port<span class="w"> </span><span class="m">8010</span><span class="w"> </span>--served-model-name<span class="w"> </span>lab-engine<span class="w"> </span><span class="se">\</span>
-<span class="w">      </span>--max-model-len<span class="w"> </span><span class="m">2048</span><span class="w"> </span>--max-num-seqs<span class="w"> </span><span class="m">4</span><span class="w"> </span>--max-num-batched-tokens<span class="w"> </span><span class="m">512</span><span class="w"> </span><span class="se">\</span>
-<span class="w">      </span>--kv-cache-memory-bytes<span class="w"> </span><span class="m">268435456</span><span class="w"> </span>--enable-prefix-caching<span class="w"> </span><span class="se">\</span>
-<span class="w">      </span>--disable-logging-iteration-details<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>tee<span class="w"> </span>-a<span class="w"> </span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/evidence/phase47b-server.log"</span>
-<span class="o">)</span>
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 33</summary><div class="snippet"><div><span>bash</span><a download="vllm-33.sh" href="../commands/labs/vllm/33.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>export ENGINE_LAB="$HOME/Projects/learning/inference-lab/engine-lab"
+(
+  set -o pipefail
+  unset VLLM_PYTHON
+  HF_HUB_OFFLINE=1 VLLM_METAL_BACKEND=mlx VLLM_MLX_DEVICE=gpu \
+    "$ENGINE_LAB/.venv-metal313/bin/vllm" serve "$ENGINE_LAB/models/qwen05-mlx" \
+      --host 127.0.0.1 --port 8010 --served-model-name lab-engine \
+      --max-model-len 2048 --max-num-seqs 4 --max-num-batched-tokens 512 \
+      --kv-cache-memory-bytes 268435456 --enable-prefix-caching \
+      --disable-logging-iteration-details 2&gt;&amp;1 | tee -a "$ENGINE_LAB/evidence/phase47b-server.log"
+)
+</code></pre></div></details>
 <p><strong>Terminal 2.</strong> Wait for <code>Application startup complete.</code> The health
 check should report HTTP 200.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="nb">export</span><span class="w"> </span><span class="nv">ENGINE_LAB</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/Projects/learning/inference-lab/engine-lab"</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">WORKBOOK</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/inference-learning-workbook"</span>
-curl<span class="w"> </span>-fsS<span class="w"> </span>--max-time<span class="w"> </span><span class="m">10</span><span class="w"> </span>-o<span class="w"> </span>/dev/null<span class="w"> </span>-w<span class="w"> </span><span class="s1">'Health HTTP %{http_code}\n'</span><span class="w"> </span>http://127.0.0.1:8010/health
-</code></pre></div>
-<p>Run the <a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/assets/engine-labs/compare_concurrency.py">comparison</a> once.
-It calls the <a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/assets/engine-labs/http_probe.py">streaming client</a> with
+<details class="work-step"><summary>View code · bash · 34</summary><div class="snippet"><div><span>bash</span><a download="vllm-34.sh" href="../commands/labs/vllm/34.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>export ENGINE_LAB="$HOME/Projects/learning/inference-lab/engine-lab"
+export WORKBOOK="$HOME/inference-learning-workbook"
+curl -fsS --max-time 10 -o /dev/null -w 'Health HTTP %{http_code}\n' http://127.0.0.1:8010/health
+</code></pre></div></details>
+<p>Run the <a href="../code/files/lab/inference-learning-workbook/assets/engine-labs/compare_concurrency.py.html">comparison</a> once.
+It calls the <a href="../code/files/lab/inference-learning-workbook/assets/engine-labs/http_probe.py.html">streaming client</a> with
 one prompt, temperature zero and a 64-token output cap. Each level first
 gets one warm-up request per client. This produces seven warm-ups and
 24 measured requests in total. The repeated prompt permits prefix reuse.
 This experiment represents a warm, repetitive workload.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/.venv-metal313/bin/python"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span><span class="s2">"</span><span class="nv">$WORKBOOK</span><span class="s2">/assets/engine-labs/compare_concurrency.py"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--lab<span class="w"> </span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">"</span><span class="w"> </span>--concurrency<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="m">4</span><span class="w"> </span>--requests<span class="w"> </span><span class="m">8</span><span class="w"> </span>--max-tokens<span class="w"> </span><span class="m">64</span>
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 35</summary><div class="snippet"><div><span>bash</span><a download="vllm-35.sh" href="../commands/labs/vllm/35.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>"$ENGINE_LAB/.venv-metal313/bin/python" \
+  "$WORKBOOK/assets/engine-labs/compare_concurrency.py" \
+  --lab "$ENGINE_LAB" --concurrency 1 2 4 --requests 8 --max-tokens 64
+</code></pre></div></details>
 <p>Check for eight successes per row, then compare these measurements.</p>
 <div class="table" tabindex="0"><table>
 <thead>
@@ -1183,49 +1183,49 @@ once. Both runs enable chunked prefill and capture per-step counts.
 Disabling cross-request prefix caching prevents warm-ups from skipping
 B's prefill. A and B still have their own KV state during generation.
 The final grep keeps the terminal quiet. The log retains every iteration.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="nb">export</span><span class="w"> </span><span class="nv">ENGINE_LAB</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/Projects/learning/inference-lab/engine-lab"</span>
+<details class="work-step"><summary>View code · bash · 36</summary><div class="snippet"><div><span>bash</span><a download="vllm-36.sh" href="../commands/labs/vllm/36.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>export ENGINE_LAB="$HOME/Projects/learning/inference-lab/engine-lab"
 
-phase48_serve<span class="o">()</span><span class="w"> </span><span class="o">{</span>
-<span class="w">  </span>env<span class="w"> </span>-u<span class="w"> </span>VLLM_PYTHON<span class="w"> </span><span class="nv">HF_HUB_OFFLINE</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="nv">VLLM_METAL_BACKEND</span><span class="o">=</span>mlx<span class="w"> </span><span class="nv">VLLM_MLX_DEVICE</span><span class="o">=</span>gpu<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span><span class="nv">PYTHONUNBUFFERED</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/.venv-metal313/bin/vllm"</span><span class="w"> </span>serve<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/models/qwen05-mlx"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--host<span class="w"> </span><span class="m">127</span>.0.0.1<span class="w"> </span>--port<span class="w"> </span><span class="m">8010</span><span class="w"> </span>--served-model-name<span class="w"> </span>lab-engine<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--max-model-len<span class="w"> </span><span class="m">2048</span><span class="w"> </span>--max-num-seqs<span class="w"> </span><span class="m">4</span><span class="w"> </span>--max-num-batched-tokens<span class="w"> </span><span class="s2">"</span><span class="nv">$1</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--kv-cache-memory-bytes<span class="w"> </span><span class="m">268435456</span><span class="w"> </span>--enable-chunked-prefill<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--disable-prefix-caching<span class="w"> </span>--enable-logging-iteration-details<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>tee<span class="w"> </span>-a<span class="w"> </span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/evidence/phase48-</span><span class="nv">$1</span><span class="s2">.log"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-vF<span class="w"> </span><span class="s1">'Iteration('</span>
-<span class="o">}</span>
+phase48_serve() {
+  env -u VLLM_PYTHON HF_HUB_OFFLINE=1 VLLM_METAL_BACKEND=mlx VLLM_MLX_DEVICE=gpu \
+    PYTHONUNBUFFERED=1 "$ENGINE_LAB/.venv-metal313/bin/vllm" serve \
+    "$ENGINE_LAB/models/qwen05-mlx" \
+    --host 127.0.0.1 --port 8010 --served-model-name lab-engine \
+    --max-model-len 2048 --max-num-seqs 4 --max-num-batched-tokens "$1" \
+    --kv-cache-memory-bytes 268435456 --enable-chunked-prefill \
+    --disable-prefix-caching --enable-logging-iteration-details \
+    2&gt;&amp;1 | tee -a "$ENGINE_LAB/evidence/phase48-$1.log" | grep -vF 'Iteration('
+}
 
-phase48_serve<span class="w"> </span><span class="m">512</span>
-</code></pre></div>
+phase48_serve 512
+</code></pre></div></details>
 <h3 id="terminal-2-measure-the-first-budget">Terminal 2. Measure the first budget<a aria-label="Link to Terminal 2. Measure the first budget" class="anchor" href="#terminal-2-measure-the-first-budget">#</a></h3>
 <p>Wait for <code>Application startup complete.</code> and keep the server free of
-other traffic. The <a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/assets/engine-labs/chunked_prefill.py">probe</a>
+other traffic. The <a href="../code/files/lab/inference-learning-workbook/assets/engine-labs/chunked_prefill.py.html">probe</a>
 checks the local server and sizes a synthetic prompt using <code>/tokenize</code>,
 including the chat template. It warms up with one pair, then performs
 three trials. Each trial measures A alone, then repeats A and sends B
 after A's first nonempty text fragment. A generates 128 tokens and B
 generates eight. The output caps and ignored end token keep the experiment
 bounded and repeatable. The text itself is incidental.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="nb">export</span><span class="w"> </span><span class="nv">ENGINE_LAB</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/Projects/learning/inference-lab/engine-lab"</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">WORKBOOK</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/inference-learning-workbook"</span>
+<details class="work-step"><summary>View code · bash · 37</summary><div class="snippet"><div><span>bash</span><a download="vllm-37.sh" href="../commands/labs/vllm/37.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>export ENGINE_LAB="$HOME/Projects/learning/inference-lab/engine-lab"
+export WORKBOOK="$HOME/inference-learning-workbook"
 
-phase48_probe<span class="o">()</span><span class="w"> </span><span class="o">{</span>
-<span class="w">  </span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/.venv-metal313/bin/python"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">    </span><span class="s2">"</span><span class="nv">$WORKBOOK</span><span class="s2">/assets/engine-labs/chunked_prefill.py"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--lab<span class="w"> </span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">"</span><span class="w"> </span>--budget<span class="w"> </span><span class="s2">"</span><span class="nv">$1</span><span class="s2">"</span>
-<span class="o">}</span>
+phase48_probe() {
+  "$ENGINE_LAB/.venv-metal313/bin/python" \
+    "$WORKBOOK/assets/engine-labs/chunked_prefill.py" \
+    --lab "$ENGINE_LAB" --budget "$1"
+}
 
-phase48_probe<span class="w"> </span><span class="m">512</span>
-</code></pre></div>
+phase48_probe 512
+</code></pre></div></details>
 <h3 id="repeat-with-a-larger-budget">Repeat with a larger budget<a aria-label="Link to Repeat with a larger budget" class="anchor" href="#repeat-with-a-larger-budget">#</a></h3>
 <p>Once the first summary is saved, stop the server in Terminal 1 with
 Control-C. In the same Terminal 1, run the following.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>phase48_serve<span class="w"> </span><span class="m">1024</span>
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 38</summary><div class="snippet"><div><span>bash</span><a download="vllm-38.sh" href="../commands/labs/vllm/38.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>phase48_serve 1024
+</code></pre></div></details>
 <p>After startup completes, use the same Terminal 2.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>phase48_probe<span class="w"> </span><span class="m">1024</span>
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 39</summary><div class="snippet"><div><span>bash</span><a download="vllm-39.sh" href="../commands/labs/vllm/39.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>phase48_probe 1024
+</code></pre></div></details>
 <h3 id="read-the-traces">Read the traces<a aria-label="Link to Read the traces" class="anchor" href="#read-the-traces">#</a></h3>
 <ol>
 <li>Check that B's prompt positions sum to 1,400. Multiple prefill steps
@@ -1360,14 +1360,14 @@ to a specific kernel or iteration.</p>
 </thead>
 <tbody>
 <tr>
-<td><a href="../lab/inference-results/phase04/cpu-512.json">512</a></td>
+<td><a href="../code/files/lab/inference-results/phase04/cpu-512.json.html">512</a></td>
 <td>511 + 511 + 378</td>
 <td style="text-align:right">55.8 ms</td>
 <td style="text-align:right">1,332.0 ms</td>
 <td style="text-align:right">3,546.6 ms</td>
 </tr>
 <tr>
-<td><a href="../lab/inference-results/phase04/cpu-1024.json">1,024</a></td>
+<td><a href="../code/files/lab/inference-results/phase04/cpu-1024.json.html">1,024</a></td>
 <td>1,023 + 377</td>
 <td style="text-align:right">59.7 ms</td>
 <td style="text-align:right">2,389.0 ms</td>
@@ -1378,18 +1378,18 @@ to a specific kernel or iteration.</p>
 <p>Read the first row as three scheduling opportunities. One position per step goes to A, leaving B up to 511. The final step needs only 378 of those positions. With the larger budget, one decode position leaves 1,023 for B, followed by the remaining 377.</p>
 <p><strong>Whose experience changed?</strong> A's median longest pause grew by about 1.06 seconds. B's median first visible text moved earlier by about 34 milliseconds. The B ranges overlap. Three trials, CPU load and client buffering leave that small difference inconclusive. A long pause for an existing reader was the more visible tradeoff here. These are gaps between text fragments and client first-text measurements. They cannot identify GPU kernel duration or prove a generally optimal batch budget.</p>
 <p>For a replay, use the model setup from <a href="kv-cache.html">the Phase 5 CPU branch</a> and two terminals. Keep both budgets on that same backend. Set the same <code>BUDGET</code>, <code>TOOLS</code> and <code>CHUNKS</code> in both terminals. Use a new empty directory for the logs. The server terminal also needs <code>CPU_MODEL</code>.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="nb">export</span><span class="w"> </span><span class="nv">BUDGET</span><span class="o">=</span><span class="m">512</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">TOOLS</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/inference-learning-workbook/assets/engine-labs"</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">CHUNKS</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/Projects/learning/inference-lab/cpu-chunks"</span>
-mkdir<span class="w"> </span>-p<span class="w"> </span><span class="s2">"</span><span class="nv">$CHUNKS</span><span class="s2">/evidence"</span>
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 40</summary><div class="snippet"><div><span>bash</span><a download="vllm-40.sh" href="../commands/labs/vllm/40.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>export BUDGET=512
+export TOOLS="$HOME/inference-learning-workbook/assets/engine-labs"
+export CHUNKS="$HOME/Projects/learning/inference-lab/cpu-chunks"
+mkdir -p "$CHUNKS/evidence"
+</code></pre></div></details>
 <p>In terminal A start a fresh server. The iteration logging flag is required by the trace reader.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="nv">CPU_BATCH_BUDGET</span><span class="o">=</span><span class="s2">"</span><span class="nv">$BUDGET</span><span class="s2">"</span><span class="w"> </span><span class="nv">PHASE54_PORT</span><span class="o">=</span><span class="m">18010</span><span class="w"> </span>sh<span class="w"> </span><span class="s2">"</span><span class="nv">$TOOLS</span><span class="s2">/cpu_engine.sh"</span><span class="w"> </span>off<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>tee<span class="w"> </span><span class="s2">"</span><span class="nv">$CHUNKS</span><span class="s2">/evidence/phase48-</span><span class="nv">$BUDGET</span><span class="s2">.log"</span>
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 41</summary><div class="snippet"><div><span>bash</span><a download="vllm-41.sh" href="../commands/labs/vllm/41.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>CPU_BATCH_BUDGET="$BUDGET" PHASE54_PORT=18010 sh "$TOOLS/cpu_engine.sh" off \
+  2&gt;&amp;1 | tee "$CHUNKS/evidence/phase48-$BUDGET.log"
+</code></pre></div></details>
 <p>Once ready, run the probe from terminal B. Wait for the summary. Stop A and repeat the same setup with <code>BUDGET=1024</code> in both terminals. Keep the logs separate.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="nv">BATCH_PORT</span><span class="o">=</span><span class="m">18010</span><span class="w"> </span>python3<span class="w"> </span><span class="s2">"</span><span class="nv">$TOOLS</span><span class="s2">/chunked_prefill.py"</span><span class="w"> </span>--lab<span class="w"> </span><span class="s2">"</span><span class="nv">$CHUNKS</span><span class="s2">"</span><span class="w"> </span>--budget<span class="w"> </span><span class="s2">"</span><span class="nv">$BUDGET</span><span class="s2">"</span>
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 42</summary><div class="snippet"><div><span>bash</span><a download="vllm-42.sh" href="../commands/labs/vllm/42.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>BATCH_PORT=18010 python3 "$TOOLS/chunked_prefill.py" --lab "$CHUNKS" --budget "$BUDGET"
+</code></pre></div></details>
 <h2 id="49-failure-cancellation-and-recovery">4.9 Failure, cancellation, and recovery<a aria-label="Link to 4.9 Failure, cancellation, and recovery" class="anchor" href="#49-failure-cancellation-and-recovery">#</a></h2>
 <p>In 4.8 a stream continued to use scheduler capacity while a second
 prompt was processed. Now imagine the first reader closes the chat.
@@ -1412,15 +1412,15 @@ Fresh request   → completed answer on the same server
 <p>Leave the 512-budget server in Terminal 1 running. Use Terminal 2 for
 the rest of the lab. Keep other clients off this endpoint so the engine
 iteration counts can be attributed to one request at a time.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="nb">export</span><span class="w"> </span><span class="nv">ENGINE_LAB</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/Projects/learning/inference-lab/engine-lab"</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">WORKBOOK</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/inference-learning-workbook"</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">PY49</span><span class="o">=</span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/.venv-metal313/bin/python"</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">BASE49</span><span class="o">=</span><span class="s2">"http://127.0.0.1:8010"</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">RUN49</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>mktemp<span class="w"> </span>-d<span class="w"> </span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/evidence/phase49-XXXXXX"</span><span class="k">)</span><span class="s2">"</span>
-<span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="nv">$RUN49</span><span class="s2">"</span>
-curl<span class="w"> </span>-fsS<span class="w"> </span>--max-time<span class="w"> </span><span class="m">10</span><span class="w"> </span>-o<span class="w"> </span>/dev/null<span class="w"> </span>-w<span class="w"> </span><span class="s1">'Health HTTP %{http_code}\n'</span><span class="w"> </span><span class="s2">"</span><span class="nv">$BASE49</span><span class="s2">/health"</span>
-curl<span class="w"> </span>-fsS<span class="w"> </span>--max-time<span class="w"> </span><span class="m">10</span><span class="w"> </span><span class="s2">"</span><span class="nv">$BASE49</span><span class="s2">/v1/models"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="s2">"</span><span class="nv">$PY49</span><span class="s2">"</span><span class="w"> </span>-m<span class="w"> </span>json.tool
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 44</summary><div class="snippet"><div><span>bash</span><a download="vllm-44.sh" href="../commands/labs/vllm/44.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>export ENGINE_LAB="$HOME/Projects/learning/inference-lab/engine-lab"
+export WORKBOOK="$HOME/inference-learning-workbook"
+export PY49="$ENGINE_LAB/.venv-metal313/bin/python"
+export BASE49="http://127.0.0.1:8010"
+export RUN49="$(mktemp -d "$ENGINE_LAB/evidence/phase49-XXXXXX")"
+echo "$RUN49"
+curl -fsS --max-time 10 -o /dev/null -w 'Health HTTP %{http_code}\n' "$BASE49/health"
+curl -fsS --max-time 10 "$BASE49/v1/models" | "$PY49" -m json.tool
+</code></pre></div></details>
 <p>Expect HTTP 200 and the alias <code>lab-engine</code>. If either is missing, pause
 here. A missing listener can be restored with the 512 launch from 4.8.
 Check the terminal that owns port 8010 before starting another process.</p>
@@ -1429,24 +1429,24 @@ Check the terminal that owns port 8010 before starting another process.</p>
 The bad request should return a model-specific HTTP 404. A generic
 route error is insufficient. The next request should return HTTP 200
 with assistant text and a finish reason.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>phase49_chat<span class="o">()</span><span class="w"> </span><span class="o">{</span>
-<span class="w">  </span>curl<span class="w"> </span>-sS<span class="w"> </span>--max-time<span class="w"> </span><span class="m">60</span><span class="w"> </span>-H<span class="w"> </span><span class="s1">'Content-Type: application/json'</span><span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>-D<span class="w"> </span><span class="s2">"</span><span class="nv">$RUN49</span><span class="s2">/</span><span class="nv">$1</span><span class="s2">.headers"</span><span class="w"> </span>-o<span class="w"> </span><span class="s2">"</span><span class="nv">$RUN49</span><span class="s2">/</span><span class="nv">$1</span><span class="s2">.json"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>-w<span class="w"> </span><span class="s1">'HTTP %{http_code}\n'</span><span class="w"> </span>--data-binary<span class="w"> </span>@-<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span><span class="s2">"</span><span class="nv">$BASE49</span><span class="s2">/v1/chat/completions"</span><span class="w"> </span><span class="s">&lt;&lt;JSON</span>
-<span class="s">{"model":"$1","messages":[{"role":"user","content":"What is 2 + 2?"}],"temperature":0,"max_tokens":32,"stream":false}</span>
-<span class="s">JSON</span>
-<span class="w">  </span><span class="s2">"</span><span class="nv">$PY49</span><span class="s2">"</span><span class="w"> </span>-m<span class="w"> </span>json.tool<span class="w"> </span><span class="s2">"</span><span class="nv">$RUN49</span><span class="s2">/</span><span class="nv">$1</span><span class="s2">.json"</span>
-<span class="o">}</span>
+<details class="work-step"><summary>View code · bash · 45</summary><div class="snippet"><div><span>bash</span><a download="vllm-45.sh" href="../commands/labs/vllm/45.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>phase49_chat() {
+  curl -sS --max-time 60 -H 'Content-Type: application/json' \
+    -D "$RUN49/$1.headers" -o "$RUN49/$1.json" \
+    -w 'HTTP %{http_code}\n' --data-binary @- \
+    "$BASE49/v1/chat/completions" &lt;&lt;JSON
+{"model":"$1","messages":[{"role":"user","content":"What is 2 + 2?"}],"temperature":0,"max_tokens":32,"stream":false}
+JSON
+  "$PY49" -m json.tool "$RUN49/$1.json"
+}
 
-phase49_chat<span class="w"> </span>does-not-exist
-phase49_chat<span class="w"> </span>lab-engine
-</code></pre></div>
+phase49_chat does-not-exist
+phase49_chat lab-engine
+</code></pre></div></details>
 <p>A rejected name exercises the API's validation path. A valid answer
 afterward demonstrates that serving still works. An HTTP 000 means the
 client received no HTTP response, so it cannot establish model rejection.</p>
 <h3 id="49c-close-a-live-stream-and-test-recovery">4.9C Close a live stream and test recovery<a aria-label="Link to 4.9C Close a live stream and test recovery" class="anchor" href="#49c-close-a-live-stream-and-test-recovery">#</a></h3>
-<p>The <a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/assets/engine-labs/cancel_recovery.py">cancellation probe</a> uses
+<p>The <a href="../code/files/lab/inference-learning-workbook/assets/engine-labs/cancel_recovery.py.html">cancellation probe</a> uses
 Python's standard library and the existing stream and trace readers.
 It checks the model, reads a full control response, sends the same request
 again and closes only the second HTTP connection after 32 nonempty text
@@ -1454,19 +1454,19 @@ fragments. One fragment can contain multiple tokens. The control asks for
 1,024 output tokens with <code>ignore_eos</code> enabled to avoid an early natural end.
 This is an output limit per request. The step budget remains 512.
 Keep Terminal 1 running. The probe handles the disconnect itself.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="s2">"</span><span class="nv">$PY49</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$WORKBOOK</span><span class="s2">/assets/engine-labs/cancel_recovery.py"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--out<span class="w"> </span><span class="s2">"</span><span class="nv">$RUN49</span><span class="s2">"</span><span class="w"> </span>--log<span class="w"> </span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/evidence/phase48-512.log"</span>
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 46</summary><div class="snippet"><div><span>bash</span><a download="vllm-46.sh" href="../commands/labs/vllm/46.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>"$PY49" "$WORKBOOK/assets/engine-labs/cancel_recovery.py" \
+  --out "$RUN49" --log "$ENGINE_LAB/evidence/phase48-512.log"
+</code></pre></div></details>
 <p>The probe reads only newly appended iterations. It samples the metrics
 during each stream, checks for continuing work after disconnect, then
 checks health and the model list and submits a fresh question. Each
 run uses a new evidence directory. If repeating, create a new <code>RUN49</code>
 as in 4.9A. An absent or stale log makes the iteration evidence inconclusive.</p>
 <h3 id="49d-interpret-the-evidence">4.9D Interpret the evidence<a aria-label="Link to 4.9D Interpret the evidence" class="anchor" href="#49d-interpret-the-evidence">#</a></h3>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>cat<span class="w"> </span><span class="s2">"</span><span class="nv">$RUN49</span><span class="s2">/cancellation/summary.json"</span>
-cat<span class="w"> </span><span class="s2">"</span><span class="nv">$RUN49</span><span class="s2">/cancellation/disconnect.json"</span>
-<span class="s2">"</span><span class="nv">$PY49</span><span class="s2">"</span><span class="w"> </span>-m<span class="w"> </span>json.tool<span class="w"> </span><span class="s2">"</span><span class="nv">$RUN49</span><span class="s2">/cancellation/recovery.json"</span>
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 47</summary><div class="snippet"><div><span>bash</span><a download="vllm-47.sh" href="../commands/labs/vllm/47.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>cat "$RUN49/cancellation/summary.json"
+cat "$RUN49/cancellation/disconnect.json"
+"$PY49" -m json.tool "$RUN49/cancellation/recovery.json"
+</code></pre></div></details>
 <div class="table" tabindex="0"><table>
 <thead>
 <tr>
@@ -1509,13 +1509,13 @@ disconnect alone is also insufficient. Use the trace together with
 the metrics, control and fresh generation. Missing samples remain unknown.</p>
 <h3 id="49e-follow-the-abort-in-the-installed-source">4.9E Follow the abort in the installed source<a aria-label="Link to 4.9E Follow the abort in the installed source" class="anchor" href="#49e-follow-the-abort-in-the-installed-source">#</a></h3>
 <p>These optional read-only excerpts match the 0.35.0 installation.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="nv">v49</span><span class="o">=</span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/.venv-metal313/lib/python3.13/site-packages/vllm"</span>
-sed<span class="w"> </span>-n<span class="w"> </span><span class="s1">'51,63p'</span><span class="w"> </span><span class="s2">"</span><span class="nv">$v49</span><span class="s2">/entrypoints/openai/models/serving.py"</span>
-sed<span class="w"> </span>-n<span class="w"> </span><span class="s1">'831,839p;980,991p'</span><span class="w"> </span><span class="s2">"</span><span class="nv">$v49</span><span class="s2">/v1/engine/async_llm.py"</span>
-sed<span class="w"> </span>-n<span class="w"> </span><span class="s1">'1386,1389p'</span><span class="w"> </span><span class="s2">"</span><span class="nv">$v49</span><span class="s2">/v1/engine/core_client.py"</span>
-sed<span class="w"> </span>-n<span class="w"> </span><span class="s1">'607,612p;731,737p'</span><span class="w"> </span><span class="s2">"</span><span class="nv">$v49</span><span class="s2">/v1/engine/core.py"</span>
-sed<span class="w"> </span>-n<span class="w"> </span><span class="s1">'3284,3306p;3369,3379p;3391,3404p'</span><span class="w"> </span><span class="s2">"</span><span class="nv">$v49</span><span class="s2">/v1/core/sched/scheduler.py"</span>
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 48</summary><div class="snippet"><div><span>bash</span><a download="vllm-48.sh" href="../commands/labs/vllm/48.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>v49="$ENGINE_LAB/.venv-metal313/lib/python3.13/site-packages/vllm"
+sed -n '51,63p' "$v49/entrypoints/openai/models/serving.py"
+sed -n '831,839p;980,991p' "$v49/v1/engine/async_llm.py"
+sed -n '1386,1389p' "$v49/v1/engine/core_client.py"
+sed -n '607,612p;731,737p' "$v49/v1/engine/core.py"
+sed -n '3284,3306p;3369,3379p;3391,3404p' "$v49/v1/core/sched/scheduler.py"
+</code></pre></div></details>
 <p>Trace the disconnect from the HTTP stream to the asynchronous frontend.
 It cancels the request through the engine client. EngineCore marks the
 request aborted. The scheduler removes the request and releases KV block
@@ -1525,8 +1525,8 @@ those blocks. A disconnected client may never see a final event.</p>
 <p>Once evidence has been saved, leave the server running for further checks
 or stop only your lab server with Control-C in Terminal 1. After shutdown,
 check from Terminal 2.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>lsof<span class="w"> </span>-nP<span class="w"> </span>-iTCP:8010<span class="w"> </span>-sTCP:LISTEN
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 49</summary><div class="snippet"><div><span>bash</span><a download="vllm-49.sh" href="../commands/labs/vllm/49.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>lsof -nP -iTCP:8010 -sTCP:LISTEN
+</code></pre></div></details>
 <p>No listener output is expected after shutdown. Keep model files, the
 environment and all run evidence for Phase 5.</p>
 <h3 id="what-the-cancellation-trace-showed">What the cancellation trace showed<a aria-label="Link to What the cancellation trace showed" class="anchor" href="#what-the-cancellation-trace-showed">#</a></h3>
@@ -1592,15 +1592,15 @@ check measures serving availability. Answer quality needs its own test.
 another request can use the work inside it.</p>
 <h2 id="optional-linux-cuda-lane">Optional Linux CUDA lane<a aria-label="Link to Optional Linux CUDA lane" class="anchor" href="#optional-linux-cuda-lane">#</a></h2>
 <p>Run this branch only on a Linux NVIDIA GPU machine you are authorized to use, with an appropriate driver and no competing GPU workloads. Check actual hardware and current <a href="https://docs.vllm.ai/en/latest/getting_started/installation/gpu/">GPU requirements</a>. A Mac Docker VM does not turn an Apple GPU into CUDA. Copy this workbook bundle onto that host first, set <code>WORKBOOK</code> to its actual absolute directory there, and repeat the <code>LEARN_ROOT</code>/<code>ENGINE_LAB</code> directory setup using that host's home. The Mac's <code>home-directory</code> workbook path will not exist on Linux automatically.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>nvidia-smi
-uv<span class="w"> </span>venv<span class="w"> </span>--python<span class="w"> </span><span class="m">3</span>.12<span class="w"> </span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/.venv-cuda"</span>
-uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>--python<span class="w"> </span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/.venv-cuda/bin/python"</span><span class="w"> </span>vllm
-<span class="nb">export</span><span class="w"> </span><span class="nv">VLLM_PYTHON</span><span class="o">=</span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/.venv-cuda/bin/python"</span>
-uv<span class="w"> </span>pip<span class="w"> </span>freeze<span class="w"> </span>--python<span class="w"> </span><span class="s2">"</span><span class="nv">$VLLM_PYTHON</span><span class="s2">"</span><span class="w"> </span>&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/evidence/cuda-environment.txt"</span>
-<span class="s2">"</span><span class="nv">$VLLM_PYTHON</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$WORKBOOK</span><span class="s2">/assets/engine-labs/model_snapshot.py"</span><span class="w"> </span>--repo<span class="w"> </span>Qwen/Qwen2.5-0.5B-Instruct<span class="w"> </span>--output<span class="w"> </span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/models/qwen05-hf"</span><span class="w"> </span>--manifest<span class="w"> </span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/evidence/qwen05-hf-model.json"</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">MODEL_DIR</span><span class="o">=</span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/models/qwen05-hf"</span>
-<span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/.venv-cuda/bin/vllm"</span><span class="w"> </span>serve<span class="w"> </span><span class="s2">"</span><span class="nv">$MODEL_DIR</span><span class="s2">"</span><span class="w"> </span>--host<span class="w"> </span><span class="m">127</span>.0.0.1<span class="w"> </span>--port<span class="w"> </span><span class="m">8010</span><span class="w"> </span>--served-model-name<span class="w"> </span>lab-engine<span class="w"> </span>--max-model-len<span class="w"> </span><span class="m">2048</span><span class="w"> </span>--max-num-seqs<span class="w"> </span><span class="m">4</span><span class="w"> </span>--max-num-batched-tokens<span class="w"> </span><span class="m">512</span><span class="w"> </span>--kv-cache-memory-bytes<span class="w"> </span><span class="m">268435456</span><span class="w"> </span>--enable-prefix-caching
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 50</summary><div class="snippet"><div><span>bash</span><a download="vllm-50.sh" href="../commands/labs/vllm/50.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>nvidia-smi
+uv venv --python 3.12 "$ENGINE_LAB/.venv-cuda"
+uv pip install --python "$ENGINE_LAB/.venv-cuda/bin/python" vllm
+export VLLM_PYTHON="$ENGINE_LAB/.venv-cuda/bin/python"
+uv pip freeze --python "$VLLM_PYTHON" &gt; "$ENGINE_LAB/evidence/cuda-environment.txt"
+"$VLLM_PYTHON" "$WORKBOOK/assets/engine-labs/model_snapshot.py" --repo Qwen/Qwen2.5-0.5B-Instruct --output "$ENGINE_LAB/models/qwen05-hf" --manifest "$ENGINE_LAB/evidence/qwen05-hf-model.json"
+export MODEL_DIR="$ENGINE_LAB/models/qwen05-hf"
+"$ENGINE_LAB/.venv-cuda/bin/vllm" serve "$MODEL_DIR" --host 127.0.0.1 --port 8010 --served-model-name lab-engine --max-model-len 2048 --max-num-seqs 4 --max-num-batched-tokens 512 --kv-cache-memory-bytes 268435456 --enable-prefix-caching
+</code></pre></div></details>
 <p>The model's FP16 weights are approximately 1 GiB by parameter-count arithmetic; the helper checks the actual complete repository download. Runtime overhead is additional. Confirm supported dtype and GPU capability at your installed version; do not increase memory limits simply to hide an incompatibility. Follow the same probes and evidence checks as the Mac lane. A CUDA result and an MLX quantized result are separate environments, not an engine-only performance comparison.</p>
 <h2 id="if-something-fails">If something fails<a aria-label="Link to If something fails" class="anchor" href="#if-something-fails">#</a></h2>
 <ul>

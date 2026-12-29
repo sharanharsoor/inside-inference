@@ -1,0 +1,1 @@
+lsof -nP -iTCP:8010 -sTCP:LISTEN

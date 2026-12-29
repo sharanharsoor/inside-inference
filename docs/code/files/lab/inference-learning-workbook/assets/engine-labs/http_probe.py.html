@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>http_probe.py · Inside Inference</title><meta name="description" content="http_probe.py · Code and data from Inside Inference"><meta name="author" content="Sharan Harsoor">
+<link rel="canonical" href="https://sharanharsoor.github.io/inside-inference/code/files/lab/inference-learning-workbook/assets/engine-labs/http_probe.py.html"><meta property="og:title" content="http_probe.py · Inside Inference"><meta property="og:type" content="article"><meta property="og:description" content="http_probe.py · Code and data from Inside Inference">
+<link rel="icon" href="../../../../../../theme/mark.svg"><link rel="preload" href="../../../../../../theme/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../../../theme/reader.css"><link rel="stylesheet" href="../../../../../../theme/code.css">
+<script defer src="../../../../../../theme/read.js"></script></head><body data-root="../../../../../../">
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast wide"><a class="brand" href="../../../../../../index.html"><img width="32" height="32" alt="" src="../../../../../../theme/mark.svg">Inside Inference</a><nav aria-label="Main"><a  href="../../../../../../index.html#chapters">Chapters</a><a  href="../../../../../../field-notes.html">Field notes</a><a  href="../../../../../../laboratory.html">Labs</a><a  href="../../../../../../about.html">About</a></nav>
+<div class="actions"><button data-search title="Search (⌘ K or Ctrl K)" aria-label="Search articles and labs" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg></button><a href="https://github.com/sharanharsoor/inside-inference" aria-label="GitHub repository" title="GitHub"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.45 11.45 0 0 0-3.62 22.31c.57.1.78-.25.78-.55v-2.12c-3.19.69-3.86-1.34-3.86-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.25.73-1.54-2.54-.28-5.22-1.27-5.22-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.15 1.17a11.2 11.2 0 0 1 5.73 0c2.18-1.48 3.14-1.17 3.14-1.17.63 1.58.24 2.74.12 3.03.73.8 1.18 1.82 1.18 3.07 0 4.4-2.68 5.37-5.23 5.65.41.35.78 1.06.78 2.14v3.11c0 .3.2.66.79.55A11.45 11.45 0 0 0 12 .8Z"/></svg></a></div></header>
+<main id="main"><article class="source-page"><nav><a href="../../../../../../labs/vllm.html">← Serve concurrent requests</a></nav><div class="eyebrow">Complete file</div><h1>http_probe.py</h1>
+            <p>lab/inference-learning-workbook/assets/engine-labs/http_probe.py · <a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/assets/engine-labs/http_probe.py">GitHub ↗</a></p><div class="snippet"><div><span>http_probe.py</span><a href="../../../../../../lab/inference-learning-workbook/assets/engine-labs/http_probe.py" download="http_probe.py">Download</a><button type="button" data-copy hidden>Copy</button></div><pre tabindex="0"><code>"""Bounded client-side streaming measurements. No calls occur on import.
+
+This is a teaching client, not an open-loop load generator. It measures the
+arrival of the first nonempty text chunk, not a server-internal token timestamp.
+"""
+from __future__ import annotations
+
+import argparse
+import concurrent.futures
+import hashlib
+import json
+from pathlib import Path
+import statistics
+import time
+import urllib.error
+import urllib.request
+
+
+def parse_events(lines):
+    """Yield JSON data events. The lab servers emit one JSON object per data line."""
+    for raw in lines:
+        line = raw.decode("utf-8").strip()
+        if not line.startswith("data:"):
+            continue
+        payload = line[5:].strip()
+        if payload == "[DONE]":
+            break
+        if payload:
+            yield json.loads(payload)
+
+
+def one_request(index, args, prompt):
+    body = {"model": args.model, "temperature": 0, "max_tokens": args.max_tokens,
+            "stream": True, "stream_options": {"include_usage": True}}
+    if args.mode == "chat":
+        body["messages"] = [{"role": "user", "content": prompt}]
+        endpoint = "/v1/chat/completions"
+    else:
+        body["prompt"] = prompt
+        endpoint = "/v1/completions"
+    if args.schema:
+        schema = json.loads(Path(args.schema).read_text())
+        body["response_format"] = {"type": "json_schema", "json_schema": {
+            "name": "lab_answer", "schema": schema}}
+    request = urllib.request.Request(args.base_url.rstrip("/") + endpoint,
+        data=json.dumps(body).encode(), headers={"Content-Type": "application/json"})
+    start = time.perf_counter()
+    row = {"index": index, "model": args.model, "mode": args.mode,
+           "prompt_sha256": hashlib.sha256(prompt.encode()).hexdigest(),
+           "max_tokens": args.max_tokens, "concurrency": args.concurrency,
+           "label": args.label, "ttfc_s": None, "text_chunks": 0,
+           "output": "", "usage": None, "finish_reason": None,
+           "http_status": None, "error": None}
+    try:
+        with urllib.request.urlopen(request, timeout=args.timeout) as response:
+            row["http_status"] = response.status
+            row["content_type"] = response.headers.get("Content-Type")
+            for event in parse_events(response):
+                if event.get("error"):
+                    raise RuntimeError(json.dumps(event["error"]))
+                if event.get("usage") is not None:
+                    row["usage"] = event["usage"]
+                choices = event.get("choices") or []
+                if not choices:
+                    continue
+                choice = choices[0]
+                fragment = ((choice.get("delta") or {}).get("content")
+                            if args.mode == "chat" else choice.get("text"))
+                if fragment:
+                    if row["ttfc_s"] is None:
+                        row["ttfc_s"] = time.perf_counter() - start
+                    row["text_chunks"] += 1
+                    row["output"] += fragment
+                if choice.get("finish_reason") is not None:
+                    row["finish_reason"] = choice["finish_reason"]
+        if row["finish_reason"] is None:
+            row["error"] = "stream ended without a finish_reason"
+    except urllib.error.HTTPError as exc:
+        row["http_status"] = exc.code
+        row["error"] = exc.read(4096).decode("utf-8", errors="replace")
+    except Exception as exc:
+        row["error"] = f"{type(exc).__name__}: {exc}"
+    row["e2e_s"] = time.perf_counter() - start
+    return row
+
+
+def percentile(values, p):
+    if not values:
+        return None
+    # Nearest-rank order statistic, deliberately explicit for tiny lab samples.
+    import math
+    return sorted(values)[max(0, math.ceil(p * len(values)) - 1)]
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--base-url", default="http://127.0.0.1:8010")
+    parser.add_argument("--model", default="lab-engine")
+    parser.add_argument("--mode", choices=["chat", "completion"], default="chat")
+    parser.add_argument("--prompt", default="Explain a queue in two sentences.")
+    parser.add_argument("--prompt-file")
+    parser.add_argument("--schema")
+    parser.add_argument("--requests", type=int, default=1)
+    parser.add_argument("--concurrency", type=int, default=1)
+    parser.add_argument("--max-tokens", type=int, default=32)
+    parser.add_argument("--timeout", type=float, default=90)
+    parser.add_argument("--label", default="unlabelled")
+    parser.add_argument("--output", required=True)
+    args = parser.parse_args()
+    if not 1 &lt;= args.requests &lt;= 32 or not 1 &lt;= args.concurrency &lt;= 4:
+        parser.error("lab bounds: requests 1..32, concurrency 1..4")
+    if not 1 &lt;= args.max_tokens &lt;= 256 or not 0 &lt; args.timeout &lt;= 180:
+        parser.error("lab bounds: max-tokens 1..256, timeout (0,180]")
+    if args.schema and args.mode != "chat":
+        parser.error("this teaching client uses schemas only in chat mode")
+    prompt = Path(args.prompt_file).read_text() if args.prompt_file else args.prompt
+    out = Path(args.output)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    start = time.perf_counter()
+    rows = []
+    # Refuse accidental overwriting of evidence from an earlier run.
+    with out.open("x") as stream:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=args.concurrency) as pool:
+            futures = [pool.submit(one_request, i, args, prompt) for i in range(args.requests)]
+            for future in concurrent.futures.as_completed(futures):
+                row = future.result()
+                rows.append(row)
+                stream.write(json.dumps(row) + "\n")
+                stream.flush()
+    elapsed = time.perf_counter() - start
+    good = [row for row in rows if row["error"] is None and row["http_status"] == 200]
+    ttfc = [row["ttfc_s"] for row in good if row["ttfc_s"] is not None]
+    e2e = [row["e2e_s"] for row in good]
+    print(json.dumps({"requests": len(rows), "successful": len(good),
+        "errors": len(rows) - len(good), "wall_s": elapsed,
+        "successful_requests_per_s": len(good) / elapsed,
+        "ttfc_median_s": statistics.median(ttfc) if ttfc else None,
+        "ttfc_p95_s_nearest_rank": percentile(ttfc, .95),
+        "e2e_median_s": statistics.median(e2e) if e2e else None,
+        "e2e_p95_s_nearest_rank": percentile(e2e, .95)}, indent=2))
+    if len(good) != len(rows):
+        raise SystemExit(1)
+
+
+if __name__ == "__main__":
+    main()
+</code></pre></div>
+            <h2 id="uses">Where this file is used</h2><ul><li><a href="../../../../../../labs/vllm.html">Serve concurrent requests</a></li></ul><p><a href="../../../../../../inside-inference-code.zip">Download all chapters’ code and data (ZIP)</a></p></article></main>
+<footer class="wide"><a class="brand" href="../../../../../../index.html"><img width="32" height="32" alt="" src="../../../../../../theme/mark.svg">Inside Inference</a><span>Written by <a href="https://github.com/sharanharsoor">Sharan Harsoor</a></span><a href="https://github.com/sharanharsoor/inside-inference/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="#main">Back to top ↑</a></footer>
+<dialog aria-label="Search"><form method="dialog"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg><input type="search" placeholder="Search chapters, notes and labs" aria-label="Search chapters, notes and labs" autocomplete="off"><button aria-label="Close search">Esc</button></form><div id="matches" aria-live="polite"></div></dialog>
+</body></html>

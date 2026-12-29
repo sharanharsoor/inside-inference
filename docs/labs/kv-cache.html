@@ -14,7 +14,7 @@ Why w">
 <div class="actions"><button data-search title="Search (⌘ K or Ctrl K)" aria-label="Search articles and labs" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg></button><a href="https://github.com/sharanharsoor/inside-inference" aria-label="GitHub repository" title="GitHub"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.45 11.45 0 0 0-3.62 22.31c.57.1.78-.25.78-.55v-2.12c-3.19.69-3.86-1.34-3.86-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.25.73-1.54-2.54-.28-5.22-1.27-5.22-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.15 1.17a11.2 11.2 0 0 1 5.73 0c2.18-1.48 3.14-1.17 3.14-1.17.63 1.58.24 2.74.12 3.03.73.8 1.18 1.82 1.18 3.07 0 4.4-2.68 5.37-5.23 5.65.41.35.78 1.06.78 2.14v3.11c0 .3.2.66.79.55A11.45 11.45 0 0 0 12 .8Z"/></svg></a></div></header>
 <main id="main"><article class="reading">
     <header class="intro"><div class="eyebrow">Lab 05 &nbsp; / &nbsp; KV cache</div><h1>Measure reuse and eviction</h1><div class="lede"></div>
-    <div class="by">Sharan Harsoor &nbsp; · &nbsp; 29 min read · <a href="../chapters/kv-cache.html">Read the chapter</a></div><details class="toc"><summary>In this article</summary><a href="#from-cancellation-to-capacity">From cancellation to capacity</a><a href="#the-four-meanings-of-saved-work">The four meanings of saved work</a><a href="#before-starting">Before starting</a><a href="#51-calculate-a-dense-models-kv-footprint">5.1 Calculate a dense model&#x27;s KV footprint</a><a href="#52-see-block-reuse-with-a-small-conceptual-model">5.2 See block reuse with a small conceptual model</a><a href="#53-prepare-controlled-real-prefixes">5.3 Prepare controlled real prefixes</a><a href="#54-measure-cache-evidence-before-interpreting-timing">5.4 Measure cache evidence before interpreting timing</a><a href="#55-apply-bounded-cache-pressure">5.5 Apply bounded cache pressure</a><a href="#56-move-state-across-processes">5.6 Move state across processes</a><a href="#troubleshooting-and-evidence">Troubleshooting and evidence</a><a href="#completion-checkpoint">Completion checkpoint</a></details></header>
+    <div class="by">Sharan Harsoor &nbsp; · &nbsp; 29 min read · <a href="../chapters/kv-cache.html">Read the chapter</a> · <a href="../inside-inference-code.zip" download>Code &amp; data (ZIP)</a></div><details class="toc"><summary>In this article</summary><a href="#from-cancellation-to-capacity">From cancellation to capacity</a><a href="#the-four-meanings-of-saved-work">The four meanings of saved work</a><a href="#before-starting">Before starting</a><a href="#51-calculate-a-dense-models-kv-footprint">5.1 Calculate a dense model&#x27;s KV footprint</a><a href="#52-see-block-reuse-with-a-small-conceptual-model">5.2 See block reuse with a small conceptual model</a><a href="#53-prepare-controlled-real-prefixes">5.3 Prepare controlled real prefixes</a><a href="#54-measure-cache-evidence-before-interpreting-timing">5.4 Measure cache evidence before interpreting timing</a><a href="#55-apply-bounded-cache-pressure">5.5 Apply bounded cache pressure</a><a href="#56-move-state-across-processes">5.6 Move state across processes</a><a href="#troubleshooting-and-evidence">Troubleshooting and evidence</a><a href="#completion-checkpoint">Completion checkpoint</a></details></header>
     <div class="prose"><p>Prepared on 1 December 2026. Previous: <a href="vllm.html">Phase 4</a>. Next: <a href="sglang.html">Phase 6</a>.</p>
 <h2 id="from-cancellation-to-capacity">From cancellation to capacity<a aria-label="Link to From cancellation to capacity" class="anchor" href="#from-cancellation-to-capacity">#</a></h2>
 <p>In <a href="vllm.html#what-the-cancellation-trace-showed">the interrupted stream</a>,
@@ -48,13 +48,13 @@ a time in Phase 3.</p>
 <p>vLLM manages blocks locally. External tiers such as LMCache come later.</p>
 <h2 id="before-starting">Before starting<a aria-label="Link to Before starting" class="anchor" href="#before-starting">#</a></h2>
 <p>The pure-Python model below runs on the Mac without engine installation. Real KV measurements require your working Phase 4 engine. LMCache is a separate, optional Linux GPU extension; no Mac connector compatibility is assumed.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="nb">export</span><span class="w"> </span><span class="nv">LEARN_ROOT</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/Projects/learning/inference-lab"</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">ENGINE_LAB</span><span class="o">=</span><span class="s2">"</span><span class="nv">$LEARN_ROOT</span><span class="s2">/engine-lab"</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">WORKBOOK</span><span class="o">=</span><span class="nv">$HOME</span>/inference-learning-workbook
-mkdir<span class="w"> </span>-p<span class="w"> </span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/evidence/kv"</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">VLLM_PYTHON</span><span class="o">=</span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/.venv-metal313/bin/python"</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">MODEL_DIR</span><span class="o">=</span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/models/qwen05-mlx"</span>
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 01</summary><div class="snippet"><div><span>bash</span><a download="kv-cache-01.sh" href="../commands/labs/kv-cache/01.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>export LEARN_ROOT="$HOME/Projects/learning/inference-lab"
+export ENGINE_LAB="$LEARN_ROOT/engine-lab"
+export WORKBOOK=$HOME/inference-learning-workbook
+mkdir -p "$ENGINE_LAB/evidence/kv"
+export VLLM_PYTHON="$ENGINE_LAB/.venv-metal313/bin/python"
+export MODEL_DIR="$ENGINE_LAB/models/qwen05-mlx"
+</code></pre></div></details>
 <p>For the Linux CUDA lane, use its actual interpreter and the unconverted HF model directory from Phase 4 instead. Do not mix those with the MLX model. Record the selected lane at the top of your notes.</p>
 <h2 id="51-calculate-a-dense-models-kv-footprint">5.1 Calculate a dense model's KV footprint<a aria-label="Link to 5.1 Calculate a dense model's KV footprint" class="anchor" href="#51-calculate-a-dense-models-kv-footprint">#</a></h2>
 <h3 id="predict-when-the-fifth-block-becomes-necessary">Predict when the fifth block becomes necessary<a aria-label="Link to Predict when the fifth block becomes necessary" class="anchor" href="#predict-when-the-fifth-block-becomes-necessary">#</a></h3>
@@ -76,13 +76,13 @@ grouped block. Weight quantization is a separate setting.</p>
 <p>Predict the number of blocks at 38, 48, 49, 64 and 65 positions.
 Run these commands after the environment setup above. Set <code>RUN49</code>
 to the directory from the completed cancellation exercise.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="nb">export</span><span class="w"> </span><span class="nv">RUN49</span><span class="o">=</span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/evidence/phase49-QlmPHi"</span>
-grep<span class="w"> </span>-E<span class="w"> </span><span class="s1">'Setting kv cache block size|Shared attention cache|Iteration\(2848\)'</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/evidence/phase48-512.log"</span>
-<span class="s2">"</span><span class="nv">$VLLM_PYTHON</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$WORKBOOK</span><span class="s2">/assets/engine-labs/kv_footprint.py"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--lab<span class="w"> </span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">"</span><span class="w"> </span>--run<span class="w"> </span><span class="s2">"</span><span class="nv">$RUN49</span><span class="s2">"</span><span class="w"> </span>--positions<span class="w"> </span><span class="m">38</span><span class="w"> </span><span class="m">48</span><span class="w"> </span><span class="m">49</span><span class="w"> </span><span class="m">64</span><span class="w"> </span><span class="m">65</span><span class="w"> </span><span class="m">80</span>
-</code></pre></div>
-<p>This <a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/assets/engine-labs/kv_footprint.py">offline calculator</a> reads the
+<details class="work-step"><summary>View code · bash · 02</summary><div class="snippet"><div><span>bash</span><a download="kv-cache-02.sh" href="../commands/labs/kv-cache/02.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>export RUN49="$ENGINE_LAB/evidence/phase49-QlmPHi"
+grep -E 'Setting kv cache block size|Shared attention cache|Iteration\(2848\)' \
+  "$ENGINE_LAB/evidence/phase48-512.log"
+"$VLLM_PYTHON" "$WORKBOOK/assets/engine-labs/kv_footprint.py" \
+  --lab "$ENGINE_LAB" --run "$RUN49" --positions 38 48 49 64 65 80
+</code></pre></div></details>
+<p>This <a href="../code/files/lab/inference-learning-workbook/assets/engine-labs/kv_footprint.py.html">offline calculator</a> reads the
 downloaded model config, the saved pool configuration and the live-use
 fraction recorded during cancellation. It writes a new timestamped JSON
 under <code>evidence/kv</code>. It makes no API calls. The following occupancy
@@ -131,27 +131,27 @@ when a different request can reuse previously computed state.</p>
 <p>The factor 2 counts K and V. GQA lowers the number of KV heads relative to query heads. Four-bit weight quantization does not automatically mean four-bit KV. Reserved pool capacity, live tokens, and total process memory are three different measurements.</p>
 <p>The formula excludes padding, allocator metadata, temporary activations, prefix sharing, tensor sharding, recurrent state, and hybrid/sliding-window details. Use it only for the explicitly checked dense full-attention model. The <a href="https://arxiv.org/abs/2309.06180">PagedAttention paper</a> explains the allocation problem; it is not a universal memory formula for every later architecture.</p>
 <p>Read the actual downloaded configuration and calculate both one-token and selected-context sizes:</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="s2">"</span><span class="nv">$VLLM_PYTHON</span><span class="s2">"</span><span class="w"> </span>-<span class="w"> </span><span class="s">&lt;&lt;'PY' | tee "$ENGINE_LAB/evidence/kv/memory-estimate.json"</span>
-<span class="s">import json</span>
-<span class="s">import os</span>
-<span class="s">from pathlib import Path</span>
-<span class="s">c = json.loads((Path(os.environ['MODEL_DIR']) / 'config.json').read_text())</span>
-<span class="s">c = c.get('text_config', c)</span>
-<span class="s">if c.get('use_sliding_window') or any('sliding' in x for x in c.get('layer_types', [])):</span>
-<span class="s">    raise SystemExit('STOP: this calculator assumes dense full attention at every layer.')</span>
-<span class="s">layers = c['num_hidden_layers']</span>
-<span class="s">q_heads = c['num_attention_heads']</span>
-<span class="s">kv_heads = c.get('num_key_value_heads', q_heads)</span>
-<span class="s">head_dim = c.get('head_dim', c['hidden_size'] // q_heads)</span>
-<span class="s">bytes_per_element = 2  # Assumption: FP16/BF16 KV. Verify the server log.</span>
-<span class="s">per_token = 2 * layers * kv_heads * head_dim * bytes_per_element</span>
-<span class="s">print(json.dumps({'layers': layers, 'query_heads': q_heads, 'kv_heads': kv_heads,</span>
-<span class="s">    'head_dim': head_dim, 'assumed_kv_bytes_per_element': bytes_per_element,</span>
-<span class="s">    'kv_bytes_per_token_per_sequence': per_token,</span>
-<span class="s">    'kv_MiB_2048_tokens_one_sequence': per_token * 2048 / 1024**2,</span>
-<span class="s">    'kv_MiB_2048_tokens_four_sequences_no_sharing': per_token * 2048 * 4 / 1024**2}, indent=2))</span>
-<span class="s">PY</span>
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 04</summary><div class="snippet"><div><span>bash</span><a download="kv-cache-04.sh" href="../commands/labs/kv-cache/04.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>"$VLLM_PYTHON" - &lt;&lt;'PY' | tee "$ENGINE_LAB/evidence/kv/memory-estimate.json"
+import json
+import os
+from pathlib import Path
+c = json.loads((Path(os.environ['MODEL_DIR']) / 'config.json').read_text())
+c = c.get('text_config', c)
+if c.get('use_sliding_window') or any('sliding' in x for x in c.get('layer_types', [])):
+    raise SystemExit('STOP: this calculator assumes dense full attention at every layer.')
+layers = c['num_hidden_layers']
+q_heads = c['num_attention_heads']
+kv_heads = c.get('num_key_value_heads', q_heads)
+head_dim = c.get('head_dim', c['hidden_size'] // q_heads)
+bytes_per_element = 2  # Assumption: FP16/BF16 KV. Verify the server log.
+per_token = 2 * layers * kv_heads * head_dim * bytes_per_element
+print(json.dumps({'layers': layers, 'query_heads': q_heads, 'kv_heads': kv_heads,
+    'head_dim': head_dim, 'assumed_kv_bytes_per_element': bytes_per_element,
+    'kv_bytes_per_token_per_sequence': per_token,
+    'kv_MiB_2048_tokens_one_sequence': per_token * 2048 / 1024**2,
+    'kv_MiB_2048_tokens_four_sequences_no_sharing': per_token * 2048 * 4 / 1024**2}, indent=2))
+PY
+</code></pre></div></details>
 <p>Compare the assumed KV dtype with startup logs. If you selected compressed KV or a hybrid architecture, stop using the simple estimate and record why it no longer matches the layout.</p>
 <h2 id="52-see-block-reuse-with-a-small-conceptual-model">5.2 See block reuse with a small conceptual model<a aria-label="Link to 5.2 See block reuse with a small conceptual model" class="anchor" href="#52-see-block-reuse-with-a-small-conceptual-model">#</a></h2>
 <p>The previous exercise counted the blocks one request needed. Now imagine
@@ -178,21 +178,21 @@ Real deployments must choose their own isolation policy.
 It inserts four unrelated requests between the fourth and fifth printed
 rows to create memory pressure. The eviction count on the last line
 covers just that final request.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="nb">export</span><span class="w"> </span><span class="nv">PREFIX_DEMO</span><span class="o">=</span><span class="s2">"</span><span class="nv">$WORKBOOK</span><span class="s2">/assets/engine-labs/prefix_blocks.py"</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">PREFIX_RESULTS</span><span class="o">=</span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/evidence/kv/toy-prefix-blocks.jsonl"</span>
-cat<span class="w"> </span><span class="s2">"</span><span class="nv">$PREFIX_DEMO</span><span class="s2">"</span>
-<span class="s2">"</span><span class="nv">$VLLM_PYTHON</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$PREFIX_DEMO</span><span class="s2">"</span><span class="w"> </span>&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$PREFIX_RESULTS</span><span class="s2">"</span><span class="w"> </span><span class="o">&amp;&amp;</span>
-<span class="s2">"</span><span class="nv">$VLLM_PYTHON</span><span class="s2">"</span><span class="w"> </span>-<span class="w"> </span><span class="s2">"</span><span class="nv">$PREFIX_RESULTS</span><span class="s2">"</span><span class="w"> </span><span class="s">&lt;&lt;'PY'</span>
-<span class="s">import json, sys</span>
-<span class="s">print(f"{'Case':26} {'Reused':&gt;7} {'New':&gt;4} {'Resident':&gt;9} {'Evicted':&gt;8}")</span>
-<span class="s">with open(sys.argv[1]) as rows:</span>
-<span class="s">    for row in rows:</span>
-<span class="s">        r = json.loads(row)</span>
-<span class="s">        print(f"{r['case']:26} {r['reused_prefix_tokens_in_toy']:7} "</span>
-<span class="s">              f"{r['unreused_tokens_in_toy']:4} {r['resident_blocks']:9} "</span>
-<span class="s">              f"{r['evicted_blocks_this_request']:8}")</span>
-<span class="s">PY</span>
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 06</summary><div class="snippet"><div><span>bash</span><a download="kv-cache-06.sh" href="../commands/labs/kv-cache/06.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>export PREFIX_DEMO="$WORKBOOK/assets/engine-labs/prefix_blocks.py"
+export PREFIX_RESULTS="$ENGINE_LAB/evidence/kv/toy-prefix-blocks.jsonl"
+cat "$PREFIX_DEMO"
+"$VLLM_PYTHON" "$PREFIX_DEMO" &gt; "$PREFIX_RESULTS" &amp;&amp;
+"$VLLM_PYTHON" - "$PREFIX_RESULTS" &lt;&lt;'PY'
+import json, sys
+print(f"{'Case':26} {'Reused':&gt;7} {'New':&gt;4} {'Resident':&gt;9} {'Evicted':&gt;8}")
+with open(sys.argv[1]) as rows:
+    for row in rows:
+        r = json.loads(row)
+        print(f"{r['case']:26} {r['reused_prefix_tokens_in_toy']:7} "
+              f"{r['unreused_tokens_in_toy']:4} {r['resident_blocks']:9} "
+              f"{r['evicted_blocks_this_request']:8}")
+PY
+</code></pre></div></details>
 <p>Reused and New count toy tokens. Resident and Evicted count whole blocks.
 Each printed request contains 13 words. The last word leaves three unused slots
 in a hypothetical fourth block. Only the first three complete blocks
@@ -293,7 +293,7 @@ no active users can still be found by its prefix until the engine recycles
 it. This is why a gauge of zero active blocks is compatible with a future
 prefix hit. <a href="https://docs.vllm.ai/en/latest/design/prefix_caching/">Block lifecycle</a></p>
 <h3 id="design">Design<a aria-label="Link to Design" class="anchor" href="#design">#</a></h3>
-<p>The <a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/assets/engine-labs/prefix_compare.py">measurement client</a> calls
+<p>The <a href="../code/files/lab/inference-learning-workbook/assets/engine-labs/prefix_compare.py.html">measurement client</a> calls
 <code>/tokenize</code> on the local Qwen server and constructs explicit token ID lists
 for <code>/v1/completions</code>. By sending IDs directly, the lab fixes the boundary
 without chat-template overhead or another tokenization pass at the join.
@@ -346,16 +346,16 @@ hold generation length constant. Any answer can be truncated.</p>
 <p>If the previous lab server still owns port 8010, stop that foreground
 process with Control-C. Leave unrelated listeners alone. Run the setup
 in <strong>both</strong> zsh terminals. Use the same unused pair number in each.</p>
-<div class="snippet"><div><span>zsh</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="nb">export</span><span class="w"> </span><span class="nv">WORKBOOK</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/inference-learning-workbook"</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">PHASE54_PAIR</span><span class="o">=</span><span class="m">01</span>
-<span class="nb">source</span><span class="w"> </span><span class="s2">"</span><span class="nv">$WORKBOOK</span><span class="s2">/assets/engine-labs/phase54.zsh"</span>
-</code></pre></div>
-<p>This loads <a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/assets/engine-labs/phase54.zsh">three shell functions</a>.
+<details class="work-step"><summary>View code · zsh · 08</summary><div class="snippet"><div><span>zsh</span><a download="kv-cache-08.zsh" href="../commands/labs/kv-cache/08.zsh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>export WORKBOOK="$HOME/inference-learning-workbook"
+export PHASE54_PAIR=01
+source "$WORKBOOK/assets/engine-labs/phase54.zsh"
+</code></pre></div></details>
+<p>This loads <a href="../code/files/lab/inference-learning-workbook/assets/engine-labs/phase54.zsh.html">three shell functions</a>.
 Both terminals should print the same evidence directory. Inspect the
 server launch in Terminal 1, then start the off run.</p>
-<div class="snippet"><div><span>zsh</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>functions<span class="w"> </span>phase54_serve
-phase54_serve<span class="w"> </span>off
-</code></pre></div>
+<details class="work-step"><summary>View code · zsh · 09</summary><div class="snippet"><div><span>zsh</span><a download="kv-cache-09.zsh" href="../commands/labs/kv-cache/09.zsh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>functions phase54_serve
+phase54_serve off
+</code></pre></div></details>
 <p>The function starts the local MLX model on 127.0.0.1:8010. It keeps the
 2,048 context limit, 512-position scheduling budget, chunked prefill,
 four sequence slots and 256 MiB KV pool fixed. Both modes request prompt
@@ -365,18 +365,18 @@ flag that changes between the two commands is the prefix caching flag.</p>
 <h3 id="run-the-pair">Run the pair<a aria-label="Link to Run the pair" class="anchor" href="#run-the-pair">#</a></h3>
 <p>Wait for startup to finish each time. Avoid other requests to the server.
 In Terminal 2 check health and run the first set.</p>
-<div class="snippet"><div><span>zsh</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>curl<span class="w"> </span>-fsS<span class="w"> </span>--max-time<span class="w"> </span><span class="m">10</span><span class="w"> </span>-o<span class="w"> </span>/dev/null<span class="w"> </span>-w<span class="w"> </span><span class="s1">'Health HTTP %{http_code}\n'</span><span class="w"> </span>http://127.0.0.1:8010/health<span class="w"> </span><span class="o">&amp;&amp;</span>
-<span class="w">  </span>phase54_measure<span class="w"> </span>off
-</code></pre></div>
+<details class="work-step"><summary>View code · zsh · 10</summary><div class="snippet"><div><span>zsh</span><a download="kv-cache-10.zsh" href="../commands/labs/kv-cache/10.zsh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>curl -fsS --max-time 10 -o /dev/null -w 'Health HTTP %{http_code}\n' http://127.0.0.1:8010/health &amp;&amp;
+  phase54_measure off
+</code></pre></div></details>
 <p>Wait for <code>off/summary.json</code>. In Terminal 1 stop the off server with
 Control-C. After the shell prompt returns, start a fresh server.</p>
-<div class="snippet"><div><span>zsh</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>phase54_serve<span class="w"> </span>on
-</code></pre></div>
+<details class="work-step"><summary>View code · zsh · 11</summary><div class="snippet"><div><span>zsh</span><a download="kv-cache-11.zsh" href="../commands/labs/kv-cache/11.zsh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>phase54_serve on
+</code></pre></div></details>
 <p>After startup, run the second set and compare in Terminal 2.</p>
-<div class="snippet"><div><span>zsh</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>curl<span class="w"> </span>-fsS<span class="w"> </span>--max-time<span class="w"> </span><span class="m">10</span><span class="w"> </span>-o<span class="w"> </span>/dev/null<span class="w"> </span>-w<span class="w"> </span><span class="s1">'Health HTTP %{http_code}\n'</span><span class="w"> </span>http://127.0.0.1:8010/health<span class="w"> </span><span class="o">&amp;&amp;</span>
-<span class="w">  </span>phase54_measure<span class="w"> </span>on<span class="w"> </span><span class="o">&amp;&amp;</span>
-<span class="w">  </span>phase54_compare
-</code></pre></div>
+<details class="work-step"><summary>View code · zsh · 12</summary><div class="snippet"><div><span>zsh</span><a download="kv-cache-12.zsh" href="../commands/labs/kv-cache/12.zsh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>curl -fsS --max-time 10 -o /dev/null -w 'Health HTTP %{http_code}\n' http://127.0.0.1:8010/health &amp;&amp;
+  phase54_measure on &amp;&amp;
+  phase54_compare
+</code></pre></div></details>
 <p>The final table pairs OFF / ON. Positive milliseconds saved means the median
 warm TTFT was lower with APC. Inspect any warnings before drawing conclusions.
 Five trials demonstrate the mechanism. If results are noisy, use a new
@@ -386,10 +386,10 @@ Stop the last server with Control-C when finished.</p>
 <p>The pair folder contains a server log per launch, the exact input IDs,
 each response, metrics before and after every generation, both summaries
 and <code>comparison.json</code>. The following commands only read saved files.</p>
-<div class="snippet"><div><span>zsh</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>cat<span class="w"> </span><span class="s2">"</span><span class="nv">$PHASE54_DIR</span><span class="s2">/on/01-warm.json"</span>
-cat<span class="w"> </span><span class="s2">"</span><span class="nv">$PHASE54_DIR</span><span class="s2">/off/01-warm.json"</span>
-cat<span class="w"> </span><span class="s2">"</span><span class="nv">$PHASE54_DIR</span><span class="s2">/comparison.json"</span>
-</code></pre></div>
+<details class="work-step"><summary>View code · zsh · 13</summary><div class="snippet"><div><span>zsh</span><a download="kv-cache-13.zsh" href="../commands/labs/kv-cache/13.zsh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>cat "$PHASE54_DIR/on/01-warm.json"
+cat "$PHASE54_DIR/off/01-warm.json"
+cat "$PHASE54_DIR/comparison.json"
+</code></pre></div></details>
 <ol>
 <li><strong>Hit tokens.</strong> Take the increase in <code>vllm:prefix_cache_hits_total</code>.
 Check against <code>vllm:prompt_tokens_cached_total</code> and, where available,
@@ -478,37 +478,37 @@ mismatch between hit counters appears as a warning in the comparison.</p>
 </table></div>
 <p>First predict the units. The Metal example used 16 positions per block. The CPU attention backend rejected that size at startup and required a multiple of 32. Doubling positions per block doubles the bytes per block to 384 KiB here. Our shared 1,024 positions therefore span <strong>32 CPU blocks</strong>. The number of positions is unchanged.</p>
 <p>Use an empty output folder. The server binds to localhost. This command downloads the public model with a pinned revision using the earlier lab environment. Check that Docker has enough memory for a 7 GiB container and that port 18010 is free. The image is specific to the supported Linux CPU platform. Record the digest after pulling.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="nb">export</span><span class="w"> </span><span class="nv">WORKBOOK</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/inference-learning-workbook"</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">ENGINE_LAB</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/Projects/learning/inference-lab/engine-lab"</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">CPU_MODEL</span><span class="o">=</span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/models/qwen05-hf"</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">PHASE54_MODEL_ROOT</span><span class="o">=</span>/models/qwen05-hf<span class="w"> </span><span class="nv">PHASE54_PORT</span><span class="o">=</span><span class="m">18010</span><span class="w"> </span><span class="nv">PHASE54_BLOCK</span><span class="o">=</span><span class="m">32</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">PHASE54_BYTES</span><span class="o">=</span><span class="m">268435456</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">PAIR</span><span class="o">=</span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/evidence/kv/phase54-cpu-</span><span class="k">$(</span>date<span class="w"> </span>+%Y%m%dT%H%M%S<span class="k">)</span><span class="s2">"</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">TOOLS</span><span class="o">=</span><span class="s2">"</span><span class="nv">$WORKBOOK</span><span class="s2">/assets/engine-labs"</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">LAB_PY</span><span class="o">=</span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/.venv-metal313/bin/python"</span>
-mkdir<span class="w"> </span>-p<span class="w"> </span><span class="s2">"</span><span class="nv">$PAIR</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$CPU_MODEL</span><span class="s2">"</span>
-<span class="s2">"</span><span class="nv">$LAB_PY</span><span class="s2">"</span><span class="w"> </span>-<span class="w"> </span><span class="s">&lt;&lt;'PY'</span>
-<span class="s">import os</span>
-<span class="s">from huggingface_hub import snapshot_download</span>
-<span class="s">snapshot_download("Qwen/Qwen2.5-0.5B-Instruct",</span>
-<span class="s">    revision="7ae557604adf67be50417f59c2c2f167def9a775",</span>
-<span class="s">    local_dir=os.environ["CPU_MODEL"],</span>
-<span class="s">    allow_patterns=["*.json","*.safetensors","*.txt","LICENSE"])</span>
-<span class="s">PY</span>
-docker<span class="w"> </span>pull<span class="w"> </span>--platform<span class="w"> </span>linux/arm64<span class="w"> </span>vllm/vllm-openai-cpu:v0.35.0
-docker<span class="w"> </span>image<span class="w"> </span>inspect<span class="w"> </span>vllm/vllm-openai-cpu:v0.35.0<span class="w"> </span>--format<span class="w"> </span><span class="s1">'{{.RepoDigests}}'</span>
-</code></pre></div>
-<p>The recorded image digest was <code>sha256:b7ab9181b53ef5c88629acc750b1a701658b92aa10c4d916cca53d7282308710</code>. In the measurement terminal keep the exports above. For the server terminal copy the same <code>CPU_MODEL</code>, <code>TOOLS</code> and <code>PHASE54_PORT</code>. Read <a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/assets/engine-labs/cpu_engine.sh">the launcher</a> first.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>sh<span class="w"> </span><span class="s2">"</span><span class="nv">$TOOLS</span><span class="s2">/cpu_engine.sh"</span><span class="w"> </span>off
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 14</summary><div class="snippet"><div><span>bash</span><a download="kv-cache-14.sh" href="../commands/labs/kv-cache/14.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>export WORKBOOK="$HOME/inference-learning-workbook"
+export ENGINE_LAB="$HOME/Projects/learning/inference-lab/engine-lab"
+export CPU_MODEL="$ENGINE_LAB/models/qwen05-hf"
+export PHASE54_MODEL_ROOT=/models/qwen05-hf PHASE54_PORT=18010 PHASE54_BLOCK=32
+export PHASE54_BYTES=268435456
+export PAIR="$ENGINE_LAB/evidence/kv/phase54-cpu-$(date +%Y%m%dT%H%M%S)"
+export TOOLS="$WORKBOOK/assets/engine-labs"
+export LAB_PY="$ENGINE_LAB/.venv-metal313/bin/python"
+mkdir -p "$PAIR" "$CPU_MODEL"
+"$LAB_PY" - &lt;&lt;'PY'
+import os
+from huggingface_hub import snapshot_download
+snapshot_download("Qwen/Qwen2.5-0.5B-Instruct",
+    revision="7ae557604adf67be50417f59c2c2f167def9a775",
+    local_dir=os.environ["CPU_MODEL"],
+    allow_patterns=["*.json","*.safetensors","*.txt","LICENSE"])
+PY
+docker pull --platform linux/arm64 vllm/vllm-openai-cpu:v0.35.0
+docker image inspect vllm/vllm-openai-cpu:v0.35.0 --format '{{.RepoDigests}}'
+</code></pre></div></details>
+<p>The recorded image digest was <code>sha256:b7ab9181b53ef5c88629acc750b1a701658b92aa10c4d916cca53d7282308710</code>. In the measurement terminal keep the exports above. For the server terminal copy the same <code>CPU_MODEL</code>, <code>TOOLS</code> and <code>PHASE54_PORT</code>. Read <a href="../code/files/lab/inference-learning-workbook/assets/engine-labs/cpu_engine.sh.html">the launcher</a> first.</p>
+<details class="work-step"><summary>View code · bash · 15</summary><div class="snippet"><div><span>bash</span><a download="kv-cache-15.sh" href="../commands/labs/kv-cache/15.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>sh "$TOOLS/cpu_engine.sh" off
+</code></pre></div></details>
 <p>After startup, run in the measurement terminal.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>curl<span class="w"> </span>-fsS<span class="w"> </span>http://127.0.0.1:18010/health
-<span class="s2">"</span><span class="nv">$LAB_PY</span><span class="s2">"</span><span class="w"> </span>-B<span class="w"> </span><span class="s2">"</span><span class="nv">$TOOLS</span><span class="s2">/prefix_compare.py"</span><span class="w"> </span>--pair<span class="w"> </span><span class="s2">"</span><span class="nv">$PAIR</span><span class="s2">"</span><span class="w"> </span>off
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 16</summary><div class="snippet"><div><span>bash</span><a download="kv-cache-16.sh" href="../commands/labs/kv-cache/16.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>curl -fsS http://127.0.0.1:18010/health
+"$LAB_PY" -B "$TOOLS/prefix_compare.py" --pair "$PAIR" off
+</code></pre></div></details>
 <p>Wait for the OFF summary. Stop only that foreground container with Control-C. Run <code>sh "$TOOLS/cpu_engine.sh" on</code> in the server terminal, wait for health, then measure. Do not send a test prompt before either series. The helper requires clean prompt counters.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="s2">"</span><span class="nv">$LAB_PY</span><span class="s2">"</span><span class="w"> </span>-B<span class="w"> </span><span class="s2">"</span><span class="nv">$TOOLS</span><span class="s2">/prefix_compare.py"</span><span class="w"> </span>--pair<span class="w"> </span><span class="s2">"</span><span class="nv">$PAIR</span><span class="s2">"</span><span class="w"> </span>on
-<span class="s2">"</span><span class="nv">$LAB_PY</span><span class="s2">"</span><span class="w"> </span>-B<span class="w"> </span><span class="s2">"</span><span class="nv">$TOOLS</span><span class="s2">/prefix_compare.py"</span><span class="w"> </span>--pair<span class="w"> </span><span class="s2">"</span><span class="nv">$PAIR</span><span class="s2">"</span><span class="w"> </span>compare
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 17</summary><div class="snippet"><div><span>bash</span><a download="kv-cache-17.sh" href="../commands/labs/kv-cache/17.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>"$LAB_PY" -B "$TOOLS/prefix_compare.py" --pair "$PAIR" on
+"$LAB_PY" -B "$TOOLS/prefix_compare.py" --pair "$PAIR" compare
+</code></pre></div></details>
 <p>Each pair below gives <strong>off / on</strong>. Values are medians over five requests per cell. TTFT is the change in the server time-to-first-token sum for exactly one completed observation. The client clock stops at first nonempty streamed text.</p>
 <div class="table" tabindex="0"><table>
 <thead>
@@ -553,28 +553,28 @@ docker<span class="w"> </span>image<span class="w"> </span>inspect<span class="w
 </table></div>
 <p>Read the second row from left to right. Incoming length is 1,032. With reuse enabled, the prefix lookup finds 1,024 positions, so only eight fresh inputs go through prefill. The engine still produces 16 new outputs. There was no lookup of a saved answer. Both modes maintain KV state <strong>inside</strong> the ongoing generation. The switch controls whether a <strong>later</strong> request can use complete prefix blocks from earlier work.</p>
 <p>Now look at the last row. It also got a little faster, yet the counters recorded zero hits. This is why the timing alone would be misleading. We ran OFF first, ON second, on one host, with five repetitions. This large change in the warm row is specific to this workload. It cannot predict a production speedup or the speed of an Apple GPU.</p>
-<p>Open the <a href="../lab/inference-results/phase05/comparison.json">comparison</a>, <a href="../lab/inference-results/phase05/off.json">OFF trials</a> and <a href="../lab/inference-results/phase05/on.json">ON trials</a>. The decision rule and controls follow <a href="https://docs.vllm.ai/en/latest/features/automatic_prefix_caching/">vLLM's explanation of automatic prefix caching</a> and its <a href="https://docs.vllm.ai/en/latest/design/prefix_caching/">prefix design</a>.</p>
+<p>Open the <a href="../code/files/lab/inference-results/phase05/comparison.json.html">comparison</a>, <a href="../code/files/lab/inference-results/phase05/off.json.html">OFF trials</a> and <a href="../code/files/lab/inference-results/phase05/on.json.html">ON trials</a>. The decision rule and controls follow <a href="https://docs.vllm.ai/en/latest/features/automatic_prefix_caching/">vLLM's explanation of automatic prefix caching</a> and its <a href="https://docs.vllm.ai/en/latest/design/prefix_caching/">prefix design</a>.</p>
 <h3 id="optional-raw-text-inputs-for-later-exercises">Optional raw-text inputs for later exercises<a aria-label="Link to Optional raw-text inputs for later exercises" class="anchor" href="#optional-raw-text-inputs-for-later-exercises">#</a></h3>
 <p>The paired Mac lab above saves IDs directly. The pressure and Linux
 extension exercises also use these independent text examples. Create
 them only when continuing to those exercises.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>python3<span class="w"> </span>-<span class="w"> </span><span class="s">&lt;&lt;'PY'</span>
-<span class="s">import os</span>
-<span class="s">from pathlib import Path</span>
-<span class="s">d = Path(os.environ['ENGINE_LAB']) / 'evidence' / 'kv'</span>
-<span class="s">prefix = ' '.join(f'Record {i}: a red box contains three blue tokens.' for i in range(65))</span>
-<span class="s">(d / 'cold.txt').write_text(prefix + '\nQuestion: summarize the records in six words.')</span>
-<span class="s">(d / 'warm.txt').write_text(prefix + '\nQuestion: describe the boxes in six words.')</span>
-<span class="s">(d / 'early-change.txt').write_text(prefix.replace('Record', 'Changed', 1) + '\nQuestion: summarize the records in six words.')</span>
-<span class="s">(d / 'unrelated.txt').write_text(' '.join(f'Topic {i}: green birds cross the quiet valley.' for i in range(65)) + '\nGive a six-word summary.')</span>
-<span class="s">PY</span>
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 18</summary><div class="snippet"><div><span>bash</span><a download="kv-cache-18.sh" href="../commands/labs/kv-cache/18.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>python3 - &lt;&lt;'PY'
+import os
+from pathlib import Path
+d = Path(os.environ['ENGINE_LAB']) / 'evidence' / 'kv'
+prefix = ' '.join(f'Record {i}: a red box contains three blue tokens.' for i in range(65))
+(d / 'cold.txt').write_text(prefix + '\nQuestion: summarize the records in six words.')
+(d / 'warm.txt').write_text(prefix + '\nQuestion: describe the boxes in six words.')
+(d / 'early-change.txt').write_text(prefix.replace('Record', 'Changed', 1) + '\nQuestion: summarize the records in six words.')
+(d / 'unrelated.txt').write_text(' '.join(f'Topic {i}: green birds cross the quiet valley.' for i in range(65)) + '\nGive a six-word summary.')
+PY
+</code></pre></div></details>
 <h2 id="55-apply-bounded-cache-pressure">5.5 Apply bounded cache pressure<a aria-label="Link to 5.5 Apply bounded cache pressure" class="anchor" href="#55-apply-bounded-cache-pressure">#</a></h2>
 <h3 id="what-survived-a-32-mib-pool">What survived a 32 MiB pool?<a aria-label="Link to What survived a 32 MiB pool?" class="anchor" href="#what-survived-a-32-mib-pool">#</a></h3>
-<p>For a repeat of the measured CPU run, stop the comparison server after both summaries. Keep its model, block size, and port. In the server terminal launch <code>sh "$TOOLS/cpu_engine.sh" pressure</code>. In the other terminal use the <a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/assets/engine-labs/pressure_probe.py">pressure probe</a>.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="nb">export</span><span class="w"> </span><span class="nv">PRESSURE_DIR</span><span class="o">=</span><span class="s2">"</span><span class="nv">$PAIR</span><span class="s2">/pressure"</span>
-<span class="nv">PHASE54_BYTES</span><span class="o">=</span><span class="m">33554432</span><span class="w"> </span><span class="s2">"</span><span class="nv">$LAB_PY</span><span class="s2">"</span><span class="w"> </span>-B<span class="w"> </span><span class="s2">"</span><span class="nv">$TOOLS</span><span class="s2">/pressure_probe.py"</span>
-</code></pre></div>
+<p>For a repeat of the measured CPU run, stop the comparison server after both summaries. Keep its model, block size, and port. In the server terminal launch <code>sh "$TOOLS/cpu_engine.sh" pressure</code>. In the other terminal use the <a href="../code/files/lab/inference-learning-workbook/assets/engine-labs/pressure_probe.py.html">pressure probe</a>.</p>
+<details class="work-step"><summary>View code · bash · 19</summary><div class="snippet"><div><span>bash</span><a download="kv-cache-19.sh" href="../commands/labs/kv-cache/19.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>export PRESSURE_DIR="$PAIR/pressure"
+PHASE54_BYTES=33554432 "$LAB_PY" -B "$TOOLS/pressure_probe.py"
+</code></pre></div></details>
 <p>The engine reported 2,720 physical positions. Dividing 32 MiB by 384 KiB also gives 85 complete blocks. A reserved null block leaves 84 for ordinary use under this allocator. We sent all requests sequentially, with eight output tokens each.</p>
 <div class="table" tabindex="0"><table>
 <thead>
@@ -618,27 +618,27 @@ them only when continuing to those exercises.</p>
 </tr>
 </tbody>
 </table></div>
-<p>The <a href="../lab/inference-results/phase05/pressure.json">measured trace</a> shows that reuse was lost. It does not identify the exact instant each physical block was reassigned. Reusing a prefix requires a continuous compatible chain starting at the beginning. Losing the first block alone can be enough to lose the hit.</p>
+<p>The <a href="../code/files/lab/inference-results/phase05/pressure.json.html">measured trace</a> shows that reuse was lost. It does not identify the exact instant each physical block was reassigned. Reusing a prefix requires a continuous compatible chain starting at the beginning. Losing the first block alone can be enough to lose the hit.</p>
 <p>Stop the pressure server. The following manual variation uses different example documents. Follow it only for additional practice.</p>
 <h3 id="manual-metal-variation">Manual Metal variation<a aria-label="Link to Manual Metal variation" class="anchor" href="#manual-metal-variation">#</a></h3>
 <p>We want to stress a deliberately small cache, not make macOS swap. Stop only the foreground lab engine. Restart its same command with <code>--kv-cache-memory-bytes 33554432</code> (32 MiB), <code>--max-num-seqs 2</code>, and all other settings unchanged. Save the full command and a new log. If startup rejects that capacity for the model/context, retain the previous working budget and mark this variation unsupported.</p>
 <p>First seed the original cold prefix once. Then prepare twelve unrelated prefixes:</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>python3<span class="w"> </span>-<span class="w"> </span><span class="s">&lt;&lt;'PY'</span>
-<span class="s">import os</span>
-<span class="s">from pathlib import Path</span>
-<span class="s">d = Path(os.environ['ENGINE_LAB']) / 'evidence' / 'kv'</span>
-<span class="s">for i in range(12):</span>
-<span class="s">    text = f'UNIQUE-{i}. ' + ' '.join(f'Case{i} record{j} holds a small object.' for j in range(70))</span>
-<span class="s">    (d / f'pressure-{i:02d}.txt').write_text(text + '\nSummarize in six words.')</span>
-<span class="s">PY</span>
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 20</summary><div class="snippet"><div><span>bash</span><a download="kv-cache-20.sh" href="../commands/labs/kv-cache/20.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>python3 - &lt;&lt;'PY'
+import os
+from pathlib import Path
+d = Path(os.environ['ENGINE_LAB']) / 'evidence' / 'kv'
+for i in range(12):
+    text = f'UNIQUE-{i}. ' + ' '.join(f'Case{i} record{j} holds a small object.' for j in range(70))
+    (d / f'pressure-{i:02d}.txt').write_text(text + '\nSummarize in six words.')
+PY
+</code></pre></div></details>
 <p>Run each file sequentially with the helper, keeping output at eight tokens:</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="k">for</span><span class="w"> </span>i<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="m">00</span><span class="w"> </span><span class="m">01</span><span class="w"> </span><span class="m">02</span><span class="w"> </span><span class="m">03</span><span class="w"> </span><span class="m">04</span><span class="w"> </span><span class="m">05</span><span class="w"> </span><span class="m">06</span><span class="w"> </span><span class="m">07</span><span class="w"> </span><span class="m">08</span><span class="w"> </span><span class="m">09</span><span class="w"> </span><span class="m">10</span><span class="w"> </span><span class="m">11</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
-<span class="w">  </span><span class="k">if</span><span class="w"> </span>!<span class="w"> </span>python3<span class="w"> </span><span class="s2">"</span><span class="nv">$WORKBOOK</span><span class="s2">/assets/engine-labs/http_probe.py"</span><span class="w"> </span>--mode<span class="w"> </span>completion<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--prompt-file<span class="w"> </span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/evidence/kv/pressure-</span><span class="nv">$i</span><span class="s2">.txt"</span><span class="w"> </span>--max-tokens<span class="w"> </span><span class="m">8</span><span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--label<span class="w"> </span><span class="s2">"pressure-</span><span class="nv">$i</span><span class="s2">"</span><span class="w"> </span>--output<span class="w"> </span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/evidence/kv/pressure-</span><span class="nv">$i</span><span class="s2">.jsonl"</span><span class="p">;</span><span class="w"> </span><span class="k">then</span><span class="w"> </span><span class="k">break</span><span class="p">;</span><span class="w"> </span><span class="k">fi</span>
-<span class="k">done</span>
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 21</summary><div class="snippet"><div><span>bash</span><a download="kv-cache-21.sh" href="../commands/labs/kv-cache/21.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>for i in 00 01 02 03 04 05 06 07 08 09 10 11; do
+  if ! python3 "$WORKBOOK/assets/engine-labs/http_probe.py" --mode completion \
+    --prompt-file "$ENGINE_LAB/evidence/kv/pressure-$i.txt" --max-tokens 8 \
+    --label "pressure-$i" --output "$ENGINE_LAB/evidence/kv/pressure-$i.jsonl"; then break; fi
+done
+</code></pre></div></details>
 <p>Stop on an error. Sum the observed prompt-token usage and compare it with the capacity estimated from the actual KV layout. Then probe the original prefix again with fresh before/after metrics and a new output filename. Did its reusable prefix shrink? Did waiting or eviction indicators change? If the accumulated token footprint never exceeded capacity, the experiment did not establish cache pressure. Increase only the number of bounded sequential prompts after calculating the remaining budget, not context length or RAM consumption blindly.</p>
 <p>Restore the Phase 4 256 MiB launch settings after this section. Do not carry an intentionally constrained cache into engine comparisons without labeling it.</p>
 <h3 id="when-two-live-sequences-fill-the-pool">When two live sequences fill the pool<a aria-label="Link to When two live sequences fill the pool" class="anchor" href="#when-two-live-sequences-fill-the-pool">#</a></h3>
@@ -666,32 +666,32 @@ writer exits before reader starts                   v
 <p><strong>Why leave out position 37?</strong> The cache contains the attention state for earlier positions. It does not contain the final vocabulary scores. Holding back one prompt token gives the receiver an input whose forward pass produces the scores for the first answer token. No answer token crosses the boundary. This is one deliberate handoff design. Other protocols can send a sampled first token alongside a fully populated prompt cache.</p>
 <h4 id="run-the-handoff">Run the handoff<a aria-label="Link to Run the handoff" class="anchor" href="#run-the-handoff">#</a></h4>
 <p>Open a terminal in the workbook root containing <code>assets/</code>. The script uses the local Phase 3 Python environment, checkpoint and tokenizer evidence. It checks the prompt against the original token IDs. A new directory on every run prevents mixing results.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="nb">export</span><span class="w"> </span><span class="nv">WORKBOOK</span><span class="o">=</span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">"</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">LEARN_ROOT</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/Projects/learning/inference-lab"</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">PHASE3</span><span class="o">=</span><span class="s2">"</span><span class="nv">$LEARN_ROOT</span><span class="s2">/inference-foundations"</span>
-mkdir<span class="w"> </span>-p<span class="w"> </span><span class="s2">"</span><span class="nv">$LEARN_ROOT</span><span class="s2">/engine-lab/evidence/kv"</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">HANDOFF</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>mktemp<span class="w"> </span>-d<span class="w"> </span><span class="s2">"</span><span class="nv">$LEARN_ROOT</span><span class="s2">/engine-lab/evidence/kv/transfer-XXXXXX"</span><span class="k">)</span><span class="s2">"</span>
-<span class="nv">HF_HUB_OFFLINE</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="s2">"</span><span class="nv">$PHASE3</span><span class="s2">/.venv/bin/python"</span><span class="w"> </span>-B<span class="w"> </span><span class="s2">"</span><span class="nv">$WORKBOOK</span><span class="s2">/assets/phase-05/transfer.py"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--phase3<span class="w"> </span><span class="s2">"</span><span class="nv">$PHASE3</span><span class="s2">"</span><span class="w"> </span>--out<span class="w"> </span><span class="s2">"</span><span class="nv">$HANDOFF</span><span class="s2">"</span>
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 23</summary><div class="snippet"><div><span>bash</span><a download="kv-cache-23.sh" href="../commands/labs/kv-cache/23.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>export WORKBOOK="$PWD"
+export LEARN_ROOT="$HOME/Projects/learning/inference-lab"
+export PHASE3="$LEARN_ROOT/inference-foundations"
+mkdir -p "$LEARN_ROOT/engine-lab/evidence/kv"
+export HANDOFF="$(mktemp -d "$LEARN_ROOT/engine-lab/evidence/kv/transfer-XXXXXX")"
+HF_HUB_OFFLINE=1 "$PHASE3/.venv/bin/python" -B "$WORKBOOK/assets/phase-05/transfer.py" \
+  --phase3 "$PHASE3" --out "$HANDOFF"
+</code></pre></div></details>
 <p>The parent launches the writer and waits for a clean exit before launching the reader. The two child processes load the same local weights independently. The reader reconstructs a <a href="https://huggingface.co/docs/transformers/en/cache_explanation">Transformers cache</a> from the <a href="https://huggingface.co/docs/safetensors/en/api/torch">Safetensors file</a>, consumes one fresh position at a time and checks each prediction against a separate full-prefix calculation. The script removes its temporary tensor bundle and keeps the report.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>python3<span class="w"> </span>-<span class="w"> </span><span class="s2">"</span><span class="nv">$HANDOFF</span><span class="s2">/roundtrip.json"</span><span class="w"> </span><span class="s">&lt;&lt;'PY'</span>
-<span class="s">import json, sys</span>
-<span class="s">report = json.load(open(sys.argv[1]))</span>
-<span class="s">writer, reader = report["writer"], report["reader"]</span>
-<span class="s">print("Writer and reader PIDs", writer["writer_pid"], reader["reader_pid"])</span>
-<span class="s">print("Writer exited first", report["writer_exited_before_reader_launch"])</span>
-<span class="s">print("Bytes in tensors and file", writer["tensor_payload_bytes"], writer["safetensors_file_bytes"])</span>
-<span class="s">print("Rejected controls", reader["rejected_controls"])</span>
-<span class="s">print("step  KV before  fresh  KV after  reference  selected token ID")</span>
-<span class="s">for row in reader["trace"]:</span>
-<span class="s">    print(row["step"], row["cached_before"], row["new_input_positions"],</span>
-<span class="s">          row["cached_after"], row["reference_positions"], row["selected_id"], sep="\t")</span>
-<span class="s">print("Identical token IDs", reader["restored_ids"] == reader["reference_ids"])</span>
-<span class="s">print("Largest logit gap", reader["max_abs_logit_difference"])</span>
-<span class="s">print("Text", reader["decoded_text"])</span>
-<span class="s">PY</span>
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 24</summary><div class="snippet"><div><span>bash</span><a download="kv-cache-24.sh" href="../commands/labs/kv-cache/24.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>python3 - "$HANDOFF/roundtrip.json" &lt;&lt;'PY'
+import json, sys
+report = json.load(open(sys.argv[1]))
+writer, reader = report["writer"], report["reader"]
+print("Writer and reader PIDs", writer["writer_pid"], reader["reader_pid"])
+print("Writer exited first", report["writer_exited_before_reader_launch"])
+print("Bytes in tensors and file", writer["tensor_payload_bytes"], writer["safetensors_file_bytes"])
+print("Rejected controls", reader["rejected_controls"])
+print("step  KV before  fresh  KV after  reference  selected token ID")
+for row in reader["trace"]:
+    print(row["step"], row["cached_before"], row["new_input_positions"],
+          row["cached_after"], row["reference_positions"], row["selected_id"], sep="\t")
+print("Identical token IDs", reader["restored_ids"] == reader["reference_ids"])
+print("Largest logit gap", reader["max_abs_logit_difference"])
+print("Text", reader["decoded_text"])
+PY
+</code></pre></div></details>
 <h4 id="read-the-evidence-in-order">Read the evidence in order<a aria-label="Link to Read the evidence in order" class="anchor" href="#read-the-evidence-in-order">#</a></h4>
 <ol>
 <li><strong>Check the process boundary.</strong> The recorded run used writer PID 869 and reader PID 898. Your IDs will differ. The launch order matters more than the numbers. The writer had already exited, so its Python objects were unavailable to the reader.</li>
@@ -748,28 +748,28 @@ mkdir<span class="w"> </span>-p<span class="w"> </span><span class="s2">"</span>
 <p>This section is hardware-gated. It has not been run in your Mac lab. The current LMCache installation documentation targets Linux and supported accelerator/runtime combinations. A package import does not prove model-layout and connector compatibility. Its current quickstart uses a standalone multiprocess service and <code>LMCacheMPConnector</code>; older articles describing only in-process <code>LMCacheConnectorV1</code> are a different versioned design. <a href="https://docs.lmcache.ai/getting_started/installation.html">Installation</a>, <a href="https://docs.lmcache.ai/getting_started/compatibility.html">compatibility layers</a></p>
 <p>Use an authorized, otherwise idle Linux NVIDIA GPU host with Docker GPU support and the unconverted <code>qwen05-hf</code> snapshot from Phase 4. Copy the workbook there, set <code>WORKBOOK</code> to its actual Linux path, and prepare section 5.3's synthetic prompt files there. Reserve disk for a large CUDA image, at least 1 GiB of host cache RAM plus engine overhead, and confirm ports 5555, 8080, and 8010 are unused. This host should not simultaneously run our Semantic Router management listener on 8080. Do not run these Linux host-network commands in the Mac branch.</p>
 <p>Select the official integrated image once, record its immutable digest, and inspect its actual runtime tuple:</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>docker<span class="w"> </span>pull<span class="w"> </span>lmcache/vllm-openai:latest
-<span class="nb">export</span><span class="w"> </span><span class="nv">LMCACHE_IMAGE</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>docker<span class="w"> </span>image<span class="w"> </span>inspect<span class="w"> </span>--format<span class="w"> </span><span class="s1">'{{index .RepoDigests 0}}'</span><span class="w"> </span>lmcache/vllm-openai:latest<span class="k">)</span><span class="s2">"</span>
-<span class="nb">printf</span><span class="w"> </span><span class="s1">'%s\n'</span><span class="w"> </span><span class="s2">"</span><span class="nv">$LMCACHE_IMAGE</span><span class="s2">"</span><span class="w"> </span>&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/evidence/kv/lmcache-image-digest.txt"</span>
-docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>--entrypoint<span class="w"> </span>python<span class="w"> </span><span class="s2">"</span><span class="nv">$LMCACHE_IMAGE</span><span class="s2">"</span><span class="w"> </span>-c<span class="w"> </span><span class="s1">'import importlib.metadata as m; print({n:m.version(n) for n in ["vllm","lmcache","torch"]})'</span>
-docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>--entrypoint<span class="w"> </span>lmcache<span class="w"> </span><span class="s2">"</span><span class="nv">$LMCACHE_IMAGE</span><span class="s2">"</span><span class="w"> </span>server<span class="w"> </span>--help<span class="w"> </span>&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/evidence/kv/lmcache-server-help.txt"</span>
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 25</summary><div class="snippet"><div><span>bash</span><a download="kv-cache-25.sh" href="../commands/labs/kv-cache/25.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>docker pull lmcache/vllm-openai:latest
+export LMCACHE_IMAGE="$(docker image inspect --format '{{index .RepoDigests 0}}' lmcache/vllm-openai:latest)"
+printf '%s\n' "$LMCACHE_IMAGE" &gt; "$ENGINE_LAB/evidence/kv/lmcache-image-digest.txt"
+docker run --rm --entrypoint python "$LMCACHE_IMAGE" -c 'import importlib.metadata as m; print({n:m.version(n) for n in ["vllm","lmcache","torch"]})'
+docker run --rm --entrypoint lmcache "$LMCACHE_IMAGE" server --help &gt; "$ENGINE_LAB/evidence/kv/lmcache-server-help.txt"
+</code></pre></div></details>
 <p>Do not upgrade individual packages inside that image. This is a candidate integration tuple until you prove store and cross-process retrieval for this exact model. The explicit external connector below requires vLLM 0.20.0 or newer; stop if the recorded version is older. <a href="https://docs.lmcache.ai/getting_started/compatibility.html">Connector version boundary</a></p>
 <p>In <strong>Terminal C</strong>, repeat the workspace exports from this chapter, load <code>LMCACHE_IMAGE</code> from its saved digest file, then start a small standalone cache service and leave it running:</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="nb">export</span><span class="w"> </span><span class="nv">LMCACHE_IMAGE</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>cat<span class="w"> </span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/evidence/kv/lmcache-image-digest.txt"</span><span class="k">)</span><span class="s2">"</span>
-docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>--name<span class="w"> </span>inference-lab-kv-store<span class="w"> </span>--gpus<span class="w"> </span>all<span class="w"> </span>--network<span class="w"> </span>host<span class="w"> </span>--ipc<span class="w"> </span>host<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--entrypoint<span class="w"> </span>lmcache<span class="w"> </span><span class="s2">"</span><span class="nv">$LMCACHE_IMAGE</span><span class="s2">"</span><span class="w"> </span>server<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--host<span class="w"> </span><span class="m">127</span>.0.0.1<span class="w"> </span>--port<span class="w"> </span><span class="m">5555</span><span class="w"> </span>--l1-size-gb<span class="w"> </span><span class="m">1</span><span class="w"> </span>--eviction-policy<span class="w"> </span>LRU<span class="w"> </span>--chunk-size<span class="w"> </span><span class="m">16</span>
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 26</summary><div class="snippet"><div><span>bash</span><a download="kv-cache-26.sh" href="../commands/labs/kv-cache/26.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>export LMCACHE_IMAGE="$(cat "$ENGINE_LAB/evidence/kv/lmcache-image-digest.txt")"
+docker run --rm --name inference-lab-kv-store --gpus all --network host --ipc host \
+  --entrypoint lmcache "$LMCACHE_IMAGE" server \
+  --host 127.0.0.1 --port 5555 --l1-size-gb 1 --eviction-policy LRU --chunk-size 16
+</code></pre></div></details>
 <p>In <strong>Terminal A</strong>, repeat those workspace exports and load the saved image digest, then start the engine with your local HF snapshot read-only:</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="nb">export</span><span class="w"> </span><span class="nv">LMCACHE_IMAGE</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>cat<span class="w"> </span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/evidence/kv/lmcache-image-digest.txt"</span><span class="k">)</span><span class="s2">"</span>
-docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>--name<span class="w"> </span>inference-lab-kv-engine<span class="w"> </span>--gpus<span class="w"> </span>all<span class="w"> </span>--network<span class="w"> </span>host<span class="w"> </span>--ipc<span class="w"> </span>host<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-v<span class="w"> </span><span class="s2">"</span><span class="nv">$ENGINE_LAB</span><span class="s2">/models/qwen05-hf:/models/lab-model:ro"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--entrypoint<span class="w"> </span>vllm<span class="w"> </span><span class="s2">"</span><span class="nv">$LMCACHE_IMAGE</span><span class="s2">"</span><span class="w"> </span>serve<span class="w"> </span>/models/lab-model<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--host<span class="w"> </span><span class="m">127</span>.0.0.1<span class="w"> </span>--port<span class="w"> </span><span class="m">8010</span><span class="w"> </span>--served-model-name<span class="w"> </span>lab-engine<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--max-model-len<span class="w"> </span><span class="m">2048</span><span class="w"> </span>--max-num-seqs<span class="w"> </span><span class="m">2</span><span class="w"> </span>--kv-cache-memory-bytes<span class="w"> </span><span class="m">268435456</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--kv-transfer-config<span class="w"> </span><span class="s1">'{"kv_connector":"LMCacheMPConnector","kv_connector_module_path":"lmcache.integration.vllm.lmcache_mp_connector","kv_role":"kv_both","kv_connector_extra_config":{"lmcache.mp.host":"127.0.0.1","lmcache.mp.port":5555}}'</span>
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 27</summary><div class="snippet"><div><span>bash</span><a download="kv-cache-27.sh" href="../commands/labs/kv-cache/27.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>export LMCACHE_IMAGE="$(cat "$ENGINE_LAB/evidence/kv/lmcache-image-digest.txt")"
+docker run --rm --name inference-lab-kv-engine --gpus all --network host --ipc host \
+  -v "$ENGINE_LAB/models/qwen05-hf:/models/lab-model:ro" \
+  --entrypoint vllm "$LMCACHE_IMAGE" serve /models/lab-model \
+  --host 127.0.0.1 --port 8010 --served-model-name lab-engine \
+  --max-model-len 2048 --max-num-seqs 2 --kv-cache-memory-bytes 268435456 \
+  --kv-transfer-config '{"kv_connector":"LMCacheMPConnector","kv_connector_module_path":"lmcache.integration.vllm.lmcache_mp_connector","kv_role":"kv_both","kv_connector_extra_config":{"lmcache.mp.host":"127.0.0.1","lmcache.mp.port":5555}}'
+</code></pre></div></details>
 <p>These flags adapt the official MP quickstart to a small lab. Confirm the exact connector module in startup logs. <a href="https://docs.lmcache.ai/getting_started/quickstart.html">MP quickstart</a></p>
 <p>After health and one real response succeed, run the cold prefix from 5.3 and observe server store events. Stop <strong>only Terminal A</strong>, leaving Terminal C alive, and restart A with the identical command. Run the warm prefix with a new suffix. Engine-local KV from the old process is now gone. Require nonzero retrieval evidence in the still-running external server, along with correct generated output. Otherwise you have not demonstrated external reuse.</p>
 <p>Record transfer bytes/time and generated output in cold, in-process warm, and cross-process warm cases. Transferring a short prefix can cost more than recomputing it. A lower latency by itself cannot establish where the state came from. Test a different model or identity only in a separate explicitly configured cache namespace; do not manufacture a cache hit across incompatible tensors.</p>

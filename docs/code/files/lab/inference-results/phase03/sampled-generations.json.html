@@ -1,0 +1,1210 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>sampled-generations.json · Inside Inference</title><meta name="description" content="sampled-generations.json · Code and data from Inside Inference"><meta name="author" content="Sharan Harsoor">
+<link rel="canonical" href="https://sharanharsoor.github.io/inside-inference/code/files/lab/inference-results/phase03/sampled-generations.json.html"><meta property="og:title" content="sampled-generations.json · Inside Inference"><meta property="og:type" content="article"><meta property="og:description" content="sampled-generations.json · Code and data from Inside Inference">
+<link rel="icon" href="../../../../../theme/mark.svg"><link rel="preload" href="../../../../../theme/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../../theme/reader.css"><link rel="stylesheet" href="../../../../../theme/code.css">
+<script defer src="../../../../../theme/read.js"></script></head><body data-root="../../../../../">
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast wide"><a class="brand" href="../../../../../index.html"><img width="32" height="32" alt="" src="../../../../../theme/mark.svg">Inside Inference</a><nav aria-label="Main"><a  href="../../../../../index.html#chapters">Chapters</a><a  href="../../../../../field-notes.html">Field notes</a><a  href="../../../../../laboratory.html">Labs</a><a  href="../../../../../about.html">About</a></nav>
+<div class="actions"><button data-search title="Search (⌘ K or Ctrl K)" aria-label="Search articles and labs" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg></button><a href="https://github.com/sharanharsoor/inside-inference" aria-label="GitHub repository" title="GitHub"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.45 11.45 0 0 0-3.62 22.31c.57.1.78-.25.78-.55v-2.12c-3.19.69-3.86-1.34-3.86-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.25.73-1.54-2.54-.28-5.22-1.27-5.22-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.15 1.17a11.2 11.2 0 0 1 5.73 0c2.18-1.48 3.14-1.17 3.14-1.17.63 1.58.24 2.74.12 3.03.73.8 1.18 1.82 1.18 3.07 0 4.4-2.68 5.37-5.23 5.65.41.35.78 1.06.78 2.14v3.11c0 .3.2.66.79.55A11.45 11.45 0 0 0 12 .8Z"/></svg></a></div></header>
+<main id="main"><article class="source-page"><nav><a href="#uses">Jump to examples using this file ↓</a></nav><div class="eyebrow">Complete file</div><h1>sampled-generations.json</h1>
+            <p>lab/inference-results/phase03/sampled-generations.json · <a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-results/phase03/sampled-generations.json">GitHub ↗</a></p><div class="snippet"><div><span>sampled-generations.json</span><a href="../../../../../lab/inference-results/phase03/sampled-generations.json" download="sampled-generations.json">Download</a><button type="button" data-copy hidden>Copy</button></div><pre tabindex="0"><code>{
+  "observed_at_utc": "2026-12-17T12:47:32.077503+00:00",
+  "tokenizer_checkpoint_revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+  "torch": "2.12.1",
+  "transformers": "5.17.0",
+  "device": "cpu",
+  "dtype": "torch.float32",
+  "prompt_token_ids": [
+    1,
+    9690,
+    198,
+    2683,
+    359,
+    253,
+    5356,
+    5646,
+    11173,
+    3365,
+    3511,
+    308,
+    34519,
+    28,
+    7018,
+    411,
+    407,
+    19712,
+    8182,
+    2,
+    198,
+    1,
+    4093,
+    198,
+    36971,
+    638,
+    253,
+    15345,
+    3252,
+    18819,
+    21750,
+    30,
+    2,
+    198,
+    1,
+    520,
+    9531,
+    198
+  ],
+  "max_new_tokens": 24,
+  "use_cache": true,
+  "fresh_cache_per_generation": true,
+  "additional_top_k_or_top_p_filter": false,
+  "results": [
+    {
+      "mode": "greedy",
+      "temperature": null,
+      "seed": null,
+      "generated_token_ids": [
+        49,
+        15345,
+        3252,
+        28,
+        597,
+        1343,
+        347,
+        253,
+        15345,
+        4141,
+        355,
+        15345,
+        3252,
+        28,
+        314,
+        253,
+        940,
+        2678,
+        338,
+        7821,
+        1646,
+        29,
+        3221,
+        9180
+      ],
+      "generated_text": "A hash table, also known as a hash map or hash table, is a data structure that stores key-value pairs",
+      "selected_output_tokens": 24,
+      "stop_reason": "max_new_tokens",
+      "steps": [
+        {
+          "output_position": 1,
+          "fresh_input_tokens": 38,
+          "cache_tokens_after_forward": 38,
+          "selected_token_id": 49,
+          "selected_token_text": "A",
+          "selected_token_probability": 0.5552660822868347
+        },
+        {
+          "output_position": 2,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 39,
+          "selected_token_id": 15345,
+          "selected_token_text": " hash",
+          "selected_token_probability": 0.988593578338623
+        },
+        {
+          "output_position": 3,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 40,
+          "selected_token_id": 3252,
+          "selected_token_text": " table",
+          "selected_token_probability": 0.9994361996650696
+        },
+        {
+          "output_position": 4,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 41,
+          "selected_token_id": 28,
+          "selected_token_text": ",",
+          "selected_token_probability": 0.5717018842697144
+        },
+        {
+          "output_position": 5,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 42,
+          "selected_token_id": 597,
+          "selected_token_text": " also",
+          "selected_token_probability": 0.8632742166519165
+        },
+        {
+          "output_position": 6,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 43,
+          "selected_token_id": 1343,
+          "selected_token_text": " known",
+          "selected_token_probability": 0.996526300907135
+        },
+        {
+          "output_position": 7,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 44,
+          "selected_token_id": 347,
+          "selected_token_text": " as",
+          "selected_token_probability": 0.999977707862854
+        },
+        {
+          "output_position": 8,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 45,
+          "selected_token_id": 253,
+          "selected_token_text": " a",
+          "selected_token_probability": 0.8875401616096497
+        },
+        {
+          "output_position": 9,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 46,
+          "selected_token_id": 15345,
+          "selected_token_text": " hash",
+          "selected_token_probability": 0.6259517669677734
+        },
+        {
+          "output_position": 10,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 47,
+          "selected_token_id": 4141,
+          "selected_token_text": " map",
+          "selected_token_probability": 0.34693655371665955
+        },
+        {
+          "output_position": 11,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 48,
+          "selected_token_id": 355,
+          "selected_token_text": " or",
+          "selected_token_probability": 0.5882695913314819
+        },
+        {
+          "output_position": 12,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 49,
+          "selected_token_id": 15345,
+          "selected_token_text": " hash",
+          "selected_token_probability": 0.735609233379364
+        },
+        {
+          "output_position": 13,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 50,
+          "selected_token_id": 3252,
+          "selected_token_text": " table",
+          "selected_token_probability": 0.8091321587562561
+        },
+        {
+          "output_position": 14,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 51,
+          "selected_token_id": 28,
+          "selected_token_text": ",",
+          "selected_token_probability": 0.9408970475196838
+        },
+        {
+          "output_position": 15,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 52,
+          "selected_token_id": 314,
+          "selected_token_text": " is",
+          "selected_token_probability": 0.8098530769348145
+        },
+        {
+          "output_position": 16,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 53,
+          "selected_token_id": 253,
+          "selected_token_text": " a",
+          "selected_token_probability": 0.6697134375572205
+        },
+        {
+          "output_position": 17,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 54,
+          "selected_token_id": 940,
+          "selected_token_text": " data",
+          "selected_token_probability": 0.8128688931465149
+        },
+        {
+          "output_position": 18,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 55,
+          "selected_token_id": 2678,
+          "selected_token_text": " structure",
+          "selected_token_probability": 0.9977661371231079
+        },
+        {
+          "output_position": 19,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 56,
+          "selected_token_id": 338,
+          "selected_token_text": " that",
+          "selected_token_probability": 0.5516550540924072
+        },
+        {
+          "output_position": 20,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 57,
+          "selected_token_id": 7821,
+          "selected_token_text": " stores",
+          "selected_token_probability": 0.6491625905036926
+        },
+        {
+          "output_position": 21,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 58,
+          "selected_token_id": 1646,
+          "selected_token_text": " key",
+          "selected_token_probability": 0.2837900221347809
+        },
+        {
+          "output_position": 22,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 59,
+          "selected_token_id": 29,
+          "selected_token_text": "-",
+          "selected_token_probability": 0.9746420979499817
+        },
+        {
+          "output_position": 23,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 60,
+          "selected_token_id": 3221,
+          "selected_token_text": "value",
+          "selected_token_probability": 0.998314619064331
+        },
+        {
+          "output_position": 24,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 61,
+          "selected_token_id": 9180,
+          "selected_token_text": " pairs",
+          "selected_token_probability": 0.9962241649627686
+        }
+      ]
+    },
+    {
+      "mode": "sampling",
+      "temperature": 1.0,
+      "seed": 123,
+      "generated_token_ids": [
+        49,
+        15345,
+        3252,
+        365,
+        270,
+        26458,
+        4218,
+        25,
+        314,
+        253,
+        6639,
+        5079,
+        282,
+        15345,
+        8158,
+        338,
+        2925,
+        253,
+        980,
+        1217,
+        384,
+        1810,
+        401,
+        288
+      ],
+      "generated_text": "A hash table (or Hash index) is a dynamic array of hash tables that uses a process called heapsort to",
+      "selected_output_tokens": 24,
+      "stop_reason": "max_new_tokens",
+      "steps": [
+        {
+          "output_position": 1,
+          "fresh_input_tokens": 38,
+          "cache_tokens_after_forward": 38,
+          "selected_token_id": 49,
+          "selected_token_text": "A",
+          "selected_token_probability": 0.5552660822868347
+        },
+        {
+          "output_position": 2,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 39,
+          "selected_token_id": 15345,
+          "selected_token_text": " hash",
+          "selected_token_probability": 0.988593578338623
+        },
+        {
+          "output_position": 3,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 40,
+          "selected_token_id": 3252,
+          "selected_token_text": " table",
+          "selected_token_probability": 0.9994361996650696
+        },
+        {
+          "output_position": 4,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 41,
+          "selected_token_id": 365,
+          "selected_token_text": " (",
+          "selected_token_probability": 0.19763708114624023
+        },
+        {
+          "output_position": 5,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 42,
+          "selected_token_id": 270,
+          "selected_token_text": "or",
+          "selected_token_probability": 0.06412854790687561
+        },
+        {
+          "output_position": 6,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 43,
+          "selected_token_id": 26458,
+          "selected_token_text": " Hash",
+          "selected_token_probability": 0.016575811430811882
+        },
+        {
+          "output_position": 7,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 44,
+          "selected_token_id": 4218,
+          "selected_token_text": " index",
+          "selected_token_probability": 5.7677207223605365e-06
+        },
+        {
+          "output_position": 8,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 45,
+          "selected_token_id": 25,
+          "selected_token_text": ")",
+          "selected_token_probability": 0.5395928621292114
+        },
+        {
+          "output_position": 9,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 46,
+          "selected_token_id": 314,
+          "selected_token_text": " is",
+          "selected_token_probability": 0.6179090738296509
+        },
+        {
+          "output_position": 10,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 47,
+          "selected_token_id": 253,
+          "selected_token_text": " a",
+          "selected_token_probability": 0.6661616563796997
+        },
+        {
+          "output_position": 11,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 48,
+          "selected_token_id": 6639,
+          "selected_token_text": " dynamic",
+          "selected_token_probability": 0.01794428564608097
+        },
+        {
+          "output_position": 12,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 49,
+          "selected_token_id": 5079,
+          "selected_token_text": " array",
+          "selected_token_probability": 0.1673356294631958
+        },
+        {
+          "output_position": 13,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 50,
+          "selected_token_id": 282,
+          "selected_token_text": " of",
+          "selected_token_probability": 0.4079478979110718
+        },
+        {
+          "output_position": 14,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 51,
+          "selected_token_id": 15345,
+          "selected_token_text": " hash",
+          "selected_token_probability": 0.08876875042915344
+        },
+        {
+          "output_position": 15,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 52,
+          "selected_token_id": 8158,
+          "selected_token_text": " tables",
+          "selected_token_probability": 0.2494344562292099
+        },
+        {
+          "output_position": 16,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 53,
+          "selected_token_id": 338,
+          "selected_token_text": " that",
+          "selected_token_probability": 0.32591766119003296
+        },
+        {
+          "output_position": 17,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 54,
+          "selected_token_id": 2925,
+          "selected_token_text": " uses",
+          "selected_token_probability": 0.07669691741466522
+        },
+        {
+          "output_position": 18,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 55,
+          "selected_token_id": 253,
+          "selected_token_text": " a",
+          "selected_token_probability": 0.6184538006782532
+        },
+        {
+          "output_position": 19,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 56,
+          "selected_token_id": 980,
+          "selected_token_text": " process",
+          "selected_token_probability": 0.0598110593855381
+        },
+        {
+          "output_position": 20,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 57,
+          "selected_token_id": 1217,
+          "selected_token_text": " called",
+          "selected_token_probability": 0.9004361629486084
+        },
+        {
+          "output_position": 21,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 58,
+          "selected_token_id": 384,
+          "selected_token_text": " he",
+          "selected_token_probability": 0.0004725866310764104
+        },
+        {
+          "output_position": 22,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 59,
+          "selected_token_id": 1810,
+          "selected_token_text": "aps",
+          "selected_token_probability": 0.9688114523887634
+        },
+        {
+          "output_position": 23,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 60,
+          "selected_token_id": 401,
+          "selected_token_text": "ort",
+          "selected_token_probability": 0.9160656332969666
+        },
+        {
+          "output_position": 24,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 61,
+          "selected_token_id": 288,
+          "selected_token_text": " to",
+          "selected_token_probability": 0.6717674732208252
+        }
+      ]
+    },
+    {
+      "mode": "sampling",
+      "temperature": 1.0,
+      "seed": 456,
+      "generated_token_ids": [
+        49,
+        15345,
+        3252,
+        28,
+        597,
+        1343,
+        347,
+        354,
+        551,
+        19590,
+        3854,
+        28,
+        314,
+        2724,
+        288,
+        4249,
+        253,
+        1507,
+        1230,
+        282,
+        2116,
+        940,
+        3723,
+        281
+      ],
+      "generated_text": "A hash table, also known as an unordered collection, is designed to store a large number of unique data items in",
+      "selected_output_tokens": 24,
+      "stop_reason": "max_new_tokens",
+      "steps": [
+        {
+          "output_position": 1,
+          "fresh_input_tokens": 38,
+          "cache_tokens_after_forward": 38,
+          "selected_token_id": 49,
+          "selected_token_text": "A",
+          "selected_token_probability": 0.5552660822868347
+        },
+        {
+          "output_position": 2,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 39,
+          "selected_token_id": 15345,
+          "selected_token_text": " hash",
+          "selected_token_probability": 0.988593578338623
+        },
+        {
+          "output_position": 3,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 40,
+          "selected_token_id": 3252,
+          "selected_token_text": " table",
+          "selected_token_probability": 0.9994361996650696
+        },
+        {
+          "output_position": 4,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 41,
+          "selected_token_id": 28,
+          "selected_token_text": ",",
+          "selected_token_probability": 0.5717018842697144
+        },
+        {
+          "output_position": 5,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 42,
+          "selected_token_id": 597,
+          "selected_token_text": " also",
+          "selected_token_probability": 0.8632742166519165
+        },
+        {
+          "output_position": 6,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 43,
+          "selected_token_id": 1343,
+          "selected_token_text": " known",
+          "selected_token_probability": 0.996526300907135
+        },
+        {
+          "output_position": 7,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 44,
+          "selected_token_id": 347,
+          "selected_token_text": " as",
+          "selected_token_probability": 0.999977707862854
+        },
+        {
+          "output_position": 8,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 45,
+          "selected_token_id": 354,
+          "selected_token_text": " an",
+          "selected_token_probability": 0.11131881177425385
+        },
+        {
+          "output_position": 9,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 46,
+          "selected_token_id": 551,
+          "selected_token_text": " un",
+          "selected_token_probability": 0.40032926201820374
+        },
+        {
+          "output_position": 10,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 47,
+          "selected_token_id": 19590,
+          "selected_token_text": "ordered",
+          "selected_token_probability": 0.9793056845664978
+        },
+        {
+          "output_position": 11,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 48,
+          "selected_token_id": 3854,
+          "selected_token_text": " collection",
+          "selected_token_probability": 0.6746457815170288
+        },
+        {
+          "output_position": 12,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 49,
+          "selected_token_id": 28,
+          "selected_token_text": ",",
+          "selected_token_probability": 0.5483735799789429
+        },
+        {
+          "output_position": 13,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 50,
+          "selected_token_id": 314,
+          "selected_token_text": " is",
+          "selected_token_probability": 0.5298300385475159
+        },
+        {
+          "output_position": 14,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 51,
+          "selected_token_id": 2724,
+          "selected_token_text": " designed",
+          "selected_token_probability": 0.29502639174461365
+        },
+        {
+          "output_position": 15,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 52,
+          "selected_token_id": 288,
+          "selected_token_text": " to",
+          "selected_token_probability": 0.9929103255271912
+        },
+        {
+          "output_position": 16,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 53,
+          "selected_token_id": 4249,
+          "selected_token_text": " store",
+          "selected_token_probability": 0.10678605735301971
+        },
+        {
+          "output_position": 17,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 54,
+          "selected_token_id": 253,
+          "selected_token_text": " a",
+          "selected_token_probability": 0.229883074760437
+        },
+        {
+          "output_position": 18,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 55,
+          "selected_token_id": 1507,
+          "selected_token_text": " large",
+          "selected_token_probability": 0.01724076084792614
+        },
+        {
+          "output_position": 19,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 56,
+          "selected_token_id": 1230,
+          "selected_token_text": " number",
+          "selected_token_probability": 0.8605253100395203
+        },
+        {
+          "output_position": 20,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 57,
+          "selected_token_id": 282,
+          "selected_token_text": " of",
+          "selected_token_probability": 0.9996706247329712
+        },
+        {
+          "output_position": 21,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 58,
+          "selected_token_id": 2116,
+          "selected_token_text": " unique",
+          "selected_token_probability": 0.7737462520599365
+        },
+        {
+          "output_position": 22,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 59,
+          "selected_token_id": 940,
+          "selected_token_text": " data",
+          "selected_token_probability": 0.040049027651548386
+        },
+        {
+          "output_position": 23,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 60,
+          "selected_token_id": 3723,
+          "selected_token_text": " items",
+          "selected_token_probability": 0.6419925689697266
+        },
+        {
+          "output_position": 24,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 61,
+          "selected_token_id": 281,
+          "selected_token_text": " in",
+          "selected_token_probability": 0.2966381907463074
+        }
+      ]
+    },
+    {
+      "mode": "sampling",
+      "temperature": 0.5,
+      "seed": 123,
+      "generated_token_ids": [
+        49,
+        15345,
+        3252,
+        28,
+        597,
+        1343,
+        347,
+        253,
+        15345,
+        4141,
+        355,
+        15345,
+        3252,
+        28,
+        314,
+        253,
+        940,
+        2678,
+        338,
+        7821,
+        2728,
+        281,
+        253,
+        1678
+      ],
+      "generated_text": "A hash table, also known as a hash map or hash table, is a data structure that stores elements in a specific",
+      "selected_output_tokens": 24,
+      "stop_reason": "max_new_tokens",
+      "steps": [
+        {
+          "output_position": 1,
+          "fresh_input_tokens": 38,
+          "cache_tokens_after_forward": 38,
+          "selected_token_id": 49,
+          "selected_token_text": "A",
+          "selected_token_probability": 0.8302695155143738
+        },
+        {
+          "output_position": 2,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 39,
+          "selected_token_id": 15345,
+          "selected_token_text": " hash",
+          "selected_token_probability": 0.9999889135360718
+        },
+        {
+          "output_position": 3,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 40,
+          "selected_token_id": 3252,
+          "selected_token_text": " table",
+          "selected_token_probability": 1.0
+        },
+        {
+          "output_position": 4,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 41,
+          "selected_token_id": 28,
+          "selected_token_text": ",",
+          "selected_token_probability": 0.8526765704154968
+        },
+        {
+          "output_position": 5,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 42,
+          "selected_token_id": 597,
+          "selected_token_text": " also",
+          "selected_token_probability": 0.9955315589904785
+        },
+        {
+          "output_position": 6,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 43,
+          "selected_token_id": 1343,
+          "selected_token_text": " known",
+          "selected_token_probability": 0.9999939203262329
+        },
+        {
+          "output_position": 7,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 44,
+          "selected_token_id": 347,
+          "selected_token_text": " as",
+          "selected_token_probability": 1.0
+        },
+        {
+          "output_position": 8,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 45,
+          "selected_token_id": 253,
+          "selected_token_text": " a",
+          "selected_token_probability": 0.9845120906829834
+        },
+        {
+          "output_position": 9,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 46,
+          "selected_token_id": 15345,
+          "selected_token_text": " hash",
+          "selected_token_probability": 0.9552785754203796
+        },
+        {
+          "output_position": 10,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 47,
+          "selected_token_id": 4141,
+          "selected_token_text": " map",
+          "selected_token_probability": 0.4795632064342499
+        },
+        {
+          "output_position": 11,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 48,
+          "selected_token_id": 355,
+          "selected_token_text": " or",
+          "selected_token_probability": 0.6815528869628906
+        },
+        {
+          "output_position": 12,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 49,
+          "selected_token_id": 15345,
+          "selected_token_text": " hash",
+          "selected_token_probability": 0.9934491515159607
+        },
+        {
+          "output_position": 13,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 50,
+          "selected_token_id": 3252,
+          "selected_token_text": " table",
+          "selected_token_probability": 0.9907974004745483
+        },
+        {
+          "output_position": 14,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 51,
+          "selected_token_id": 28,
+          "selected_token_text": ",",
+          "selected_token_probability": 0.9997233748435974
+        },
+        {
+          "output_position": 15,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 52,
+          "selected_token_id": 314,
+          "selected_token_text": " is",
+          "selected_token_probability": 0.9955156445503235
+        },
+        {
+          "output_position": 16,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 53,
+          "selected_token_id": 253,
+          "selected_token_text": " a",
+          "selected_token_probability": 0.8956272602081299
+        },
+        {
+          "output_position": 17,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 54,
+          "selected_token_id": 940,
+          "selected_token_text": " data",
+          "selected_token_probability": 0.9912707805633545
+        },
+        {
+          "output_position": 18,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 55,
+          "selected_token_id": 2678,
+          "selected_token_text": " structure",
+          "selected_token_probability": 0.9999978542327881
+        },
+        {
+          "output_position": 19,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 56,
+          "selected_token_id": 338,
+          "selected_token_text": " that",
+          "selected_token_probability": 0.751943826675415
+        },
+        {
+          "output_position": 20,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 57,
+          "selected_token_id": 7821,
+          "selected_token_text": " stores",
+          "selected_token_probability": 0.9386223554611206
+        },
+        {
+          "output_position": 21,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 58,
+          "selected_token_id": 2728,
+          "selected_token_text": " elements",
+          "selected_token_probability": 0.19912217557430267
+        },
+        {
+          "output_position": 22,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 59,
+          "selected_token_id": 281,
+          "selected_token_text": " in",
+          "selected_token_probability": 0.9651573300361633
+        },
+        {
+          "output_position": 23,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 60,
+          "selected_token_id": 253,
+          "selected_token_text": " a",
+          "selected_token_probability": 0.9713394641876221
+        },
+        {
+          "output_position": 24,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 61,
+          "selected_token_id": 1678,
+          "selected_token_text": " specific",
+          "selected_token_probability": 0.25057581067085266
+        }
+      ]
+    },
+    {
+      "mode": "sampling",
+      "temperature": 1.5,
+      "seed": 123,
+      "generated_token_ids": [
+        49,
+        15345,
+        3252,
+        365,
+        270,
+        26458,
+        4218,
+        9091,
+        25,
+        11544,
+        6703,
+        253,
+        13913,
+        327,
+        1545,
+        784,
+        91,
+        29,
+        258,
+        253,
+        18157,
+        1552,
+        7880,
+        5711
+      ],
+      "generated_text": "A hash table (or Hash index Table) continuously blocks a passengers for several ack-on a queue based reaching millions",
+      "selected_output_tokens": 24,
+      "stop_reason": "max_new_tokens",
+      "steps": [
+        {
+          "output_position": 1,
+          "fresh_input_tokens": 38,
+          "cache_tokens_after_forward": 38,
+          "selected_token_id": 49,
+          "selected_token_text": "A",
+          "selected_token_probability": 0.29280149936676025
+        },
+        {
+          "output_position": 2,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 39,
+          "selected_token_id": 15345,
+          "selected_token_text": " hash",
+          "selected_token_probability": 0.7797489166259766
+        },
+        {
+          "output_position": 3,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 40,
+          "selected_token_id": 3252,
+          "selected_token_text": " table",
+          "selected_token_probability": 0.9815406799316406
+        },
+        {
+          "output_position": 4,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 41,
+          "selected_token_id": 365,
+          "selected_token_text": " (",
+          "selected_token_probability": 0.1603095382452011
+        },
+        {
+          "output_position": 5,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 42,
+          "selected_token_id": 270,
+          "selected_token_text": "or",
+          "selected_token_probability": 0.0718398243188858
+        },
+        {
+          "output_position": 6,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 43,
+          "selected_token_id": 26458,
+          "selected_token_text": " Hash",
+          "selected_token_probability": 0.02498786523938179
+        },
+        {
+          "output_position": 7,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 44,
+          "selected_token_id": 4218,
+          "selected_token_text": " index",
+          "selected_token_probability": 0.00013909264816902578
+        },
+        {
+          "output_position": 8,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 45,
+          "selected_token_id": 9091,
+          "selected_token_text": " Table",
+          "selected_token_probability": 0.005293989088386297
+        },
+        {
+          "output_position": 9,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 46,
+          "selected_token_id": 25,
+          "selected_token_text": ")",
+          "selected_token_probability": 0.5339388251304626
+        },
+        {
+          "output_position": 10,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 47,
+          "selected_token_id": 11544,
+          "selected_token_text": " continuously",
+          "selected_token_probability": 0.0011233813129365444
+        },
+        {
+          "output_position": 11,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 48,
+          "selected_token_id": 6703,
+          "selected_token_text": " blocks",
+          "selected_token_probability": 0.0005177222774364054
+        },
+        {
+          "output_position": 12,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 49,
+          "selected_token_id": 253,
+          "selected_token_text": " a",
+          "selected_token_probability": 0.03058677166700363
+        },
+        {
+          "output_position": 13,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 50,
+          "selected_token_id": 13913,
+          "selected_token_text": " passengers",
+          "selected_token_probability": 1.7565524785823072e-06
+        },
+        {
+          "output_position": 14,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 51,
+          "selected_token_id": 327,
+          "selected_token_text": " for",
+          "selected_token_probability": 0.007761650253087282
+        },
+        {
+          "output_position": 15,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 52,
+          "selected_token_id": 1545,
+          "selected_token_text": " several",
+          "selected_token_probability": 0.0034013630356639624
+        },
+        {
+          "output_position": 16,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 53,
+          "selected_token_id": 784,
+          "selected_token_text": " ac",
+          "selected_token_probability": 6.869016942800954e-05
+        },
+        {
+          "output_position": 17,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 54,
+          "selected_token_id": 91,
+          "selected_token_text": "k",
+          "selected_token_probability": 0.03476429358124733
+        },
+        {
+          "output_position": 18,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 55,
+          "selected_token_id": 29,
+          "selected_token_text": "-",
+          "selected_token_probability": 0.027604874223470688
+        },
+        {
+          "output_position": 19,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 56,
+          "selected_token_id": 258,
+          "selected_token_text": "on",
+          "selected_token_probability": 0.1201406866312027
+        },
+        {
+          "output_position": 20,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 57,
+          "selected_token_id": 253,
+          "selected_token_text": " a",
+          "selected_token_probability": 0.002423675265163183
+        },
+        {
+          "output_position": 21,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 58,
+          "selected_token_id": 18157,
+          "selected_token_text": " queue",
+          "selected_token_probability": 0.016904573887586594
+        },
+        {
+          "output_position": 22,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 59,
+          "selected_token_id": 1552,
+          "selected_token_text": " based",
+          "selected_token_probability": 0.01993490755558014
+        },
+        {
+          "output_position": 23,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 60,
+          "selected_token_id": 7880,
+          "selected_token_text": " reaching",
+          "selected_token_probability": 3.098911838606e-05
+        },
+        {
+          "output_position": 24,
+          "fresh_input_tokens": 1,
+          "cache_tokens_after_forward": 61,
+          "selected_token_id": 5711,
+          "selected_token_text": " millions",
+          "selected_token_probability": 0.0003336457593832165
+        }
+      ]
+    }
+  ]
+}
+</code></pre></div>
+            <h2 id="uses">Where this file is used</h2><ul><li><a href="../../../../03/15.html">Replay the two sampling experiments</a></li><li><a href="../../../../../labs/experiments.html">The experiment index</a></li><li><a href="../../../../../labs/attention.html">Build a decoder</a></li></ul><p><a href="../../../../../inside-inference-code.zip">Download all chapters’ code and data (ZIP)</a></p></article></main>
+<footer class="wide"><a class="brand" href="../../../../../index.html"><img width="32" height="32" alt="" src="../../../../../theme/mark.svg">Inside Inference</a><span>Written by <a href="https://github.com/sharanharsoor">Sharan Harsoor</a></span><a href="https://github.com/sharanharsoor/inside-inference/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="#main">Back to top ↑</a></footer>
+<dialog aria-label="Search"><form method="dialog"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg><input type="search" placeholder="Search chapters, notes and labs" aria-label="Search chapters, notes and labs" autocomplete="off"><button aria-label="Close search">Esc</button></form><div id="matches" aria-live="polite"></div></dialog>
+</body></html>

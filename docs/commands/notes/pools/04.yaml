@@ -1,0 +1,5 @@
+modelRefs:
+  - model: qwen-tutor
+    use_reasoning: false
+  - model: smol-tutor
+    use_reasoning: false

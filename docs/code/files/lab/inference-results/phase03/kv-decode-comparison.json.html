@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>kv-decode-comparison.json · Inside Inference</title><meta name="description" content="kv-decode-comparison.json · Code and data from Inside Inference"><meta name="author" content="Sharan Harsoor">
+<link rel="canonical" href="https://sharanharsoor.github.io/inside-inference/code/files/lab/inference-results/phase03/kv-decode-comparison.json.html"><meta property="og:title" content="kv-decode-comparison.json · Inside Inference"><meta property="og:type" content="article"><meta property="og:description" content="kv-decode-comparison.json · Code and data from Inside Inference">
+<link rel="icon" href="../../../../../theme/mark.svg"><link rel="preload" href="../../../../../theme/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../../theme/reader.css"><link rel="stylesheet" href="../../../../../theme/code.css">
+<script defer src="../../../../../theme/read.js"></script></head><body data-root="../../../../../">
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast wide"><a class="brand" href="../../../../../index.html"><img width="32" height="32" alt="" src="../../../../../theme/mark.svg">Inside Inference</a><nav aria-label="Main"><a  href="../../../../../index.html#chapters">Chapters</a><a  href="../../../../../field-notes.html">Field notes</a><a  href="../../../../../laboratory.html">Labs</a><a  href="../../../../../about.html">About</a></nav>
+<div class="actions"><button data-search title="Search (⌘ K or Ctrl K)" aria-label="Search articles and labs" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg></button><a href="https://github.com/sharanharsoor/inside-inference" aria-label="GitHub repository" title="GitHub"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.45 11.45 0 0 0-3.62 22.31c.57.1.78-.25.78-.55v-2.12c-3.19.69-3.86-1.34-3.86-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.25.73-1.54-2.54-.28-5.22-1.27-5.22-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.15 1.17a11.2 11.2 0 0 1 5.73 0c2.18-1.48 3.14-1.17 3.14-1.17.63 1.58.24 2.74.12 3.03.73.8 1.18 1.82 1.18 3.07 0 4.4-2.68 5.37-5.23 5.65.41.35.78 1.06.78 2.14v3.11c0 .3.2.66.79.55A11.45 11.45 0 0 0 12 .8Z"/></svg></a></div></header>
+<main id="main"><article class="source-page"><nav><a href="#uses">Jump to examples using this file ↓</a></nav><div class="eyebrow">Complete file</div><h1>kv-decode-comparison.json</h1>
+            <p>lab/inference-results/phase03/kv-decode-comparison.json · <a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-results/phase03/kv-decode-comparison.json">GitHub ↗</a></p><div class="snippet"><div><span>kv-decode-comparison.json</span><a href="../../../../../lab/inference-results/phase03/kv-decode-comparison.json" download="kv-decode-comparison.json">Download</a><button type="button" data-copy hidden>Copy</button></div><pre tabindex="0"><code>{
+  "observed_at_utc": "2026-12-15T10:54:15.097536+00:00",
+  "tokenizer_checkpoint_revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+  "torch": "2.12.1",
+  "transformers": "5.17.0",
+  "device": "cpu",
+  "dtype": "torch.float32",
+  "uncached_input_positions_total": 522,
+  "cached_fresh_input_positions_total": 49,
+  "forward_calls_per_path": 12,
+  "all_step_logits_close": true,
+  "all_step_greedy_tokens_match": true,
+  "final_cache_tokens": 49,
+  "final_prompt_plus_output_tokens": 50,
+  "generated_token_ids": [
+    49,
+    15345,
+    3252,
+    28,
+    597,
+    1343,
+    347,
+    253,
+    15345,
+    4141,
+    355,
+    15345
+  ],
+  "generated_text": "A hash table, also known as a hash map or hash",
+  "stop_reason": "max_new_tokens",
+  "steps": [
+    {
+      "step": 1,
+      "uncached_input_tokens": 38,
+      "cached_fresh_input_tokens": 38,
+      "kv_tokens_after_forward": 38,
+      "selected_token_id": 49,
+      "selected_token_text": "A",
+      "max_abs_logit_difference": 0.0,
+      "first_layer_K_shape": [
+        1,
+        3,
+        38,
+        64
+      ],
+      "first_layer_V_shape": [
+        1,
+        3,
+        38,
+        64
+      ]
+    },
+    {
+      "step": 2,
+      "uncached_input_tokens": 39,
+      "cached_fresh_input_tokens": 1,
+      "kv_tokens_after_forward": 39,
+      "selected_token_id": 15345,
+      "selected_token_text": " hash",
+      "max_abs_logit_difference": 3.62396240234375e-05,
+      "first_layer_K_shape": [
+        1,
+        3,
+        39,
+        64
+      ],
+      "first_layer_V_shape": [
+        1,
+        3,
+        39,
+        64
+      ]
+    },
+    {
+      "step": 3,
+      "uncached_input_tokens": 40,
+      "cached_fresh_input_tokens": 1,
+      "kv_tokens_after_forward": 40,
+      "selected_token_id": 3252,
+      "selected_token_text": " table",
+      "max_abs_logit_difference": 6.341934204101562e-05,
+      "first_layer_K_shape": [
+        1,
+        3,
+        40,
+        64
+      ],
+      "first_layer_V_shape": [
+        1,
+        3,
+        40,
+        64
+      ]
+    },
+    {
+      "step": 4,
+      "uncached_input_tokens": 41,
+      "cached_fresh_input_tokens": 1,
+      "kv_tokens_after_forward": 41,
+      "selected_token_id": 28,
+      "selected_token_text": ",",
+      "max_abs_logit_difference": 6.389617919921875e-05,
+      "first_layer_K_shape": [
+        1,
+        3,
+        41,
+        64
+      ],
+      "first_layer_V_shape": [
+        1,
+        3,
+        41,
+        64
+      ]
+    },
+    {
+      "step": 5,
+      "uncached_input_tokens": 42,
+      "cached_fresh_input_tokens": 1,
+      "kv_tokens_after_forward": 42,
+      "selected_token_id": 597,
+      "selected_token_text": " also",
+      "max_abs_logit_difference": 3.123283386230469e-05,
+      "first_layer_K_shape": [
+        1,
+        3,
+        42,
+        64
+      ],
+      "first_layer_V_shape": [
+        1,
+        3,
+        42,
+        64
+      ]
+    },
+    {
+      "step": 6,
+      "uncached_input_tokens": 43,
+      "cached_fresh_input_tokens": 1,
+      "kv_tokens_after_forward": 43,
+      "selected_token_id": 1343,
+      "selected_token_text": " known",
+      "max_abs_logit_difference": 7.343292236328125e-05,
+      "first_layer_K_shape": [
+        1,
+        3,
+        43,
+        64
+      ],
+      "first_layer_V_shape": [
+        1,
+        3,
+        43,
+        64
+      ]
+    },
+    {
+      "step": 7,
+      "uncached_input_tokens": 44,
+      "cached_fresh_input_tokens": 1,
+      "kv_tokens_after_forward": 44,
+      "selected_token_id": 347,
+      "selected_token_text": " as",
+      "max_abs_logit_difference": 3.814697265625e-05,
+      "first_layer_K_shape": [
+        1,
+        3,
+        44,
+        64
+      ],
+      "first_layer_V_shape": [
+        1,
+        3,
+        44,
+        64
+      ]
+    },
+    {
+      "step": 8,
+      "uncached_input_tokens": 45,
+      "cached_fresh_input_tokens": 1,
+      "kv_tokens_after_forward": 45,
+      "selected_token_id": 253,
+      "selected_token_text": " a",
+      "max_abs_logit_difference": 4.863739013671875e-05,
+      "first_layer_K_shape": [
+        1,
+        3,
+        45,
+        64
+      ],
+      "first_layer_V_shape": [
+        1,
+        3,
+        45,
+        64
+      ]
+    },
+    {
+      "step": 9,
+      "uncached_input_tokens": 46,
+      "cached_fresh_input_tokens": 1,
+      "kv_tokens_after_forward": 46,
+      "selected_token_id": 15345,
+      "selected_token_text": " hash",
+      "max_abs_logit_difference": 6.198883056640625e-05,
+      "first_layer_K_shape": [
+        1,
+        3,
+        46,
+        64
+      ],
+      "first_layer_V_shape": [
+        1,
+        3,
+        46,
+        64
+      ]
+    },
+    {
+      "step": 10,
+      "uncached_input_tokens": 47,
+      "cached_fresh_input_tokens": 1,
+      "kv_tokens_after_forward": 47,
+      "selected_token_id": 4141,
+      "selected_token_text": " map",
+      "max_abs_logit_difference": 4.482269287109375e-05,
+      "first_layer_K_shape": [
+        1,
+        3,
+        47,
+        64
+      ],
+      "first_layer_V_shape": [
+        1,
+        3,
+        47,
+        64
+      ]
+    },
+    {
+      "step": 11,
+      "uncached_input_tokens": 48,
+      "cached_fresh_input_tokens": 1,
+      "kv_tokens_after_forward": 48,
+      "selected_token_id": 355,
+      "selected_token_text": " or",
+      "max_abs_logit_difference": 7.081031799316406e-05,
+      "first_layer_K_shape": [
+        1,
+        3,
+        48,
+        64
+      ],
+      "first_layer_V_shape": [
+        1,
+        3,
+        48,
+        64
+      ]
+    },
+    {
+      "step": 12,
+      "uncached_input_tokens": 49,
+      "cached_fresh_input_tokens": 1,
+      "kv_tokens_after_forward": 49,
+      "selected_token_id": 15345,
+      "selected_token_text": " hash",
+      "max_abs_logit_difference": 5.53131103515625e-05,
+      "first_layer_K_shape": [
+        1,
+        3,
+        49,
+        64
+      ],
+      "first_layer_V_shape": [
+        1,
+        3,
+        49,
+        64
+      ]
+    }
+  ]
+}
+</code></pre></div>
+            <h2 id="uses">Where this file is used</h2><ul><li><a href="../../../../03/09.html">Compare the two decoders</a></li><li><a href="../../../../../notes/heads.html">Nine readers, three sets of notes</a></li><li><a href="../../../../../labs/experiments.html">The experiment index</a></li><li><a href="../../../../../labs/attention.html">Build a decoder</a></li></ul><p><a href="../../../../../inside-inference-code.zip">Download all chapters’ code and data (ZIP)</a></p></article></main>
+<footer class="wide"><a class="brand" href="../../../../../index.html"><img width="32" height="32" alt="" src="../../../../../theme/mark.svg">Inside Inference</a><span>Written by <a href="https://github.com/sharanharsoor">Sharan Harsoor</a></span><a href="https://github.com/sharanharsoor/inside-inference/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="#main">Back to top ↑</a></footer>
+<dialog aria-label="Search"><form method="dialog"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg><input type="search" placeholder="Search chapters, notes and labs" aria-label="Search chapters, notes and labs" autocomplete="off"><button aria-label="Close search">Esc</button></form><div id="matches" aria-live="polite"></div></dialog>
+</body></html>

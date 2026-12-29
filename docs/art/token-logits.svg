@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="371" viewBox="0 0 600 371" role="img" aria-labelledby="title desc">
+<title id="title">The last row</title>
+<desc id="desc">The scores at the final newline predict the first token of the answer. The five most likely tokens account for about 95 percent.</desc>
+<rect width="600" height="371" fill="#fffefa"/>
+<text x="24" y="34" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">END OF THE PROMPT</text>
+<rect x="24" y="54" width="150" height="43" rx="7" fill="#fffefa" stroke="#c6cdc7" stroke-width="1.5"/>
+<text x="99.0" y="82" fill="#495956" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="19" text-anchor="middle">…</text>
+<rect x="184" y="54" width="82" height="43" rx="7" fill="#fffefa" stroke="#c6cdc7" stroke-width="1.5"/>
+<text x="225.0" y="82" fill="#495956" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="19" text-anchor="middle">ass</text>
+<rect x="276" y="54" width="112" height="43" rx="7" fill="#fffefa" stroke="#c6cdc7" stroke-width="1.5"/>
+<text x="332.0" y="82" fill="#495956" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="19" text-anchor="middle">istant</text>
+<rect x="398" y="54" width="176" height="43" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="486.0" y="82" fill="#09665e" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="19" text-anchor="middle">newline</text>
+<path d="M486 97 V128 m-6 -10 l6 10 l6 -10" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<text x="25" y="150" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="20" text-anchor="start">Position 38</text>
+<text x="575" y="150" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" text-anchor="end">49,152 scores become probabilities</text>
+<text x="25" y="191" fill="#1c302f" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="19" text-anchor="start">A</text>
+<rect x="112" y="174" width="337.7868667244911" height="20" rx="3" fill="#09665e" stroke="none" stroke-width="1.5"/>
+<text x="573" y="191" fill="#1c302f" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="18" text-anchor="end">55.53%</text>
+<text x="25" y="228" fill="#1c302f" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="19" text-anchor="start">Hash</text>
+<rect x="112" y="211" width="113.22819627821445" height="20" rx="3" fill="#9fc8bc" stroke="none" stroke-width="1.5"/>
+<text x="573" y="228" fill="#1c302f" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="18" text-anchor="end">18.61%</text>
+<text x="25" y="265" fill="#1c302f" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="19" text-anchor="start">In</text>
+<rect x="112" y="248" width="100.54141692817211" height="20" rx="3" fill="#9fc8bc" stroke="none" stroke-width="1.5"/>
+<text x="573" y="265" fill="#1c302f" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="18" text-anchor="end">16.53%</text>
+<text x="25" y="302" fill="#1c302f" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="19" text-anchor="start">When</text>
+<rect x="112" y="285" width="13.706931099295616" height="20" rx="3" fill="#9fc8bc" stroke="none" stroke-width="1.5"/>
+<text x="573" y="302" fill="#1c302f" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="18" text-anchor="end">2.25%</text>
+<text x="25" y="339" fill="#1c302f" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="19" text-anchor="start">H</text>
+<rect x="112" y="322" width="13.076700332264107" height="20" rx="3" fill="#9fc8bc" stroke="none" stroke-width="1.5"/>
+<text x="573" y="339" fill="#1c302f" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="18" text-anchor="end">2.15%</text>
+</svg>

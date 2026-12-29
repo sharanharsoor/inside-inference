@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>capstone.py · Inside Inference</title><meta name="description" content="capstone.py · Code and data from Inside Inference"><meta name="author" content="Sharan Harsoor">
+<link rel="canonical" href="https://sharanharsoor.github.io/inside-inference/code/files/lab/inference-learning-workbook/assets/phase-09/capstone.py.html"><meta property="og:title" content="capstone.py · Inside Inference"><meta property="og:type" content="article"><meta property="og:description" content="capstone.py · Code and data from Inside Inference">
+<link rel="icon" href="../../../../../../theme/mark.svg"><link rel="preload" href="../../../../../../theme/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../../../theme/reader.css"><link rel="stylesheet" href="../../../../../../theme/code.css">
+<script defer src="../../../../../../theme/read.js"></script></head><body data-root="../../../../../../">
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast wide"><a class="brand" href="../../../../../../index.html"><img width="32" height="32" alt="" src="../../../../../../theme/mark.svg">Inside Inference</a><nav aria-label="Main"><a  href="../../../../../../index.html#chapters">Chapters</a><a  href="../../../../../../field-notes.html">Field notes</a><a  href="../../../../../../laboratory.html">Labs</a><a  href="../../../../../../about.html">About</a></nav>
+<div class="actions"><button data-search title="Search (⌘ K or Ctrl K)" aria-label="Search articles and labs" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg></button><a href="https://github.com/sharanharsoor/inside-inference" aria-label="GitHub repository" title="GitHub"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.45 11.45 0 0 0-3.62 22.31c.57.1.78-.25.78-.55v-2.12c-3.19.69-3.86-1.34-3.86-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.25.73-1.54-2.54-.28-5.22-1.27-5.22-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.15 1.17a11.2 11.2 0 0 1 5.73 0c2.18-1.48 3.14-1.17 3.14-1.17.63 1.58.24 2.74.12 3.03.73.8 1.18 1.82 1.18 3.07 0 4.4-2.68 5.37-5.23 5.65.41.35.78 1.06.78 2.14v3.11c0 .3.2.66.79.55A11.45 11.45 0 0 0 12 .8Z"/></svg></a></div></header>
+<main id="main"><article class="source-page"><nav><a href="#uses">Jump to examples using this file ↓</a></nav><div class="eyebrow">Complete file</div><h1>capstone.py</h1>
+            <p>lab/inference-learning-workbook/assets/phase-09/capstone.py · <a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/assets/phase-09/capstone.py">GitHub ↗</a></p><div class="snippet"><div><span>capstone.py</span><a href="../../../../../../lab/inference-learning-workbook/assets/phase-09/capstone.py" download="capstone.py">Download</a><button type="button" data-copy hidden>Copy</button></div><pre tabindex="0"><code>"""Record a direct and a routed result with the same synthetic prompt."""
+import argparse, json, time, http.client, pathlib
+def ask(port, path, payload=None):
+    c=http.client.HTTPConnection("127.0.0.1", port,timeout=25)
+    t=time.perf_counter()
+    try:
+        c.request('POST' if payload else 'GET',path,json.dumps(payload) if payload else None,{'Content-Type':'application/json'})
+        resp=c.getresponse()
+        text=resp.read().decode()
+        headers={k.lower():v for k,v in resp.getheaders() if k.lower().startswith(('x-vsr-', 'x-request-id','x-envoy-upstream'))}
+        try:r=json.loads(text)
+        except ValueError:r={}
+        first=(r.get('choices') or [{}])[0]
+        return dict(status=resp.status,ms=round(1000*(time.perf_counter()-t),2),headers=headers,model=r.get('model'),
+                    answer=(first.get('message') or {}).get('content'),usage=r.get('usage'),health=r.get('status'),
+                    error=(r.get('error') or {}).get("type") if isinstance(r.get('error'),dict) else None)
+    except (OSError,http.client.HTTPException) as e:return dict(status=None,error=type(e).__name__)
+    finally:c.close()
+def main():
+    a=argparse.ArgumentParser()
+    a.add_argument('--port',type=int,default=18010)
+    a.add_argument('--stage',choices=['healthy','down','restored'],required=True)
+    a.add_argument('--output',type=pathlib.Path,required=True)
+    opts=a.parse_args()
+    prompts=['Reply only with the word Blue.','Name the capital of France.','What is 14 plus 8? Answer with a number.']
+    rows=[]
+    for prompt in prompts[:3 if opts.stage=='healthy' else 1]:
+        r={'input':prompt}
+        for mode,port,model in [('direct',opts.port,'lab-engine'),('routed',9099,'auto')]:
+            r[mode]=ask(port,'/v1/chat/completions',{'model':model, 'messages':[dict(role='user',content=prompt)],'temperature':0,'max_tokens':40,'stream':False})
+        r['management']=ask(8280,'/health')
+        print(r['direct']['status'],r['routed']['status'],r['management']['status'],r['routed'].get('answer'),r['routed'].get('error'))
+        rows.append(r)
+    with opts.output.open("x") as f:json.dump(rows,f,indent=2)
+    for r in rows:
+        assert r['management']['status']==200
+        if opts.stage=='down':
+            assert r['direct']['status'] is None and r['routed']['status'] in (502,503,504)
+        else:
+            assert r['direct']['status']==r['routed']['status']==200
+            assert r['direct']['answer'] and r['routed']['answer']
+            assert r['routed']['headers'].get('x-vsr-selected-decision')=='local-default'
+            assert r['routed']['headers'].get('x-vsr-selected-model')=='local-engine-lab'
+if __name__=='__main__':main()
+</code></pre></div>
+            <h2 id="uses">Where this file is used</h2><ul><li><a href="../../../../../00/31.html">Review the recorded backend outage</a></li><li><a href="../../../../../09/02.html">Remove null weight versions</a></li><li><a href="../../../../../../labs/integration.html">Trace an integration failure</a></li></ul><p><a href="../../../../../../inside-inference-code.zip">Download all chapters’ code and data (ZIP)</a></p></article></main>
+<footer class="wide"><a class="brand" href="../../../../../../index.html"><img width="32" height="32" alt="" src="../../../../../../theme/mark.svg">Inside Inference</a><span>Written by <a href="https://github.com/sharanharsoor">Sharan Harsoor</a></span><a href="https://github.com/sharanharsoor/inside-inference/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="#main">Back to top ↑</a></footer>
+<dialog aria-label="Search"><form method="dialog"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg><input type="search" placeholder="Search chapters, notes and labs" aria-label="Search chapters, notes and labs" autocomplete="off"><button aria-label="Close search">Esc</button></form><div id="matches" aria-live="polite"></div></dialog>
+</body></html>

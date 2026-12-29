@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>audit_streams.py · Inside Inference</title><meta name="description" content="audit_streams.py · Code and data from Inside Inference"><meta name="author" content="Sharan Harsoor">
+<link rel="canonical" href="https://sharanharsoor.github.io/inside-inference/code/files/lab/inference-learning-workbook/assets/phase-06/audit_streams.py.html"><meta property="og:title" content="audit_streams.py · Inside Inference"><meta property="og:type" content="article"><meta property="og:description" content="audit_streams.py · Code and data from Inside Inference">
+<link rel="icon" href="../../../../../../theme/mark.svg"><link rel="preload" href="../../../../../../theme/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../../../theme/reader.css"><link rel="stylesheet" href="../../../../../../theme/code.css">
+<script defer src="../../../../../../theme/read.js"></script></head><body data-root="../../../../../../">
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast wide"><a class="brand" href="../../../../../../index.html"><img width="32" height="32" alt="" src="../../../../../../theme/mark.svg">Inside Inference</a><nav aria-label="Main"><a  href="../../../../../../index.html#chapters">Chapters</a><a  href="../../../../../../field-notes.html">Field notes</a><a  href="../../../../../../laboratory.html">Labs</a><a  href="../../../../../../about.html">About</a></nav>
+<div class="actions"><button data-search title="Search (⌘ K or Ctrl K)" aria-label="Search articles and labs" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg></button><a href="https://github.com/sharanharsoor/inside-inference" aria-label="GitHub repository" title="GitHub"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.45 11.45 0 0 0-3.62 22.31c.57.1.78-.25.78-.55v-2.12c-3.19.69-3.86-1.34-3.86-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.25.73-1.54-2.54-.28-5.22-1.27-5.22-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.15 1.17a11.2 11.2 0 0 1 5.73 0c2.18-1.48 3.14-1.17 3.14-1.17.63 1.58.24 2.74.12 3.03.73.8 1.18 1.82 1.18 3.07 0 4.4-2.68 5.37-5.23 5.65.41.35.78 1.06.78 2.14v3.11c0 .3.2.66.79.55A11.45 11.45 0 0 0 12 .8Z"/></svg></a></div></header>
+<main id="main"><article class="source-page"><nav><a href="#uses">Jump to examples using this file ↓</a></nav><div class="eyebrow">Complete file</div><h1>audit_streams.py</h1>
+            <p>lab/inference-learning-workbook/assets/phase-06/audit_streams.py · <a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/assets/phase-06/audit_streams.py">GitHub ↗</a></p><div class="snippet"><div><span>audit_streams.py</span><a href="../../../../../../lab/inference-learning-workbook/assets/phase-06/audit_streams.py" download="audit_streams.py">Download</a><button type="button" data-copy hidden>Copy</button></div><pre tabindex="0"><code>"""Regrade existing fixed-length streams. No engine or network access is needed."""
+from argparse import ArgumentParser
+from collections import Counter
+import json
+import math
+from pathlib import Path
+import re
+from statistics import median
+
+from review import read, lines, require
+
+
+def quantile(values, q):
+    return sorted(values)[math.ceil(len(values)*q)-1]
+
+
+def grade(folder, cfg):
+    meta = read(folder,"metadata")
+    streams = lines(folder,"workload")
+    groups = read(folder,"workload")
+    require(len(streams)==72 and len(groups)==9,"Incomplete workload")
+    result={}
+    for c in [1,2,4]:
+        batch=[r for r in streams if r["concurrency"]==c]
+        require(len(batch)==24,"Unexpected number of streams")
+        window=[r for r in groups if r["concurrency"]==c]
+        require(len(window)==3,"Unexpected number of trials")
+        require(all(sum(r["trial"]==w["trial"] for r in batch)==w["success"]==8 for w in window),
+                "Missing request")
+        elapsed=sum(r["wall_s"] for r in window)
+        cases=[]
+        for i,r in enumerate(batch):
+            success=r["http"]==200 and r["prompt"]==1033 and r["generated"]==16 and r["finish"]=="length"
+            timely=r["first_ms"]&lt;=cfg.first and r["total_ms"]&lt;=cfg.full
+            color=re.search(r"\b(red|blue)\b",r["text"],re.I)
+            prediction=color[0].lower() if color else "unscored"
+            cases.append({"trial":r["trial"], "in_group":i%8+1,"label":prediction,"success":success,
+                          "timely":timely,"qualifies":success and timely and prediction=="red",
+                          "answer":r["text"],"first_ms":r["first_ms"],"total_ms":r["total_ms"]})
+        count=sum(x["qualifies"] for x in cases)
+        result[str(c)]={"trials":len(window),"requests":len(cases),
+            "successful":sum(x["success"] for x in cases),"labels":dict(Counter(x["label"] for x in cases)),
+            "timely":sum(x["timely"] for x in cases),"qualified":count,
+            "sum_wall_seconds":round(elapsed,4),"goodput_requests_per_s":round(count/elapsed,4),
+            "p95_first_ms":quantile([x["first_ms"] for x in batch],0.95),
+            "p95_total_ms":quantile([x["total_ms"] for x in batch],0.95),
+            "median_tail_ms":round(median(x["total_ms"]-x["first_ms"] for x in batch),3),
+            "cases":cases}
+    return {"version":meta["version"],"engine":meta["engine"],
+            "prompt_plan_sha256":meta["prompt_plan_sha256"],
+            "tokenizer_sha256":meta["tokenizer_sha256"],"by_concurrency":result}
+
+
+if __name__ == "__main__":
+    p = ArgumentParser(description=__doc__)
+    p.add_argument("--sglang",type=Path,required=True)
+    p.add_argument("--vllm",type=Path,required=True)
+    p.add_argument("--out",type=Path,required=True)
+    p.add_argument("--first",type=float,default=2000)
+    p.add_argument("--full",type=float,default=4000)
+    cfg=p.parse_args()
+    require(0&lt;cfg.first&lt;=cfg.full, "Expect positive, ordered millisecond limits")
+    a,b=grade(cfg.sglang,cfg),grade(cfg.vllm,cfg)
+    for k in ("prompt_plan_sha256","tokenizer_sha256"):
+        require(a[k]==b[k],f"Check {k}")
+    require(a["engine"]=="sglang" and b["engine"]=="vllm","Check input folders")
+    for report in (a,b):
+        for c,case in report["by_concurrency"].items():
+            print(report["engine"],c,{k:v for k,v in case.items() if k!="cases"})
+    with cfg.out.open("x") as stream:
+        print(json.dumps(dict(sglang=a,vllm=b,first_ms=cfg.first,total_ms=cfg.full,
+            rule="Complete stream meeting both deadlines with red as first standalone color, red or blue.",
+            scope="Retrospective exercise for one repeated box-color question. Nearest-rank p95."),
+            indent=2,allow_nan=False),file=stream)
+</code></pre></div>
+            <h2 id="uses">Where this file is used</h2><ul><li><a href="../../../../../../notes/benchmarks.html">One benchmark, three winners</a></li><li><a href="../../../../../../labs/sglang.html">Trace a radix cache</a></li></ul><p><a href="../../../../../../inside-inference-code.zip">Download all chapters’ code and data (ZIP)</a></p></article></main>
+<footer class="wide"><a class="brand" href="../../../../../../index.html"><img width="32" height="32" alt="" src="../../../../../../theme/mark.svg">Inside Inference</a><span>Written by <a href="https://github.com/sharanharsoor">Sharan Harsoor</a></span><a href="https://github.com/sharanharsoor/inside-inference/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="#main">Back to top ↑</a></footer>
+<dialog aria-label="Search"><form method="dialog"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg><input type="search" placeholder="Search chapters, notes and labs" aria-label="Search chapters, notes and labs" autocomplete="off"><button aria-label="Close search">Esc</button></form><div id="matches" aria-live="polite"></div></dialog>
+</body></html>

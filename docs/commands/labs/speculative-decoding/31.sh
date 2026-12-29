@@ -1,0 +1,2 @@
+start_phase7_engine ngram \
+  --speculative-config '{"method":"ngram","num_speculative_tokens":4,"prompt_lookup_min":2,"prompt_lookup_max":5}'

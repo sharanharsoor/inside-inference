@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>schema_timing.py · Inside Inference</title><meta name="description" content="schema_timing.py · Code and data from Inside Inference"><meta name="author" content="Sharan Harsoor">
+<link rel="canonical" href="https://sharanharsoor.github.io/inside-inference/code/files/lab/inference-learning-workbook/assets/phase-06/schema_timing.py.html"><meta property="og:title" content="schema_timing.py · Inside Inference"><meta property="og:type" content="article"><meta property="og:description" content="schema_timing.py · Code and data from Inside Inference">
+<link rel="icon" href="../../../../../../theme/mark.svg"><link rel="preload" href="../../../../../../theme/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../../../theme/reader.css"><link rel="stylesheet" href="../../../../../../theme/code.css">
+<script defer src="../../../../../../theme/read.js"></script></head><body data-root="../../../../../../">
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast wide"><a class="brand" href="../../../../../../index.html"><img width="32" height="32" alt="" src="../../../../../../theme/mark.svg">Inside Inference</a><nav aria-label="Main"><a  href="../../../../../../index.html#chapters">Chapters</a><a  href="../../../../../../field-notes.html">Field notes</a><a  href="../../../../../../laboratory.html">Labs</a><a  href="../../../../../../about.html">About</a></nav>
+<div class="actions"><button data-search title="Search (⌘ K or Ctrl K)" aria-label="Search articles and labs" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg></button><a href="https://github.com/sharanharsoor/inside-inference" aria-label="GitHub repository" title="GitHub"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.45 11.45 0 0 0-3.62 22.31c.57.1.78-.25.78-.55v-2.12c-3.19.69-3.86-1.34-3.86-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.25.73-1.54-2.54-.28-5.22-1.27-5.22-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.15 1.17a11.2 11.2 0 0 1 5.73 0c2.18-1.48 3.14-1.17 3.14-1.17.63 1.58.24 2.74.12 3.03.73.8 1.18 1.82 1.18 3.07 0 4.4-2.68 5.37-5.23 5.65.41.35.78 1.06.78 2.14v3.11c0 .3.2.66.79.55A11.45 11.45 0 0 0 12 .8Z"/></svg></a></div></header>
+<main id="main"><article class="source-page"><nav><a href="#uses">Jump to examples using this file ↓</a></nav><div class="eyebrow">Complete file</div><h1>schema_timing.py</h1>
+            <p>lab/inference-learning-workbook/assets/phase-06/schema_timing.py · <a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/assets/phase-06/schema_timing.py">GitHub ↗</a></p><div class="snippet"><div><span>schema_timing.py</span><a href="../../../../../../lab/inference-learning-workbook/assets/phase-06/schema_timing.py" download="schema_timing.py">Download</a><button type="button" data-copy hidden>Copy</button></div><pre tabindex="0"><code>"""Time ordinary and constrained chat on an isolated CPU engine, then check the content."""
+import argparse
+from datetime import datetime, timezone
+import json
+import os
+from pathlib import Path
+from statistics import median
+from time import perf_counter
+from probes import QUESTION, SCHEMA, counters, request, score, write
+from radix_pressure import check, run_server
+
+
+def run(port, alias, ids, capacity, folder):
+    models = json.loads(request(port, "/v1/models"))["data"]
+    check(len(models)==1 and models[0]["id"]==alias, "Unexpected model alias")
+    cfg = json.loads(request(port, "/server_info"))
+    keys = ("version","device","dtype","grammar_backend","context_length",
+            "max_total_tokens","chunked_prefill_size","max_running_requests")
+    check(cfg["grammar_backend"]=="llguidance", "Unexpected grammar backend")
+    write(folder, "configuration", {k:cfg[k] for k in keys})
+    mismatch = {"type":"object","properties":{"city":{"type":"string","enum":["Rome"]},
+                "country":{"type":"string","enum":["Italy"]}},"required":["city","country"],
+                "additionalProperties":False}
+    formats = {"plain":None, "schema":SCHEMA,"wrong-enums":mismatch}
+    order = [("warmup","plain"),("warmup","schema")]
+    for i in range(6):
+        pair = ["plain","schema"] if i%2==0 else ["schema","plain"]
+        order.extend((str(i+1),k) for k in pair)
+    order.append(("control","wrong-enums"))
+    rows = []
+    with (folder/"events.jsonl").open("x") as stream:
+        for group, mode in order:
+            check(request(port, "/flush_cache?timeout=5",{}).startswith("Cache flushed."),
+                  "Dedicated service failed to reset")
+            body={"model":alias,"temperature":0,"max_tokens":64,
+                  "messages":[{"role":"user","content":QUESTION}]}
+            if formats[mode]:
+                body["response_format"]={"type":"json_schema","json_schema":{
+                    "name":"capital","schema":formats[mode]}}
+            before = counters(port)
+            start = perf_counter()
+            result = json.loads(request(port,"/v1/chat/completions",body))
+            elapsed = (perf_counter()-start)*1000
+            after = counters(port)
+            usage = result["usage"]
+            answer = result["choices"][0]["message"]["content"]
+            valid,correct = score(answer)
+            delta = {k:after[k]-before.get(k,0) for k in after}
+            parsed = json.loads(answer) if valid else None
+            row = dict(group=group, mode=mode, text=answer, total_ms=round(elapsed,3),
+                       valid=valid, correct=correct, finish=result["choices"][0]["finish_reason"],
+                       matches_requested_enum=(parsed=={"city":"Rome","country":"Italy"})
+                         if mode=="wrong-enums" else None,
+                       prompt=usage["prompt_tokens"], generated=usage["completion_tokens"],
+                       cached=usage["prompt_tokens_details"]["cached_tokens"],
+                       server_ttft_ms=round(delta["time_to_first_token_seconds_sum"]*1000,3),
+                       grammar_increase=delta.get("num_so_requests_total"),
+                       ttft_count=delta.get("time_to_first_token_seconds_count"))
+            rows.append(row)
+            print(json.dumps(row),file=stream,flush=True)
+            print(row,flush=True)
+            check(row["ttft_count"] == 1 and row["cached"]==0, "Unexpected traffic or prefix reuse")
+    summary = {}
+    for mode in ("plain","schema"):
+        subset = [r for r in rows if r["group"].isdigit() and r["mode"]==mode]
+        check(len(subset)==6,"Expected six measured requests per mode")
+        summary[mode] = {"valid":sum(r["valid"] for r in subset),
+                         "correct_parsed":sum(r["correct"] for r in subset),
+                         "medians":{k:round(median(r[k] for r in subset),3)
+                                    for k in ("server_ttft_ms","total_ms","generated","prompt")}}
+    write(folder,"summary",summary)
+    print(summary)
+
+
+if __name__=="__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--model",type=Path,required=True)
+    parser.add_argument("--out",type=Path,required=True)
+    parser.add_argument("--port",type=int,default=18026)
+    opts=parser.parse_args()
+    check((opts.model/"model.safetensors").is_file(), "Local snapshot required")
+    opts.out.mkdir(parents=True,exist_ok=False)
+    os.environ.update(HF_HUB_OFFLINE="1",TOKENIZERS_PARALLELISM="false",SGLANG_USE_CPU_ENGINE="1",
+                      SGLANG_USE_MLX="0",OMP_NUM_THREADS="2",TORCH_COMPILE_DISABLE="1",
+                      TORCHDYNAMO_DISABLE="1",PYTHONUNBUFFERED="1")
+    write(opts.out,"plan",{"started_utc":datetime.now(timezone.utc).isoformat(),
+                           "question":QUESTION, "schema":SCHEMA, "threads":2})
+    run_server(opts.out,opts.model.resolve(),opts.port,512,None,probe=run)
+</code></pre></div>
+            <h2 id="uses">Where this file is used</h2><ul><li><a href="../../../../../../chapters/sglang.html">The branch SGLang lets go</a></li><li><a href="../../../../../../labs/sglang.html">Trace a radix cache</a></li></ul><p><a href="../../../../../../inside-inference-code.zip">Download all chapters’ code and data (ZIP)</a></p></article></main>
+<footer class="wide"><a class="brand" href="../../../../../../index.html"><img width="32" height="32" alt="" src="../../../../../../theme/mark.svg">Inside Inference</a><span>Written by <a href="https://github.com/sharanharsoor">Sharan Harsoor</a></span><a href="https://github.com/sharanharsoor/inside-inference/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="#main">Back to top ↑</a></footer>
+<dialog aria-label="Search"><form method="dialog"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg><input type="search" placeholder="Search chapters, notes and labs" aria-label="Search chapters, notes and labs" autocomplete="off"><button aria-label="Close search">Esc</button></form><div id="matches" aria-live="polite"></div></dialog>
+</body></html>

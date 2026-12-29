@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>update-exact.json · Inside Inference</title><meta name="description" content="update-exact.json · Code and data from Inside Inference"><meta name="author" content="Sharan Harsoor">
+<link rel="canonical" href="https://sharanharsoor.github.io/inside-inference/code/files/examples/routing/update-exact.json.html"><meta property="og:title" content="update-exact.json · Inside Inference"><meta property="og:type" content="article"><meta property="og:description" content="update-exact.json · Code and data from Inside Inference">
+<link rel="icon" href="../../../../theme/mark.svg"><link rel="preload" href="../../../../theme/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../theme/reader.css"><link rel="stylesheet" href="../../../../theme/code.css">
+<script defer src="../../../../theme/read.js"></script></head><body data-root="../../../../">
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast wide"><a class="brand" href="../../../../index.html"><img width="32" height="32" alt="" src="../../../../theme/mark.svg">Inside Inference</a><nav aria-label="Main"><a  href="../../../../index.html#chapters">Chapters</a><a  href="../../../../field-notes.html">Field notes</a><a  href="../../../../laboratory.html">Labs</a><a  href="../../../../about.html">About</a></nav>
+<div class="actions"><button data-search title="Search (⌘ K or Ctrl K)" aria-label="Search articles and labs" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg></button><a href="https://github.com/sharanharsoor/inside-inference" aria-label="GitHub repository" title="GitHub"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.45 11.45 0 0 0-3.62 22.31c.57.1.78-.25.78-.55v-2.12c-3.19.69-3.86-1.34-3.86-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.25.73-1.54-2.54-.28-5.22-1.27-5.22-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.15 1.17a11.2 11.2 0 0 1 5.73 0c2.18-1.48 3.14-1.17 3.14-1.17.63 1.58.24 2.74.12 3.03.73.8 1.18 1.82 1.18 3.07 0 4.4-2.68 5.37-5.23 5.65.41.35.78 1.06.78 2.14v3.11c0 .3.2.66.79.55A11.45 11.45 0 0 0 12 .8Z"/></svg></a></div></header>
+<main id="main"><article class="source-page"><nav><a href="#uses">Jump to examples using this file ↓</a></nav><div class="eyebrow">Complete file</div><h1>update-exact.json</h1>
+            <p>examples/routing/update-exact.json · <a href="https://github.com/sharanharsoor/inside-inference/blob/main/examples/routing/update-exact.json">GitHub ↗</a></p><div class="snippet"><div><span>update-exact.json</span><a href="../../../../examples/routing/update-exact.json" download="update-exact.json">Download</a><button type="button" data-copy hidden>Copy</button></div><pre tabindex="0"><code>{
+  "mode": "exact",
+  "utc": "2026-12-29T16:25:27.506274+00:00",
+  "options": {
+    "model": "auto",
+    "stream": false,
+    "temperature": 0,
+    "max_tokens": 32
+  },
+  "rows": [
+    {
+      "utc": "2026-12-29T16:25:27.506390+00:00",
+      "completed_utc": "2026-12-29T16:25:27.515196+00:00",
+      "prompt": "What is the total on invoice number 17?",
+      "expected": "17.40",
+      "correct": true,
+      "calls": 1,
+      "received_by_backend": [
+        {
+          "utc": "2026-12-29T16:25:27.511109+00:00",
+          "backend": "ledger",
+          "prompt": "What is the total on invoice number 17?",
+          "answer": "17.40"
+        }
+      ],
+      "status": 200,
+      "route": "billing-route",
+      "model": "fixture-a",
+      "source": "upstream",
+      "actual": "17.40"
+    },
+    {
+      "utc": "2026-12-29T16:25:27.515207+00:00",
+      "completed_utc": "2026-12-29T16:25:27.520025+00:00",
+      "prompt": "What is the total on invoice number 18?",
+      "expected": "96.10",
+      "correct": true,
+      "calls": 1,
+      "received_by_backend": [
+        {
+          "utc": "2026-12-29T16:25:27.518852+00:00",
+          "backend": "ledger",
+          "prompt": "What is the total on invoice number 18?",
+          "answer": "96.10"
+        }
+      ],
+      "status": 200,
+      "route": "billing-route",
+      "model": "fixture-a",
+      "source": "upstream",
+      "actual": "96.10"
+    },
+    {
+      "utc": "2026-12-29T16:25:27.520030+00:00",
+      "completed_utc": "2026-12-29T16:25:27.522592+00:00",
+      "prompt": "What is the total on invoice number 18?",
+      "expected": "96.10",
+      "correct": true,
+      "calls": 0,
+      "received_by_backend": [],
+      "status": 200,
+      "route": "billing-route",
+      "model": null,
+      "source": "cache",
+      "actual": "96.10"
+    },
+    {
+      "utc": "2026-12-29T16:25:27.522602+00:00",
+      "completed_utc": "2026-12-29T16:25:27.525394+00:00",
+      "prompt": "What is the total on invoice number 18?",
+      "expected": "93.10",
+      "correct": false,
+      "calls": 0,
+      "received_by_backend": [],
+      "status": 200,
+      "route": "billing-route",
+      "model": null,
+      "source": "cache",
+      "actual": "96.10"
+    },
+    {
+      "utc": "2026-12-29T16:25:27.525399+00:00",
+      "completed_utc": "2026-12-29T16:25:27.528574+00:00",
+      "prompt": "What is the shop's return window?",
+      "expected": "30 days",
+      "correct": true,
+      "calls": 1,
+      "received_by_backend": [
+        {
+          "utc": "2026-12-29T16:25:27.527623+00:00",
+          "backend": "shop",
+          "prompt": "What is the shop's return window?",
+          "answer": "30 days"
+        }
+      ],
+      "status": 200,
+      "route": "fallback-route",
+      "model": "fixture-b",
+      "source": "upstream",
+      "actual": "30 days"
+    },
+    {
+      "utc": "2026-12-29T16:25:27.528579+00:00",
+      "completed_utc": "2026-12-29T16:25:27.530932+00:00",
+      "prompt": "What is the shop's return window?",
+      "expected": "30 days",
+      "correct": true,
+      "calls": 0,
+      "received_by_backend": [],
+      "status": 200,
+      "route": "fallback-route",
+      "model": null,
+      "source": "cache",
+      "actual": "30 days"
+    }
+  ],
+  "update_utc": "2026-12-29T16:25:27.522601+00:00"
+}
+</code></pre></div>
+            <h2 id="uses">Where this file is used</h2><ul><li><a href="../../../../chapters/model-selection.html">The invoice that changed its total</a></li><li><a href="../../../02/14.html">Review cached replies after the credit</a></li></ul><p><a href="../../../../inside-inference-code.zip">Download all chapters’ code and data (ZIP)</a></p></article></main>
+<footer class="wide"><a class="brand" href="../../../../index.html"><img width="32" height="32" alt="" src="../../../../theme/mark.svg">Inside Inference</a><span>Written by <a href="https://github.com/sharanharsoor">Sharan Harsoor</a></span><a href="https://github.com/sharanharsoor/inside-inference/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="#main">Back to top ↑</a></footer>
+<dialog aria-label="Search"><form method="dialog"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg><input type="search" placeholder="Search chapters, notes and labs" aria-label="Search chapters, notes and labs" autocomplete="off"><button aria-label="Close search">Esc</button></form><div id="matches" aria-live="polite"></div></dialog>
+</body></html>

@@ -1,0 +1,8 @@
+- name: fixture-a
+  api_format: openai
+  backend_refs:
+  - name: local-a
+    provider: vllm
+    endpoint: host.docker.internal:18001
+    protocol: http
+    weight: 100

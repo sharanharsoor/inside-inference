@@ -1,0 +1,19 @@
+signals:
+  keywords:
+  - name: billing-marker
+    operator: OR
+    keywords:
+    - billing
+    - invoice
+    case_sensitive: false
+decisions:
+- name: billing-route
+  priority: 200
+  rules:
+    operator: AND
+    conditions:
+    - type: keyword
+      name: billing-marker
+  modelRefs:
+  - model: fixture-a
+    use_reasoning: false

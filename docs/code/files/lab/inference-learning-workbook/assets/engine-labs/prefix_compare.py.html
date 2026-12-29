@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>prefix_compare.py · Inside Inference</title><meta name="description" content="prefix_compare.py · Code and data from Inside Inference"><meta name="author" content="Sharan Harsoor">
+<link rel="canonical" href="https://sharanharsoor.github.io/inside-inference/code/files/lab/inference-learning-workbook/assets/engine-labs/prefix_compare.py.html"><meta property="og:title" content="prefix_compare.py · Inside Inference"><meta property="og:type" content="article"><meta property="og:description" content="prefix_compare.py · Code and data from Inside Inference">
+<link rel="icon" href="../../../../../../theme/mark.svg"><link rel="preload" href="../../../../../../theme/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../../../theme/reader.css"><link rel="stylesheet" href="../../../../../../theme/code.css">
+<script defer src="../../../../../../theme/read.js"></script></head><body data-root="../../../../../../">
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast wide"><a class="brand" href="../../../../../../index.html"><img width="32" height="32" alt="" src="../../../../../../theme/mark.svg">Inside Inference</a><nav aria-label="Main"><a  href="../../../../../../index.html#chapters">Chapters</a><a  href="../../../../../../field-notes.html">Field notes</a><a  href="../../../../../../laboratory.html">Labs</a><a  href="../../../../../../about.html">About</a></nav>
+<div class="actions"><button data-search title="Search (⌘ K or Ctrl K)" aria-label="Search articles and labs" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg></button><a href="https://github.com/sharanharsoor/inside-inference" aria-label="GitHub repository" title="GitHub"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.45 11.45 0 0 0-3.62 22.31c.57.1.78-.25.78-.55v-2.12c-3.19.69-3.86-1.34-3.86-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.25.73-1.54-2.54-.28-5.22-1.27-5.22-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.15 1.17a11.2 11.2 0 0 1 5.73 0c2.18-1.48 3.14-1.17 3.14-1.17.63 1.58.24 2.74.12 3.03.73.8 1.18 1.82 1.18 3.07 0 4.4-2.68 5.37-5.23 5.65.41.35.78 1.06.78 2.14v3.11c0 .3.2.66.79.55A11.45 11.45 0 0 0 12 .8Z"/></svg></a></div></header>
+<main id="main"><article class="source-page"><nav><a href="#uses">Jump to examples using this file ↓</a></nav><div class="eyebrow">Complete file</div><h1>prefix_compare.py</h1>
+            <p>lab/inference-learning-workbook/assets/engine-labs/prefix_compare.py · <a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/assets/engine-labs/prefix_compare.py">GitHub ↗</a></p><div class="snippet"><div><span>prefix_compare.py</span><a href="../../../../../../lab/inference-learning-workbook/assets/engine-labs/prefix_compare.py" download="prefix_compare.py">Download</a><button type="button" data-copy hidden>Copy</button></div><pre tabindex="0"><code>"""Phase 5.3 and 5.4. Matched sequential requests to the local Qwen server."""
+from __future__ import annotations
+
+import argparse
+from contextlib import closing
+from datetime import datetime, timezone
+from http.client import HTTPException
+import json
+from math import isfinite
+from pathlib import Path
+import re
+from statistics import median
+from time import monotonic, sleep
+
+import os
+from http.client import HTTPConnection
+from continuous_batching import MODEL
+
+PORT = int(os.environ.get("PHASE54_PORT", "8010"))
+
+def local_connection():
+    return HTTPConnection("127.0.0.1", PORT, timeout=90)
+
+TRIALS = 5
+PREFIX = 1024
+LIMIT = 16
+CASES = ("cold", "warm", "early-change", "unrelated")
+METRICS = {
+    "queries": "prefix_cache_queries_total",
+    "hits": "prefix_cache_hits_total",
+    "cached": "prompt_tokens_cached_total",
+    "prefill": "request_prefill_kv_computed_tokens_sum",
+    "prefill_n": "request_prefill_kv_computed_tokens_count",
+    "prompt": "request_prompt_tokens_sum",
+    "prompt_n": "request_prompt_tokens_count",
+    "ttft_s": "time_to_first_token_seconds_sum",
+    "ttft_n": "time_to_first_token_seconds_count",
+    "running": "num_requests_running",
+    "waiting": "num_requests_waiting",
+}
+LOOKUP = {"vllm:" + name: key for key, name in METRICS.items()}
+
+
+def require(ok, reason):
+    if not ok:
+        raise ValueError(reason)
+
+
+def save(path, data):
+    with path.open("x") as out:
+        json.dump(data, out, indent=2, allow_nan=False)
+        out.write("\n")
+
+
+def fetch(path, payload=None):
+    with closing(local_connection()) as connection:
+        connection.timeout = 20
+        if payload is None:
+            connection.request("GET", path)
+        else:
+            connection.request("POST", path, json.dumps(payload), {"Content-Type": "application/json"})
+        response = connection.getresponse()
+        require(response.status == 200, f"{path} returned HTTP {response.status}")
+        return response.read().decode()
+
+
+def tokenize(text):
+    result = json.loads(fetch("/tokenize", dict(model=MODEL, prompt=text, add_special_tokens=False)))
+    require(result["count"] == len(result["tokens"]), "Unexpected tokenizer response")
+    return result["tokens"]
+
+
+def prompts(encode):
+    # Send explicit token IDs so text joins cannot move the common boundary.
+    # A single leading ID changes between trials, including before the first block ends.
+    tags = [encode(letter) for letter in "ABCDEFGHIJKLMNOZ"]
+    require(all(len(t) == 1 for t in tags) and len({t[0] for t in tags}) == len(tags),
+            "Need distinct single-token document labels for Qwen")
+    end = encode("\nQuestion:")
+
+    def body(sentence):
+        ids = encode("".join(f"\nRecord {i}. {sentence}" for i in range(110)))
+        length = PREFIX - 1 - len(end)
+        require(0 &lt; length &lt;= len(ids), "Unexpected prefix length")
+        return ids[:length] + end
+
+    boxes = body("A red box contains three blue tokens.")
+    birds = body("Two green birds fly above the valley.")
+    q1 = encode(" Name the color of the boxes.\nAnswer:")
+    q2 = encode(" What color are the tokens?\nAnswer:")
+    q3 = encode(" Where are the birds flying?\nAnswer:")
+    require(q1[0] != q2[0], "The two questions must diverge immediately after the prefix")
+    plan = [("warmup", tags[-1] + birds + q3)]
+    for i in range(TRIALS):
+        prefix = tags[i] + boxes
+        inputs = [prefix + q1, prefix + q2, tags[i+5] + boxes + q1, tags[i+10] + birds + q3]
+        plan.extend((f"{i+1:02d}-{case}", ids) for case, ids in zip(CASES, inputs))
+    require(all(len(ids) + LIMIT &lt;= 2048 for _, ids in plan), "Prompt exceeds the context budget")
+    return plan
+
+
+def parse_metrics(text, mode):
+    values, config = {}, {}
+    for line in text.splitlines():
+        name, sep, rest = line.partition("{")
+        if not sep or (name not in LOOKUP and name != "vllm:cache_config_info"):
+            continue
+        labels, number = rest.rsplit("}", 1)
+        tags = dict(re.findall(r'(\w+)="([^"]*)"', labels))
+        if tags.get("engine") != "0":
+            continue
+        if name == "vllm:cache_config_info":
+            config = tags
+        elif tags.get("model_name") == MODEL:
+            key = LOOKUP[name]
+            require(key not in values, f"Ambiguous samples for {name}")
+            values[key] = float(number.split()[0])
+    require(config.get("enable_prefix_caching") == str(mode == "on"),
+            f"Expected APC {mode}, found {config.get('enable_prefix_caching')}. Check Terminal 1.")
+    require(config.get("block_size") == os.environ.get("PHASE54_BLOCK", "16") and config.get("kv_cache_memory_bytes") == os.environ.get("PHASE54_BYTES","268435456"),
+            "Expected selected block size and the selected KV budget. Check launch flags.")
+    require(set(values) == set(METRICS), f"Missing metrics {sorted(set(METRICS)-set(values))}")
+    require(all(isfinite(x) for x in values.values()), "Nonfinite metric")
+    return values
+
+
+def complete(ids):
+    payload = json.dumps(dict(model=MODEL, prompt=ids, add_special_tokens=False,
+                              max_tokens=LIMIT, temperature=0, ignore_eos=True,
+                              stream=True, stream_options={"include_usage": True}))
+    first_text = usage = finish = request_id = metrics = None
+    fragments = []
+    with closing(local_connection()) as conn:
+        start = monotonic()
+        conn.request("POST", "/v1/completions", payload, {"Content-Type": "application/json"})
+        response = conn.getresponse()
+        if response.status != 200:
+            raise ValueError(f"Completion HTTP {response.status}: {response.read(500)!r}")
+        for line in response:
+            if not line.startswith(b"data:"):
+                continue
+            data = line[5:].strip()
+            if data == b"[DONE]":
+                break
+            event = json.loads(data)
+            require(not event.get("error"), f"Stream error: {event.get('error')}")
+            request_id = event.get("id", request_id)
+            if event.get("usage"):
+                usage, metrics = event["usage"], event.get("metrics")
+            for choice in event.get("choices", []):
+                piece = choice.get("text")
+                if piece:
+                    if first_text is None:
+                        first_text = (monotonic() - start) * 1000
+                    fragments.append(piece)
+                finish = choice.get("finish_reason") or finish
+        else:
+            raise ValueError("Incomplete SSE stream")
+        elapsed = (monotonic() - start) * 1000
+    require(first_text is not None and finish and usage, "Missing text, finish reason or final usage")
+    require(usage["prompt_tokens"] == len(ids) and usage["completion_tokens"] == LIMIT,
+            f"Unexpected token counts {usage}")
+    return dict(request_id=request_id, usage=usage, api_metrics=metrics, finish_reason=finish,
+                client_first_text_ms=first_text, client_total_ms=elapsed, text="".join(fragments))
+
+
+def deltas(before, after, length):
+    d = {k: after[k]-before[k] for k in METRICS if k not in ("running", "waiting")}
+    require(min(d.values()) &gt;= 0, "Counter reset during request")
+    require(d["ttft_n"] == d["prompt_n"] == d["prefill_n"] == 1,
+            "Expected exactly one timed request. Check for other clients or a metrics delay.")
+    require(d["prompt"] == length and d["ttft_s"] &gt; 0, "Invalid request attribution or TTFT")
+    return d
+
+
+def measure_one(folder, mode, label, ids):
+    before_text = fetch("/metrics")
+    before = parse_metrics(before_text, mode)
+    require(before["running"] == before["waiting"] == 0, "The server is busy")
+    (folder / (label + ".before.prom")).write_text(before_text)
+    result = complete(ids)
+    save(folder / (label + ".response.json"), result)
+    deadline = monotonic() + 4
+    while True:
+        after_text = fetch("/metrics")
+        after = parse_metrics(after_text, mode)
+        if (after["prefill_n"] &gt; before["prefill_n"] and after["ttft_n"] &gt; before["ttft_n"]
+                and after["running"] == after["waiting"] == 0) or monotonic() &gt;= deadline:
+            break
+        sleep(0.05)
+    (folder / (label + ".after.prom")).write_text(after_text)
+    require(after["running"] == after["waiting"] == 0, "Server did not return to idle")
+    d = deltas(before, after, len(ids))
+    from_api = (result["usage"].get("prompt_tokens_details") or {}).get("cached_tokens")
+    warnings = []
+    if d["cached"] != d["hits"] or d["prefill"] + d["cached"] != len(ids):
+        warnings.append("Cross-check cache counters against computed prefill")
+    if from_api is not None and from_api != d["cached"]:
+        warnings.append("API cached count differs from metric")
+    return dict(label=label, tokens=len(ids), prefix_hits=int(d["hits"]),
+                computed=int(d["prefill"]), usage_cached=from_api,
+                server_ttft_ms=d["ttft_s"]*1000, client_first_text_ms=result["client_first_text_ms"],
+                client_total_ms=result["client_total_ms"], deltas=d, warnings=warnings)
+
+
+def medians(rows):
+    fields = ("prefix_hits", "computed", "server_ttft_ms", "client_first_text_ms")
+    return {case: {field: median(r[field] for r in rows if r["label"].split("-", 1)[1] == case)
+                   for field in fields} for case in CASES}
+
+
+def run(pair, mode):
+    folder = pair / mode
+    require(not folder.exists(), f"{folder} already exists. Choose a new PHASE54_PAIR for a new trial.")
+    print(f"Checking the lab server on 127.0.0.1:{PORT} ...", flush=True)
+    fetch("/health")
+    data = json.loads(fetch("/v1/models"))["data"]
+    require(len(data) == 1 and data[0]["id"] == MODEL and data[0]["max_model_len"] == 2048,
+            "Expected just lab-engine, context 2048")
+    root = Path(data[0]["root"])
+    require(root.resolve() == Path(os.environ.get("PHASE54_MODEL_ROOT", pair.parents[2] / "models/qwen05-mlx")).resolve(),
+            "Server is using a different model directory")
+    version = json.loads(fetch("/version"))["version"]
+    start = parse_metrics(fetch("/metrics"), mode)
+    require(start["prompt_n"] == start["ttft_n"] == 0,
+            f"The server on port {PORT} already counted {start['prompt_n']:g} prompts and "
+            f"{start['ttft_n']:g} TTFT samples. No experiment prompts were sent. "
+            f"Stop the old foreground lab server with Control-C in its terminal. "
+            f"Run phase54_serve {mode} there and wait for startup. "
+            f"Then retry phase54_measure {mode} in Terminal 2.")
+    plan = prompts(tokenize)
+    folder.mkdir(parents=True, exist_ok=False)
+    save(folder / "inputs.json", dict(plan))
+    print(f"APC {mode} | vLLM {version} | {PREFIX} common token IDs | {TRIALS} trials")
+    print("Request             Input   Hits  Computed   TTFT ms   First text ms")
+    rows = []
+    for label, ids in plan:
+        row = measure_one(folder, mode, label, ids)
+        save(folder / (label + ".json"), row)
+        print(f"{label:18} {len(ids):6} {row['prefix_hits']:6} {row['computed']:9} "
+              f"{row['server_ttft_ms']:9.2f} {row['client_first_text_ms']:15.2f}", flush=True)
+        if row["warnings"]:
+            print("Check:", *row["warnings"])
+        if label != "warmup":
+            rows.append(row)
+    save(folder / "summary.json", dict(mode=mode, version=version, model=root.name,
+         observed_at_utc=datetime.now(timezone.utc).isoformat(), trials=TRIALS,
+         prefix_tokens=PREFIX, output_limit=LIMIT, rows=rows, medians=medians(rows)))
+    print("Saved", folder / "summary.json")
+
+
+def compare(pair):
+    missing = [m for m in ("off", "on") if not (pair / m / "summary.json").is_file()]
+    require(not missing,
+            f"No complete pair in {pair}. Missing summaries for {', '.join(missing)}. "
+            "Check that both terminals use the same PHASE54_PAIR and each measurement printed Saved.")
+    def load(mode, name):
+        return json.loads((pair / mode / name).read_text())
+    off, on = [load(mode, "summary.json") for mode in ("off", "on")]
+    require(off["mode"] == "off" and on["mode"] == "on", "Wrong pair")
+    require(all(off[k] == on[k] for k in ("version", "model", "prefix_tokens", "trials", "output_limit"))
+            and load("off", "inputs.json") == load("on", "inputs.json"), "Inputs or runtime differ")
+    messages = []
+    for run_data in (off, on):
+        for row in run_data["rows"]:
+            name = run_data["mode"] + " " + row["label"]
+            expected = PREFIX if run_data is on and row["label"].endswith("-warm") else 0
+            if row["prefix_hits"] != expected:
+                messages.append(f"{name}: expected {expected} hit tokens, saw {row['prefix_hits']}")
+            messages.extend(f"{name}: {warning}" for warning in row["warnings"])
+    print("Medians over five trials. Each pair reads OFF then ON.")
+    print("Case             Hit tokens    KV computed    Server TTFT ms    First text ms")
+    table = {}
+    for case in CASES:
+        a, b = off["medians"][case], on["medians"][case]
+        savings = a["server_ttft_ms"] - b["server_ttft_ms"]
+        table[case] = dict(off=a, on=b, server_ms_saved=savings,
+                           server_percent_saved=100*savings/a["server_ttft_ms"])
+        print(f"{case:14} {a['prefix_hits']:4}/{b['prefix_hits']:&lt;4}     "
+              f"{a['computed']:4}/{b['computed']:&lt;4}     "
+              f"{a['server_ttft_ms']:6.1f}/{b['server_ttft_ms']:&lt;6.1f}    "
+              f"{a['client_first_text_ms']:6.1f}/{b['client_first_text_ms']:&lt;6.1f}")
+    result = dict(medians=table, checks=messages, trials=TRIALS, version=off["version"],
+                  model=off["model"], prefix_tokens=PREFIX, output_limit=LIMIT)
+    path = pair / "comparison.json"
+    if not path.exists():
+        save(path, result)
+    else:
+        require(json.loads(path.read_text()) == result, "Saved comparison differs. Preserve both runs.")
+    if messages:
+        print("Check evidence before interpreting timings:", *messages, sep="\n")
+    else:
+        print("All measured requests matched the expected hit counts.")
+    print(f"Warm median server TTFT, OFF minus ON: {table['warm']['server_ms_saved']:+.2f} ms")
+    print("Comparison:", path)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--pair", type=Path, required=True)
+    parser.add_argument("command", choices=("off", "on", "compare"))
+    args = parser.parse_args()
+    try:
+        if args.command == "compare":
+            compare(args.pair)
+        else:
+            run(args.pair, args.command)
+    except (OSError, HTTPException, ValueError, KeyError, IndexError, TypeError) as exc:
+        raise SystemExit(f"Stopped: {exc}") from None
+</code></pre></div>
+            <h2 id="uses">Where this file is used</h2><ul><li><a href="../../../../../../chapters/kv-cache.html">What fits in a token?</a></li><li><a href="../../../../../../notes/benchmarks.html">One benchmark, three winners</a></li><li><a href="../../../../../../labs/kv-cache.html">Measure reuse and eviction</a></li><li><a href="../../../../../../labs/sglang.html">Trace a radix cache</a></li></ul><p><a href="../../../../../../inside-inference-code.zip">Download all chapters’ code and data (ZIP)</a></p></article></main>
+<footer class="wide"><a class="brand" href="../../../../../../index.html"><img width="32" height="32" alt="" src="../../../../../../theme/mark.svg">Inside Inference</a><span>Written by <a href="https://github.com/sharanharsoor">Sharan Harsoor</a></span><a href="https://github.com/sharanharsoor/inside-inference/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="#main">Back to top ↑</a></footer>
+<dialog aria-label="Search"><form method="dialog"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg><input type="search" placeholder="Search chapters, notes and labs" aria-label="Search chapters, notes and labs" autocomplete="off"><button aria-label="Close search">Esc</button></form><div id="matches" aria-live="polite"></div></dialog>
+</body></html>

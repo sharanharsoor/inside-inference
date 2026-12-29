@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>off.json · Inside Inference</title><meta name="description" content="off.json · Code and data from Inside Inference"><meta name="author" content="Sharan Harsoor">
+<link rel="canonical" href="https://sharanharsoor.github.io/inside-inference/code/files/lab/inference-results/phase05/off.json.html"><meta property="og:title" content="off.json · Inside Inference"><meta property="og:type" content="article"><meta property="og:description" content="off.json · Code and data from Inside Inference">
+<link rel="icon" href="../../../../../theme/mark.svg"><link rel="preload" href="../../../../../theme/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../../theme/reader.css"><link rel="stylesheet" href="../../../../../theme/code.css">
+<script defer src="../../../../../theme/read.js"></script></head><body data-root="../../../../../">
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast wide"><a class="brand" href="../../../../../index.html"><img width="32" height="32" alt="" src="../../../../../theme/mark.svg">Inside Inference</a><nav aria-label="Main"><a  href="../../../../../index.html#chapters">Chapters</a><a  href="../../../../../field-notes.html">Field notes</a><a  href="../../../../../laboratory.html">Labs</a><a  href="../../../../../about.html">About</a></nav>
+<div class="actions"><button data-search title="Search (⌘ K or Ctrl K)" aria-label="Search articles and labs" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg></button><a href="https://github.com/sharanharsoor/inside-inference" aria-label="GitHub repository" title="GitHub"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.45 11.45 0 0 0-3.62 22.31c.57.1.78-.25.78-.55v-2.12c-3.19.69-3.86-1.34-3.86-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.25.73-1.54-2.54-.28-5.22-1.27-5.22-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.15 1.17a11.2 11.2 0 0 1 5.73 0c2.18-1.48 3.14-1.17 3.14-1.17.63 1.58.24 2.74.12 3.03.73.8 1.18 1.82 1.18 3.07 0 4.4-2.68 5.37-5.23 5.65.41.35.78 1.06.78 2.14v3.11c0 .3.2.66.79.55A11.45 11.45 0 0 0 12 .8Z"/></svg></a></div></header>
+<main id="main"><article class="source-page"><nav><a href="#uses">Jump to examples using this file ↓</a></nav><div class="eyebrow">Complete file</div><h1>off.json</h1>
+            <p>lab/inference-results/phase05/off.json · <a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-results/phase05/off.json">GitHub ↗</a></p><div class="snippet"><div><span>off.json</span><a href="../../../../../lab/inference-results/phase05/off.json" download="off.json">Download</a><button type="button" data-copy hidden>Copy</button></div><pre tabindex="0"><code>{
+  "mode": "off",
+  "version": "0.35.0",
+  "model": "qwen05-hf",
+  "observed_at_utc": "2026-12-29T09:45:39.169291+00:00",
+  "trials": 5,
+  "prefix_tokens": 1024,
+  "output_limit": 16,
+  "rows": [
+    {
+      "label": "01-cold",
+      "tokens": 1033,
+      "prefix_hits": 0,
+      "computed": 1033,
+      "usage_cached": 0,
+      "server_ttft_ms": 2753.413200378418,
+      "client_first_text_ms": 2755.3602079860866,
+      "client_total_ms": 3264.7098749876022,
+      "deltas": {
+        "queries": 0.0,
+        "hits": 0.0,
+        "cached": 0.0,
+        "prefill": 1033.0,
+        "prefill_n": 1.0,
+        "prompt": 1033.0,
+        "prompt_n": 1.0,
+        "ttft_s": 2.753413200378418,
+        "ttft_n": 1.0
+      },
+      "warnings": []
+    },
+    {
+      "label": "01-warm",
+      "tokens": 1032,
+      "prefix_hits": 0,
+      "computed": 1032,
+      "usage_cached": 0,
+      "server_ttft_ms": 2627.258777618408,
+      "client_first_text_ms": 2629.0877498686314,
+      "client_total_ms": 3111.1157909035683,
+      "deltas": {
+        "queries": 0.0,
+        "hits": 0.0,
+        "cached": 0.0,
+        "prefill": 1032.0,
+        "prefill_n": 1.0,
+        "prompt": 1032.0,
+        "prompt_n": 1.0,
+        "ttft_s": 2.627258777618408,
+        "ttft_n": 1.0
+      },
+      "warnings": []
+    },
+    {
+      "label": "01-early-change",
+      "tokens": 1033,
+      "prefix_hits": 0,
+      "computed": 1033,
+      "usage_cached": 0,
+      "server_ttft_ms": 2829.6632766723633,
+      "client_first_text_ms": 2831.303750164807,
+      "client_total_ms": 3273.850833065808,
+      "deltas": {
+        "queries": 0.0,
+        "hits": 0.0,
+        "cached": 0.0,
+        "prefill": 1033.0,
+        "prefill_n": 1.0,
+        "prompt": 1033.0,
+        "prompt_n": 1.0,
+        "ttft_s": 2.8296632766723633,
+        "ttft_n": 1.0
+      },
+      "warnings": []
+    },
+    {
+      "label": "01-unrelated",
+      "tokens": 1032,
+      "prefix_hits": 0,
+      "computed": 1032,
+      "usage_cached": 0,
+      "server_ttft_ms": 2478.8622856140137,
+      "client_first_text_ms": 2480.499082710594,
+      "client_total_ms": 2920.301249716431,
+      "deltas": {
+        "queries": 0.0,
+        "hits": 0.0,
+        "cached": 0.0,
+        "prefill": 1032.0,
+        "prefill_n": 1.0,
+        "prompt": 1032.0,
+        "prompt_n": 1.0,
+        "ttft_s": 2.4788622856140137,
+        "ttft_n": 1.0
+      },
+      "warnings": []
+    },
+    {
+      "label": "02-cold",
+      "tokens": 1033,
+      "prefix_hits": 0,
+      "computed": 1033,
+      "usage_cached": 0,
+      "server_ttft_ms": 2522.090435028076,
+      "client_first_text_ms": 2523.739917203784,
+      "client_total_ms": 2970.35412536934,
+      "deltas": {
+        "queries": 0.0,
+        "hits": 0.0,
+        "cached": 0.0,
+        "prefill": 1033.0,
+        "prefill_n": 1.0,
+        "prompt": 1033.0,
+        "prompt_n": 1.0,
+        "ttft_s": 2.522090435028076,
+        "ttft_n": 1.0
+      },
+      "warnings": []
+    },
+    {
+      "label": "02-warm",
+      "tokens": 1032,
+      "prefix_hits": 0,
+      "computed": 1032,
+      "usage_cached": 0,
+      "server_ttft_ms": 2441.99800491333,
+      "client_first_text_ms": 2443.720332812518,
+      "client_total_ms": 2890.966000035405,
+      "deltas": {
+        "queries": 0.0,
+        "hits": 0.0,
+        "cached": 0.0,
+        "prefill": 1032.0,
+        "prefill_n": 1.0,
+        "prompt": 1032.0,
+        "prompt_n": 1.0,
+        "ttft_s": 2.44199800491333,
+        "ttft_n": 1.0
+      },
+      "warnings": []
+    },
+    {
+      "label": "02-early-change",
+      "tokens": 1033,
+      "prefix_hits": 0,
+      "computed": 1033,
+      "usage_cached": 0,
+      "server_ttft_ms": 2512.727737426758,
+      "client_first_text_ms": 2514.457707758993,
+      "client_total_ms": 2988.506750203669,
+      "deltas": {
+        "queries": 0.0,
+        "hits": 0.0,
+        "cached": 0.0,
+        "prefill": 1033.0,
+        "prefill_n": 1.0,
+        "prompt": 1033.0,
+        "prompt_n": 1.0,
+        "ttft_s": 2.512727737426758,
+        "ttft_n": 1.0
+      },
+      "warnings": []
+    },
+    {
+      "label": "02-unrelated",
+      "tokens": 1032,
+      "prefix_hits": 0,
+      "computed": 1032,
+      "usage_cached": 0,
+      "server_ttft_ms": 2585.9720706939697,
+      "client_first_text_ms": 2587.4724169261754,
+      "client_total_ms": 3066.6001671925187,
+      "deltas": {
+        "queries": 0.0,
+        "hits": 0.0,
+        "cached": 0.0,
+        "prefill": 1032.0,
+        "prefill_n": 1.0,
+        "prompt": 1032.0,
+        "prompt_n": 1.0,
+        "ttft_s": 2.5859720706939697,
+        "ttft_n": 1.0
+      },
+      "warnings": []
+    },
+    {
+      "label": "03-cold",
+      "tokens": 1033,
+      "prefix_hits": 0,
+      "computed": 1033,
+      "usage_cached": 0,
+      "server_ttft_ms": 2517.0466899871826,
+      "client_first_text_ms": 2518.8387078233063,
+      "client_total_ms": 3012.818915769458,
+      "deltas": {
+        "queries": 0.0,
+        "hits": 0.0,
+        "cached": 0.0,
+        "prefill": 1033.0,
+        "prefill_n": 1.0,
+        "prompt": 1033.0,
+        "prompt_n": 1.0,
+        "ttft_s": 2.5170466899871826,
+        "ttft_n": 1.0
+      },
+      "warnings": []
+    },
+    {
+      "label": "03-warm",
+      "tokens": 1032,
+      "prefix_hits": 0,
+      "computed": 1032,
+      "usage_cached": 0,
+      "server_ttft_ms": 2565.592050552368,
+      "client_first_text_ms": 2567.6123341545463,
+      "client_total_ms": 3051.1299171485007,
+      "deltas": {
+        "queries": 0.0,
+        "hits": 0.0,
+        "cached": 0.0,
+        "prefill": 1032.0,
+        "prefill_n": 1.0,
+        "prompt": 1032.0,
+        "prompt_n": 1.0,
+        "ttft_s": 2.565592050552368,
+        "ttft_n": 1.0
+      },
+      "warnings": []
+    },
+    {
+      "label": "03-early-change",
+      "tokens": 1033,
+      "prefix_hits": 0,
+      "computed": 1033,
+      "usage_cached": 0,
+      "server_ttft_ms": 2658.38623046875,
+      "client_first_text_ms": 2660.0597077049315,
+      "client_total_ms": 3139.2872077412903,
+      "deltas": {
+        "queries": 0.0,
+        "hits": 0.0,
+        "cached": 0.0,
+        "prefill": 1033.0,
+        "prefill_n": 1.0,
+        "prompt": 1033.0,
+        "prompt_n": 1.0,
+        "ttft_s": 2.65838623046875,
+        "ttft_n": 1.0
+      },
+      "warnings": []
+    },
+    {
+      "label": "03-unrelated",
+      "tokens": 1032,
+      "prefix_hits": 0,
+      "computed": 1032,
+      "usage_cached": 0,
+      "server_ttft_ms": 2525.385856628418,
+      "client_first_text_ms": 2527.0602921955287,
+      "client_total_ms": 2998.5468331724405,
+      "deltas": {
+        "queries": 0.0,
+        "hits": 0.0,
+        "cached": 0.0,
+        "prefill": 1032.0,
+        "prefill_n": 1.0,
+        "prompt": 1032.0,
+        "prompt_n": 1.0,
+        "ttft_s": 2.525385856628418,
+        "ttft_n": 1.0
+      },
+      "warnings": []
+    },
+    {
+      "label": "04-cold",
+      "tokens": 1033,
+      "prefix_hits": 0,
+      "computed": 1033,
+      "usage_cached": 0,
+      "server_ttft_ms": 2542.3295497894287,
+      "client_first_text_ms": 2544.1873748786747,
+      "client_total_ms": 3009.469292126596,
+      "deltas": {
+        "queries": 0.0,
+        "hits": 0.0,
+        "cached": 0.0,
+        "prefill": 1033.0,
+        "prefill_n": 1.0,
+        "prompt": 1033.0,
+        "prompt_n": 1.0,
+        "ttft_s": 2.5423295497894287,
+        "ttft_n": 1.0
+      },
+      "warnings": []
+    },
+    {
+      "label": "04-warm",
+      "tokens": 1032,
+      "prefix_hits": 0,
+      "computed": 1032,
+      "usage_cached": 0,
+      "server_ttft_ms": 2789.334297180176,
+      "client_first_text_ms": 2791.19799984619,
+      "client_total_ms": 3310.056040994823,
+      "deltas": {
+        "queries": 0.0,
+        "hits": 0.0,
+        "cached": 0.0,
+        "prefill": 1032.0,
+        "prefill_n": 1.0,
+        "prompt": 1032.0,
+        "prompt_n": 1.0,
+        "ttft_s": 2.789334297180176,
+        "ttft_n": 1.0
+      },
+      "warnings": []
+    },
+    {
+      "label": "04-early-change",
+      "tokens": 1033,
+      "prefix_hits": 0,
+      "computed": 1033,
+      "usage_cached": 0,
+      "server_ttft_ms": 2457.9758644104004,
+      "client_first_text_ms": 2459.9296250380576,
+      "client_total_ms": 2921.9644581899047,
+      "deltas": {
+        "queries": 0.0,
+        "hits": 0.0,
+        "cached": 0.0,
+        "prefill": 1033.0,
+        "prefill_n": 1.0,
+        "prompt": 1033.0,
+        "prompt_n": 1.0,
+        "ttft_s": 2.4579758644104004,
+        "ttft_n": 1.0
+      },
+      "warnings": []
+    },
+    {
+      "label": "04-unrelated",
+      "tokens": 1032,
+      "prefix_hits": 0,
+      "computed": 1032,
+      "usage_cached": 0,
+      "server_ttft_ms": 2574.923276901245,
+      "client_first_text_ms": 2576.772457920015,
+      "client_total_ms": 3047.4558328278363,
+      "deltas": {
+        "queries": 0.0,
+        "hits": 0.0,
+        "cached": 0.0,
+        "prefill": 1032.0,
+        "prefill_n": 1.0,
+        "prompt": 1032.0,
+        "prompt_n": 1.0,
+        "ttft_s": 2.574923276901245,
+        "ttft_n": 1.0
+      },
+      "warnings": []
+    },
+    {
+      "label": "05-cold",
+      "tokens": 1033,
+      "prefix_hits": 0,
+      "computed": 1033,
+      "usage_cached": 0,
+      "server_ttft_ms": 2579.169511795044,
+      "client_first_text_ms": 2580.7581660337746,
+      "client_total_ms": 3081.1060410924256,
+      "deltas": {
+        "queries": 0.0,
+        "hits": 0.0,
+        "cached": 0.0,
+        "prefill": 1033.0,
+        "prefill_n": 1.0,
+        "prompt": 1033.0,
+        "prompt_n": 1.0,
+        "ttft_s": 2.579169511795044,
+        "ttft_n": 1.0
+      },
+      "warnings": []
+    },
+    {
+      "label": "05-warm",
+      "tokens": 1032,
+      "prefix_hits": 0,
+      "computed": 1032,
+      "usage_cached": 0,
+      "server_ttft_ms": 2465.9197330474854,
+      "client_first_text_ms": 2467.751166783273,
+      "client_total_ms": 2940.9824167378247,
+      "deltas": {
+        "queries": 0.0,
+        "hits": 0.0,
+        "cached": 0.0,
+        "prefill": 1032.0,
+        "prefill_n": 1.0,
+        "prompt": 1032.0,
+        "prompt_n": 1.0,
+        "ttft_s": 2.4659197330474854,
+        "ttft_n": 1.0
+      },
+      "warnings": []
+    },
+    {
+      "label": "05-early-change",
+      "tokens": 1033,
+      "prefix_hits": 0,
+      "computed": 1033,
+      "usage_cached": 0,
+      "server_ttft_ms": 2546.0214614868164,
+      "client_first_text_ms": 2548.1245419941843,
+      "client_total_ms": 3023.9315000362694,
+      "deltas": {
+        "queries": 0.0,
+        "hits": 0.0,
+        "cached": 0.0,
+        "prefill": 1033.0,
+        "prefill_n": 1.0,
+        "prompt": 1033.0,
+        "prompt_n": 1.0,
+        "ttft_s": 2.5460214614868164,
+        "ttft_n": 1.0
+      },
+      "warnings": []
+    },
+    {
+      "label": "05-unrelated",
+      "tokens": 1032,
+      "prefix_hits": 0,
+      "computed": 1032,
+      "usage_cached": 0,
+      "server_ttft_ms": 2659.355640411377,
+      "client_first_text_ms": 2661.194875370711,
+      "client_total_ms": 3203.017750289291,
+      "deltas": {
+        "queries": 0.0,
+        "hits": 0.0,
+        "cached": 0.0,
+        "prefill": 1032.0,
+        "prefill_n": 1.0,
+        "prompt": 1032.0,
+        "prompt_n": 1.0,
+        "ttft_s": 2.659355640411377,
+        "ttft_n": 1.0
+      },
+      "warnings": []
+    }
+  ],
+  "medians": {
+    "cold": {
+      "prefix_hits": 0,
+      "computed": 1033,
+      "server_ttft_ms": 2542.3295497894287,
+      "client_first_text_ms": 2544.1873748786747
+    },
+    "warm": {
+      "prefix_hits": 0,
+      "computed": 1032,
+      "server_ttft_ms": 2565.592050552368,
+      "client_first_text_ms": 2567.6123341545463
+    },
+    "early-change": {
+      "prefix_hits": 0,
+      "computed": 1033,
+      "server_ttft_ms": 2546.0214614868164,
+      "client_first_text_ms": 2548.1245419941843
+    },
+    "unrelated": {
+      "prefix_hits": 0,
+      "computed": 1032,
+      "server_ttft_ms": 2574.923276901245,
+      "client_first_text_ms": 2576.772457920015
+    }
+  }
+}
+</code></pre></div>
+            <h2 id="uses">Where this file is used</h2><ul><li><a href="../../../../../chapters/kv-cache.html">What fits in a token?</a></li><li><a href="../../../../../labs/kv-cache.html">Measure reuse and eviction</a></li></ul><p><a href="../../../../../inside-inference-code.zip">Download all chapters’ code and data (ZIP)</a></p></article></main>
+<footer class="wide"><a class="brand" href="../../../../../index.html"><img width="32" height="32" alt="" src="../../../../../theme/mark.svg">Inside Inference</a><span>Written by <a href="https://github.com/sharanharsoor">Sharan Harsoor</a></span><a href="https://github.com/sharanharsoor/inside-inference/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="#main">Back to top ↑</a></footer>
+<dialog aria-label="Search"><form method="dialog"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg><input type="search" placeholder="Search chapters, notes and labs" aria-label="Search chapters, notes and labs" autocomplete="off"><button aria-label="Close search">Esc</button></form><div id="matches" aria-live="polite"></div></dialog>
+</body></html>

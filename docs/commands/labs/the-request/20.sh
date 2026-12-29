@@ -1,0 +1,3 @@
+docker ps -a --filter 'name=sr-learning-vllm-sr' \
+  --format 'table {{.Names}}\t{{.Status}}\t{{.Ports}}'
+curl --include --silent --show-error --max-time 10 http://127.0.0.1:8080/health

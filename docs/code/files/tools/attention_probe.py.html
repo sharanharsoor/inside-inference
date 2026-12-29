@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>attention_probe.py · Inside Inference</title><meta name="description" content="attention_probe.py · Code and data from Inside Inference"><meta name="author" content="Sharan Harsoor">
+<link rel="canonical" href="https://sharanharsoor.github.io/inside-inference/code/files/tools/attention_probe.py.html"><meta property="og:title" content="attention_probe.py · Inside Inference"><meta property="og:type" content="article"><meta property="og:description" content="attention_probe.py · Code and data from Inside Inference">
+<link rel="icon" href="../../../theme/mark.svg"><link rel="preload" href="../../../theme/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../theme/reader.css"><link rel="stylesheet" href="../../../theme/code.css">
+<script defer src="../../../theme/read.js"></script></head><body data-root="../../../">
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast wide"><a class="brand" href="../../../index.html"><img width="32" height="32" alt="" src="../../../theme/mark.svg">Inside Inference</a><nav aria-label="Main"><a  href="../../../index.html#chapters">Chapters</a><a  href="../../../field-notes.html">Field notes</a><a  href="../../../laboratory.html">Labs</a><a  href="../../../about.html">About</a></nav>
+<div class="actions"><button data-search title="Search (⌘ K or Ctrl K)" aria-label="Search articles and labs" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg></button><a href="https://github.com/sharanharsoor/inside-inference" aria-label="GitHub repository" title="GitHub"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.45 11.45 0 0 0-3.62 22.31c.57.1.78-.25.78-.55v-2.12c-3.19.69-3.86-1.34-3.86-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.25.73-1.54-2.54-.28-5.22-1.27-5.22-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.15 1.17a11.2 11.2 0 0 1 5.73 0c2.18-1.48 3.14-1.17 3.14-1.17.63 1.58.24 2.74.12 3.03.73.8 1.18 1.82 1.18 3.07 0 4.4-2.68 5.37-5.23 5.65.41.35.78 1.06.78 2.14v3.11c0 .3.2.66.79.55A11.45 11.45 0 0 0 12 .8Z"/></svg></a></div></header>
+<main id="main"><article class="source-page"><nav><a href="#uses">Jump to examples using this file ↓</a></nav><div class="eyebrow">Complete file</div><h1>attention_probe.py</h1>
+            <p>tools/attention_probe.py · <a href="https://github.com/sharanharsoor/inside-inference/blob/main/tools/attention_probe.py">GitHub ↗</a></p><div class="snippet"><div><span>attention_probe.py</span><a href="../../../tools/attention_probe.py" download="attention_probe.py">Download</a><button type="button" data-copy hidden>Copy</button></div><pre tabindex="0"><code>"""Inspect the first group of heads, then give SmolLM2 its thirteenth call."""
+
+import argparse
+import hashlib
+import json
+import math
+from datetime import datetime, timezone
+from pathlib import Path
+
+ARCHIVE = Path(__file__).resolve().parents[1] / "lab/inference-results/phase03"
+WEIGHT_SHA256 = "5af571cbf074e6d21a03528d2330792e532ca608f24ac70a143f6b369968ab8c"
+TOLERANCE = 1e-5
+
+
+def load(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def require(condition, message):
+    if not condition:
+        raise SystemExit(message)
+
+
+def compare_heads(torch, tensors, output):
+    """Call two has a single unpadded query. Every position is visible."""
+    layer = output.past_key_values.layers[0]
+    # Heads 0, 1 and 2 share KV head 0. Its cached keys already have RoPE.
+    keys, values = layer.keys[0, 0], layer.values[0, 0]
+    q = tensors["q"][0, 0].view(9, 64)[:3]
+    # q_proj returned unrotated queries. Rotate using this position's angles.
+    cos, sin = tensors["angles"]
+    first, second = q.chunk(2, dim=-1)
+    queries = q * cos[0, 0] + torch.cat((-second, first), -1) * sin[0, 0]
+    dots = queries @ keys.T
+    weights = (dots / math.sqrt(keys.shape[-1])).softmax(dim=-1)
+    mixed = weights @ values
+
+    # Compare all 3 x 39 weights and all 3 x 64 coordinates before o_proj.
+    actual_weights = output.attentions[0][0, :3, 0, :]
+    actual_mix = tensors["pre_projection"][0, 0].view(9, 64)[:3]
+    torch.testing.assert_close(weights, actual_weights, rtol=0, atol=TOLERANCE)
+    torch.testing.assert_close(mixed, actual_mix, rtol=0, atol=TOLERANCE)
+
+    # Enough evidence to redo one coordinate of each mixture without PyTorch.
+    return {
+        "layer": 0,
+        "kv_head": 0,
+        "head_width": keys.shape[-1],
+        "visible_positions": keys.shape[0],
+        "value_coordinate_0": values[:, 0].tolist(),
+        "query_heads": [
+            {
+                "head": h,
+                "dots": dots[h].tolist(),
+                "observed_weights": actual_weights[h].tolist(),
+                "calculated_coordinate_0": mixed[h, 0].item(),
+                "observed_coordinate_0": actual_mix[h, 0].item(),
+            }
+            for h in range(3)
+        ],
+        "max_weight_error": (weights - actual_weights).abs().max().item(),
+        "max_mix_error": (mixed - actual_mix).abs().max().item(),
+    }
+
+
+def measure(lab):
+    import torch
+    import transformers
+    from transformers import AutoModelForCausalLM, AutoTokenizer
+
+    torch.set_num_threads(4)
+    model_dir = lab.expanduser().resolve() / "model"
+    digest = hashlib.sha256()
+    with (model_dir / "model.safetensors").open("rb") as source:
+        for chunk in iter(lambda: source.read(1024 * 1024), b""):
+            digest.update(chunk)
+    require(digest.hexdigest() == WEIGHT_SHA256, "Use the Chapter 3 SmolLM2 weights.")
+    prompt = load(ARCHIVE / "tokenization.json")
+    tokenizer = AutoTokenizer.from_pretrained(
+        model_dir, local_files_only=True, trust_remote_code=False
+    )
+    fresh = tokenizer.apply_chat_template(
+        prompt["messages"],
+        tokenize=True,
+        add_generation_prompt=True,
+        return_tensors="pt",
+        return_dict=False,
+    )
+    require(fresh[0].tolist() == prompt["chat_ids"], "Prompt token IDs changed.")
+    model = (
+        AutoModelForCausalLM.from_pretrained(
+            model_dir,
+            local_files_only=True,
+            trust_remote_code=False,
+            dtype=torch.float32,
+            attn_implementation="eager",
+        )
+        .to("cpu")
+        .eval()
+    )
+    attn = model.model.layers[0].self_attn
+    captured = {}
+
+    def record(name):
+        def hook(module, args, result):
+            captured[name] = result
+
+        return hook
+
+    def before_projection(module, args):
+        captured["pre_projection"] = args[0].clone()
+
+    cache = None
+    calls = []
+    with torch.inference_mode():
+        for call in range(1, 14):
+            prior = 0 if cache is None else int(cache.get_seq_length())
+            if call == 2:
+                hooks = [
+                    model.model.rotary_emb.register_forward_hook(record("angles")),
+                    attn.q_proj.register_forward_hook(record("q")),
+                    attn.o_proj.register_forward_pre_hook(before_projection),
+                ]
+            try:
+                result = model(
+                    input_ids=fresh,
+                    past_key_values=cache,
+                    use_cache=True,
+                    attention_mask=torch.ones(
+                        (1, prior + fresh.shape[1]), dtype=torch.long
+                    ),
+                    output_attentions=call == 2,
+                )
+            finally:
+                if call == 2:
+                    for hook in hooks:
+                        hook.remove()
+            cache = result.past_key_values
+            if call == 1:
+                # Clone now. The next step mutates the cache object in place.
+                prefill = [
+                    (layer.keys.clone(), layer.values.clone()) for layer in cache.layers
+                ]
+            if call == 2:
+                retained = sum(
+                    torch.equal(k, layer.keys[:, :, :prior, :])
+                    and torch.equal(v, layer.values[:, :, :prior, :])
+                    for (k, v), layer in zip(prefill, cache.layers)
+                )
+                group = compare_heads(torch, captured, result)
+                del prefill
+            selected = result.logits[:, -1, :].argmax(dim=-1, keepdim=True)
+            calls.append(
+                {
+                    "call": call,
+                    "cache_before": prior,
+                    "input_ids": fresh[0].tolist(),
+                    "cache_after": int(cache.get_seq_length()),
+                    "selected_id": selected.item(),
+                    "selected_text": tokenizer.decode(selected[0]),
+                }
+            )
+            fresh = selected
+    return {
+        "observed_at_utc": datetime.now(timezone.utc).isoformat(),
+        "model": prompt["model_id"],
+        "revision": prompt["revision"],
+        "weights_sha256": digest.hexdigest(),
+        "torch": torch.__version__,
+        "transformers": transformers.__version__,
+        "device": "cpu",
+        "dtype": "torch.float32",
+        "attention": "eager",
+        "layers": len(cache.layers),
+        "layers_with_unchanged_prefix_on_call_2": retained,
+        "call_2": group,
+        "calls": calls,
+    }
+
+
+def report(data):
+    prompt = load(ARCHIVE / "tokenization.json")
+    previous = load(ARCHIVE / "kv-decode-comparison.json")
+    full = load(ARCHIVE / "greedy-decode.json")
+    calls = data["calls"]
+    require(
+        data["weights_sha256"] == WEIGHT_SHA256
+        and data["revision"] == prompt["revision"],
+        "Unexpected checkpoint.",
+    )
+    require(
+        len(calls) == 13
+        and [r["selected_id"] for r in calls[:12]] == previous["generated_token_ids"],
+        "The first twelve choices differ from the original run.",
+    )
+    require(
+        full["use_cache"] is False
+        and [(r["selected_id"], r["selected_text"]) for r in calls]
+        == [
+            (r["selected_token_id"], r["selected_token_text"])
+            for r in full["steps"][:13]
+        ],
+        "A selection differs from the longer uncached experiment.",
+    )
+    prior, inputs = 0, prompt["chat_ids"]
+    for step, row in enumerate(calls, 1):
+        require(
+            row["call"] == step
+            and row["input_ids"] == inputs
+            and row["cache_before"] == prior
+            and row["cache_after"] == prior + len(inputs),
+            "Discontinuous cache trace.",
+        )
+        prior, inputs = row["cache_after"], [row["selected_id"]]
+
+    layers = data["layers"]
+    same = data["layers_with_unchanged_prefix_on_call_2"]
+    require(same == layers == 30, "Cached prompt entries changed.")
+    print(
+        f"Call 2 reads {calls[0]['selected_text']!r}. Prompt K and V unchanged in {same}/{layers} layers."
+    )
+    group = data["call_2"]
+    width = group["head_width"]
+    values = group["value_coordinate_0"]
+    length = calls[1]["cache_after"]
+    require(
+        group["layer"] == group["kv_head"] == 0
+        and width == 64
+        and len(values) == group["visible_positions"] == length
+        and [r["head"] for r in group["query_heads"]] == [0, 1, 2],
+        "Unexpected attention layout.",
+    )
+    print(f"Layer 0, KV head 0, all {length} positions visible.")
+    print("Head   Dot at A    / 8   Weight at A    Mix[0]   Observed[0]")
+    for h in group["query_heads"]:
+        logits = [d / math.sqrt(width) for d in h["dots"]]
+        peak = max(logits)
+        exps = [math.exp(score - peak) for score in logits]
+        total = sum(exps)
+        weights = [v / total for v in exps]
+        mix = sum(w * v for w, v in zip(weights, values))
+        require(
+            len(weights) == len(h["observed_weights"]) == length
+            and all(
+                abs(w - obs) &lt;= TOLERANCE
+                for w, obs in zip(weights, h["observed_weights"])
+            )
+            and all(
+                abs(mix - h[k]) &lt;= TOLERANCE
+                for k in ("calculated_coordinate_0", "observed_coordinate_0")
+            ),
+            "Offline reconstruction differs from the saved head.",
+        )
+        print(
+            f"{h['head']:&gt;4}  {h['dots'][-1]:&gt;9.3f} {logits[-1]:&gt;7.3f} {weights[-1]:&gt;13.6f}"
+            f" {mix:&gt;10.6f} {h['observed_coordinate_0']:&gt;13.6f}"
+        )
+    require(
+        all(0 &lt;= group[k] &lt;= TOLERANCE for k in ("max_weight_error", "max_mix_error")),
+        "Attention mismatch.",
+    )
+    print(
+        f"Max absolute error across 3 x {width} coordinates: {group['max_mix_error']:.2e}"
+    )
+    print("\nCall  Fed in   Cache before -&gt; after   Chosen    Text length")
+    for i in [0, 1, 11, 12]:
+        row = calls[i]
+        fresh = "prompt" if i == 0 else repr(calls[i - 1]["selected_text"])
+        after = row["cache_after"]
+        print(
+            f"{i + 1:&gt;4}  {fresh:&lt;9}{row['cache_before']:&gt;10} -&gt; {after:&lt;7}"
+            f"{row['selected_text']!r:&lt;10}{after + 1:&gt;9}"
+        )
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    sub = parser.add_subparsers(dest="mode", required=True)
+    run = sub.add_parser("run", help="CPU model with local weights")
+    run.add_argument("--lab", type=Path, required=True)
+    run.add_argument("--output", type=Path, required=True)
+    sub.add_parser("read", help="Recompute from a recorded run").add_argument(
+        "path", type=Path
+    )
+    args = parser.parse_args()
+    if args.mode == "read":
+        report(load(args.path))
+        return
+    if args.output.exists():
+        parser.error("Choose a new output path.")
+    data = measure(args.lab)
+    report(data)
+    with args.output.open("x", encoding="utf-8") as file:
+        json.dump(data, file, indent=2)
+        file.write("\n")
+
+
+if __name__ == "__main__":
+    main()
+</code></pre></div>
+            <h2 id="uses">Where this file is used</h2><ul><li><a href="../../03/07.html">Rebuild the three mixtures and check call 13</a></li><li><a href="../../03/20.html">Compare decoders and inspect call 13</a></li></ul><p><a href="../../../inside-inference-code.zip">Download all chapters’ code and data (ZIP)</a></p></article></main>
+<footer class="wide"><a class="brand" href="../../../index.html"><img width="32" height="32" alt="" src="../../../theme/mark.svg">Inside Inference</a><span>Written by <a href="https://github.com/sharanharsoor">Sharan Harsoor</a></span><a href="https://github.com/sharanharsoor/inside-inference/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="#main">Back to top ↑</a></footer>
+<dialog aria-label="Search"><form method="dialog"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg><input type="search" placeholder="Search chapters, notes and labs" aria-label="Search chapters, notes and labs" autocomplete="off"><button aria-label="Close search">Esc</button></form><div id="matches" aria-live="polite"></div></dialog>
+</body></html>

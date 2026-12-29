@@ -1,6 +1,6 @@
 # Inside Inference
 
-**[Read the book](https://sharanharsoor.github.io/inside-inference/)** · [Visual index](https://sharanharsoor.github.io/inside-inference/notes/atlas.html) · [Labs](https://sharanharsoor.github.io/inside-inference/laboratory.html) · [Download the experiments](https://sharanharsoor.github.io/inside-inference/inference-lab.zip)
+**[Read the book](https://sharanharsoor.github.io/inside-inference/)** · [Visual index](https://sharanharsoor.github.io/inside-inference/notes/atlas.html) · [Labs](https://sharanharsoor.github.io/inside-inference/laboratory.html) · [Download all code and data](https://sharanharsoor.github.io/inside-inference/inside-inference-code.zip) · [Run the examples](CODE.md)
 
 A model server reports healthy. A chat request fails. The next request works, and repeating it makes the first word arrive much sooner. **What happened between the terminal and the first word?**
 

@@ -914,3 +914,73 @@ dialog button {
     break-inside: avoid;
   }
 }
+
+/* A quiet link in the article, a separate page for the working file. */
+.prose a.view-code {
+  display: flex;
+  align-items: baseline;
+  gap: .8em;
+  width: fit-content;
+  max-width: 100%;
+  margin: 1.25em 0 1.55em;
+  font: 600 15px/1.5 var(--sans);
+  letter-spacing: 0;
+  text-decoration: none;
+  scroll-margin-top: 20vh;
+  white-space: nowrap;
+}
+.prose a.view-code span {
+  font-weight: 440;
+  white-space: normal;
+  color: var(--soft);
+  padding-left: .8em;
+  border-left: 1px solid var(--rule);
+}
+.prose a.view-code:hover span,
+.source-page a:hover {
+  text-decoration: underline;
+}
+.snippet > div a {
+  font: 540 14px/1.5 var(--sans);
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--accent);
+}
+.source-page {
+  width: min(930px, 100% - 2 * var(--gut));
+  margin: 40px auto;
+  font: 400 16px/1.6 var(--sans);
+  overflow-wrap: anywhere;
+}
+.source-page a { color: var(--accent); }
+.source-page nav { margin: 25px 0 38px; }
+.source-page h1 {
+  margin: 12px 0;
+  font-size: clamp(30px, 4vw, 48px);
+}
+.source-page h2 { font-size: 28px; margin: 25px 0 12px; }
+.source-page li { margin: .35em 0; }
+.source-page ul { margin: 15px 0; padding-left: 20px; }
+.source-page .snippet > div {
+  align-items: center;
+  gap: 18px;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 14px;
+}
+.source-page .snippet > div span {
+  margin-right: auto;
+  min-width: 0;
+}
+.source-page pre { max-height: 66vh; }
+.source-page .snippet { min-width: 0; }
+.work-step {
+  margin: 18px 0 26px;
+  font: 540 15px/1.6 var(--sans);
+  color: var(--accent);
+}
+.work-step summary { cursor: pointer; width: fit-content; }
+.work-step summary:hover { text-decoration: underline; }
+.work-step .snippet { color: var(--ink); margin-top: 10px; }
+.work-step .snippet > div { align-items: center; gap: 16px; }
+.work-step .snippet > div span { margin-right: auto; }

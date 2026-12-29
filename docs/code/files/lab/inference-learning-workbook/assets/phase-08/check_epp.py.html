@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>check_epp.py · Inside Inference</title><meta name="description" content="check_epp.py · Code and data from Inside Inference"><meta name="author" content="Sharan Harsoor">
+<link rel="canonical" href="https://sharanharsoor.github.io/inside-inference/code/files/lab/inference-learning-workbook/assets/phase-08/check_epp.py.html"><meta property="og:title" content="check_epp.py · Inside Inference"><meta property="og:type" content="article"><meta property="og:description" content="check_epp.py · Code and data from Inside Inference">
+<link rel="icon" href="../../../../../../theme/mark.svg"><link rel="preload" href="../../../../../../theme/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../../../theme/reader.css"><link rel="stylesheet" href="../../../../../../theme/code.css">
+<script defer src="../../../../../../theme/read.js"></script></head><body data-root="../../../../../../">
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast wide"><a class="brand" href="../../../../../../index.html"><img width="32" height="32" alt="" src="../../../../../../theme/mark.svg">Inside Inference</a><nav aria-label="Main"><a  href="../../../../../../index.html#chapters">Chapters</a><a  href="../../../../../../field-notes.html">Field notes</a><a  href="../../../../../../laboratory.html">Labs</a><a  href="../../../../../../about.html">About</a></nav>
+<div class="actions"><button data-search title="Search (⌘ K or Ctrl K)" aria-label="Search articles and labs" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg></button><a href="https://github.com/sharanharsoor/inside-inference" aria-label="GitHub repository" title="GitHub"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.45 11.45 0 0 0-3.62 22.31c.57.1.78-.25.78-.55v-2.12c-3.19.69-3.86-1.34-3.86-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.25.73-1.54-2.54-.28-5.22-1.27-5.22-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.15 1.17a11.2 11.2 0 0 1 5.73 0c2.18-1.48 3.14-1.17 3.14-1.17.63 1.58.24 2.74.12 3.03.73.8 1.18 1.82 1.18 3.07 0 4.4-2.68 5.37-5.23 5.65.41.35.78 1.06.78 2.14v3.11c0 .3.2.66.79.55A11.45 11.45 0 0 0 12 .8Z"/></svg></a></div></header>
+<main id="main"><article class="source-page"><nav><a href="../../../../../../labs/llm-d.html">← Route across replicas</a></nav><div class="eyebrow">Complete file</div><h1>check_epp.py</h1>
+            <p>lab/inference-learning-workbook/assets/phase-08/check_epp.py · <a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/assets/phase-08/check_epp.py">GitHub ↗</a></p><div class="snippet"><div><span>check_epp.py</span><a href="../../../../../../lab/inference-learning-workbook/assets/phase-08/check_epp.py" download="check_epp.py">Download</a><button type="button" data-copy hidden>Copy</button></div><pre tabindex="0"><code>"""Join client, EPP, proxy and simulator evidence on the lab request ID."""
+from pathlib import Path
+import json
+import statistics
+import sys
+
+
+def routes(d):
+    assert d["cleaned_up"]
+    access={r["request_id"]:r for r in d["proxy"]}
+    assert len(access)==len(d["proxy"])
+    logs=[json.loads(line) for line in d["picker_log"] if line.startswith("{")]
+    assert any("file-discovery mode" in r["body"] for r in logs)
+    pickers={r["x-request-id"]:r["plugin"] for r in logs if r["body"]=="Running picker plugin"}
+    candidates={r["x-request-id"]:r["endpoints-weighted-score"] for r in logs if r["body"]=="Candidate pods for picking"}
+    assert set(pickers)==set(candidates)==set(access)
+    for uid,record in access.items():
+        assert int(record["status"])==200
+        assert record["upstream"]==record["target"]
+        assert pickers[uid].startswith("max-score-picker/")
+        scores=record["scores"]
+        if isinstance(scores,str):
+            scores=json.loads(scores)
+        candidate_scores={s["Endpoint"]["Address"]+":"+s["Endpoint"]["Port"]:s["Score"]
+                          for s in candidates[uid]}
+        assert len(candidate_scores) in ((1,2) if "file_events" in d else (2,)) and candidate_scores==scores
+        assert scores[record["upstream"]]==max(scores.values())
+    return access,candidates
+
+
+def prefix(d):
+    access,candidates=routes(d)
+    assert len(d["runs"])==5 and len(access)==4
+    rows=[]
+    for i,r in enumerate(d["runs"]):
+        assert r["id_matches"] and r["echo"] and r["http"]==200
+        pod=r["chosen"]
+        scores=None
+        if r["sent_to"]=="proxy":
+            assert d["addresses"][pod]==access[r["id"]]["upstream"]
+            scores={x["Endpoint"]["Name"]:x["Score"] for x in candidates[r["id"]]}
+        else:
+            assert r["sent_to"]==pod and r["id"] not in access
+        if i:
+            assert d["runs"][i-1]["after"]==r["before"]
+        untouched="a" if pod=="b" else "b"
+        assert r["before"][untouched]==r["after"][untouched]
+        def delta(metric):
+            return r["after"][pod][metric]-r["before"][pod].get(metric,0)
+        rows.append({"prompt":r["prompt"],"entry":r["sent_to"],"selected":pod,
+                     "scores":scores,"queries":delta("queries"),"hits":delta("hits")})
+    assert len({r["id"] for r in d["runs"]})==5
+    return {"verified_replies":5,"proxy_access_lines":len(access),"observations":rows}
+
+
+def queue(d):
+    assert len(d["runs"])==4
+    access,candidates=routes(d)
+    assert len(access)==5
+    addresses=d["addresses"]
+    all_requests=[d["smoke"]]
+    assert access[d["smoke"]["id"]]["upstream"]==addresses[d["smoke"]["backend"]]
+    rows=[]
+    for run in d["runs"]:
+        busy=run["busy"]
+        free="b" if busy=="a" else "a"
+        all_requests.extend(run["background"])
+        all_requests.append(run["probe"])
+        for request in run["background"]:
+            assert request["backend"]==busy and request["id"] not in access
+        probe=run["probe"]
+        assert probe["backend"] in ("a","b")
+        assert addresses[probe["backend"]]==access[probe["id"]]["upstream"]
+        seen=candidates[probe["id"]]
+        snapshot={e["Endpoint"]["Name"]:{"waiting":e["Endpoint"]["WaitingQueueSize"],
+                                         "running":e["Endpoint"]["RunningRequestsSize"]} for e in seen}
+        scores={x["Endpoint"]["Name"]:x["Score"] for x in seen}
+        rows.append({"busy":busy,"waiting":run["before"][busy]["waiting"],
+                     "idle_waiting":run["before"][free]["waiting"],
+                     "epp_and_direct_snapshots_match":snapshot==run["before"],
+                     "busy_score":scores[busy],"idle_score":scores[free],
+                     "chosen":probe["backend"],"ms":probe["elapsed_ms"]})
+    assert len(all_requests)==len(set(r["id"] for r in all_requests))==17
+    assert all(r["status"]==200 and r["echo"] and r["id"]==r["returned_id"] for r in all_requests)
+    assert all(r["running"]==0 and r["waiting"]==0 for r in d["drained"].values())
+    return {"verified_replies":len(all_requests),"proxy_access_lines":len(access),
+            "lighter_replica_selected":sum(r["busy"]!=r["chosen"] for r in rows),
+            "median_proxy_probe_ms":round(statistics.median(r["ms"] for r in rows),2),
+            "probes":rows}
+
+
+def membership(d):
+    access,candidates=routes(d)
+    assert len(access)==4 and len(d["runs"])==3
+    assert d["picker_before"]==d["picker_after"] and d["picker_after"].endswith(" 0 true")
+    events=[json.loads(line)["body"] for line in d["file_events"]]
+    assert "watching endpoints file for changes" in events
+    reloads=events.count("endpoints file changed, reloading")
+    assert reloads&gt;=2 and not any("failed to reload" in line for line in events)
+    rows=[]
+    requests=[d["smoke"]]
+    direct=d["runs"][1]["direct_b"]
+    assert direct["backend"]=="b" and direct["id"] not in access
+    requests.append(direct)
+    for r,phase in zip(d["runs"],("initial","withdraw","restore")):
+        items=r["background"]
+        assert len(items)==3 and all(t["backend"]=="a" and t["id"] not in access for t in items)
+        requests.extend(items)
+        probe=r["probe"]
+        requests.append(probe)
+        uid=probe["id"]
+        member_scores={c["Endpoint"]["Name"]:c["Score"] for c in candidates[uid]}
+        observed={e["Endpoint"]["Name"]:e["Endpoint"]["WaitingQueueSize"] for e in candidates[uid]}
+        assert sorted(member_scores)==r["members"]
+        assert d["addresses"][probe["backend"]]==access[uid]["upstream"]
+        rows.append({"phase":phase,"eligible":r["members"],"waiting_direct":{k:v["waiting"] for k,v in r["before"].items()},
+                     "waiting_epp":observed,"scores":member_scores,"destination":probe["backend"],
+                     "full_ms":probe["elapsed_ms"]})
+    assert len(requests)==len({r["id"] for r in requests})==14
+    assert all(r["status"]==200 and r["echo"] and r["id"]==r["returned_id"] for r in requests)
+    assert all(r["running"]==0 and r["waiting"]==0 for r in d["drained"].values())
+    return {"verified_replies":len(requests),"proxy_access_lines":len(access),"reloads":reloads,
+            "direct_b_during_withdrawal":direct["status"],"epp_restarts":0,"probes":rows}
+
+
+def check(d):
+    if "file_events" in d:
+        return membership(d)
+    return prefix(d) if "simulated_cache" in d else queue(d)
+
+
+if __name__=="__main__":
+    print(json.dumps(check(json.loads(Path(sys.argv[1]).read_text())),indent=2))
+</code></pre></div>
+            <h2 id="uses">Where this file is used</h2><ul><li><a href="../../../../../../labs/llm-d.html">Route across replicas</a></li></ul><p><a href="../../../../../../inside-inference-code.zip">Download all chapters’ code and data (ZIP)</a></p></article></main>
+<footer class="wide"><a class="brand" href="../../../../../../index.html"><img width="32" height="32" alt="" src="../../../../../../theme/mark.svg">Inside Inference</a><span>Written by <a href="https://github.com/sharanharsoor">Sharan Harsoor</a></span><a href="https://github.com/sharanharsoor/inside-inference/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="#main">Back to top ↑</a></footer>
+<dialog aria-label="Search"><form method="dialog"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg><input type="search" placeholder="Search chapters, notes and labs" aria-label="Search chapters, notes and labs" autocomplete="off"><button aria-label="Close search">Esc</button></form><div id="matches" aria-live="polite"></div></dialog>
+</body></html>

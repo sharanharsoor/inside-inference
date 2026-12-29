@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>live-epp.json · Inside Inference</title><meta name="description" content="live-epp.json · Code and data from Inside Inference"><meta name="author" content="Sharan Harsoor">
+<link rel="canonical" href="https://sharanharsoor.github.io/inside-inference/code/files/lab/inference-results/phase08/live-epp.json.html"><meta property="og:title" content="live-epp.json · Inside Inference"><meta property="og:type" content="article"><meta property="og:description" content="live-epp.json · Code and data from Inside Inference">
+<link rel="icon" href="../../../../../theme/mark.svg"><link rel="preload" href="../../../../../theme/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../../theme/reader.css"><link rel="stylesheet" href="../../../../../theme/code.css">
+<script defer src="../../../../../theme/read.js"></script></head><body data-root="../../../../../">
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast wide"><a class="brand" href="../../../../../index.html"><img width="32" height="32" alt="" src="../../../../../theme/mark.svg">Inside Inference</a><nav aria-label="Main"><a  href="../../../../../index.html#chapters">Chapters</a><a  href="../../../../../field-notes.html">Field notes</a><a  href="../../../../../laboratory.html">Labs</a><a  href="../../../../../about.html">About</a></nav>
+<div class="actions"><button data-search title="Search (⌘ K or Ctrl K)" aria-label="Search articles and labs" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg></button><a href="https://github.com/sharanharsoor/inside-inference" aria-label="GitHub repository" title="GitHub"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.45 11.45 0 0 0-3.62 22.31c.57.1.78-.25.78-.55v-2.12c-3.19.69-3.86-1.34-3.86-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.25.73-1.54-2.54-.28-5.22-1.27-5.22-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.15 1.17a11.2 11.2 0 0 1 5.73 0c2.18-1.48 3.14-1.17 3.14-1.17.63 1.58.24 2.74.12 3.03.73.8 1.18 1.82 1.18 3.07 0 4.4-2.68 5.37-5.23 5.65.41.35.78 1.06.78 2.14v3.11c0 .3.2.66.79.55A11.45 11.45 0 0 0 12 .8Z"/></svg></a></div></header>
+<main id="main"><article class="source-page"><nav><a href="#uses">Jump to examples using this file ↓</a></nav><div class="eyebrow">Complete file</div><h1>live-epp.json</h1>
+            <p>lab/inference-results/phase08/live-epp.json · <a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-results/phase08/live-epp.json">GitHub ↗</a></p><div class="snippet"><div><span>live-epp.json</span><a href="../../../../../lab/inference-results/phase08/live-epp.json" download="live-epp.json">Download</a><button type="button" data-copy hidden>Copy</button></div><pre tabindex="0"><code>{
+  "scope": "Stock llm-d EPP with file discovery, Envoy and two simulated engines. No Kubernetes or GPU.",
+  "images": {
+    "client": {
+      "image": "python:3.11-slim",
+      "arch": "linux/arm64",
+      "id": "sha256:07d4824036af339fa1b6ef769cc99d9c10a141769538b52b3b597c84f7a7b535"
+    },
+    "epp": {
+      "image": "ghcr.io/llm-d/llm-d-router-endpoint-picker:v1.0.0",
+      "arch": "linux/arm64",
+      "id": "sha256:024188e998f516879f68532016ca24fabca00afbdcc2af9a61b17634e197df2c"
+    },
+    "proxy": {
+      "image": "envoyproxy/envoy:v1.35.3",
+      "arch": "linux/arm64",
+      "id": "sha256:4d496918618a7ebd6c71ae8285e31ebff092f3a0a5ad642d50decf4a54eb2456"
+    }
+  },
+  "network": "isolated, shared loopback only",
+  "delay_ms": 650,
+  "scrape_ms": 50,
+  "cleaned_up": true,
+  "addresses": {
+    "a": "127.0.0.2:18001",
+    "b": "127.0.0.3:18002",
+    "proxy": "127.0.0.1:18899"
+  },
+  "smoke": {
+    "id": "0a53a0cc-0398-44ac-ad10-c206a9dfac9b",
+    "elapsed_ms": 667.52,
+    "status": 200,
+    "echo": true,
+    "backend": "b",
+    "returned_id": "0a53a0cc-0398-44ac-ad10-c206a9dfac9b"
+  },
+  "runs": [
+    {
+      "busy": "a",
+      "before": {
+        "a": {
+          "running": 1,
+          "waiting": 2
+        },
+        "b": {
+          "running": 0,
+          "waiting": 0
+        }
+      },
+      "probe": {
+        "id": "25328c76-1bd4-4d92-b16a-9d58864fab1a",
+        "elapsed_ms": 654.64,
+        "status": 200,
+        "echo": true,
+        "backend": "b",
+        "returned_id": "25328c76-1bd4-4d92-b16a-9d58864fab1a"
+      },
+      "after": {
+        "a": {
+          "running": 1,
+          "waiting": 1
+        },
+        "b": {
+          "running": 0,
+          "waiting": 0
+        }
+      },
+      "background": [
+        {
+          "id": "068d63eb-0ad5-4c8f-8712-7636f69d0d6f",
+          "elapsed_ms": 657.68,
+          "status": 200,
+          "echo": true,
+          "backend": "a",
+          "returned_id": "068d63eb-0ad5-4c8f-8712-7636f69d0d6f"
+        },
+        {
+          "id": "34354369-2dcb-4dd7-a892-2408b0a0d315",
+          "elapsed_ms": 1958.23,
+          "status": 200,
+          "echo": true,
+          "backend": "a",
+          "returned_id": "34354369-2dcb-4dd7-a892-2408b0a0d315"
+        },
+        {
+          "id": "e995e312-9c93-4905-97c9-a21b7db0a1fa",
+          "elapsed_ms": 1307.03,
+          "status": 200,
+          "echo": true,
+          "backend": "a",
+          "returned_id": "e995e312-9c93-4905-97c9-a21b7db0a1fa"
+        }
+      ]
+    },
+    {
+      "busy": "b",
+      "before": {
+        "a": {
+          "running": 0,
+          "waiting": 0
+        },
+        "b": {
+          "running": 1,
+          "waiting": 2
+        }
+      },
+      "probe": {
+        "id": "7ffb58f6-6c4f-462e-916a-45da421e73a0",
+        "elapsed_ms": 654.88,
+        "status": 200,
+        "echo": true,
+        "backend": "a",
+        "returned_id": "7ffb58f6-6c4f-462e-916a-45da421e73a0"
+      },
+      "after": {
+        "a": {
+          "running": 0,
+          "waiting": 0
+        },
+        "b": {
+          "running": 1,
+          "waiting": 1
+        }
+      },
+      "background": [
+        {
+          "id": "712b80f4-abc6-4932-82c1-9716ec1e7642",
+          "elapsed_ms": 654.53,
+          "status": 200,
+          "echo": true,
+          "backend": "b",
+          "returned_id": "712b80f4-abc6-4932-82c1-9716ec1e7642"
+        },
+        {
+          "id": "3c8b2b7b-4642-4793-ab7f-d859ffc3c46a",
+          "elapsed_ms": 1306.92,
+          "status": 200,
+          "echo": true,
+          "backend": "b",
+          "returned_id": "3c8b2b7b-4642-4793-ab7f-d859ffc3c46a"
+        },
+        {
+          "id": "6fdcbc32-3ddf-4ba6-87a2-b96017378f3f",
+          "elapsed_ms": 1958.03,
+          "status": 200,
+          "echo": true,
+          "backend": "b",
+          "returned_id": "6fdcbc32-3ddf-4ba6-87a2-b96017378f3f"
+        }
+      ]
+    },
+    {
+      "busy": "a",
+      "before": {
+        "a": {
+          "running": 1,
+          "waiting": 2
+        },
+        "b": {
+          "running": 0,
+          "waiting": 0
+        }
+      },
+      "probe": {
+        "id": "4e99d627-e22f-4d15-bfef-67ede71b413a",
+        "elapsed_ms": 656.57,
+        "status": 200,
+        "echo": true,
+        "backend": "b",
+        "returned_id": "4e99d627-e22f-4d15-bfef-67ede71b413a"
+      },
+      "after": {
+        "a": {
+          "running": 1,
+          "waiting": 1
+        },
+        "b": {
+          "running": 0,
+          "waiting": 0
+        }
+      },
+      "background": [
+        {
+          "id": "f0ad33a5-77b7-4324-98e9-2b972ae97980",
+          "elapsed_ms": 655.4,
+          "status": 200,
+          "echo": true,
+          "backend": "a",
+          "returned_id": "f0ad33a5-77b7-4324-98e9-2b972ae97980"
+        },
+        {
+          "id": "9dc732f5-2476-4f45-a1c5-d1885bd56411",
+          "elapsed_ms": 1961.1,
+          "status": 200,
+          "echo": true,
+          "backend": "a",
+          "returned_id": "9dc732f5-2476-4f45-a1c5-d1885bd56411"
+        },
+        {
+          "id": "70b6cbc4-0686-4116-99a6-9f207618e5a6",
+          "elapsed_ms": 1308.92,
+          "status": 200,
+          "echo": true,
+          "backend": "a",
+          "returned_id": "70b6cbc4-0686-4116-99a6-9f207618e5a6"
+        }
+      ]
+    },
+    {
+      "busy": "b",
+      "before": {
+        "a": {
+          "running": 0,
+          "waiting": 0
+        },
+        "b": {
+          "running": 1,
+          "waiting": 2
+        }
+      },
+      "probe": {
+        "id": "503f719e-900a-499c-b439-2a11e9425377",
+        "elapsed_ms": 657.11,
+        "status": 200,
+        "echo": true,
+        "backend": "a",
+        "returned_id": "503f719e-900a-499c-b439-2a11e9425377"
+      },
+      "after": {
+        "a": {
+          "running": 0,
+          "waiting": 0
+        },
+        "b": {
+          "running": 1,
+          "waiting": 1
+        }
+      },
+      "background": [
+        {
+          "id": "3b31f097-3c68-455e-b685-3c74f97f96a4",
+          "elapsed_ms": 1976.2,
+          "status": 200,
+          "echo": true,
+          "backend": "b",
+          "returned_id": "3b31f097-3c68-455e-b685-3c74f97f96a4"
+        },
+        {
+          "id": "91170711-dec4-443e-9376-e07d71aa2d54",
+          "elapsed_ms": 1316.77,
+          "status": 200,
+          "echo": true,
+          "backend": "b",
+          "returned_id": "91170711-dec4-443e-9376-e07d71aa2d54"
+        },
+        {
+          "id": "44b10e8d-fff5-4770-bd6b-45d510c39d52",
+          "elapsed_ms": 659.68,
+          "status": 200,
+          "echo": true,
+          "backend": "b",
+          "returned_id": "44b10e8d-fff5-4770-bd6b-45d510c39d52"
+        }
+      ]
+    }
+  ],
+  "drained": {
+    "a": {
+      "running": 0,
+      "waiting": 0
+    },
+    "b": {
+      "running": 0,
+      "waiting": 0
+    }
+  },
+  "proxy": [
+    {
+      "request_id": "0a53a0cc-0398-44ac-ad10-c206a9dfac9b",
+      "scores": {
+        "127.0.0.2:18001": 1,
+        "127.0.0.3:18002": 1
+      },
+      "status": 200,
+      "target": "127.0.0.3:18002",
+      "upstream": "127.0.0.3:18002"
+    },
+    {
+      "request_id": "25328c76-1bd4-4d92-b16a-9d58864fab1a",
+      "scores": {
+        "127.0.0.2:18001": 0,
+        "127.0.0.3:18002": 1
+      },
+      "status": 200,
+      "target": "127.0.0.3:18002",
+      "upstream": "127.0.0.3:18002"
+    },
+    {
+      "request_id": "7ffb58f6-6c4f-462e-916a-45da421e73a0",
+      "scores": {
+        "127.0.0.2:18001": 1,
+        "127.0.0.3:18002": 0
+      },
+      "status": 200,
+      "target": "127.0.0.2:18001",
+      "upstream": "127.0.0.2:18001"
+    },
+    {
+      "request_id": "4e99d627-e22f-4d15-bfef-67ede71b413a",
+      "scores": {
+        "127.0.0.2:18001": 0,
+        "127.0.0.3:18002": 1
+      },
+      "status": 200,
+      "target": "127.0.0.3:18002",
+      "upstream": "127.0.0.3:18002"
+    },
+    {
+      "request_id": "503f719e-900a-499c-b439-2a11e9425377",
+      "scores": {
+        "127.0.0.2:18001": 1,
+        "127.0.0.3:18002": 0
+      },
+      "status": 200,
+      "target": "127.0.0.2:18001",
+      "upstream": "127.0.0.2:18001"
+    }
+  ],
+  "picker_log": [
+    "{\"severity_text\":\"INFO\",\"timestamp\":\"2026-12-29T11:30:47.816373536Z\",\"logger\":\"setup\",\"caller\":\"runner/runner.go:1221\",\"body\":\"file-discovery mode: Kubernetes-only features are inactive (InferenceModelRewrite, InferenceObjective reconciler, and any k8s-notification-source data layer plugins); see docs/discovery.md\",\"service.name\":\"llm-d-epp\",\"severity_number\":9}",
+    "{\"severity_text\":\"DEBUG\",\"timestamp\":\"2026-12-29T11:30:50.306526152Z\",\"caller\":\"scheduling/scheduler_profile.go:365\",\"body\":\"Running picker plugin\",\"service.name\":\"llm-d-epp\",\"x-request-id\":\"0a53a0cc-0398-44ac-ad10-c206a9dfac9b\",\"eppRequestID\":\"bc3cb067-62d1-4d6b-af0b-b4c8af0204d2\",\"trace_id\":\"144f597428fd21bca74a2907b7188942\",\"span_id\":\"f172cb3df9705045\",\"objectiveKey\":\"\",\"incomingModelName\":\"phase8-synthetic-workbook-only\",\"targetModelName\":\"phase8-synthetic-workbook-only\",\"priority\":0,\"plugin\":\"max-score-picker/max-score-picker\",\"severity_number\":5}",
+    "{\"severity_text\":\"DEBUG\",\"timestamp\":\"2026-12-29T11:30:50.306528736Z\",\"caller\":\"scheduling/scheduler_profile.go:368\",\"body\":\"Candidate pods for picking\",\"service.name\":\"llm-d-epp\",\"x-request-id\":\"0a53a0cc-0398-44ac-ad10-c206a9dfac9b\",\"eppRequestID\":\"bc3cb067-62d1-4d6b-af0b-b4c8af0204d2\",\"trace_id\":\"144f597428fd21bca74a2907b7188942\",\"span_id\":\"f172cb3df9705045\",\"objectiveKey\":\"\",\"incomingModelName\":\"phase8-synthetic-workbook-only\",\"targetModelName\":\"phase8-synthetic-workbook-only\",\"priority\":0,\"endpoints-weighted-score\":[{\"Endpoint\":{\"ID\":{\"Namespace\":\"lab\",\"Name\":\"b\"},\"Name\":\"b\",\"Address\":\"127.0.0.3\",\"NodeAddress\":\"\",\"Port\":\"18002\",\"MetricsHost\":\"127.0.0.3:18002\",\"Labels\":{},\"RankIndex\":0,\"ActiveModels\":{},\"WaitingModels\":{},\"MaxActiveModels\":1,\"RunningRequestsSize\":0,\"WaitingQueueSize\":0,\"KVCacheUsagePercent\":0,\"KvCacheMaxTokenCapacity\":0,\"CacheBlockSize\":16,\"CachePrefixMatchUnit\":0,\"CacheNumBlocks\":1024,\"UpdateTime\":\"2026-12-29T11:30:50.278353334Z\",\"AttributeMap\":{}},\"Score\":1},{\"Endpoint\":{\"ID\":{\"Namespace\":\"lab\",\"Name\":\"a\"},\"Name\":\"a\",\"Address\":\"127.0.0.2\",\"NodeAddress\":\"\",\"Port\":\"18001\",\"MetricsHost\":\"127.0.0.2:18001\",\"Labels\":{},\"RankIndex\":0,\"ActiveModels\":{},\"WaitingModels\":{},\"MaxActiveModels\":1,\"RunningRequestsSize\":0,\"WaitingQueueSize\":0,\"KVCacheUsagePercent\":0,\"KvCacheMaxTokenCapacity\":0,\"CacheBlockSize\":16,\"CachePrefixMatchUnit\":0,\"CacheNumBlocks\":1024,\"UpdateTime\":\"2026-12-29T11:30:50.278341751Z\",\"AttributeMap\":{}},\"Score\":1}],\"severity_number\":5}",
+    "{\"severity_text\":\"DEBUG\",\"timestamp\":\"2026-12-29T11:30:51.210683801Z\",\"caller\":\"scheduling/scheduler_profile.go:365\",\"body\":\"Running picker plugin\",\"service.name\":\"llm-d-epp\",\"x-request-id\":\"25328c76-1bd4-4d92-b16a-9d58864fab1a\",\"eppRequestID\":\"dd457c06-3829-42f2-958f-00310c356318\",\"trace_id\":\"2f9db84bff2bfc4f818697e1f824dee1\",\"span_id\":\"5ea74ddadff6a9e4\",\"objectiveKey\":\"\",\"incomingModelName\":\"phase8-synthetic-workbook-only\",\"targetModelName\":\"phase8-synthetic-workbook-only\",\"priority\":0,\"plugin\":\"max-score-picker/max-score-picker\",\"severity_number\":5}",
+    "{\"severity_text\":\"DEBUG\",\"timestamp\":\"2026-12-29T11:30:51.210688593Z\",\"caller\":\"scheduling/scheduler_profile.go:368\",\"body\":\"Candidate pods for picking\",\"service.name\":\"llm-d-epp\",\"x-request-id\":\"25328c76-1bd4-4d92-b16a-9d58864fab1a\",\"eppRequestID\":\"dd457c06-3829-42f2-958f-00310c356318\",\"trace_id\":\"2f9db84bff2bfc4f818697e1f824dee1\",\"span_id\":\"5ea74ddadff6a9e4\",\"objectiveKey\":\"\",\"incomingModelName\":\"phase8-synthetic-workbook-only\",\"targetModelName\":\"phase8-synthetic-workbook-only\",\"priority\":0,\"endpoints-weighted-score\":[{\"Endpoint\":{\"ID\":{\"Namespace\":\"lab\",\"Name\":\"a\"},\"Name\":\"a\",\"Address\":\"127.0.0.2\",\"NodeAddress\":\"\",\"Port\":\"18001\",\"MetricsHost\":\"127.0.0.2:18001\",\"Labels\":{},\"RankIndex\":0,\"ActiveModels\":{},\"WaitingModels\":{\"phase8-synthetic-workbook-only\":0},\"MaxActiveModels\":1,\"RunningRequestsSize\":1,\"WaitingQueueSize\":2,\"KVCacheUsagePercent\":0,\"KvCacheMaxTokenCapacity\":0,\"CacheBlockSize\":16,\"CachePrefixMatchUnit\":0,\"CacheNumBlocks\":1024,\"UpdateTime\":\"2026-12-29T11:30:51.170360287Z\",\"AttributeMap\":{}},\"Score\":0},{\"Endpoint\":{\"ID\":{\"Namespace\":\"lab\",\"Name\":\"b\"},\"Name\":\"b\",\"Address\":\"127.0.0.3\",\"NodeAddress\":\"\",\"Port\":\"18002\",\"MetricsHost\":\"127.0.0.3:18002\",\"Labels\":{},\"RankIndex\":0,\"ActiveModels\":{},\"WaitingModels\":{},\"MaxActiveModels\":1,\"RunningRequestsSize\":0,\"WaitingQueueSize\":0,\"KVCacheUsagePercent\":0,\"KvCacheMaxTokenCapacity\":0,\"CacheBlockSize\":16,\"CachePrefixMatchUnit\":0,\"CacheNumBlocks\":1024,\"UpdateTime\":\"2026-12-29T11:30:51.17081383Z\",\"AttributeMap\":{}},\"Score\":1}],\"severity_number\":5}",
+    "{\"severity_text\":\"DEBUG\",\"timestamp\":\"2026-12-29T11:30:53.175342353Z\",\"caller\":\"scheduling/scheduler_profile.go:365\",\"body\":\"Running picker plugin\",\"service.name\":\"llm-d-epp\",\"x-request-id\":\"7ffb58f6-6c4f-462e-916a-45da421e73a0\",\"eppRequestID\":\"dfe983f1-52ee-4779-946b-19720a1184cf\",\"trace_id\":\"61b88824323d60585613554858c7c310\",\"span_id\":\"7af9359ac7de69fc\",\"objectiveKey\":\"\",\"incomingModelName\":\"phase8-synthetic-workbook-only\",\"targetModelName\":\"phase8-synthetic-workbook-only\",\"priority\":0,\"plugin\":\"max-score-picker/max-score-picker\",\"severity_number\":5}",
+    "{\"severity_text\":\"DEBUG\",\"timestamp\":\"2026-12-29T11:30:53.175347812Z\",\"caller\":\"scheduling/scheduler_profile.go:368\",\"body\":\"Candidate pods for picking\",\"service.name\":\"llm-d-epp\",\"x-request-id\":\"7ffb58f6-6c4f-462e-916a-45da421e73a0\",\"eppRequestID\":\"dfe983f1-52ee-4779-946b-19720a1184cf\",\"trace_id\":\"61b88824323d60585613554858c7c310\",\"span_id\":\"7af9359ac7de69fc\",\"objectiveKey\":\"\",\"incomingModelName\":\"phase8-synthetic-workbook-only\",\"targetModelName\":\"phase8-synthetic-workbook-only\",\"priority\":0,\"endpoints-weighted-score\":[{\"Endpoint\":{\"ID\":{\"Namespace\":\"lab\",\"Name\":\"b\"},\"Name\":\"b\",\"Address\":\"127.0.0.3\",\"NodeAddress\":\"\",\"Port\":\"18002\",\"MetricsHost\":\"127.0.0.3:18002\",\"Labels\":{},\"RankIndex\":0,\"ActiveModels\":{},\"WaitingModels\":{\"phase8-synthetic-workbook-only\":0},\"MaxActiveModels\":1,\"RunningRequestsSize\":1,\"WaitingQueueSize\":2,\"KVCacheUsagePercent\":0,\"KvCacheMaxTokenCapacity\":0,\"CacheBlockSize\":16,\"CachePrefixMatchUnit\":0,\"CacheNumBlocks\":1024,\"UpdateTime\":\"2026-12-29T11:30:53.127032445Z\",\"AttributeMap\":{}},\"Score\":0},{\"Endpoint\":{\"ID\":{\"Namespace\":\"lab\",\"Name\":\"a\"},\"Name\":\"a\",\"Address\":\"127.0.0.2\",\"NodeAddress\":\"\",\"Port\":\"18001\",\"MetricsHost\":\"127.0.0.2:18001\",\"Labels\":{},\"RankIndex\":0,\"ActiveModels\":{},\"WaitingModels\":{\"phase8-synthetic-workbook-only\":0},\"MaxActiveModels\":1,\"RunningRequestsSize\":0,\"WaitingQueueSize\":0,\"KVCacheUsagePercent\":0,\"KvCacheMaxTokenCapacity\":0,\"CacheBlockSize\":16,\"CachePrefixMatchUnit\":0,\"CacheNumBlocks\":1024,\"UpdateTime\":\"2026-12-29T11:30:53.127118612Z\",\"AttributeMap\":{}},\"Score\":1}],\"severity_number\":5}",
+    "{\"severity_text\":\"DEBUG\",\"timestamp\":\"2026-12-29T11:30:55.149595095Z\",\"caller\":\"scheduling/scheduler_profile.go:365\",\"body\":\"Running picker plugin\",\"service.name\":\"llm-d-epp\",\"x-request-id\":\"4e99d627-e22f-4d15-bfef-67ede71b413a\",\"eppRequestID\":\"4a9af420-50e2-465d-94e2-6554cbc506ab\",\"trace_id\":\"66a886704db075f3ab2383dca6f2d622\",\"span_id\":\"ada72722b3eb1002\",\"objectiveKey\":\"\",\"incomingModelName\":\"phase8-synthetic-workbook-only\",\"targetModelName\":\"phase8-synthetic-workbook-only\",\"priority\":0,\"plugin\":\"max-score-picker/max-score-picker\",\"severity_number\":5}",
+    "{\"severity_text\":\"DEBUG\",\"timestamp\":\"2026-12-29T11:30:55.149600804Z\",\"caller\":\"scheduling/scheduler_profile.go:368\",\"body\":\"Candidate pods for picking\",\"service.name\":\"llm-d-epp\",\"x-request-id\":\"4e99d627-e22f-4d15-bfef-67ede71b413a\",\"eppRequestID\":\"4a9af420-50e2-465d-94e2-6554cbc506ab\",\"trace_id\":\"66a886704db075f3ab2383dca6f2d622\",\"span_id\":\"ada72722b3eb1002\",\"objectiveKey\":\"\",\"incomingModelName\":\"phase8-synthetic-workbook-only\",\"targetModelName\":\"phase8-synthetic-workbook-only\",\"priority\":0,\"endpoints-weighted-score\":[{\"Endpoint\":{\"ID\":{\"Namespace\":\"lab\",\"Name\":\"b\"},\"Name\":\"b\",\"Address\":\"127.0.0.3\",\"NodeAddress\":\"\",\"Port\":\"18002\",\"MetricsHost\":\"127.0.0.3:18002\",\"Labels\":{},\"RankIndex\":0,\"ActiveModels\":{},\"WaitingModels\":{\"phase8-synthetic-workbook-only\":0},\"MaxActiveModels\":1,\"RunningRequestsSize\":0,\"WaitingQueueSize\":0,\"KVCacheUsagePercent\":0,\"KvCacheMaxTokenCapacity\":0,\"CacheBlockSize\":16,\"CachePrefixMatchUnit\":0,\"CacheNumBlocks\":1024,\"UpdateTime\":\"2026-12-29T11:30:55.125707162Z\",\"AttributeMap\":{}},\"Score\":1},{\"Endpoint\":{\"ID\":{\"Namespace\":\"lab\",\"Name\":\"a\"},\"Name\":\"a\",\"Address\":\"127.0.0.2\",\"NodeAddress\":\"\",\"Port\":\"18001\",\"MetricsHost\":\"127.0.0.2:18001\",\"Labels\":{},\"RankIndex\":0,\"ActiveModels\":{},\"WaitingModels\":{\"phase8-synthetic-workbook-only\":0},\"MaxActiveModels\":1,\"RunningRequestsSize\":1,\"WaitingQueueSize\":2,\"KVCacheUsagePercent\":0,\"KvCacheMaxTokenCapacity\":0,\"CacheBlockSize\":16,\"CachePrefixMatchUnit\":0,\"CacheNumBlocks\":1024,\"UpdateTime\":\"2026-12-29T11:30:55.125709412Z\",\"AttributeMap\":{}},\"Score\":0}],\"severity_number\":5}",
+    "{\"severity_text\":\"DEBUG\",\"timestamp\":\"2026-12-29T11:30:57.089057294Z\",\"caller\":\"scheduling/scheduler_profile.go:365\",\"body\":\"Running picker plugin\",\"service.name\":\"llm-d-epp\",\"x-request-id\":\"503f719e-900a-499c-b439-2a11e9425377\",\"eppRequestID\":\"15848081-8dd0-4813-916e-b3515a20bb79\",\"trace_id\":\"0746b2e7df27cd77e13834cb6d69f596\",\"span_id\":\"afefa95accaf7092\",\"objectiveKey\":\"\",\"incomingModelName\":\"phase8-synthetic-workbook-only\",\"targetModelName\":\"phase8-synthetic-workbook-only\",\"priority\":0,\"plugin\":\"max-score-picker/max-score-picker\",\"severity_number\":5}",
+    "{\"severity_text\":\"DEBUG\",\"timestamp\":\"2026-12-29T11:30:57.089072919Z\",\"caller\":\"scheduling/scheduler_profile.go:368\",\"body\":\"Candidate pods for picking\",\"service.name\":\"llm-d-epp\",\"x-request-id\":\"503f719e-900a-499c-b439-2a11e9425377\",\"eppRequestID\":\"15848081-8dd0-4813-916e-b3515a20bb79\",\"trace_id\":\"0746b2e7df27cd77e13834cb6d69f596\",\"span_id\":\"afefa95accaf7092\",\"objectiveKey\":\"\",\"incomingModelName\":\"phase8-synthetic-workbook-only\",\"targetModelName\":\"phase8-synthetic-workbook-only\",\"priority\":0,\"endpoints-weighted-score\":[{\"Endpoint\":{\"ID\":{\"Namespace\":\"lab\",\"Name\":\"a\"},\"Name\":\"a\",\"Address\":\"127.0.0.2\",\"NodeAddress\":\"\",\"Port\":\"18001\",\"MetricsHost\":\"127.0.0.2:18001\",\"Labels\":{},\"RankIndex\":0,\"ActiveModels\":{},\"WaitingModels\":{\"phase8-synthetic-workbook-only\":0},\"MaxActiveModels\":1,\"RunningRequestsSize\":0,\"WaitingQueueSize\":0,\"KVCacheUsagePercent\":0,\"KvCacheMaxTokenCapacity\":0,\"CacheBlockSize\":16,\"CachePrefixMatchUnit\":0,\"CacheNumBlocks\":1024,\"UpdateTime\":\"2026-12-29T11:30:57.076832015Z\",\"AttributeMap\":{}},\"Score\":1},{\"Endpoint\":{\"ID\":{\"Namespace\":\"lab\",\"Name\":\"b\"},\"Name\":\"b\",\"Address\":\"127.0.0.3\",\"NodeAddress\":\"\",\"Port\":\"18002\",\"MetricsHost\":\"127.0.0.3:18002\",\"Labels\":{},\"RankIndex\":0,\"ActiveModels\":{},\"WaitingModels\":{\"phase8-synthetic-workbook-only\":0},\"MaxActiveModels\":1,\"RunningRequestsSize\":1,\"WaitingQueueSize\":2,\"KVCacheUsagePercent\":0,\"KvCacheMaxTokenCapacity\":0,\"CacheBlockSize\":16,\"CachePrefixMatchUnit\":0,\"CacheNumBlocks\":1024,\"UpdateTime\":\"2026-12-29T11:30:57.076832348Z\",\"AttributeMap\":{}},\"Score\":0}],\"severity_number\":5}"
+  ]
+}
+</code></pre></div>
+            <h2 id="uses">Where this file is used</h2><ul><li><a href="../../../../../labs/experiments.html">The experiment index</a></li><li><a href="../../../../../labs/llm-d.html">Route across replicas</a></li></ul><p><a href="../../../../../inside-inference-code.zip">Download all chapters’ code and data (ZIP)</a></p></article></main>
+<footer class="wide"><a class="brand" href="../../../../../index.html"><img width="32" height="32" alt="" src="../../../../../theme/mark.svg">Inside Inference</a><span>Written by <a href="https://github.com/sharanharsoor">Sharan Harsoor</a></span><a href="https://github.com/sharanharsoor/inside-inference/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="#main">Back to top ↑</a></footer>
+<dialog aria-label="Search"><form method="dialog"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg><input type="search" placeholder="Search chapters, notes and labs" aria-label="Search chapters, notes and labs" autocomplete="off"><button aria-label="Close search">Esc</button></form><div id="matches" aria-live="polite"></div></dialog>
+</body></html>

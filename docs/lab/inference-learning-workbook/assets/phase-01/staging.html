@@ -13,7 +13,7 @@
     <div class="by">Sharan Harsoor &nbsp; · &nbsp; 3 min read</div></header>
     <div class="prose"><p>A support operator updates a router and reads “unchanged” on the second attempt. Can they switch the health monitor to the new port yet? Test three different things. The saved document tells us what would start next. The pending record tells us whether activation is outstanding. The listener tells us where an operator can reach the running process.</p>
 <h3 id="an-actual-configuration-change">An actual configuration change<a aria-label="Link to An actual configuration change" class="anchor" href="#an-actual-configuration-change">#</a></h3>
-<p>We ran the <a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/assets/phase-01/live_staging.py">paired experiment</a> on an isolated Docker stack. Two source exports shared one running router, one endpoint and the same candidate. The image ID begins <code>f6037c06796d</code>, matching the original v0.4.0 router. The CLI came from two later source revisions. The port offset of 390 publishes internal 8081 on host 8471, and internal 8080 on 8470. These numbers avoid the original stack.</p>
+<p>We ran the <a href="../../../../code/files/lab/inference-learning-workbook/assets/phase-01/live_staging.py.html">paired experiment</a> on an isolated Docker stack. Two source exports shared one running router, one endpoint and the same candidate. The image ID begins <code>f6037c06796d</code>, matching the original v0.4.0 router. The CLI came from two later source revisions. The port offset of 390 publishes internal 8081 on host 8471, and internal 8080 on 8470. These numbers avoid the original stack.</p>
 <div class="table" tabindex="0"><table>
 <thead>
 <tr>
@@ -62,43 +62,43 @@
 </tr>
 </tbody>
 </table></div>
-<p><a href="../../../inference-results/phase01/live-staging.json">Inspect all five snapshots</a>. Compare the Docker bindings with the two health probes. At each step only one port returned 200. The other connection was refused. The status command from the newer CLI followed the running listener.</p>
+<p><a href="../../../../code/files/lab/inference-results/phase01/live-staging.json.html">Inspect all five snapshots</a>. Compare the Docker bindings with the two health probes. At each step only one port returned 200. The other connection was refused. The status command from the newer CLI followed the running listener.</p>
 <p><strong>Why the repeat matters.</strong> The first checker expected the second apply to return the same restart message. The live reply instead said <code>unchanged</code>. We preserved the check on the pending receipt and repeated the test from the initial state with separate assertions about the stored and active ports. A repeated plan can see a matching document while the running listener still needs a restart.</p>
 <p><strong>What triggered the restart?</strong> Both CLI revisions encountered a tracing configuration change reported by this router. The configuration files differ in the management port, but the newer CLI and the older router also handled generated configuration. The trace demonstrates local targeting and staging during a real restart requirement. It cannot attribute that requirement solely to a port change. The <a href="receipts.html#two-fixes-two-different-questions">isolated tests</a> separately control the error and exercise multiple port offsets. The live control checks management behavior. The <a href="receipts.html">seven-call experiment</a> tests actual user traffic.</p>
 <h3 id="replay-in-a-new-directory">Replay in a new directory<a aria-label="Link to Replay in a new directory" class="anchor" href="#replay-in-a-new-directory">#</a></h3>
 <p>Use a source clone with both revisions, a Python with the CLI dependencies, and the two cached Docker images from Phase 1. Set <code>BOOK</code> to this workbook. Set <code>APPLY_REPOSITORY</code> to the clone and <code>STAGE_PY</code> to the Python executable using absolute paths. The runtime in this experiment was Python 3.12. The helper expects the stack name below. Reserve it only for this experiment. Check for port conflicts and existing names before proceeding. Keep the generated private directory outside the workbook.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>docker<span class="w"> </span>ps<span class="w"> </span>-a<span class="w"> </span>--filter<span class="w"> </span><span class="nv">name</span><span class="o">=</span>staging-lab-<span class="w"> </span>--format<span class="w"> </span><span class="s1">'{{.Names}}'</span>
-<span class="k">for</span><span class="w"> </span>port<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="m">8470</span><span class="w"> </span><span class="m">8471</span><span class="w"> </span><span class="m">9289</span><span class="w"> </span><span class="m">9580</span><span class="w"> </span><span class="m">50441</span><span class="w"> </span><span class="m">6769</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
-<span class="w">  </span>lsof<span class="w"> </span>-nP<span class="w"> </span>-iTCP:<span class="s2">"</span><span class="nv">$port</span><span class="s2">"</span><span class="w"> </span>-sTCP:LISTEN<span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">true</span>
-<span class="k">done</span>
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 01</summary><div class="snippet"><div><span>bash</span><a download="staging-01.sh" href="../../../../commands/lab/inference-learning-workbook/assets/phase-01/staging/01.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>docker ps -a --filter name=staging-lab- --format '{{.Names}}'
+for port in 8470 8471 9289 9580 50441 6769; do
+  lsof -nP -iTCP:"$port" -sTCP:LISTEN || true
+done
+</code></pre></div></details>
 <p>If the names and ports are unused, run the following in a new terminal with the three variables defined. Use <code>bash</code> or <code>zsh</code>. This procedure exports two trees without switching your checkout.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="nb">umask</span><span class="w"> </span><span class="m">077</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">LATEST</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>mktemp<span class="w"> </span>-d<span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/staging-check.XXXXXXXX"</span><span class="k">)</span><span class="s2">"</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">XDG_STATE_HOME</span><span class="o">=</span><span class="s2">"</span><span class="nv">$LATEST</span><span class="s2">/state"</span><span class="w"> </span><span class="nv">XDG_CACHE_HOME</span><span class="o">=</span><span class="s2">"</span><span class="nv">$LATEST</span><span class="s2">/cache"</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">VLLM_SR_STACK_NAME</span><span class="o">=</span>staging-lab<span class="w"> </span><span class="nv">VLLM_SR_PORT_OFFSET</span><span class="o">=</span><span class="m">390</span>
-mkdir<span class="w"> </span>-p<span class="w"> </span><span class="s2">"</span><span class="nv">$LATEST</span><span class="s2">/router"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$LATEST</span><span class="s2">/parent"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$LATEST</span><span class="s2">/fixed"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$XDG_STATE_HOME</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$XDG_CACHE_HOME</span><span class="s2">"</span>
-<span class="k">for</span><span class="w"> </span>side<span class="w"> </span><span class="k">in</span><span class="w"> </span>parent<span class="w"> </span>fixed<span class="p">;</span><span class="w"> </span><span class="k">do</span>
-<span class="w">  </span><span class="nv">rev</span><span class="o">=</span>04befaf86c4954c98b43ef9ef0408cce857d6b78
-<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span><span class="s2">"</span><span class="nv">$side</span><span class="s2">"</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>fixed<span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span><span class="w"> </span><span class="nv">rev</span><span class="o">=</span>b7f9e3584b4852011d3fabfcf0c895ec302d1919<span class="p">;</span><span class="w"> </span><span class="k">fi</span>
-<span class="w">  </span>git<span class="w"> </span>-C<span class="w"> </span><span class="s2">"</span><span class="nv">$APPLY_REPOSITORY</span><span class="s2">"</span><span class="w"> </span>archive<span class="w"> </span><span class="s2">"</span><span class="nv">$rev</span><span class="s2">"</span><span class="w"> </span>config<span class="w"> </span>src/vllm-sr<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>src/semantic-router/pkg/configschema/router-config-v0.3.schema.json<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>src/model-runtime/vllm_srun/registry<span class="w"> </span><span class="p">|</span><span class="w"> </span>tar<span class="w"> </span>xf<span class="w"> </span>-<span class="w"> </span>-C<span class="w"> </span><span class="s2">"</span><span class="nv">$LATEST</span><span class="s2">/</span><span class="nv">$side</span><span class="s2">"</span>
-<span class="k">done</span>
-<span class="nb">cd</span><span class="w"> </span><span class="s2">"</span><span class="nv">$LATEST</span><span class="s2">/router"</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span>
-cp<span class="w"> </span><span class="s2">"</span><span class="nv">$BOOK</span><span class="s2">/assets/phase-01"</span>/retention-808?.yaml<span class="w"> </span>.
-staging_cli<span class="o">()</span><span class="w"> </span><span class="o">{</span>
-<span class="w">  </span><span class="nv">PYTHONPATH</span><span class="o">=</span><span class="s2">"</span><span class="nv">$LATEST</span><span class="s2">/fixed/src/vllm-sr"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$STAGE_PY</span><span class="s2">"</span><span class="w"> </span>-Bc<span class="w"> </span><span class="s1">'from cli.main import main; main()'</span><span class="w"> </span><span class="s2">"</span><span class="nv">$@</span><span class="s2">"</span>
-<span class="o">}</span>
-staging_cli<span class="w"> </span>serve<span class="w"> </span>--config<span class="w"> </span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">/retention-8081.yaml"</span><span class="w"> </span>--replace-active-config<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--target<span class="w"> </span>docker<span class="w"> </span>--container-runtime<span class="w"> </span>docker<span class="w"> </span>--gateway<span class="w"> </span>extproc<span class="w"> </span>--minimal<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--router-image<span class="w"> </span>ghcr.io/vllm-project/semantic-router/vllm-sr:v0.4.0<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--envoy-image<span class="w"> </span>envoyproxy/envoy:v1.35.3<span class="w"> </span>--image-pull-policy<span class="w"> </span>never
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 02</summary><div class="snippet"><div><span>bash</span><a download="staging-02.sh" href="../../../../commands/lab/inference-learning-workbook/assets/phase-01/staging/02.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>umask 077
+export LATEST="$(mktemp -d "$HOME/staging-check.XXXXXXXX")"
+export XDG_STATE_HOME="$LATEST/state" XDG_CACHE_HOME="$LATEST/cache"
+export VLLM_SR_STACK_NAME=staging-lab VLLM_SR_PORT_OFFSET=390
+mkdir -p "$LATEST/router" "$LATEST/parent" "$LATEST/fixed" "$XDG_STATE_HOME" "$XDG_CACHE_HOME"
+for side in parent fixed; do
+  rev=04befaf86c4954c98b43ef9ef0408cce857d6b78
+  if [ "$side" = fixed ]; then rev=b7f9e3584b4852011d3fabfcf0c895ec302d1919; fi
+  git -C "$APPLY_REPOSITORY" archive "$rev" config src/vllm-sr \
+    src/semantic-router/pkg/configschema/router-config-v0.3.schema.json \
+    src/model-runtime/vllm_srun/registry | tar xf - -C "$LATEST/$side"
+done
+cd "$LATEST/router" || exit 1
+cp "$BOOK/assets/phase-01"/retention-808?.yaml .
+staging_cli() {
+  PYTHONPATH="$LATEST/fixed/src/vllm-sr" "$STAGE_PY" -Bc 'from cli.main import main; main()' "$@"
+}
+staging_cli serve --config "$PWD/retention-8081.yaml" --replace-active-config \
+  --target docker --container-runtime docker --gateway extproc --minimal \
+  --router-image ghcr.io/vllm-project/semantic-router/vllm-sr:v0.4.0 \
+  --envoy-image envoyproxy/envoy:v1.35.3 --image-pull-policy never
+</code></pre></div></details>
 <p>Once the isolated stack answers on port 8471, run the test once. It submits real changes and restarts the disposable stack. Stop only that named lab when finished, including after a failed assertion. Read <code>$LATEST/live-staging.json</code> for the snapshots collected before any failure.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="s2">"</span><span class="nv">$STAGE_PY</span><span class="s2">"</span><span class="w"> </span>-B<span class="w"> </span><span class="s2">"</span><span class="nv">$BOOK</span><span class="s2">/assets/phase-01/live_staging.py"</span>
-staging_cli<span class="w"> </span>stop
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 03</summary><div class="snippet"><div><span>bash</span><a download="staging-03.sh" href="../../../../commands/lab/inference-learning-workbook/assets/phase-01/staging/03.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>"$STAGE_PY" -B "$BOOK/assets/phase-01/live_staging.py"
+staging_cli stop
+</code></pre></div></details>
 </div>
     <div class="feedback"><a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/assets/phase-01/staging.md">Read the Markdown ↗</a><a href="https://github.com/sharanharsoor/inside-inference/edit/main/lab/inference-learning-workbook/assets/phase-01/staging.md">Suggest an edit ↗</a></div>
     <nav class="pagepair" aria-label="Continue reading"></nav></article></main>

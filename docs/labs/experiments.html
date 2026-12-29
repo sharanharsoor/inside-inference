@@ -12,7 +12,7 @@
     <header class="intro"><div class="eyebrow">Lab notebook</div><h1>The experiment index</h1><div class="lede"></div>
     <div class="by">Sharan Harsoor &nbsp; · &nbsp; 8 min read</div><details class="toc"><summary>In this article</summary><a href="#follow-a-single-question">Follow a single question</a><a href="#four-kinds-of-reuse">Four kinds of reuse</a><a href="#read-these-numbers-together">Read these numbers together</a><a href="#failure-matrix">Failure matrix</a><a href="#isolated-router-replay">Isolated router replay</a><a href="#evidence-boundaries">Evidence boundaries</a></details></header>
     <div class="prose"><p><strong>Local course, 29 December 2026.</strong> Start here after a break. This is a record of experiments and their interpretation. The checkboxes in the chapters are personal comprehension checks. Executing a test does not certify anyone's understanding.</p>
-<p>For a quick offline check run <code>python3 -B check_results.py</code> from this folder. The <a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/check_results.py">checker</a> reads the adjacent saved evidence and runs no models or services. For an independent calculation, run <code>python3 -B rebuild_traces.py</code> with Python 3.10 or newer. It <a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/rebuild_traces.py">rebuilds the reports</a> for SGLang scheduling, pressure and distributed routing using temporary copies. The <a href="../lab/inference-learning-workbook/assets/visuals/index.html">lab diagrams</a> include source files for reuse.</p>
+<p>For a quick offline check run <code>python3 -B check_results.py</code> from this folder. The <a href="../code/files/lab/inference-learning-workbook/check_results.py.html">checker</a> reads the adjacent saved evidence and runs no models or services. For an independent calculation, run <code>python3 -B rebuild_traces.py</code> with Python 3.10 or newer. It <a href="../code/files/lab/inference-learning-workbook/rebuild_traces.py.html">rebuilds the reports</a> for SGLang scheduling, pressure and distributed routing using temporary copies. The <a href="../lab/inference-learning-workbook/assets/visuals/index.html">lab diagrams</a> include source files for reuse.</p>
 <h2 id="follow-a-single-question">Follow a single question<a aria-label="Link to Follow a single question" class="anchor" href="#follow-a-single-question">#</a></h2>
 <p>An app asks a model for help. Sometimes the answer is wrong, sometimes it takes a second longer, and sometimes nothing comes back. Start at the last point where you have proof. Follow the links for the setup, predictions, commands, actual data and controls.</p>
 <div class="table" tabindex="0"><table>
@@ -27,7 +27,7 @@
 <tr>
 <td><a href="the-request.html">0. Map the machine</a></td>
 <td>What is actually running?</td>
-<td><a href="../lab/inference-results/phase00/host.json">Host</a>, <a href="../lab/inference-results/phase00/port-ledger.html">original ledger</a> and <a href="../lab/inference-results/phase01/base.json">repeat inventory</a>. The original host was an Apple M4 Pro, 48 GiB, macOS 26.7.1. A listener lets us try a request.</td>
+<td><a href="../code/files/lab/inference-results/phase00/host.json.html">Host</a>, <a href="../lab/inference-results/phase00/port-ledger.html">original ledger</a> and <a href="../code/files/lab/inference-results/phase01/base.json.html">repeat inventory</a>. The original host was an Apple M4 Pro, 48 GiB, macOS 26.7.1. A listener lets us try a request.</td>
 </tr>
 <tr>
 <td><a href="semantic-router.html">1. Operate the router</a></td>
@@ -42,37 +42,37 @@
 <tr>
 <td><a href="attention.html">3. Generate tokens</a></td>
 <td>What work repeats?</td>
-<td><a href="../lab/inference-results/phase03/tokenization.json">Tokenization</a>, <a href="../lab/inference-results/phase03/first-forward.json">forward pass</a>, <a href="../lab/inference-results/phase03/qkv-inspection.json">QKV</a>, <a href="../lab/inference-results/phase03/kv-decode-comparison.json">decode comparison</a>, <a href="../lab/inference-results/phase03/prefill-decode-timing.json">timing</a> and <a href="../lab/inference-results/phase03/sampled-generations.json">sampling</a>. The implementation has to schedule that work for many people.</td>
+<td><a href="../code/files/lab/inference-results/phase03/tokenization.json.html">Tokenization</a>, <a href="../code/files/lab/inference-results/phase03/first-forward.json.html">forward pass</a>, <a href="../code/files/lab/inference-results/phase03/qkv-inspection.json.html">QKV</a>, <a href="../code/files/lab/inference-results/phase03/kv-decode-comparison.json.html">decode comparison</a>, <a href="../code/files/lab/inference-results/phase03/prefill-decode-timing.json.html">timing</a> and <a href="../code/files/lab/inference-results/phase03/sampled-generations.json.html">sampling</a>. The implementation has to schedule that work for many people.</td>
 </tr>
 <tr>
 <td><a href="vllm.html">4. Serve concurrently</a></td>
 <td>Who waits when a prompt arrives?</td>
-<td><a href="../lab/inference-results/phase04/batching.json">Two-request trace</a>, <a href="../lab/inference-results/phase04/concurrency.json">1/2/4 concurrent users</a>, <a href="../lab/inference-results/phase04/cpu-512.json">512</a> and <a href="../lab/inference-results/phase04/cpu-1024.json">1,024</a> token budgets, <a href="../lab/inference-results/phase04/cancel.json">cancellation</a>. What resource became available when the request ended?</td>
+<td><a href="../code/files/lab/inference-results/phase04/batching.json.html">Two-request trace</a>, <a href="../code/files/lab/inference-results/phase04/concurrency.json.html">1/2/4 concurrent users</a>, <a href="../code/files/lab/inference-results/phase04/cpu-512.json.html">512</a> and <a href="../code/files/lab/inference-results/phase04/cpu-1024.json.html">1,024</a> token budgets, <a href="../code/files/lab/inference-results/phase04/cancel.json.html">cancellation</a>. What resource became available when the request ended?</td>
 </tr>
 <tr>
 <td><a href="kv-cache.html">5. Manage KV state</a></td>
 <td>Can we skip old work?</td>
-<td><a href="../lab/inference-results/phase05/comparison.json">Cache on/off</a>, <a href="../lab/inference-learning-workbook/assets/phase-05/active-pressure.html">active pressure</a>, <a href="../lab/inference-learning-workbook/assets/phase-05/transfer.html">process handoff</a> and <a href="../lab/inference-learning-workbook/assets/phase-05/transfer-timing.html">32 paired timing trials</a>. Now try the same question in another engine.</td>
+<td><a href="../code/files/lab/inference-results/phase05/comparison.json.html">Cache on/off</a>, <a href="../lab/inference-learning-workbook/assets/phase-05/active-pressure.html">active pressure</a>, <a href="../lab/inference-learning-workbook/assets/phase-05/transfer.html">process handoff</a> and <a href="../lab/inference-learning-workbook/assets/phase-05/transfer-timing.html">32 paired timing trials</a>. Now try the same question in another engine.</td>
 </tr>
 <tr>
 <td><a href="sglang.html">6. Study SGLang</a></td>
 <td>Which results survive a change of engine?</td>
-<td><a href="../lab/inference-results/phase06/comparison.json">Shared-prefix plan</a>, <a href="../lab/inference-results/phase06/pressure/pressure-summary.json">eviction</a>, <a href="../lab/inference-results/phase06/stream-audit.json">144 stream audit</a> and <a href="../lab/inference-results/phase06/schema/summary.json">constrained generation</a>. Correct structure, answer quality and latency are separate outcomes.</td>
+<td><a href="../code/files/lab/inference-results/phase06/comparison.json.html">Shared-prefix plan</a>, <a href="../code/files/lab/inference-results/phase06/pressure/pressure-summary.json.html">eviction</a>, <a href="../code/files/lab/inference-results/phase06/stream-audit.json.html">144 stream audit</a> and <a href="../code/files/lab/inference-results/phase06/schema/summary.json.html">constrained generation</a>. Correct structure, answer quality and latency are separate outcomes.</td>
 </tr>
 <tr>
 <td><a href="speculative-decoding.html">7. Change the computation</a></td>
 <td>Can less memory or fewer calls preserve useful output?</td>
-<td><a href="../lab/inference-results/phase07/kv-precision.json">KV precision</a>, <a href="../lab/inference-results/phase07/cached-draft.json">draft verification</a> and <a href="../lab/inference-results/phase07/transfer.json">transfer estimates</a>. Single-host measurements and analytical models have different scopes.</td>
+<td><a href="../code/files/lab/inference-results/phase07/kv-precision.json.html">KV precision</a>, <a href="../code/files/lab/inference-results/phase07/cached-draft.json.html">draft verification</a> and <a href="../code/files/lab/inference-results/phase07/transfer.json.html">transfer estimates</a>. Single-host measurements and analytical models have different scopes.</td>
 </tr>
 <tr>
 <td><a href="llm-d.html">8. Select a replica</a></td>
 <td>Where should the next request go?</td>
-<td><a href="../lab/inference-results/phase08/live-epp.json">Stock Endpoint Picker</a>, <a href="../lab/inference-results/phase08/live-membership.json">live membership change</a>, <a href="../lab/inference-results/phase08/live-prefix.json">stale prefix</a> and <a href="../lab/inference-results/phase08/autoscale.json">autoscaling</a>. The picker and Kubernetes ran in separate experiments with simulated model servers.</td>
+<td><a href="../code/files/lab/inference-results/phase08/live-epp.json.html">Stock Endpoint Picker</a>, <a href="../code/files/lab/inference-results/phase08/live-membership.json.html">live membership change</a>, <a href="../code/files/lab/inference-results/phase08/live-prefix.json.html">stale prefix</a> and <a href="../code/files/lab/inference-results/phase08/autoscale.json.html">autoscaling</a>. The picker and Kubernetes ran in separate experiments with simulated model servers.</td>
 </tr>
 <tr>
 <td><a href="integration.html">9. Diagnose the full path</a></td>
 <td>Can we prove both routing decisions for a generated answer?</td>
-<td><a href="../lab/inference-learning-workbook/assets/phase-09/real-pool.html">Two real Qwen replicas, one model and a live picker</a>, plus <a href="../lab/inference-results/phase09/trace.json">the original version compatibility incident</a>. The <a href="../lab/inference-learning-workbook/assets/phase-09/codec.html">six-case source replay</a> explains why the old error did not warrant a new issue.</td>
+<td><a href="../lab/inference-learning-workbook/assets/phase-09/real-pool.html">Two real Qwen replicas, one model and a live picker</a>, plus <a href="../code/files/lab/inference-results/phase09/trace.json.html">the original version compatibility incident</a>. The <a href="../lab/inference-learning-workbook/assets/phase-09/codec.html">six-case source replay</a> explains why the old error did not warrant a new issue.</td>
 </tr>
 </tbody>
 </table></div>
@@ -179,34 +179,34 @@
 </table></div>
 <h2 id="isolated-router-replay">Isolated router replay<a aria-label="Link to Isolated router replay" class="anchor" href="#isolated-router-replay">#</a></h2>
 <p>Use this setup for the additional Phase 1, 2 and 9 experiments. Run one stack at a time. The workspace must be fresh. A stopped container can still own its name. Check ports before starting. These scripts target the tested Linux ARM64 Docker images on an Apple Silicon Mac with host loopback accessible to containers. The original isolated v0.4.0 CLI installation is covered in Phase 1.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="nb">export</span><span class="w"> </span><span class="nv">BOOK</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/inference-learning-workbook"</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">ROOT_LAB</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/Projects/learning/inference-lab"</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">SR_CLI</span><span class="o">=</span><span class="s2">"</span><span class="nv">$ROOT_LAB</span><span class="s2">/sr-from-scratch/.venv/bin/vllm-sr"</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">PHASE3</span><span class="o">=</span><span class="s2">"</span><span class="nv">$ROOT_LAB</span><span class="s2">/inference-foundations"</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">D3_LAB</span><span class="o">=</span><span class="s2">"</span><span class="nv">$ROOT_LAB</span><span class="s2">/decision-model-lab"</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">VELA_DOMAIN</span><span class="o">=</span><span class="s2">"</span><span class="nv">$ROOT_LAB</span><span class="s2">/sr-routing-lab/models/Vela-1.0-Encoder-307M-Domain"</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">QWEN_HF</span><span class="o">=</span><span class="s2">"</span><span class="nv">$ROOT_LAB</span><span class="s2">/engine-lab/models/qwen05-hf"</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">VLLM_SR_STACK_NAME</span><span class="o">=</span>deep-lab<span class="w"> </span><span class="nv">VLLM_SR_PORT_OFFSET</span><span class="o">=</span><span class="m">300</span>
-<span class="s2">"</span><span class="nv">$SR_CLI</span><span class="s2">"</span><span class="w"> </span>--version
-docker<span class="w"> </span>ps<span class="w"> </span>-a<span class="w"> </span>--filter<span class="w"> </span><span class="nv">name</span><span class="o">=</span>deep-lab<span class="w"> </span>--filter<span class="w"> </span><span class="nv">name</span><span class="o">=</span>pool9-<span class="w"> </span>--format<span class="w"> </span><span class="s1">'{{.Names}} {{.Status}}'</span>
-<span class="k">for</span><span class="w"> </span>port<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="m">8380</span><span class="w"> </span><span class="m">8381</span><span class="w"> </span><span class="m">9199</span><span class="w"> </span><span class="m">9490</span><span class="w"> </span><span class="m">50351</span><span class="w"> </span><span class="m">6679</span><span class="w"> </span><span class="m">18001</span><span class="w"> </span><span class="m">18002</span><span class="w"> </span><span class="m">18010</span><span class="w"> </span><span class="m">18011</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
-<span class="w">  </span>lsof<span class="w"> </span>-nP<span class="w"> </span>-iTCP:<span class="s2">"</span><span class="nv">$port</span><span class="s2">"</span><span class="w"> </span>-sTCP:LISTEN<span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">true</span>
-<span class="k">done</span>
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 01</summary><div class="snippet"><div><span>bash</span><a download="experiments-01.sh" href="../commands/labs/experiments/01.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>export BOOK="$HOME/inference-learning-workbook"
+export ROOT_LAB="$HOME/Projects/learning/inference-lab"
+export SR_CLI="$ROOT_LAB/sr-from-scratch/.venv/bin/vllm-sr"
+export PHASE3="$ROOT_LAB/inference-foundations"
+export D3_LAB="$ROOT_LAB/decision-model-lab"
+export VELA_DOMAIN="$ROOT_LAB/sr-routing-lab/models/Vela-1.0-Encoder-307M-Domain"
+export QWEN_HF="$ROOT_LAB/engine-lab/models/qwen05-hf"
+export VLLM_SR_STACK_NAME=deep-lab VLLM_SR_PORT_OFFSET=300
+"$SR_CLI" --version
+docker ps -a --filter name=deep-lab --filter name=pool9- --format '{{.Names}} {{.Status}}'
+for port in 8380 8381 9199 9490 50351 6679 18001 18002 18010 18011; do
+  lsof -nP -iTCP:"$port" -sTCP:LISTEN || true
+done
+</code></pre></div></details>
 <p>If any names or ports are already in use, resolve the conflict before continuing. An empty listener check can return exit status 1. Leave unrelated services alone. Use an absolute path for <code>BOOK</code> if the archive was extracted elsewhere. Set <code>QWEN_HF</code> to the folder with the full BF16 Hugging Face model in your lab.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="nb">export</span><span class="w"> </span><span class="nv">RUN</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>mktemp<span class="w"> </span>-d<span class="w"> </span><span class="s2">"</span><span class="nv">$ROOT_LAB</span><span class="s2">/replay.XXXXXXXX"</span><span class="k">)</span><span class="s2">"</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">XDG_STATE_HOME</span><span class="o">=</span><span class="s2">"</span><span class="nv">$RUN</span><span class="s2">/state"</span><span class="w"> </span><span class="nv">XDG_CACHE_HOME</span><span class="o">=</span><span class="s2">"</span><span class="nv">$RUN</span><span class="s2">/cache"</span>
-mkdir<span class="w"> </span>-p<span class="w"> </span><span class="s2">"</span><span class="nv">$RUN</span><span class="s2">/router"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$XDG_STATE_HOME</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$XDG_CACHE_HOME</span><span class="s2">"</span>
-<span class="nb">cd</span><span class="w"> </span><span class="s2">"</span><span class="nv">$RUN</span><span class="s2">/router"</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span>
-cp<span class="w"> </span><span class="s2">"</span><span class="nv">$BOOK</span><span class="s2">/assets/phase-01"</span>/retention-808?.yaml<span class="w"> </span>.
-lab_router_start<span class="o">()</span><span class="w"> </span><span class="o">{</span>
-<span class="w">  </span><span class="s2">"</span><span class="nv">$SR_CLI</span><span class="s2">"</span><span class="w"> </span>config<span class="w"> </span>validate<span class="w"> </span>--config<span class="w"> </span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">/</span><span class="nv">$1</span><span class="s2">"</span><span class="w"> </span><span class="o">&amp;&amp;</span>
-<span class="w">  </span><span class="s2">"</span><span class="nv">$SR_CLI</span><span class="s2">"</span><span class="w"> </span>serve<span class="w"> </span>--config<span class="w"> </span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">/</span><span class="nv">$1</span><span class="s2">"</span><span class="w"> </span>--replace-active-config<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--target<span class="w"> </span>docker<span class="w"> </span>--runtime<span class="w"> </span>docker<span class="w"> </span>--minimal<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--router-image<span class="w"> </span>ghcr.io/vllm-project/semantic-router/vllm-sr:v0.4.0<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--envoy-image<span class="w"> </span>envoyproxy/envoy:v1.35.3<span class="w"> </span>--image-pull-policy<span class="w"> </span>never
-<span class="o">}</span>
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 02</summary><div class="snippet"><div><span>bash</span><a download="experiments-02.sh" href="../commands/labs/experiments/02.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>export RUN="$(mktemp -d "$ROOT_LAB/replay.XXXXXXXX")"
+export XDG_STATE_HOME="$RUN/state" XDG_CACHE_HOME="$RUN/cache"
+mkdir -p "$RUN/router" "$XDG_STATE_HOME" "$XDG_CACHE_HOME"
+cd "$RUN/router" || exit 1
+cp "$BOOK/assets/phase-01"/retention-808?.yaml .
+lab_router_start() {
+  "$SR_CLI" config validate --config "$PWD/$1" &amp;&amp;
+  "$SR_CLI" serve --config "$PWD/$1" --replace-active-config \
+    --target docker --runtime docker --minimal \
+    --router-image ghcr.io/vllm-project/semantic-router/vllm-sr:v0.4.0 \
+    --envoy-image envoyproxy/envoy:v1.35.3 --image-pull-policy never
+}
+</code></pre></div></details>
 <p>For Phase 1 run <code>lab_router_start retention-8080.yaml</code> first. For the port change run <code>lab_router_start retention-8081.yaml</code>, then switch back with the first command. Run <code>"$SR_CLI" stop</code> in the same shell when finished. Normal shutdown can leave Docker volumes. The generated runtime folder can contain service credentials. Keep it separate from educational materials.</p>
 <h2 id="evidence-boundaries">Evidence boundaries<a aria-label="Link to Evidence boundaries" class="anchor" href="#evidence-boundaries">#</a></h2>
 <p>The early Mac traces are historical measurements. Additional tests ran locally on 29 December 2026. Apple GPU access was unavailable to the automated rerun. vLLM used its Linux ARM64 CPU image, SGLang used a pinned macOS CPU compatibility patch, and the SmolLM2 experiments used CPU PyTorch. Several processes shared the machine. These are controlled mechanism tests and illustrative timings, not a hardware leaderboard.</p>

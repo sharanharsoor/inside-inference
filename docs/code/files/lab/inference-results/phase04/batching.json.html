@@ -1,0 +1,1835 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>batching.json · Inside Inference</title><meta name="description" content="batching.json · Code and data from Inside Inference"><meta name="author" content="Sharan Harsoor">
+<link rel="canonical" href="https://sharanharsoor.github.io/inside-inference/code/files/lab/inference-results/phase04/batching.json.html"><meta property="og:title" content="batching.json · Inside Inference"><meta property="og:type" content="article"><meta property="og:description" content="batching.json · Code and data from Inside Inference">
+<link rel="icon" href="../../../../../theme/mark.svg"><link rel="preload" href="../../../../../theme/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../../theme/reader.css"><link rel="stylesheet" href="../../../../../theme/code.css">
+<script defer src="../../../../../theme/read.js"></script></head><body data-root="../../../../../">
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast wide"><a class="brand" href="../../../../../index.html"><img width="32" height="32" alt="" src="../../../../../theme/mark.svg">Inside Inference</a><nav aria-label="Main"><a  href="../../../../../index.html#chapters">Chapters</a><a  href="../../../../../field-notes.html">Field notes</a><a  href="../../../../../laboratory.html">Labs</a><a  href="../../../../../about.html">About</a></nav>
+<div class="actions"><button data-search title="Search (⌘ K or Ctrl K)" aria-label="Search articles and labs" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg></button><a href="https://github.com/sharanharsoor/inside-inference" aria-label="GitHub repository" title="GitHub"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.45 11.45 0 0 0-3.62 22.31c.57.1.78-.25.78-.55v-2.12c-3.19.69-3.86-1.34-3.86-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.25.73-1.54-2.54-.28-5.22-1.27-5.22-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.15 1.17a11.2 11.2 0 0 1 5.73 0c2.18-1.48 3.14-1.17 3.14-1.17.63 1.58.24 2.74.12 3.03.73.8 1.18 1.82 1.18 3.07 0 4.4-2.68 5.37-5.23 5.65.41.35.78 1.06.78 2.14v3.11c0 .3.2.66.79.55A11.45 11.45 0 0 0 12 .8Z"/></svg></a></div></header>
+<main id="main"><article class="source-page"><nav><a href="#uses">Jump to examples using this file ↓</a></nav><div class="eyebrow">Complete file</div><h1>batching.json</h1>
+            <p>lab/inference-results/phase04/batching.json · <a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-results/phase04/batching.json">GitHub ↗</a></p><div class="snippet"><div><span>batching.json</span><a href="../../../../../lab/inference-results/phase04/batching.json" download="batching.json">Download</a><button type="button" data-copy hidden>Copy</button></div><pre tabindex="0"><code>{
+  "started_utc": "20261229T073045628045Z",
+  "model": "lab-engine",
+  "client_ms": [
+    {
+      "name": "A",
+      "limit": 256,
+      "completion_tokens": 256,
+      "sent": 0.013,
+      "first_text": 74.011,
+      "finish_reason": "length",
+      "finished": 808.452
+    },
+    {
+      "name": "B",
+      "limit": 24,
+      "completion_tokens": 24,
+      "sent": 74.251,
+      "first_text": 160.005,
+      "finish_reason": "length",
+      "finished": 217.736
+    }
+  ],
+  "log_offset_bytes": 24047,
+  "engine_steps": [
+    {
+      "step": 0,
+      "prefills": 1,
+      "prompt_positions": 38,
+      "decodes": 0,
+      "decode_positions": 0
+    },
+    {
+      "step": 1,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 2,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 3,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 4,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 5,
+      "prefills": 1,
+      "prompt_positions": 20,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 6,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 2,
+      "decode_positions": 2
+    },
+    {
+      "step": 7,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 2,
+      "decode_positions": 2
+    },
+    {
+      "step": 8,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 2,
+      "decode_positions": 2
+    },
+    {
+      "step": 9,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 2,
+      "decode_positions": 2
+    },
+    {
+      "step": 10,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 2,
+      "decode_positions": 2
+    },
+    {
+      "step": 11,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 2,
+      "decode_positions": 2
+    },
+    {
+      "step": 12,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 2,
+      "decode_positions": 2
+    },
+    {
+      "step": 13,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 2,
+      "decode_positions": 2
+    },
+    {
+      "step": 14,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 2,
+      "decode_positions": 2
+    },
+    {
+      "step": 15,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 2,
+      "decode_positions": 2
+    },
+    {
+      "step": 16,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 2,
+      "decode_positions": 2
+    },
+    {
+      "step": 17,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 2,
+      "decode_positions": 2
+    },
+    {
+      "step": 18,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 2,
+      "decode_positions": 2
+    },
+    {
+      "step": 19,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 2,
+      "decode_positions": 2
+    },
+    {
+      "step": 20,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 2,
+      "decode_positions": 2
+    },
+    {
+      "step": 21,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 2,
+      "decode_positions": 2
+    },
+    {
+      "step": 22,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 2,
+      "decode_positions": 2
+    },
+    {
+      "step": 23,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 2,
+      "decode_positions": 2
+    },
+    {
+      "step": 24,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 2,
+      "decode_positions": 2
+    },
+    {
+      "step": 25,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 2,
+      "decode_positions": 2
+    },
+    {
+      "step": 26,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 2,
+      "decode_positions": 2
+    },
+    {
+      "step": 27,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 2,
+      "decode_positions": 2
+    },
+    {
+      "step": 28,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 2,
+      "decode_positions": 2
+    },
+    {
+      "step": 29,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 30,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 31,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 32,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 33,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 34,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 35,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 36,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 37,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 38,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 39,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 40,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 41,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 42,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 43,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 44,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 45,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 46,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 47,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 48,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 49,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 50,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 51,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 52,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 53,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 54,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 55,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 56,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 57,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 58,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 59,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 60,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 61,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 62,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 63,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 64,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 65,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 66,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 67,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 68,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 69,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 70,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 71,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 72,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 73,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 74,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 75,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 76,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 77,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 78,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 79,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 80,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 81,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 82,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 83,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 84,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 85,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 86,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 87,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 88,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 89,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 90,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 91,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 92,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 93,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 94,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 95,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 96,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 97,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 98,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 99,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 100,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 101,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 102,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 103,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 104,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 105,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 106,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 107,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 108,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 109,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 110,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 111,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 112,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 113,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 114,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 115,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 116,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 117,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 118,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 119,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 120,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 121,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 122,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 123,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 124,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 125,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 126,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 127,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 128,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 129,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 130,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 131,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 132,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 133,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 134,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 135,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 136,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 137,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 138,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 139,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 140,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 141,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 142,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 143,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 144,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 145,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 146,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 147,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 148,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 149,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 150,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 151,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 152,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 153,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 154,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 155,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 156,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 157,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 158,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 159,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 160,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 161,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 162,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 163,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 164,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 165,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 166,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 167,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 168,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 169,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 170,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 171,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 172,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 173,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 174,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 175,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 176,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 177,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 178,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 179,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 180,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 181,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 182,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 183,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 184,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 185,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 186,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 187,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 188,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 189,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 190,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 191,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 192,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 193,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 194,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 195,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 196,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 197,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 198,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 199,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 200,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 201,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 202,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 203,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 204,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 205,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 206,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 207,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 208,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 209,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 210,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 211,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 212,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 213,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 214,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 215,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 216,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 217,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 218,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 219,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 220,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 221,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 222,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 223,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 224,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 225,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 226,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 227,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 228,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 229,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 230,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 231,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 232,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 233,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 234,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 235,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 236,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 237,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 238,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 239,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 240,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 241,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 242,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 243,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 244,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 245,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 246,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 247,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 248,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 249,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 250,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 251,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 252,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 253,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 254,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    },
+    {
+      "step": 255,
+      "prefills": 0,
+      "prompt_positions": 0,
+      "decodes": 1,
+      "decode_positions": 1
+    }
+  ]
+}
+</code></pre></div>
+            <h2 id="uses">Where this file is used</h2><ul><li><a href="../../../../../chapters/vllm.html">The moment vLLM lets someone else in</a></li><li><a href="../../../../04/01.html">Find the first mixed batch</a></li><li><a href="../../../../../labs/experiments.html">The experiment index</a></li></ul><p><a href="../../../../../inside-inference-code.zip">Download all chapters’ code and data (ZIP)</a></p></article></main>
+<footer class="wide"><a class="brand" href="../../../../../index.html"><img width="32" height="32" alt="" src="../../../../../theme/mark.svg">Inside Inference</a><span>Written by <a href="https://github.com/sharanharsoor">Sharan Harsoor</a></span><a href="https://github.com/sharanharsoor/inside-inference/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="#main">Back to top ↑</a></footer>
+<dialog aria-label="Search"><form method="dialog"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg><input type="search" placeholder="Search chapters, notes and labs" aria-label="Search chapters, notes and labs" autocomplete="off"><button aria-label="Close search">Esc</button></form><div id="matches" aria-live="polite"></div></dialog>
+</body></html>

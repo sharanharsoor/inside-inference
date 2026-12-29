@@ -1,0 +1,4 @@
+lsof -nP -iTCP:8700 -sTCP:LISTEN
+lsof -nP -iTCP:3000 -sTCP:LISTEN
+lsof -nP -iTCP:9090 -sTCP:LISTEN
+lsof -nP -iTCP:16686 -sTCP:LISTEN

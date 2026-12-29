@@ -34,6 +34,10 @@ The [next run](../lab/inference-learning-workbook/assets/phase-01/staging.md) fo
 
 Follow the [learned domain rule](../chapters/02.md) into [one forward pass](../chapters/03.md). The former decides where the prompt goes. The latter scores the next token.
 
+![At the end of call 12 the cache covers 49 positions and the text contains 50. A further call moves the boundary by one.](../art/token-pending.svg)
+
+Follow [the missing position](../chapters/03.md#find-the-missing-position), [three queries sharing one KV head](../art/token-heads.svg) and [the invoice experiment](../art/token-fork.svg). The [drawing program](../tools/token_figures.py) generates all eight illustrations, including the first-token probabilities and the timing chart, from the chapter's geometry and recorded runs.
+
 ![A CPU timing experiment separates prefill from the time to generate subsequent tokens.](../lab/inference-learning-workbook/assets/phase-03/timing-results/timing-overview.svg)
 
 [Inspect individual steps](../lab/inference-learning-workbook/assets/phase-03/timing-results/decode-step-timings.svg) or [regenerate the chart](../lab/inference-learning-workbook/assets/phase-03/timing-results/plot_decode_steps.py). The [nine-head example](heads.md) explains why a step with one fresh input still reads many earlier positions.

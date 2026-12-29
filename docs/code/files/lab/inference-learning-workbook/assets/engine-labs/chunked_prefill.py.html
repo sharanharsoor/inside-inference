@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>chunked_prefill.py · Inside Inference</title><meta name="description" content="chunked_prefill.py · Code and data from Inside Inference"><meta name="author" content="Sharan Harsoor">
+<link rel="canonical" href="https://sharanharsoor.github.io/inside-inference/code/files/lab/inference-learning-workbook/assets/engine-labs/chunked_prefill.py.html"><meta property="og:title" content="chunked_prefill.py · Inside Inference"><meta property="og:type" content="article"><meta property="og:description" content="chunked_prefill.py · Code and data from Inside Inference">
+<link rel="icon" href="../../../../../../theme/mark.svg"><link rel="preload" href="../../../../../../theme/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../../../theme/reader.css"><link rel="stylesheet" href="../../../../../../theme/code.css">
+<script defer src="../../../../../../theme/read.js"></script></head><body data-root="../../../../../../">
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast wide"><a class="brand" href="../../../../../../index.html"><img width="32" height="32" alt="" src="../../../../../../theme/mark.svg">Inside Inference</a><nav aria-label="Main"><a  href="../../../../../../index.html#chapters">Chapters</a><a  href="../../../../../../field-notes.html">Field notes</a><a  href="../../../../../../laboratory.html">Labs</a><a  href="../../../../../../about.html">About</a></nav>
+<div class="actions"><button data-search title="Search (⌘ K or Ctrl K)" aria-label="Search articles and labs" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg></button><a href="https://github.com/sharanharsoor/inside-inference" aria-label="GitHub repository" title="GitHub"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.45 11.45 0 0 0-3.62 22.31c.57.1.78-.25.78-.55v-2.12c-3.19.69-3.86-1.34-3.86-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.25.73-1.54-2.54-.28-5.22-1.27-5.22-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.15 1.17a11.2 11.2 0 0 1 5.73 0c2.18-1.48 3.14-1.17 3.14-1.17.63 1.58.24 2.74.12 3.03.73.8 1.18 1.82 1.18 3.07 0 4.4-2.68 5.37-5.23 5.65.41.35.78 1.06.78 2.14v3.11c0 .3.2.66.79.55A11.45 11.45 0 0 0 12 .8Z"/></svg></a></div></header>
+<main id="main"><article class="source-page"><nav><a href="#uses">Jump to examples using this file ↓</a></nav><div class="eyebrow">Complete file</div><h1>chunked_prefill.py</h1>
+            <p>lab/inference-learning-workbook/assets/engine-labs/chunked_prefill.py · <a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/assets/engine-labs/chunked_prefill.py">GitHub ↗</a></p><div class="snippet"><div><span>chunked_prefill.py</span><a href="../../../../../../lab/inference-learning-workbook/assets/engine-labs/chunked_prefill.py" download="chunked_prefill.py">Download</a><button type="button" data-copy hidden>Copy</button></div><pre tabindex="0"><code>"""Phase 4.8. Measure streaming gaps and read a mixed prefill trace on localhost."""
+from __future__ import annotations
+
+import argparse
+from concurrent.futures import ThreadPoolExecutor
+from contextlib import closing
+from datetime import datetime, timezone
+from http.client import HTTPException
+import json
+from pathlib import Path
+import re
+from statistics import median
+from time import perf_counter, sleep
+
+from continuous_batching import MODEL, check_server, local_connection, read_steps, stream
+
+
+TARGET = 1400
+A = "Count from one to a thousand in words."
+A_LIMIT, B_LIMIT = 128, 8
+
+
+def count_prompt(prompt):
+    body = json.dumps({"model": MODEL, "messages": [{"role": "user", "content": prompt}],
+                       "add_generation_prompt": True})
+    with closing(local_connection()) as conn:
+        conn.request("POST", "/tokenize", body, {"Content-Type": "application/json"})
+        response = conn.getresponse()
+        if response.status != 200:
+            raise RuntimeError(f"/tokenize HTTP {response.status}: {response.read(350)!r}")
+        data = json.loads(response.read())
+    if TARGET + B_LIMIT &gt; data["max_model_len"]:
+        raise RuntimeError("Check --max-model-len 2048 in Terminal 1.")
+    return data["count"]
+
+
+def build_prompt():
+    # Ask the running tokenizer to include the chat template in the count.
+    repeats = 1300
+    for _ in range(4):
+        text = "Read these colors:" + " blue" * repeats + "\nName the repeated color."
+        count = count_prompt(text)
+        if count == TARGET:
+            return text
+        repeats += TARGET - count
+        if not 1 &lt;= repeats &lt;= 1500:
+            break
+    raise RuntimeError(f"Could not size B to {TARGET} tokens. Last tokenizer count: {count}")
+
+
+def pair(prompt):
+    start = perf_counter()
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        future = None
+
+        def submit_b():
+            nonlocal future
+            future = pool.submit(stream, "B", prompt, B_LIMIT, start, trace=True)
+
+        a = stream("A", A, A_LIMIT, start, submit_b, trace=True)
+        return a, future.result()
+
+
+def gap_ms(row):
+    times = row["text_ms"]
+    if len(times) &lt; 2:
+        raise RuntimeError("Too few nonempty text fragments to measure a gap.")
+    return round(max(y - x for x, y in zip(times, times[1:])), 3)
+
+
+def analyze(a, b, steps, budget):
+    # The first prefill belongs to A. B is only launched after A returns text.
+    if not steps:
+        raise RuntimeError("No iteration rows found. Check the server log and logging flag.")
+    if [s["step"] for s in steps] != list(range(steps[0]["step"], steps[0]["step"] + len(steps))):
+        raise RuntimeError("Iteration sequence has gaps or duplicates.")
+    if any(x.get("completion_tokens") != x["limit"] for x in [a, b]):
+        raise RuntimeError("Output lengths differ from the requested limits.")
+    if steps[0]["prefills"] != 1 or steps[0]["prompt_positions"] != a.get("prompt_tokens"):
+        raise RuntimeError("Cannot isolate A's initial prefill. Check traffic and prefix caching.")
+    if any(s["prefills"] + s["decodes"] &gt; 2 or
+           s["prompt_positions"] + s["decode_positions"] &gt; budget for s in steps):
+        raise RuntimeError("The trace exceeds the two-request workload or the selected budget.")
+    chunks = [s for s in steps[1:] if s["prefills"]]
+    if b.get("prompt_tokens") != TARGET or sum(s["prompt_positions"] for s in chunks) != TARGET:
+        raise RuntimeError("B's prompt counts disagree. Check logging, prefix caching and other traffic.")
+    if sum(s["decode_positions"] for s in steps) != a["limit"] + b["limit"] - 2:
+        raise RuntimeError("Incomplete or unexpected decode counts. Check the saved trace.")
+    return {"chunks": chunks, "mixed_steps": sum(s["decodes"] == 1 for s in chunks),
+            "a_longest_gap_ms": gap_ms(a), "b_first_text_ms": round(b["first_text"] - b["sent"], 3)}
+
+
+def trace_pair(prompt, log):
+    offset = log.stat().st_size
+    a, b = pair(prompt)
+    # Wait for tee to catch up. With ordinary decoding each prefill supplies one prediction.
+    for _ in range(20):
+        sleep(0.1)
+        steps = read_steps(log, offset)
+        if sum(s["decode_positions"] for s in steps) &gt;= A_LIMIT + B_LIMIT - 2:
+            break
+    return {"offset": offset, "a": a, "b": b, "engine_steps": steps}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--lab", type=Path, required=True)
+    parser.add_argument("--budget", type=int, choices=(512, 1024), required=True)
+    args = parser.parse_args()
+    evidence = args.lab / "evidence"
+    log = evidence / f"phase48-{args.budget}.log"
+    if not log.is_file():
+        raise RuntimeError(f"Start the matching Phase 4.8 server and log to {log}")
+    budgets = re.findall(r"chunked prefill (?:is )?enabled .*?max_num_batched_tokens=(\d+)",
+                         log.read_text(errors="replace"), re.IGNORECASE)
+    if not budgets or int(budgets[-1]) != args.budget:
+        raise RuntimeError("Check the chunked prefill startup line and selected budget.")
+    check_server()
+    prompt = build_prompt()
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
+    folder = evidence / f"phase48-{args.budget}-{stamp}"
+    folder.mkdir()
+    print("Evidence:", folder, flush=True)
+    print(f"B has {TARGET} formatted tokens. Warming up one pair...", flush=True)
+    warm = trace_pair(prompt, log)
+    (folder / "warmup.json").write_text(json.dumps(warm, indent=2))
+    analyze(warm["a"], warm["b"], warm["engine_steps"], args.budget)
+    results = []
+    for trial in range(1, 4):
+        solo = stream("A", A, A_LIMIT, perf_counter(), trace=True)
+        if solo["completion_tokens"] != A_LIMIT:
+            raise RuntimeError("The baseline stream did not reach the A token limit.")
+        sleep(0.3)  # Separate the control's final log lines from the paired trace.
+        record = trace_pair(prompt, log)
+        record["solo"] = solo
+        (folder / f"trial-{trial}.json").write_text(json.dumps(record, indent=2))
+        result = analyze(record["a"], record["b"], record["engine_steps"], args.budget)
+        result["solo_longest_gap_ms"] = gap_ms(solo)
+        results.append(result)
+        print(f"Trial {trial}   step | B prompt positions | decode positions | total")
+        for s in result["chunks"]:
+            p, d = s["prompt_positions"], s["decode_positions"]
+            print(f"          {s['step']:6} | {p:18} | {d:16} | {p+d:5}")
+        if not result["mixed_steps"]:
+            print("No mixed step captured. Concurrent scheduling is unconfirmed.")
+    medians = {k: median(t[k] for t in results) for k in
+               ("solo_longest_gap_ms", "a_longest_gap_ms", "b_first_text_ms")}
+    summary = {"budget": args.budget, "prompt_a": A, "prompt_b": prompt,
+               "prompt_b_tokens": TARGET, "trials": results, "medians_ms": medians}
+    target = folder / "summary.json"
+    target.write_text(json.dumps(summary, indent=2) + "\n")
+    print("Client medians across three trials (ms):", json.dumps(medians))
+    print("Saved:", target)
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (OSError, RuntimeError, HTTPException, ValueError, KeyError) as exc:
+        raise SystemExit(f"Phase 4.8 stopped. {exc}") from exc
+</code></pre></div>
+            <h2 id="uses">Where this file is used</h2><ul><li><a href="../../../../../../notes/benchmarks.html">One benchmark, three winners</a></li><li><a href="../../../../../../labs/vllm.html">Serve concurrent requests</a></li></ul><p><a href="../../../../../../inside-inference-code.zip">Download all chapters’ code and data (ZIP)</a></p></article></main>
+<footer class="wide"><a class="brand" href="../../../../../../index.html"><img width="32" height="32" alt="" src="../../../../../../theme/mark.svg">Inside Inference</a><span>Written by <a href="https://github.com/sharanharsoor">Sharan Harsoor</a></span><a href="https://github.com/sharanharsoor/inside-inference/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="#main">Back to top ↑</a></footer>
+<dialog aria-label="Search"><form method="dialog"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg><input type="search" placeholder="Search chapters, notes and labs" aria-label="Search chapters, notes and labs" autocomplete="off"><button aria-label="Close search">Esc</button></form><div id="matches" aria-live="polite"></div></dialog>
+</body></html>

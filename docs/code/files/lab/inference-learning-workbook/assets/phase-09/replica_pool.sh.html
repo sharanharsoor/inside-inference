@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>replica_pool.sh · Inside Inference</title><meta name="description" content="replica_pool.sh · Code and data from Inside Inference"><meta name="author" content="Sharan Harsoor">
+<link rel="canonical" href="https://sharanharsoor.github.io/inside-inference/code/files/lab/inference-learning-workbook/assets/phase-09/replica_pool.sh.html"><meta property="og:title" content="replica_pool.sh · Inside Inference"><meta property="og:type" content="article"><meta property="og:description" content="replica_pool.sh · Code and data from Inside Inference">
+<link rel="icon" href="../../../../../../theme/mark.svg"><link rel="preload" href="../../../../../../theme/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../../../theme/reader.css"><link rel="stylesheet" href="../../../../../../theme/code.css">
+<script defer src="../../../../../../theme/read.js"></script></head><body data-root="../../../../../../">
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast wide"><a class="brand" href="../../../../../../index.html"><img width="32" height="32" alt="" src="../../../../../../theme/mark.svg">Inside Inference</a><nav aria-label="Main"><a  href="../../../../../../index.html#chapters">Chapters</a><a  href="../../../../../../field-notes.html">Field notes</a><a  href="../../../../../../laboratory.html">Labs</a><a  href="../../../../../../about.html">About</a></nav>
+<div class="actions"><button data-search title="Search (⌘ K or Ctrl K)" aria-label="Search articles and labs" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg></button><a href="https://github.com/sharanharsoor/inside-inference" aria-label="GitHub repository" title="GitHub"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.45 11.45 0 0 0-3.62 22.31c.57.1.78-.25.78-.55v-2.12c-3.19.69-3.86-1.34-3.86-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.25.73-1.54-2.54-.28-5.22-1.27-5.22-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.15 1.17a11.2 11.2 0 0 1 5.73 0c2.18-1.48 3.14-1.17 3.14-1.17.63 1.58.24 2.74.12 3.03.73.8 1.18 1.82 1.18 3.07 0 4.4-2.68 5.37-5.23 5.65.41.35.78 1.06.78 2.14v3.11c0 .3.2.66.79.55A11.45 11.45 0 0 0 12 .8Z"/></svg></a></div></header>
+<main id="main"><article class="source-page"><nav><a href="#uses">Jump to examples using this file ↓</a></nav><div class="eyebrow">Complete file</div><h1>replica_pool.sh</h1>
+            <p>lab/inference-learning-workbook/assets/phase-09/replica_pool.sh · <a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/assets/phase-09/replica_pool.sh">GitHub ↗</a></p><div class="snippet"><div><span>replica_pool.sh</span><a href="../../../../../../lab/inference-learning-workbook/assets/phase-09/replica_pool.sh" download="replica_pool.sh">Download</a><button type="button" data-copy hidden>Copy</button></div><pre tabindex="0"><code>#!/bin/bash
+# Start only cached images. The model weights and adapter are mounted read-only.
+set -euo pipefail
+base="$(cd "$(dirname "$0")" &amp;&amp; pwd)"
+tools="$base/../phase-08"
+: "${CPU_MODEL:?Full path to a Qwen2.5-0.5B-Instruct HF checkpoint required}"
+: "${POOL_STATE:?Choose a new directory for private pool state}"
+test -s "$CPU_MODEL/model.safetensors"
+mkdir -m700 "$POOL_STATE"
+cd "$POOL_STATE"
+for name in host a b epp proxy; do
+    if docker inspect "pool9-$name" &gt;/dev/null 2&gt;&amp;1; then echo "Existing pool9-$name"; exit 1; fi
+done
+sed -e 's/address: 127.0.0.1, port_value: 18899/address: 0.0.0.0, port_value: 18899/' \
+    -e 's|path: /v1/completions|path: /v1/chat/completions|' -e 's/timeout: 10s/timeout: 60s/g' "$tools/proxy.yaml" &gt;pool.yaml
+docker run --pull never -d --name pool9-host --memory 384m -p 127.0.0.1:18010:18899 python:3.11-slim sleep 1800 &gt;host.id
+for r in a b; do
+    if [ "$r" = a ]; then addr=127.0.0.2; port=18001; cpu=0-3; else addr=127.0.0.3; port=18002; cpu=4-7; fi
+    docker run --pull never -d --name "pool9-$r" --network container:pool9-host --shm-size 1g --memory 5g \
+      -e HF_HUB_OFFLINE=1 -e VLLM_NO_USAGE_STATS=1 -e OMP_NUM_THREADS=4 \
+      -e VLLM_CPU_OMP_THREADS_BIND="$cpu" -e VLLM_HOST_IP="$addr" -e PYTHONPATH=/guide \
+      -v "$base/compat.py:/guide/compat.py:ro" -v "$CPU_MODEL:/models/qwen05-hf:ro" \
+      vllm/vllm-openai-cpu:v0.35.0 /models/qwen05-hf --host "$addr" --port "$port" \
+      --served-model-name lab-engine --max-model-len 2048 --max-num-seqs 1 --max-num-batched-tokens 512 \
+      --kv-cache-memory-bytes 134217728 --block-size 32 --dtype bfloat16 --enable-chunked-prefill \
+      --enable-prefix-caching --enforce-eager --middleware compat.lab_response &gt;"$r.id"
+done
+docker create --pull never --name pool9-epp --network container:pool9-host --memory 512m \
+    ghcr.io/llm-d/llm-d-router-endpoint-picker:v1.0.0 --config-file=/epp.yaml --pool-name=pair \
+    --pool-namespace=lab --secure-serving=false --emit-endpoint-scores --refresh-metrics-interval=100ms --v=4 &gt;epp.id
+docker cp "$tools/epp.yaml" pool9-epp:/epp.yaml
+docker cp "$tools/endpoints.json" pool9-epp:/endpoints.json
+docker create --pull never --name pool9-proxy --network container:pool9-host --memory 256m \
+    --entrypoint /usr/local/bin/envoy --user 10001:10001 envoyproxy/envoy:v1.35.3 \
+    -c /pool.yaml --concurrency 1 --log-level warning &gt;proxy.id
+chmod 644 pool.yaml
+docker cp pool.yaml pool9-proxy:/pool.yaml
+docker exec -i pool9-host python - &lt;&lt;'PY'
+import time,urllib.request
+for url in ("http://127.0.0.2:18001/health","http://127.0.0.3:18002/health"):
+    for _ in range(120):
+        try:
+            with urllib.request.urlopen(url,timeout=3) as r:
+                assert r.status==200
+                print(url,r.status)
+                break
+        except OSError:
+            time.sleep(1)
+    else: raise SystemExit("A replica failed to start")
+PY
+docker start pool9-epp pool9-proxy
+</code></pre></div>
+            <h2 id="uses">Where this file is used</h2><ul><li><a href="../../../../../../chapters/integration.html">The answer that never came back</a></li><li><a href="../../../../../../lab/inference-learning-workbook/assets/phase-09/real-pool.html">One model, two replicas and two routing decisions</a></li></ul><p><a href="../../../../../../inside-inference-code.zip">Download all chapters’ code and data (ZIP)</a></p></article></main>
+<footer class="wide"><a class="brand" href="../../../../../../index.html"><img width="32" height="32" alt="" src="../../../../../../theme/mark.svg">Inside Inference</a><span>Written by <a href="https://github.com/sharanharsoor">Sharan Harsoor</a></span><a href="https://github.com/sharanharsoor/inside-inference/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="#main">Back to top ↑</a></footer>
+<dialog aria-label="Search"><form method="dialog"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg><input type="search" placeholder="Search chapters, notes and labs" aria-label="Search chapters, notes and labs" autocomplete="off"><button aria-label="Close search">Esc</button></form><div id="matches" aria-live="polite"></div></dialog>
+</body></html>

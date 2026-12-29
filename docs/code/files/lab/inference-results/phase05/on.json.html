@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>on.json · Inside Inference</title><meta name="description" content="on.json · Code and data from Inside Inference"><meta name="author" content="Sharan Harsoor">
+<link rel="canonical" href="https://sharanharsoor.github.io/inside-inference/code/files/lab/inference-results/phase05/on.json.html"><meta property="og:title" content="on.json · Inside Inference"><meta property="og:type" content="article"><meta property="og:description" content="on.json · Code and data from Inside Inference">
+<link rel="icon" href="../../../../../theme/mark.svg"><link rel="preload" href="../../../../../theme/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../../theme/reader.css"><link rel="stylesheet" href="../../../../../theme/code.css">
+<script defer src="../../../../../theme/read.js"></script></head><body data-root="../../../../../">
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast wide"><a class="brand" href="../../../../../index.html"><img width="32" height="32" alt="" src="../../../../../theme/mark.svg">Inside Inference</a><nav aria-label="Main"><a  href="../../../../../index.html#chapters">Chapters</a><a  href="../../../../../field-notes.html">Field notes</a><a  href="../../../../../laboratory.html">Labs</a><a  href="../../../../../about.html">About</a></nav>
+<div class="actions"><button data-search title="Search (⌘ K or Ctrl K)" aria-label="Search articles and labs" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg></button><a href="https://github.com/sharanharsoor/inside-inference" aria-label="GitHub repository" title="GitHub"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.45 11.45 0 0 0-3.62 22.31c.57.1.78-.25.78-.55v-2.12c-3.19.69-3.86-1.34-3.86-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.25.73-1.54-2.54-.28-5.22-1.27-5.22-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.15 1.17a11.2 11.2 0 0 1 5.73 0c2.18-1.48 3.14-1.17 3.14-1.17.63 1.58.24 2.74.12 3.03.73.8 1.18 1.82 1.18 3.07 0 4.4-2.68 5.37-5.23 5.65.41.35.78 1.06.78 2.14v3.11c0 .3.2.66.79.55A11.45 11.45 0 0 0 12 .8Z"/></svg></a></div></header>
+<main id="main"><article class="source-page"><nav><a href="#uses">Jump to examples using this file ↓</a></nav><div class="eyebrow">Complete file</div><h1>on.json</h1>
+            <p>lab/inference-results/phase05/on.json · <a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-results/phase05/on.json">GitHub ↗</a></p><div class="snippet"><div><span>on.json</span><a href="../../../../../lab/inference-results/phase05/on.json" download="on.json">Download</a><button type="button" data-copy hidden>Copy</button></div><pre tabindex="0"><code>{
+  "mode": "on",
+  "version": "0.35.0",
+  "model": "qwen05-hf",
+  "observed_at_utc": "2026-12-29T09:46:48.118500+00:00",
+  "trials": 5,
+  "prefix_tokens": 1024,
+  "output_limit": 16,
+  "rows": [
+    {
+      "label": "01-cold",
+      "tokens": 1033,
+      "prefix_hits": 0,
+      "computed": 1033,
+      "usage_cached": 0,
+      "server_ttft_ms": 2530.2302837371826,
+      "client_first_text_ms": 2532.0369168184698,
+      "client_total_ms": 3080.377958714962,
+      "deltas": {
+        "queries": 1033.0,
+        "hits": 0.0,
+        "cached": 0.0,
+        "prefill": 1033.0,
+        "prefill_n": 1.0,
+        "prompt": 1033.0,
+        "prompt_n": 1.0,
+        "ttft_s": 2.5302302837371826,
+        "ttft_n": 1.0
+      },
+      "warnings": []
+    },
+    {
+      "label": "01-warm",
+      "tokens": 1032,
+      "prefix_hits": 1024,
+      "computed": 8,
+      "usage_cached": 1024,
+      "server_ttft_ms": 48.36726188659668,
+      "client_first_text_ms": 50.5197080783546,
+      "client_total_ms": 616.3042499683797,
+      "deltas": {
+        "queries": 1032.0,
+        "hits": 1024.0,
+        "cached": 1024.0,
+        "prefill": 8.0,
+        "prefill_n": 1.0,
+        "prompt": 1032.0,
+        "prompt_n": 1.0,
+        "ttft_s": 0.04836726188659668,
+        "ttft_n": 1.0
+      },
+      "warnings": []
+    },
+    {
+      "label": "01-early-change",
+      "tokens": 1033,
+      "prefix_hits": 0,
+      "computed": 1033,
+      "usage_cached": 0,
+      "server_ttft_ms": 2654.834747314453,
+      "client_first_text_ms": 2657.0616248063743,
+      "client_total_ms": 3101.2125839479268,
+      "deltas": {
+        "queries": 1033.0,
+        "hits": 0.0,
+        "cached": 0.0,
+        "prefill": 1033.0,
+        "prefill_n": 1.0,
+        "prompt": 1033.0,
+        "prompt_n": 1.0,
+        "ttft_s": 2.654834747314453,
+        "ttft_n": 1.0
+      },
+      "warnings": []
+    },
+    {
+      "label": "01-unrelated",
+      "tokens": 1032,
+      "prefix_hits": 0,
+      "computed": 1032,
+      "usage_cached": 0,
+      "server_ttft_ms": 2412.0850563049316,
+      "client_first_text_ms": 2413.8071658089757,
+      "client_total_ms": 2848.3376656658947,
+      "deltas": {
+        "queries": 1032.0,
+        "hits": 0.0,
+        "cached": 0.0,
+        "prefill": 1032.0,
+        "prefill_n": 1.0,
+        "prompt": 1032.0,
+        "prompt_n": 1.0,
+        "ttft_s": 2.4120850563049316,
+        "ttft_n": 1.0
+      },
+      "warnings": []
+    },
+    {
+      "label": "02-cold",
+      "tokens": 1033,
+      "prefix_hits": 0,
+      "computed": 1033,
+      "usage_cached": 0,
+      "server_ttft_ms": 2445.2126026153564,
+      "client_first_text_ms": 2447.3217502236366,
+      "client_total_ms": 2900.7682502269745,
+      "deltas": {
+        "queries": 1033.0,
+        "hits": 0.0,
+        "cached": 0.0,
+        "prefill": 1033.0,
+        "prefill_n": 1.0,
+        "prompt": 1033.0,
+        "prompt_n": 1.0,
+        "ttft_s": 2.4452126026153564,
+        "ttft_n": 1.0
+      },
+      "warnings": []
+    },
+    {
+      "label": "02-warm",
+      "tokens": 1032,
+      "prefix_hits": 1024,
+      "computed": 8,
+      "usage_cached": 1024,
+      "server_ttft_ms": 43.18642616271973,
+      "client_first_text_ms": 45.11020798236132,
+      "client_total_ms": 489.84270775690675,
+      "deltas": {
+        "queries": 1032.0,
+        "hits": 1024.0,
+        "cached": 1024.0,
+        "prefill": 8.0,
+        "prefill_n": 1.0,
+        "prompt": 1032.0,
+        "prompt_n": 1.0,
+        "ttft_s": 0.04318642616271973,
+        "ttft_n": 1.0
+      },
+      "warnings": []
+    },
+    {
+      "label": "02-early-change",
+      "tokens": 1033,
+      "prefix_hits": 0,
+      "computed": 1033,
+      "usage_cached": 0,
+      "server_ttft_ms": 2402.437686920166,
+      "client_first_text_ms": 2404.5808338560164,
+      "client_total_ms": 2881.9819591008127,
+      "deltas": {
+        "queries": 1033.0,
+        "hits": 0.0,
+        "cached": 0.0,
+        "prefill": 1033.0,
+        "prefill_n": 1.0,
+        "prompt": 1033.0,
+        "prompt_n": 1.0,
+        "ttft_s": 2.402437686920166,
+        "ttft_n": 1.0
+      },
+      "warnings": []
+    },
+    {
+      "label": "02-unrelated",
+      "tokens": 1032,
+      "prefix_hits": 0,
+      "computed": 1032,
+      "usage_cached": 0,
+      "server_ttft_ms": 2406.9252014160156,
+      "client_first_text_ms": 2408.842833712697,
+      "client_total_ms": 2866.3620417937636,
+      "deltas": {
+        "queries": 1032.0,
+        "hits": 0.0,
+        "cached": 0.0,
+        "prefill": 1032.0,
+        "prefill_n": 1.0,
+        "prompt": 1032.0,
+        "prompt_n": 1.0,
+        "ttft_s": 2.4069252014160156,
+        "ttft_n": 1.0
+      },
+      "warnings": []
+    },
+    {
+      "label": "03-cold",
+      "tokens": 1033,
+      "prefix_hits": 0,
+      "computed": 1033,
+      "usage_cached": 0,
+      "server_ttft_ms": 2406.095504760742,
+      "client_first_text_ms": 2407.956166192889,
+      "client_total_ms": 2876.0075410827994,
+      "deltas": {
+        "queries": 1033.0,
+        "hits": 0.0,
+        "cached": 0.0,
+        "prefill": 1033.0,
+        "prefill_n": 1.0,
+        "prompt": 1033.0,
+        "prompt_n": 1.0,
+        "ttft_s": 2.406095504760742,
+        "ttft_n": 1.0
+      },
+      "warnings": []
+    },
+    {
+      "label": "03-warm",
+      "tokens": 1032,
+      "prefix_hits": 1024,
+      "computed": 8,
+      "usage_cached": 1024,
+      "server_ttft_ms": 42.65952110290527,
+      "client_first_text_ms": 44.00070896372199,
+      "client_total_ms": 512.2917499393225,
+      "deltas": {
+        "queries": 1032.0,
+        "hits": 1024.0,
+        "cached": 1024.0,
+        "prefill": 8.0,
+        "prefill_n": 1.0,
+        "prompt": 1032.0,
+        "prompt_n": 1.0,
+        "ttft_s": 0.04265952110290527,
+        "ttft_n": 1.0
+      },
+      "warnings": []
+    },
+    {
+      "label": "03-early-change",
+      "tokens": 1033,
+      "prefix_hits": 0,
+      "computed": 1033,
+      "usage_cached": 0,
+      "server_ttft_ms": 2420.982837677002,
+      "client_first_text_ms": 2422.8634578175843,
+      "client_total_ms": 2883.651708252728,
+      "deltas": {
+        "queries": 1033.0,
+        "hits": 0.0,
+        "cached": 0.0,
+        "prefill": 1033.0,
+        "prefill_n": 1.0,
+        "prompt": 1033.0,
+        "prompt_n": 1.0,
+        "ttft_s": 2.420982837677002,
+        "ttft_n": 1.0
+      },
+      "warnings": []
+    },
+    {
+      "label": "03-unrelated",
+      "tokens": 1032,
+      "prefix_hits": 0,
+      "computed": 1032,
+      "usage_cached": 0,
+      "server_ttft_ms": 2423.17533493042,
+      "client_first_text_ms": 2424.6392911300063,
+      "client_total_ms": 2909.5740830525756,
+      "deltas": {
+        "queries": 1032.0,
+        "hits": 0.0,
+        "cached": 0.0,
+        "prefill": 1032.0,
+        "prefill_n": 1.0,
+        "prompt": 1032.0,
+        "prompt_n": 1.0,
+        "ttft_s": 2.42317533493042,
+        "ttft_n": 1.0
+      },
+      "warnings": []
+    },
+    {
+      "label": "04-cold",
+      "tokens": 1033,
+      "prefix_hits": 0,
+      "computed": 1033,
+      "usage_cached": 0,
+      "server_ttft_ms": 2523.115634918213,
+      "client_first_text_ms": 2525.0776251778007,
+      "client_total_ms": 2984.7443331964314,
+      "deltas": {
+        "queries": 1033.0,
+        "hits": 0.0,
+        "cached": 0.0,
+        "prefill": 1033.0,
+        "prefill_n": 1.0,
+        "prompt": 1033.0,
+        "prompt_n": 1.0,
+        "ttft_s": 2.523115634918213,
+        "ttft_n": 1.0
+      },
+      "warnings": []
+    },
+    {
+      "label": "04-warm",
+      "tokens": 1032,
+      "prefix_hits": 1024,
+      "computed": 8,
+      "usage_cached": 1024,
+      "server_ttft_ms": 34.5919132232666,
+      "client_first_text_ms": 36.0618750564754,
+      "client_total_ms": 473.3567922376096,
+      "deltas": {
+        "queries": 1032.0,
+        "hits": 1024.0,
+        "cached": 1024.0,
+        "prefill": 8.0,
+        "prefill_n": 1.0,
+        "prompt": 1032.0,
+        "prompt_n": 1.0,
+        "ttft_s": 0.0345919132232666,
+        "ttft_n": 1.0
+      },
+      "warnings": []
+    },
+    {
+      "label": "04-early-change",
+      "tokens": 1033,
+      "prefix_hits": 0,
+      "computed": 1033,
+      "usage_cached": 0,
+      "server_ttft_ms": 2520.205020904541,
+      "client_first_text_ms": 2521.6535828076303,
+      "client_total_ms": 2990.450582932681,
+      "deltas": {
+        "queries": 1033.0,
+        "hits": 0.0,
+        "cached": 0.0,
+        "prefill": 1033.0,
+        "prefill_n": 1.0,
+        "prompt": 1033.0,
+        "prompt_n": 1.0,
+        "ttft_s": 2.520205020904541,
+        "ttft_n": 1.0
+      },
+      "warnings": []
+    },
+    {
+      "label": "04-unrelated",
+      "tokens": 1032,
+      "prefix_hits": 0,
+      "computed": 1032,
+      "usage_cached": 0,
+      "server_ttft_ms": 2478.3475399017334,
+      "client_first_text_ms": 2480.0795833580196,
+      "client_total_ms": 2920.1216250658035,
+      "deltas": {
+        "queries": 1032.0,
+        "hits": 0.0,
+        "cached": 0.0,
+        "prefill": 1032.0,
+        "prefill_n": 1.0,
+        "prompt": 1032.0,
+        "prompt_n": 1.0,
+        "ttft_s": 2.4783475399017334,
+        "ttft_n": 1.0
+      },
+      "warnings": []
+    },
+    {
+      "label": "05-cold",
+      "tokens": 1033,
+      "prefix_hits": 0,
+      "computed": 1033,
+      "usage_cached": 0,
+      "server_ttft_ms": 2401.4532566070557,
+      "client_first_text_ms": 2403.0979587696493,
+      "client_total_ms": 2848.2468337751925,
+      "deltas": {
+        "queries": 1033.0,
+        "hits": 0.0,
+        "cached": 0.0,
+        "prefill": 1033.0,
+        "prefill_n": 1.0,
+        "prompt": 1033.0,
+        "prompt_n": 1.0,
+        "ttft_s": 2.4014532566070557,
+        "ttft_n": 1.0
+      },
+      "warnings": []
+    },
+    {
+      "label": "05-warm",
+      "tokens": 1032,
+      "prefix_hits": 1024,
+      "computed": 8,
+      "usage_cached": 1024,
+      "server_ttft_ms": 33.396005630493164,
+      "client_first_text_ms": 35.06099991500378,
+      "client_total_ms": 491.38454208150506,
+      "deltas": {
+        "queries": 1032.0,
+        "hits": 1024.0,
+        "cached": 1024.0,
+        "prefill": 8.0,
+        "prefill_n": 1.0,
+        "prompt": 1032.0,
+        "prompt_n": 1.0,
+        "ttft_s": 0.033396005630493164,
+        "ttft_n": 1.0
+      },
+      "warnings": []
+    },
+    {
+      "label": "05-early-change",
+      "tokens": 1033,
+      "prefix_hits": 0,
+      "computed": 1033,
+      "usage_cached": 0,
+      "server_ttft_ms": 2615.7314777374268,
+      "client_first_text_ms": 2617.370333056897,
+      "client_total_ms": 3087.882542051375,
+      "deltas": {
+        "queries": 1033.0,
+        "hits": 0.0,
+        "cached": 0.0,
+        "prefill": 1033.0,
+        "prefill_n": 1.0,
+        "prompt": 1033.0,
+        "prompt_n": 1.0,
+        "ttft_s": 2.6157314777374268,
+        "ttft_n": 1.0
+      },
+      "warnings": []
+    },
+    {
+      "label": "05-unrelated",
+      "tokens": 1032,
+      "prefix_hits": 0,
+      "computed": 1032,
+      "usage_cached": 0,
+      "server_ttft_ms": 2450.491428375244,
+      "client_first_text_ms": 2452.2616248577833,
+      "client_total_ms": 2924.199499655515,
+      "deltas": {
+        "queries": 1032.0,
+        "hits": 0.0,
+        "cached": 0.0,
+        "prefill": 1032.0,
+        "prefill_n": 1.0,
+        "prompt": 1032.0,
+        "prompt_n": 1.0,
+        "ttft_s": 2.450491428375244,
+        "ttft_n": 1.0
+      },
+      "warnings": []
+    }
+  ],
+  "medians": {
+    "cold": {
+      "prefix_hits": 0,
+      "computed": 1033,
+      "server_ttft_ms": 2445.2126026153564,
+      "client_first_text_ms": 2447.3217502236366
+    },
+    "warm": {
+      "prefix_hits": 1024,
+      "computed": 8,
+      "server_ttft_ms": 42.65952110290527,
+      "client_first_text_ms": 44.00070896372199
+    },
+    "early-change": {
+      "prefix_hits": 0,
+      "computed": 1033,
+      "server_ttft_ms": 2520.205020904541,
+      "client_first_text_ms": 2521.6535828076303
+    },
+    "unrelated": {
+      "prefix_hits": 0,
+      "computed": 1032,
+      "server_ttft_ms": 2423.17533493042,
+      "client_first_text_ms": 2424.6392911300063
+    }
+  }
+}
+</code></pre></div>
+            <h2 id="uses">Where this file is used</h2><ul><li><a href="../../../../../chapters/kv-cache.html">What fits in a token?</a></li><li><a href="../../../../../notes/benchmarks.html">One benchmark, three winners</a></li><li><a href="../../../../../labs/kv-cache.html">Measure reuse and eviction</a></li></ul><p><a href="../../../../../inside-inference-code.zip">Download all chapters’ code and data (ZIP)</a></p></article></main>
+<footer class="wide"><a class="brand" href="../../../../../index.html"><img width="32" height="32" alt="" src="../../../../../theme/mark.svg">Inside Inference</a><span>Written by <a href="https://github.com/sharanharsoor">Sharan Harsoor</a></span><a href="https://github.com/sharanharsoor/inside-inference/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="#main">Back to top ↑</a></footer>
+<dialog aria-label="Search"><form method="dialog"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg><input type="search" placeholder="Search chapters, notes and labs" aria-label="Search chapters, notes and labs" autocomplete="off"><button aria-label="Close search">Esc</button></form><div id="matches" aria-live="polite"></div></dialog>
+</body></html>

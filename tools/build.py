@@ -1,21 +1,31 @@
 """Build a publication of ordinary HTML documents with project-relative links."""
 
-from pathlib import Path
-from xml.etree import ElementTree
-import html, json, os, posixpath, re, shutil, subprocess, zipfile
-from urllib.parse import urlsplit, unquote
+import html
+import json
+import os
+import posixpath
+import re
+import shutil
+import subprocess
+import zipfile
 from hashlib import sha256
 from math import ceil
+from pathlib import Path
+from urllib.parse import unquote, urlsplit
+from xml.etree import ElementTree
+
 from bs4 import BeautifulSoup as Soup
-from markdown_it import MarkdownIt
-from pygments import highlight
-from pygments.lexers import get_lexer_by_name
-from pygments.formatters import HtmlFormatter
-from pygments.util import ClassNotFound
 from illustrate import front, timing
-from trials import draw
+from markdown_it import MarkdownIt
 from opening_figures import draw_opening_figures
+from pygments import highlight
+from pygments.formatters import HtmlFormatter
+from pygments.lexers import get_lexer_by_name
+from pygments.util import ClassNotFound
+from reader_code import BUNDLE, SourceLibrary, full_page
 from routing_figures import draw_routing_figures
+from token_figures import draw_token_figures
+from trials import draw
 
 os.chdir(Path(__file__).resolve().parents[1])
 out = Path("docs")
@@ -91,9 +101,11 @@ Path("art/prefix.svg").write_text(timing())
 Path("art/individual-trials.svg").write_text(draw())
 draw_opening_figures(Path("art"))
 draw_routing_figures(Path("art"))
+draw_token_figures(Path("art"))
 shutil.copytree("art", out / "art")
 shutil.copytree("lab", out / "lab")
-shutil.copytree("examples/routing", out / "examples/routing")
+shutil.copytree("examples", out / "examples")
+sources = SourceLibrary(out)
 fonts = out / "theme/fonts"
 fonts.mkdir()
 for lib, fn in [
@@ -209,6 +221,30 @@ def process(p):
         if u.scheme or not u.path or u.netloc or "figures/" in link:
             continue
         dest = Path(os.path.normpath(p.parent / unquote(u.path)))
+        if dest == Path("docs") / BUNDLE:
+            a[key] = rel(BUNDLE)
+            continue
+        if (
+            key == "href"
+            and not u.fragment
+            and dest.is_file()
+            and dest.suffix
+            in (
+                ".py",
+                ".go",
+                ".sh",
+                ".zsh",
+                ".yaml",
+                ".toml",
+                ".jsonl",
+                ".json",
+                ".patch",
+                ".js",
+            )
+        ):
+            sources.seen[str(dest)][here] = info[p][0]
+            a[key] = rel(full_page(str(dest)))
+            continue
         if dest.is_dir() and (dest / "README.md").is_file():
             dest = dest / "README.md"
         if dest.is_dir():
@@ -222,6 +258,11 @@ def process(p):
             )
         else:
             a[key] = rel(path(dest) + ("#" + u.fragment if u.fragment else ""))
+    fences = [t for t in md.parse(src) if t.type == "fence"]
+    if p in chapters:
+        sources.attach(soup, fences, chapters.index(p), here, rel)
+    else:
+        sources.supplementary(soup, fences, here, rel)
     toc = []
     used = set()
     current = info[p][0]
@@ -231,7 +272,7 @@ def process(p):
         elif el.name == "img":
             el["loading"] = "lazy"
             # Reserve the space before a lazy-loaded plate comes into view.
-            if p in chapters[:3] and el["src"].startswith("../art/"):
+            if p in chapters[:4] and el["src"].startswith("../art/"):
                 plate = ElementTree.parse(out / "art" / Path(el["src"]).name).getroot()
                 for dimension in ("width", "height"):
                     el[dimension] = plate.attrib[dimension]
@@ -425,8 +466,9 @@ def article(p):
         comp = " · " + ref(
             other, "Run the lab" if p in chapters else "Read the chapter"
         )
-        if p == Path("chapters/02.md"):
+        if p in chapters[2:4]:
             comp = ' · <a href="#run-the-experiments-yourself">Run the lab</a>'
+        comp += f' · <a href="{rel(BUNDLE)}" download>Code &amp; data (ZIP)</a>'
         seealso = (
             [other]
             + [i for i in pages if f"/assets/phase-{idx:02}/" in i.as_posix()]
@@ -461,6 +503,10 @@ def article(p):
 
 for page in pages:
     article(page)
+sources.save()
+for here in [*sources.entries, *(full_page(file) for file in sources.seen)]:
+    title, body = sources.pages(here, rel, path, info, repo)
+    write(title, f"{title} · Code and data from Inside Inference", body)
 here = "index.html"
 write(
     "",
@@ -487,7 +533,7 @@ write(
     "Labs",
     "Reproducible LLM inference experiments with scripts, diagrams and measured traces.",
     f"""<div class="wide collection"><h1>Lab notebook</h1><p>Read the commands alongside the observations. Each lab keeps its original phase number so you can find the corresponding scripts, diagrams and raw measurements.</p>
-<div class="jump">{ref(workbook / "EXPERIMENTS.md")}<a href="inference-lab.zip" download>Download all labs ↓</a>{ref("lab/README.md", "Verify your copy")}<a href="notes/atlas.html">Visual index</a></div>
+<div class="jump">{ref(workbook / "EXPERIMENTS.md")}<a href="inference-lab.zip" download>Original lab archive ↓</a><a href="inside-inference-code.zip" download>All code and data ↓</a>{ref("lab/README.md", "Verify your copy")}<a href="notes/atlas.html">Visual index</a></div>
 {contents(labs)}</div>""",
     "Labs",
 )

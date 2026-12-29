@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>continuous_batching.py · Inside Inference</title><meta name="description" content="continuous_batching.py · Code and data from Inside Inference"><meta name="author" content="Sharan Harsoor">
+<link rel="canonical" href="https://sharanharsoor.github.io/inside-inference/code/files/lab/inference-learning-workbook/assets/engine-labs/continuous_batching.py.html"><meta property="og:title" content="continuous_batching.py · Inside Inference"><meta property="og:type" content="article"><meta property="og:description" content="continuous_batching.py · Code and data from Inside Inference">
+<link rel="icon" href="../../../../../../theme/mark.svg"><link rel="preload" href="../../../../../../theme/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../../../theme/reader.css"><link rel="stylesheet" href="../../../../../../theme/code.css">
+<script defer src="../../../../../../theme/read.js"></script></head><body data-root="../../../../../../">
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast wide"><a class="brand" href="../../../../../../index.html"><img width="32" height="32" alt="" src="../../../../../../theme/mark.svg">Inside Inference</a><nav aria-label="Main"><a  href="../../../../../../index.html#chapters">Chapters</a><a  href="../../../../../../field-notes.html">Field notes</a><a  href="../../../../../../laboratory.html">Labs</a><a  href="../../../../../../about.html">About</a></nav>
+<div class="actions"><button data-search title="Search (⌘ K or Ctrl K)" aria-label="Search articles and labs" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg></button><a href="https://github.com/sharanharsoor/inside-inference" aria-label="GitHub repository" title="GitHub"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.45 11.45 0 0 0-3.62 22.31c.57.1.78-.25.78-.55v-2.12c-3.19.69-3.86-1.34-3.86-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.25.73-1.54-2.54-.28-5.22-1.27-5.22-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.15 1.17a11.2 11.2 0 0 1 5.73 0c2.18-1.48 3.14-1.17 3.14-1.17.63 1.58.24 2.74.12 3.03.73.8 1.18 1.82 1.18 3.07 0 4.4-2.68 5.37-5.23 5.65.41.35.78 1.06.78 2.14v3.11c0 .3.2.66.79.55A11.45 11.45 0 0 0 12 .8Z"/></svg></a></div></header>
+<main id="main"><article class="source-page"><nav><a href="#uses">Jump to examples using this file ↓</a></nav><div class="eyebrow">Complete file</div><h1>continuous_batching.py</h1>
+            <p>lab/inference-learning-workbook/assets/engine-labs/continuous_batching.py · <a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/assets/engine-labs/continuous_batching.py">GitHub ↗</a></p><div class="snippet"><div><span>continuous_batching.py</span><a href="../../../../../../lab/inference-learning-workbook/assets/engine-labs/continuous_batching.py" download="continuous_batching.py">Download</a><button type="button" data-copy hidden>Copy</button></div><pre tabindex="0"><code>"""Stagger two local requests and summarize the engine steps seen during the run."""
+from __future__ import annotations
+
+import argparse
+from concurrent.futures import ThreadPoolExecutor
+from contextlib import closing
+from datetime import datetime, timezone
+from http.client import HTTPConnection
+from itertools import groupby
+import json
+import os
+from pathlib import Path
+import re
+from time import perf_counter, sleep
+
+from http_probe import parse_events
+
+
+MODEL = "lab-engine"
+STEP = re.compile(
+    r"Iteration\((\d+)\):\s*(\d+) context requests,\s*(\d+) context tokens,"
+    r"\s*(\d+) generation requests,\s*(\d+) generation tokens"
+)
+
+
+def local_connection():
+    return HTTPConnection("127.0.0.1", int(os.environ.get("BATCH_PORT", "8010")), timeout=90)
+
+
+def check_server():
+    for path in ("/health", "/v1/models"):
+        with closing(local_connection()) as conn:
+            conn.request("GET", path)
+            response = conn.getresponse()
+            data = response.read()
+            if response.status != 200:
+                raise RuntimeError(f"{path} returned HTTP {response.status}")
+            if path == "/v1/models":
+                names = [m["id"] for m in json.loads(data)["data"]]
+                if MODEL not in names:
+                    raise RuntimeError(f"Expected {MODEL}, found {names}")
+
+
+def stream(name, prompt, limit, start, on_first=None, *, trace=False):
+    # Ignore EOS to keep the lengths different even if the model answers early.
+    body = json.dumps({
+        "model": MODEL, "messages": [{"role": "user", "content": prompt}],
+        "temperature": 0, "max_tokens": limit, "ignore_eos": True,
+        "stream": True, "stream_options": {"include_usage": True},
+    })
+    row = {"name": name, "limit": limit, "completion_tokens": None}
+    if trace:
+        row["text_ms"] = []
+
+    def mark(event):
+        row[event] = round((perf_counter() - start) * 1000, 3)
+        if not trace:
+            print(f"{row[event]:9.3f} ms   {name}  {event}", flush=True)
+
+    with closing(local_connection()) as conn:
+        mark("sent")
+        conn.request("POST", "/v1/chat/completions", body,
+                     {"Content-Type": "application/json"})
+        response = conn.getresponse()
+        if response.status != 200:
+            raise RuntimeError(f"{name} HTTP {response.status}: {response.read(512)!r}")
+        for event in parse_events(response):
+            if event.get("error"):
+                raise RuntimeError(f"{name} stream error: {event['error']}")
+            if event.get("usage"):
+                row["completion_tokens"] = event["usage"].get("completion_tokens")
+                if trace:
+                    row["prompt_tokens"] = event["usage"].get("prompt_tokens")
+            for choice in event.get("choices") or []:
+                has_text = (choice.get("delta") or {}).get("content")
+                if trace and has_text:
+                    row["text_ms"].append(round((perf_counter() - start) * 1000, 3))
+                if has_text and "first_text" not in row:
+                    mark("first_text")
+                    if on_first:
+                        on_first()
+                if choice.get("finish_reason"):
+                    row["finish_reason"] = choice["finish_reason"]
+    if "first_text" not in row or "finish_reason" not in row:
+        raise RuntimeError(f"{name} did not return a complete text response")
+    mark("finished")
+    return row
+
+
+def stagger():
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        shorter = None
+        start = perf_counter()
+
+        def launch_b():
+            nonlocal shorter
+            shorter = pool.submit(stream, "B", "List the months of the year.", 24, start)
+
+        a = stream("A", "Count from one to a thousand in words.", 256, start, launch_b)
+        return [a, shorter.result()]
+
+
+def read_steps(log, offset):
+    if log.stat().st_size &lt; offset:
+        raise RuntimeError("The server log was truncated during the run. Repeat the test.")
+    with log.open("rb") as handle:
+        handle.seek(offset)
+        lines = handle.read().decode("utf-8", errors="replace").splitlines()
+    fields = ("step", "prefills", "prompt_positions", "decodes", "decode_positions")
+    steps = []
+    for line in lines:
+        match = STEP.search(re.sub(r"\x1b\[[0-9;]*m", "", line))
+        if match and "(dummy)" not in line:
+            steps.append(dict(zip(fields, map(int, match.groups()))))
+    return steps
+
+
+def show(steps):
+    if not steps:
+        print("Inconclusive. No new iteration rows. Check the log path and "
+              "--enable-logging-iteration-details in Terminal 1.")
+        return
+    print("\nEngine steps    Prefill requests    Decode requests")
+    for (pre, dec), group in groupby(steps, lambda x: (x["prefills"], x["decodes"])):
+        runs = list(group)
+        span = str(runs[0]["step"])
+        if len(runs) &gt; 1:
+            span += f"..{runs[-1]['step']}"
+        print(f"{span:16}{pre:16}{dec:19}")
+    if any(r["prefills"] + r["decodes"] &gt; 2 for r in steps):
+        print("More than two requests appeared. Repeat on an idle server for attribution.")
+    mixed = next((r for r in steps if r["prefills"] and r["decodes"]), None)
+    if mixed:
+        print("First mixed step:", json.dumps(mixed))
+    elif any(r["decodes"] &gt;= 2 for r in steps):
+        print("Shared decode observed. No mixed prefill/decode step captured.")
+    else:
+        print("No shared step confirmed. Client overlap alone is inconclusive.")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--lab", type=Path, required=True)
+    evidence = parser.parse_args().lab / "evidence"
+    log = evidence / "phase47-server.log"
+    if not log.is_file():
+        raise SystemExit(f"Start the Phase 4.7 server with its log at {log}")
+    check_server()
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
+    offset = log.stat().st_size
+    requests = stagger()
+    sleep(0.5)  # Let tee finish copying the final engine records.
+    steps = read_steps(log, offset)
+    target = evidence / f"phase47-batching-{stamp}.json"
+    with target.open("x") as out:
+        json.dump({"started_utc": stamp, "model": MODEL, "client_ms": requests,
+                   "log_offset_bytes": offset, "engine_steps": steps}, out, indent=2)
+        out.write("\n")
+    show(steps)
+    print("Saved:", target)
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (OSError, RuntimeError, ValueError) as error:
+        raise SystemExit(f"Probe failed. Check Terminal 1 and port 8010. {error}") from error
+</code></pre></div>
+            <h2 id="uses">Where this file is used</h2><ul><li><a href="../../../../../../chapters/vllm.html">The moment vLLM lets someone else in</a></li><li><a href="../../../../../04/01.html">Find the first mixed batch</a></li><li><a href="../../../../../../labs/vllm.html">Serve concurrent requests</a></li></ul><p><a href="../../../../../../inside-inference-code.zip">Download all chapters’ code and data (ZIP)</a></p></article></main>
+<footer class="wide"><a class="brand" href="../../../../../../index.html"><img width="32" height="32" alt="" src="../../../../../../theme/mark.svg">Inside Inference</a><span>Written by <a href="https://github.com/sharanharsoor">Sharan Harsoor</a></span><a href="https://github.com/sharanharsoor/inside-inference/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="#main">Back to top ↑</a></footer>
+<dialog aria-label="Search"><form method="dialog"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg><input type="search" placeholder="Search chapters, notes and labs" aria-label="Search chapters, notes and labs" autocomplete="off"><button aria-label="Close search">Esc</button></form><div id="matches" aria-live="polite"></div></dialog>
+</body></html>

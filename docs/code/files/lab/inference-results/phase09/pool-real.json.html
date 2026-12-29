@@ -1,0 +1,700 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>pool-real.json · Inside Inference</title><meta name="description" content="pool-real.json · Code and data from Inside Inference"><meta name="author" content="Sharan Harsoor">
+<link rel="canonical" href="https://sharanharsoor.github.io/inside-inference/code/files/lab/inference-results/phase09/pool-real.json.html"><meta property="og:title" content="pool-real.json · Inside Inference"><meta property="og:type" content="article"><meta property="og:description" content="pool-real.json · Code and data from Inside Inference">
+<link rel="icon" href="../../../../../theme/mark.svg"><link rel="preload" href="../../../../../theme/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../../theme/reader.css"><link rel="stylesheet" href="../../../../../theme/code.css">
+<script defer src="../../../../../theme/read.js"></script></head><body data-root="../../../../../">
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast wide"><a class="brand" href="../../../../../index.html"><img width="32" height="32" alt="" src="../../../../../theme/mark.svg">Inside Inference</a><nav aria-label="Main"><a  href="../../../../../index.html#chapters">Chapters</a><a  href="../../../../../field-notes.html">Field notes</a><a  href="../../../../../laboratory.html">Labs</a><a  href="../../../../../about.html">About</a></nav>
+<div class="actions"><button data-search title="Search (⌘ K or Ctrl K)" aria-label="Search articles and labs" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg></button><a href="https://github.com/sharanharsoor/inside-inference" aria-label="GitHub repository" title="GitHub"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.45 11.45 0 0 0-3.62 22.31c.57.1.78-.25.78-.55v-2.12c-3.19.69-3.86-1.34-3.86-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.25.73-1.54-2.54-.28-5.22-1.27-5.22-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.15 1.17a11.2 11.2 0 0 1 5.73 0c2.18-1.48 3.14-1.17 3.14-1.17.63 1.58.24 2.74.12 3.03.73.8 1.18 1.82 1.18 3.07 0 4.4-2.68 5.37-5.23 5.65.41.35.78 1.06.78 2.14v3.11c0 .3.2.66.79.55A11.45 11.45 0 0 0 12 .8Z"/></svg></a></div></header>
+<main id="main"><article class="source-page"><nav><a href="#uses">Jump to examples using this file ↓</a></nav><div class="eyebrow">Complete file</div><h1>pool-real.json</h1>
+            <p>lab/inference-results/phase09/pool-real.json · <a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-results/phase09/pool-real.json">GitHub ↗</a></p><div class="snippet"><div><span>pool-real.json</span><a href="../../../../../lab/inference-results/phase09/pool-real.json" download="pool-real.json">Download</a><button type="button" data-copy hidden>Copy</button></div><pre tabindex="0"><code>{
+  "utc": "2026-12-29T11:34:40.636795+00:00",
+  "runtime": "2 Qwen vLLM CPU replicas, SR v0.4.0, EPP v1.0.0, static discovery",
+  "runs": [
+    {
+      "load": null,
+      "before": {
+        "127.0.0.2:18001": {
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "request_success_total": 0.0,
+          "generation_tokens_total": 0.0
+        },
+        "127.0.0.3:18002": {
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "request_success_total": 1.0,
+          "generation_tokens_total": 2.0
+        }
+      },
+      "queued": {
+        "127.0.0.2:18001": {
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "request_success_total": 0.0,
+          "generation_tokens_total": 0.0
+        },
+        "127.0.0.3:18002": {
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "request_success_total": 1.0,
+          "generation_tokens_total": 2.0
+        }
+      },
+      "after_answer": {
+        "127.0.0.2:18001": {
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "request_success_total": 1.0,
+          "generation_tokens_total": 3.0
+        },
+        "127.0.0.3:18002": {
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "request_success_total": 1.0,
+          "generation_tokens_total": 2.0
+        }
+      },
+      "after": {
+        "127.0.0.2:18001": {
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "request_success_total": 1.0,
+          "generation_tokens_total": 3.0
+        },
+        "127.0.0.3:18002": {
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "request_success_total": 1.0,
+          "generation_tokens_total": 2.0
+        }
+      },
+      "completed": {
+        "127.0.0.2:18001": 1,
+        "127.0.0.3:18002": 0
+      },
+      "background": [],
+      "answer": {
+        "ms": 291.631,
+        "id": "chatcmpl-f24fbb6d-db0f-4212-bb60-4817b5732e5f",
+        "model": "lab-engine",
+        "alias": "local-engine-lab",
+        "decision": "local-default",
+        "path": "upstream",
+        "usage": {
+          "prompt_tokens": 36,
+          "total_tokens": 39,
+          "completion_tokens": 3,
+          "completion_tokens_details": null
+        },
+        "answer": "Blue."
+      },
+      "trace": {
+        "front": "[2026-12-29T11:34:41.215Z] \"POST /v1/chat/completions HTTP/1.1\" 200 - 147 658 286 284 \"-\" \"-\" \"f24fbb6d-db0f-4212-bb60-4817b5732e5f\" \"host.docker.internal:18010\" \"0.250.250.254:18010\"",
+        "router": {
+          "request_id": "f24fbb6d-db0f-4212-bb60-4817b5732e5f",
+          "original_model": "auto",
+          "decision": "local-default",
+          "selected_model": "local-engine-lab",
+          "routing_latency_ms": 0
+        },
+        "picker": {
+          "request_id": "f24fbb6d-db0f-4212-bb60-4817b5732e5f",
+          "scores": {
+            "127.0.0.2:18001": 1,
+            "127.0.0.3:18002": 1
+          },
+          "status": 200,
+          "target": "127.0.0.2:18001",
+          "upstream": "127.0.0.2:18001"
+        }
+      }
+    },
+    {
+      "load": "a",
+      "before": {
+        "127.0.0.2:18001": {
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "request_success_total": 1.0,
+          "generation_tokens_total": 3.0
+        },
+        "127.0.0.3:18002": {
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "request_success_total": 1.0,
+          "generation_tokens_total": 2.0
+        }
+      },
+      "queued": {
+        "127.0.0.2:18001": {
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "request_success_total": 1.0,
+          "generation_tokens_total": 16.0
+        },
+        "127.0.0.3:18002": {
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "request_success_total": 1.0,
+          "generation_tokens_total": 2.0
+        }
+      },
+      "after_answer": {
+        "127.0.0.2:18001": {
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "request_success_total": 1.0,
+          "generation_tokens_total": 24.0
+        },
+        "127.0.0.3:18002": {
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "request_success_total": 2.0,
+          "generation_tokens_total": 5.0
+        }
+      },
+      "after": {
+        "127.0.0.2:18001": {
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "request_success_total": 3.0,
+          "generation_tokens_total": 195.0
+        },
+        "127.0.0.3:18002": {
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "request_success_total": 2.0,
+          "generation_tokens_total": 5.0
+        }
+      },
+      "completed": {
+        "127.0.0.2:18001": 2,
+        "127.0.0.3:18002": 1
+      },
+      "background": [
+        {
+          "code": 200,
+          "usage": {
+            "prompt_tokens": 17,
+            "total_tokens": 113,
+            "completion_tokens": 96,
+            "completion_tokens_details": null
+          },
+          "id": "cmpl-b8649fb049fce911"
+        },
+        {
+          "code": 200,
+          "usage": {
+            "prompt_tokens": 17,
+            "total_tokens": 113,
+            "completion_tokens": 96,
+            "completion_tokens_details": null
+          },
+          "id": "cmpl-acb649110ebf0483"
+        }
+      ],
+      "answer": {
+        "ms": 250.201,
+        "id": "chatcmpl-6cbe9c2b-3f11-417c-aee2-5ede9348fc60",
+        "model": "lab-engine",
+        "alias": "local-engine-lab",
+        "decision": "local-default",
+        "path": "upstream",
+        "usage": {
+          "prompt_tokens": 36,
+          "total_tokens": 39,
+          "completion_tokens": 3,
+          "completion_tokens_details": null
+        },
+        "answer": "Blue."
+      },
+      "trace": {
+        "front": "[2026-12-29T11:34:50.876Z] \"POST /v1/chat/completions HTTP/1.1\" 200 - 147 658 247 244 \"-\" \"-\" \"6cbe9c2b-3f11-417c-aee2-5ede9348fc60\" \"host.docker.internal:18010\" \"0.250.250.254:18010\"",
+        "router": {
+          "request_id": "6cbe9c2b-3f11-417c-aee2-5ede9348fc60",
+          "original_model": "auto",
+          "decision": "local-default",
+          "selected_model": "local-engine-lab",
+          "routing_latency_ms": 0
+        },
+        "picker": {
+          "request_id": "6cbe9c2b-3f11-417c-aee2-5ede9348fc60",
+          "scores": {
+            "127.0.0.2:18001": 0,
+            "127.0.0.3:18002": 1
+          },
+          "status": 200,
+          "target": "127.0.0.3:18002",
+          "upstream": "127.0.0.3:18002"
+        }
+      }
+    },
+    {
+      "load": "b",
+      "before": {
+        "127.0.0.2:18001": {
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "request_success_total": 3.0,
+          "generation_tokens_total": 195.0
+        },
+        "127.0.0.3:18002": {
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "request_success_total": 2.0,
+          "generation_tokens_total": 5.0
+        }
+      },
+      "queued": {
+        "127.0.0.2:18001": {
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "request_success_total": 3.0,
+          "generation_tokens_total": 195.0
+        },
+        "127.0.0.3:18002": {
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "request_success_total": 2.0,
+          "generation_tokens_total": 18.0
+        }
+      },
+      "after_answer": {
+        "127.0.0.2:18001": {
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "request_success_total": 4.0,
+          "generation_tokens_total": 198.0
+        },
+        "127.0.0.3:18002": {
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "request_success_total": 2.0,
+          "generation_tokens_total": 23.0
+        }
+      },
+      "after": {
+        "127.0.0.2:18001": {
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "request_success_total": 4.0,
+          "generation_tokens_total": 198.0
+        },
+        "127.0.0.3:18002": {
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "request_success_total": 4.0,
+          "generation_tokens_total": 197.0
+        }
+      },
+      "completed": {
+        "127.0.0.2:18001": 1,
+        "127.0.0.3:18002": 2
+      },
+      "background": [
+        {
+          "code": 200,
+          "usage": {
+            "prompt_tokens": 17,
+            "total_tokens": 113,
+            "completion_tokens": 96,
+            "completion_tokens_details": null
+          },
+          "id": "cmpl-9b075024fd3f83c3"
+        },
+        {
+          "code": 200,
+          "usage": {
+            "prompt_tokens": 17,
+            "total_tokens": 113,
+            "completion_tokens": 96,
+            "completion_tokens_details": null
+          },
+          "id": "cmpl-ac8563a6a279ac04"
+        }
+      ],
+      "answer": {
+        "ms": 128.701,
+        "id": "chatcmpl-126893c9-2b7c-4411-a0f2-b4de0efa671d",
+        "model": "lab-engine",
+        "alias": "local-engine-lab",
+        "decision": "local-default",
+        "path": "upstream",
+        "usage": {
+          "prompt_tokens": 36,
+          "total_tokens": 39,
+          "completion_tokens": 3,
+          "completion_tokens_details": null
+        },
+        "answer": "Blue."
+      },
+      "trace": {
+        "front": "[2026-12-29T11:35:00.904Z] \"POST /v1/chat/completions HTTP/1.1\" 200 - 147 658 126 124 \"-\" \"-\" \"126893c9-2b7c-4411-a0f2-b4de0efa671d\" \"host.docker.internal:18010\" \"0.250.250.254:18010\"",
+        "router": {
+          "request_id": "126893c9-2b7c-4411-a0f2-b4de0efa671d",
+          "original_model": "auto",
+          "decision": "local-default",
+          "selected_model": "local-engine-lab",
+          "routing_latency_ms": 0
+        },
+        "picker": {
+          "request_id": "126893c9-2b7c-4411-a0f2-b4de0efa671d",
+          "scores": {
+            "127.0.0.2:18001": 1,
+            "127.0.0.3:18002": 0
+          },
+          "status": 200,
+          "target": "127.0.0.2:18001",
+          "upstream": "127.0.0.2:18001"
+        }
+      }
+    },
+    {
+      "load": "a",
+      "before": {
+        "127.0.0.2:18001": {
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "request_success_total": 4.0,
+          "generation_tokens_total": 198.0
+        },
+        "127.0.0.3:18002": {
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "request_success_total": 4.0,
+          "generation_tokens_total": 197.0
+        }
+      },
+      "queued": {
+        "127.0.0.2:18001": {
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "request_success_total": 4.0,
+          "generation_tokens_total": 211.0
+        },
+        "127.0.0.3:18002": {
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "request_success_total": 4.0,
+          "generation_tokens_total": 197.0
+        }
+      },
+      "after_answer": {
+        "127.0.0.2:18001": {
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "request_success_total": 4.0,
+          "generation_tokens_total": 216.0
+        },
+        "127.0.0.3:18002": {
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "request_success_total": 5.0,
+          "generation_tokens_total": 200.0
+        }
+      },
+      "after": {
+        "127.0.0.2:18001": {
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "request_success_total": 6.0,
+          "generation_tokens_total": 390.0
+        },
+        "127.0.0.3:18002": {
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "request_success_total": 5.0,
+          "generation_tokens_total": 200.0
+        }
+      },
+      "completed": {
+        "127.0.0.2:18001": 2,
+        "127.0.0.3:18002": 1
+      },
+      "background": [
+        {
+          "code": 200,
+          "usage": {
+            "prompt_tokens": 17,
+            "total_tokens": 113,
+            "completion_tokens": 96,
+            "completion_tokens_details": null
+          },
+          "id": "cmpl-8fa60a299a7bf3a6"
+        },
+        {
+          "code": 200,
+          "usage": {
+            "prompt_tokens": 17,
+            "total_tokens": 113,
+            "completion_tokens": 96,
+            "completion_tokens_details": null
+          },
+          "id": "cmpl-9a2010c235f17389"
+        }
+      ],
+      "answer": {
+        "ms": 131.091,
+        "id": "chatcmpl-c18c615c-0eef-4f68-bbcc-3ea41500e972",
+        "model": "lab-engine",
+        "alias": "local-engine-lab",
+        "decision": "local-default",
+        "path": "upstream",
+        "usage": {
+          "prompt_tokens": 36,
+          "total_tokens": 39,
+          "completion_tokens": 3,
+          "completion_tokens_details": null
+        },
+        "answer": "Blue."
+      },
+      "trace": {
+        "front": "[2026-12-29T11:35:10.954Z] \"POST /v1/chat/completions HTTP/1.1\" 200 - 147 658 129 126 \"-\" \"-\" \"c18c615c-0eef-4f68-bbcc-3ea41500e972\" \"host.docker.internal:18010\" \"0.250.250.254:18010\"",
+        "router": {
+          "request_id": "c18c615c-0eef-4f68-bbcc-3ea41500e972",
+          "original_model": "auto",
+          "decision": "local-default",
+          "selected_model": "local-engine-lab",
+          "routing_latency_ms": 0
+        },
+        "picker": {
+          "request_id": "c18c615c-0eef-4f68-bbcc-3ea41500e972",
+          "scores": {
+            "127.0.0.2:18001": 0,
+            "127.0.0.3:18002": 1
+          },
+          "status": 200,
+          "target": "127.0.0.3:18002",
+          "upstream": "127.0.0.3:18002"
+        }
+      }
+    },
+    {
+      "load": "b",
+      "before": {
+        "127.0.0.2:18001": {
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "request_success_total": 6.0,
+          "generation_tokens_total": 390.0
+        },
+        "127.0.0.3:18002": {
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "request_success_total": 5.0,
+          "generation_tokens_total": 200.0
+        }
+      },
+      "queued": {
+        "127.0.0.2:18001": {
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "request_success_total": 6.0,
+          "generation_tokens_total": 390.0
+        },
+        "127.0.0.3:18002": {
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "request_success_total": 5.0,
+          "generation_tokens_total": 213.0
+        }
+      },
+      "after_answer": {
+        "127.0.0.2:18001": {
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "request_success_total": 7.0,
+          "generation_tokens_total": 393.0
+        },
+        "127.0.0.3:18002": {
+          "num_requests_running": 1.0,
+          "num_requests_waiting": 1.0,
+          "request_success_total": 5.0,
+          "generation_tokens_total": 218.0
+        }
+      },
+      "after": {
+        "127.0.0.2:18001": {
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "request_success_total": 7.0,
+          "generation_tokens_total": 393.0
+        },
+        "127.0.0.3:18002": {
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "request_success_total": 7.0,
+          "generation_tokens_total": 392.0
+        }
+      },
+      "completed": {
+        "127.0.0.2:18001": 1,
+        "127.0.0.3:18002": 2
+      },
+      "background": [
+        {
+          "code": 200,
+          "usage": {
+            "prompt_tokens": 17,
+            "total_tokens": 113,
+            "completion_tokens": 96,
+            "completion_tokens_details": null
+          },
+          "id": "cmpl-a290a84e818b1a0e"
+        },
+        {
+          "code": 200,
+          "usage": {
+            "prompt_tokens": 17,
+            "total_tokens": 113,
+            "completion_tokens": 96,
+            "completion_tokens_details": null
+          },
+          "id": "cmpl-8371cbbc0fc6ab40"
+        }
+      ],
+      "answer": {
+        "ms": 163.178,
+        "id": "chatcmpl-28a63ca9-b1a3-4ac7-8bcf-b7146e79f2ad",
+        "model": "lab-engine",
+        "alias": "local-engine-lab",
+        "decision": "local-default",
+        "path": "upstream",
+        "usage": {
+          "prompt_tokens": 36,
+          "total_tokens": 39,
+          "completion_tokens": 3,
+          "completion_tokens_details": null
+        },
+        "answer": "Blue."
+      },
+      "trace": {
+        "front": "[2026-12-29T11:35:20.891Z] \"POST /v1/chat/completions HTTP/1.1\" 200 - 147 658 161 150 \"-\" \"-\" \"28a63ca9-b1a3-4ac7-8bcf-b7146e79f2ad\" \"host.docker.internal:18010\" \"0.250.250.254:18010\"",
+        "router": {
+          "request_id": "28a63ca9-b1a3-4ac7-8bcf-b7146e79f2ad",
+          "original_model": "auto",
+          "decision": "local-default",
+          "selected_model": "local-engine-lab",
+          "routing_latency_ms": 8
+        },
+        "picker": {
+          "request_id": "28a63ca9-b1a3-4ac7-8bcf-b7146e79f2ad",
+          "scores": {
+            "127.0.0.2:18001": 1,
+            "127.0.0.3:18002": 0
+          },
+          "status": 200,
+          "target": "127.0.0.2:18001",
+          "upstream": "127.0.0.2:18001"
+        }
+      }
+    },
+    {
+      "load": null,
+      "before": {
+        "127.0.0.2:18001": {
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "request_success_total": 7.0,
+          "generation_tokens_total": 393.0
+        },
+        "127.0.0.3:18002": {
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "request_success_total": 7.0,
+          "generation_tokens_total": 392.0
+        }
+      },
+      "queued": {
+        "127.0.0.2:18001": {
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "request_success_total": 7.0,
+          "generation_tokens_total": 393.0
+        },
+        "127.0.0.3:18002": {
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "request_success_total": 7.0,
+          "generation_tokens_total": 392.0
+        }
+      },
+      "after_answer": {
+        "127.0.0.2:18001": {
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "request_success_total": 8.0,
+          "generation_tokens_total": 396.0
+        },
+        "127.0.0.3:18002": {
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "request_success_total": 7.0,
+          "generation_tokens_total": 392.0
+        }
+      },
+      "after": {
+        "127.0.0.2:18001": {
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "request_success_total": 8.0,
+          "generation_tokens_total": 396.0
+        },
+        "127.0.0.3:18002": {
+          "num_requests_running": 0.0,
+          "num_requests_waiting": 0.0,
+          "request_success_total": 7.0,
+          "generation_tokens_total": 392.0
+        }
+      },
+      "completed": {
+        "127.0.0.2:18001": 1,
+        "127.0.0.3:18002": 0
+      },
+      "background": [],
+      "answer": {
+        "ms": 129.427,
+        "id": "chatcmpl-161c2801-3df2-498a-b309-cfcec8099033",
+        "model": "lab-engine",
+        "alias": "local-engine-lab",
+        "decision": "local-default",
+        "path": "upstream",
+        "usage": {
+          "prompt_tokens": 36,
+          "total_tokens": 39,
+          "completion_tokens": 3,
+          "completion_tokens_details": null
+        },
+        "answer": "Blue."
+      },
+      "trace": {
+        "front": "[2026-12-29T11:35:30.813Z] \"POST /v1/chat/completions HTTP/1.1\" 200 - 147 658 127 124 \"-\" \"-\" \"161c2801-3df2-498a-b309-cfcec8099033\" \"host.docker.internal:18010\" \"0.250.250.254:18010\"",
+        "router": {
+          "request_id": "161c2801-3df2-498a-b309-cfcec8099033",
+          "original_model": "auto",
+          "decision": "local-default",
+          "selected_model": "local-engine-lab",
+          "routing_latency_ms": 1
+        },
+        "picker": {
+          "request_id": "161c2801-3df2-498a-b309-cfcec8099033",
+          "scores": {
+            "127.0.0.2:18001": 1,
+            "127.0.0.3:18002": 1
+          },
+          "status": 200,
+          "target": "127.0.0.2:18001",
+          "upstream": "127.0.0.2:18001"
+        }
+      }
+    }
+  ]
+}
+</code></pre></div>
+            <h2 id="uses">Where this file is used</h2><ul><li><a href="../../../../../chapters/integration.html">The answer that never came back</a></li><li><a href="../../../../09/04.html">Trace the reply to its replica</a></li><li><a href="../../../../../lab/inference-learning-workbook/assets/phase-09/real-pool.html">One model, two replicas and two routing decisions</a></li></ul><p><a href="../../../../../inside-inference-code.zip">Download all chapters’ code and data (ZIP)</a></p></article></main>
+<footer class="wide"><a class="brand" href="../../../../../index.html"><img width="32" height="32" alt="" src="../../../../../theme/mark.svg">Inside Inference</a><span>Written by <a href="https://github.com/sharanharsoor">Sharan Harsoor</a></span><a href="https://github.com/sharanharsoor/inside-inference/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="#main">Back to top ↑</a></footer>
+<dialog aria-label="Search"><form method="dialog"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg><input type="search" placeholder="Search chapters, notes and labs" aria-label="Search chapters, notes and labs" autocomplete="off"><button aria-label="Close search">Esc</button></form><div id="matches" aria-live="polite"></div></dialog>
+</body></html>

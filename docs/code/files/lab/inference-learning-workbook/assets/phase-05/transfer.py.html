@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>transfer.py · Inside Inference</title><meta name="description" content="transfer.py · Code and data from Inside Inference"><meta name="author" content="Sharan Harsoor">
+<link rel="canonical" href="https://sharanharsoor.github.io/inside-inference/code/files/lab/inference-learning-workbook/assets/phase-05/transfer.py.html"><meta property="og:title" content="transfer.py · Inside Inference"><meta property="og:type" content="article"><meta property="og:description" content="transfer.py · Code and data from Inside Inference">
+<link rel="icon" href="../../../../../../theme/mark.svg"><link rel="preload" href="../../../../../../theme/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../../../theme/reader.css"><link rel="stylesheet" href="../../../../../../theme/code.css">
+<script defer src="../../../../../../theme/read.js"></script></head><body data-root="../../../../../../">
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast wide"><a class="brand" href="../../../../../../index.html"><img width="32" height="32" alt="" src="../../../../../../theme/mark.svg">Inside Inference</a><nav aria-label="Main"><a  href="../../../../../../index.html#chapters">Chapters</a><a  href="../../../../../../field-notes.html">Field notes</a><a  href="../../../../../../laboratory.html">Labs</a><a  href="../../../../../../about.html">About</a></nav>
+<div class="actions"><button data-search title="Search (⌘ K or Ctrl K)" aria-label="Search articles and labs" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg></button><a href="https://github.com/sharanharsoor/inside-inference" aria-label="GitHub repository" title="GitHub"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.45 11.45 0 0 0-3.62 22.31c.57.1.78-.25.78-.55v-2.12c-3.19.69-3.86-1.34-3.86-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.25.73-1.54-2.54-.28-5.22-1.27-5.22-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.15 1.17a11.2 11.2 0 0 1 5.73 0c2.18-1.48 3.14-1.17 3.14-1.17.63 1.58.24 2.74.12 3.03.73.8 1.18 1.82 1.18 3.07 0 4.4-2.68 5.37-5.23 5.65.41.35.78 1.06.78 2.14v3.11c0 .3.2.66.79.55A11.45 11.45 0 0 0 12 .8Z"/></svg></a></div></header>
+<main id="main"><article class="source-page"><nav><a href="../../../../../../chapters/kv-cache.html">← What fits in a token?</a></nav><div class="eyebrow">Complete file</div><h1>transfer.py</h1>
+            <p>lab/inference-learning-workbook/assets/phase-05/transfer.py · <a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/assets/phase-05/transfer.py">GitHub ↗</a></p><div class="snippet"><div><span>transfer.py</span><a href="../../../../../../lab/inference-learning-workbook/assets/phase-05/transfer.py" download="transfer.py">Download</a><button type="button" data-copy hidden>Copy</button></div><pre tabindex="0"><code>"""Two sequential CPU processes share a 37-position prefix using a local Safetensors file."""
+import argparse
+import hashlib
+import json
+import os
+from datetime import datetime, timezone
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+
+os.environ["HF_HUB_OFFLINE"] = "1"
+os.environ["HF_HUB_DISABLE_TELEMETRY"] = "1"
+
+
+class CacheMiss(ValueError):
+    """Decline this bundle before handing any keys or values to the model."""
+
+
+def digest(path):
+    hasher = hashlib.sha256()
+    with path.open("rb") as stream:
+        for block in iter(lambda: stream.read(1024 * 1024), b""):
+            hasher.update(block)
+    return hasher.hexdigest()
+
+
+def identity(phase3):
+    import torch
+    import transformers
+    import safetensors
+    from transformers import AutoTokenizer
+
+    previous = json.loads((phase3 / "evidence/tokenization.json").read_text())
+    source = phase3 / "model"
+    tokenizer = AutoTokenizer.from_pretrained(source, local_files_only=True, trust_remote_code=False)
+    messages = [{"role": "user", "content": "Explain how a hash table handles collisions."}]
+    ids = tokenizer.apply_chat_template(messages, tokenize=True, add_generation_prompt=True,
+                                        return_dict=False)
+    if ids != previous["chat_ids"] or len(ids) != 38:
+        raise ValueError("The public 38-position Phase 3 prompt is required.")
+    layout = json.loads((source / "config.json").read_text())
+    geometry = [layout["num_hidden_layers"], layout["num_key_value_heads"],
+                layout["hidden_size"] // layout["num_attention_heads"]]
+    if geometry != [30, 3, 64] or layout["model_type"] != "llama":
+        raise ValueError("This exercise is specific to the SmolLM2 135M checkpoint.")
+    key = {
+        "model": previous["model_id"], "recorded_revision": previous["revision"],
+        "weights_sha256": digest(source / "model.safetensors"),
+        "config_sha256": digest(source / "config.json"),
+        "prefix_ids": ids[:-1], "first_position": 0,
+        "layout": "batch, KV head, position, head dimension",
+        "tensor_shape": [1, 3, 37, 64], "layers": 30, "dtype": "torch.float32",
+        "device": "cpu", "attention": "eager", "torch": str(torch.__version__),
+        "transformers": transformers.__version__, "safetensors": safetensors.__version__,
+    }
+    return key, tokenizer, ids
+
+
+def load_model(phase3):
+    import torch
+    from transformers import AutoModelForCausalLM
+
+    torch.set_num_threads(2)
+    return AutoModelForCausalLM.from_pretrained(
+        phase3 / "model", local_files_only=True, trust_remote_code=False,
+        attn_implementation="eager", dtype=torch.float32,
+    ).cpu().eval()
+
+
+def validate_tensors(tensors, key):
+    expected = {f"layer.{i}.{kind}" for i in range(key["layers"]) for kind in ("k", "v")}
+    if set(tensors) != expected:
+        raise CacheMiss("incomplete_tensor_set")
+    for tensor in tensors.values():
+        if list(tensor.shape) != key["tensor_shape"]:
+            raise CacheMiss("wrong_shape")
+        if str(tensor.dtype) != key["dtype"]:
+            raise CacheMiss("wrong_dtype")
+
+
+def write_bundle(phase3, path):
+    import torch
+    from safetensors.torch import save_file
+
+    key, _, ids = identity(phase3)
+    model = load_model(phase3)
+    with torch.inference_mode():
+        kv = model(input_ids=torch.tensor([ids[:-1]]), use_cache=True).past_key_values
+        tensors = {}
+        for i, layer in enumerate(kv.layers):
+            tensors[f"layer.{i}.k"] = layer.keys.contiguous()
+            tensors[f"layer.{i}.v"] = layer.values.contiguous()
+        validate_tensors(tensors, key)
+        save_file(tensors, str(path))
+    payload = sum(t.numel() * t.element_size() for t in tensors.values())
+    return {
+        "writer_pid": os.getpid(), "identity": key, "kv_file_sha256": digest(path),
+        "cached_positions": kv.get_seq_length(), "tensor_count": len(tensors),
+        "tensor_payload_bytes": payload, "safetensors_file_bytes": path.stat().st_size,
+        "header_and_length_bytes": path.stat().st_size - payload,
+    }
+
+
+def read_bundle(path, manifest, expected):
+    from safetensors.torch import load_file
+
+    if not path.is_file():
+        raise CacheMiss("file_missing")
+    for field, value in expected.items():
+        if manifest["identity"].get(field) != value:
+            raise CacheMiss("mismatch_" + field)
+    if digest(path) != manifest["kv_file_sha256"]:
+        raise CacheMiss("file_digest_mismatch")
+    tensors = load_file(str(path), device="cpu")
+    validate_tensors(tensors, expected)
+    return tensors
+
+
+def expect_failure(reason, function, *args):
+    try:
+        function(*args)
+    except CacheMiss as ex:
+        if str(ex) == reason:
+            return reason
+        raise
+    raise RuntimeError("Expected a rejected bundle for " + reason)
+
+
+def restore_bundle(phase3, path, manifest):
+    import torch
+    from transformers import DynamicCache
+
+    key, tokenizer, ids = identity(phase3)
+    changed_ids = list(key["prefix_ids"])
+    changed_ids[23] = (changed_ids[23] + 1) % tokenizer.vocab_size
+    controls = [
+        expect_failure("file_missing", read_bundle, path.with_name("absent"), manifest, key),
+        expect_failure("mismatch_prefix_ids", read_bundle, path, manifest,
+                       dict(key, prefix_ids=changed_ids)),
+        expect_failure("mismatch_weights_sha256", read_bundle, path, manifest,
+                       dict(key, weights_sha256="different-checkpoint")),
+        expect_failure("file_digest_mismatch", read_bundle, path,
+                       dict(manifest, kv_file_sha256="wrong-digest"), key),
+    ]
+    tensors = read_bundle(path, manifest, key)
+    sample = tensors["layer.0.k"]
+    missing = dict(tensors)
+    del missing["layer.0.v"]
+    controls.extend([
+        expect_failure("incomplete_tensor_set", validate_tensors, missing, key),
+        expect_failure("wrong_shape", validate_tensors,
+                       {**tensors, "layer.0.k": sample[:, :, :-1, :]}, key),
+        expect_failure("wrong_dtype", validate_tensors,
+                       {**tensors, "layer.0.k": sample.half()}, key),
+    ])
+
+    model = load_model(phase3)
+    restored, generated, trace = [], [], []
+    with torch.inference_mode():
+        cache = DynamicCache(config=model.config)
+        for i in range(key["layers"]):
+            cache.update(tensors[f"layer.{i}.k"], tensors[f"layer.{i}.v"], i)
+        if cache.get_seq_length() != len(ids) - 1:
+            raise RuntimeError("Unexpected initial cache length.")
+        for step in range(1, 13):
+            # The first call consumes only the last prompt token. Later calls
+            # each consume the token selected in the preceding iteration.
+            pending = (restored or ids)[-1]
+            old = cache.get_seq_length()
+            result = model(input_ids=torch.tensor([[pending]]),
+                           attention_mask=torch.ones(1, old + 1, dtype=torch.long),
+                           past_key_values=cache, use_cache=True)
+            cache = result.past_key_values
+            logits = result.logits[0, -1]
+            restored.append(int(logits.argmax()))
+            # Independent greedy reference, with its own token history.
+            full = torch.tensor([ids + generated])
+            reference = model(input_ids=full, use_cache=False).logits[0, -1]
+            generated.append(int(reference.argmax()))
+            torch.testing.assert_close(logits, reference, atol=1e-4, rtol=1e-4)
+            if restored[-1] != generated[-1] or cache.get_seq_length() != old + 1:
+                raise RuntimeError("Greedy IDs or cache lengths disagree.")
+            trace.append({"step": step, "cached_before": old, "new_input_positions": 1,
+                          "cached_after": cache.get_seq_length(), "reference_positions": full.shape[1],
+                          "input_id": pending, "selected_id": restored[-1],
+                          "max_abs_logit_difference": float((logits - reference).abs().max())})
+            if restored[-1] == tokenizer.eos_token_id:
+                break
+    return {
+        "reader_pid": os.getpid(), "rejected_controls": controls,
+        "restored_ids": restored, "reference_ids": generated,
+        "decoded_text": tokenizer.decode(restored, skip_special_tokens=True),
+        "reader_fresh_positions": sum(t["new_input_positions"] for t in trace),
+        "reference_positions": sum(t["reference_positions"] for t in trace),
+        "all_greedy_ids_equal": restored == generated, "all_step_logits_close": True,
+        "max_abs_logit_difference": max(t["max_abs_logit_difference"] for t in trace),
+        "atol": 1e-4, "rtol": 1e-4, "trace": trace,
+    }
+
+
+def run(phase3, out):
+    out.mkdir(exist_ok=True, parents=True)
+    if (out / "roundtrip.json").exists():
+        raise FileExistsError("Choose a fresh output directory to preserve the earlier report.")
+    with tempfile.TemporaryDirectory(dir=out) as temporary:
+        directory = Path(temporary)
+        for stage in ("write", "restore"):
+            # subprocess.run waits for clean exit before the next interpreter launches.
+            subprocess.run([sys.executable, "-B", str(Path(__file__).resolve()),
+                            "--phase3", str(phase3), "--out", str(directory),
+                            "--stage", stage], check=True)
+        writer = json.loads((directory / "write.json").read_text())
+        reader = json.loads((directory / "restore.json").read_text())
+        if writer["writer_pid"] == reader["reader_pid"]:
+            raise RuntimeError("Distinct child PIDs required for this demonstration.")
+        size = (directory / "write.json").stat().st_size
+    report = {
+        "observed_at_utc": datetime.now(timezone.utc).isoformat(),
+        "scope": "Two CPU processes on one host using a temporary local file",
+        "writer_exited_before_reader_launch": True, "temporary_bundle_removed": True,
+        "manifest_bytes": size, "writer": writer, "reader": reader,
+    }
+    with (out / "roundtrip.json").open("x") as stream:
+        json.dump(report, stream, indent=2, allow_nan=False)
+        stream.write("\n")
+    print("Writer PID", writer["writer_pid"], "exited before reader PID", reader["reader_pid"])
+    print("Payload bytes", writer["tensor_payload_bytes"], "File bytes", writer["safetensors_file_bytes"])
+    print("Reader positions", reader["reader_fresh_positions"], "Reference positions", reader["reference_positions"])
+    print("Matching IDs", reader["all_greedy_ids_equal"], "Maximum logit difference", reader["max_abs_logit_difference"])
+    print("Rejected checks", len(reader["rejected_controls"]))
+    print("Generated text", reader["decoded_text"])
+    print("Saved roundtrip.json")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--phase3", type=Path, required=True)
+    parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--stage", choices=["write", "restore"], help=argparse.SUPPRESS)
+    args = parser.parse_args()
+    bundle = args.out / "prompt.safetensors"
+    if args.stage is None:
+        run(args.phase3, args.out)
+    else:
+        if args.stage == "write":
+            if bundle.exists():
+                raise FileExistsError("Use a fresh directory.")
+            output = write_bundle(args.phase3, bundle)
+        else:
+            manifest = json.loads((args.out / "write.json").read_text())
+            output = restore_bundle(args.phase3, bundle, manifest)
+        with (args.out / (args.stage + ".json")).open("x") as stream:
+            json.dump(output, stream, indent=2, allow_nan=False)
+            stream.write("\n")
+</code></pre></div>
+            <h2 id="uses">Where this file is used</h2><ul><li><a href="../../../../../../chapters/kv-cache.html">What fits in a token?</a></li></ul><p><a href="../../../../../../inside-inference-code.zip">Download all chapters’ code and data (ZIP)</a></p></article></main>
+<footer class="wide"><a class="brand" href="../../../../../../index.html"><img width="32" height="32" alt="" src="../../../../../../theme/mark.svg">Inside Inference</a><span>Written by <a href="https://github.com/sharanharsoor">Sharan Harsoor</a></span><a href="https://github.com/sharanharsoor/inside-inference/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="#main">Back to top ↑</a></footer>
+<dialog aria-label="Search"><form method="dialog"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg><input type="search" placeholder="Search chapters, notes and labs" aria-label="Search chapters, notes and labs" autocomplete="off"><button aria-label="Close search">Esc</button></form><div id="matches" aria-live="polite"></div></dialog>
+</body></html>

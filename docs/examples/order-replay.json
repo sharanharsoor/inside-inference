@@ -1,0 +1,317 @@
+{
+  "scope": "Independent local replay of the Chapter 1 commands. Each set of seven calls uses a new synthetic conversation. IDs and runtime settings omitted.",
+  "cli": "vllm-sr version: 0.4.0",
+  "merge_preview": {
+    "valid": true,
+    "changed": true,
+    "mode": "merge"
+  },
+  "checks": [
+    {
+      "stage": "base",
+      "utc": "2026-12-29T15:36:37.172593+00:00",
+      "router_status": "Running",
+      "management": {
+        "8380": 200,
+        "8381": "ConnectionRefusedError"
+      },
+      "chat_port": 9199,
+      "calls": [
+        {
+          "label": "save",
+          "code": 200,
+          "backend_calls": 1,
+          "answer": "Noted.",
+          "ttl": 86400
+        },
+        {
+          "label": "read",
+          "code": 200,
+          "backend_calls": 0,
+          "answer": "Noted.",
+          "ttl": 86400
+        },
+        {
+          "label": "no-context",
+          "code": 200,
+          "backend_calls": 1,
+          "answer": "UNKNOWN",
+          "ttl": -2
+        },
+        {
+          "label": "linked",
+          "code": 200,
+          "backend_calls": 1,
+          "answer": "ORD-42",
+          "ttl": -2
+        },
+        {
+          "label": "try-read-transient",
+          "code": 404,
+          "backend_calls": 0,
+          "answer": null,
+          "ttl": null
+        },
+        {
+          "label": "manual",
+          "code": 200,
+          "backend_calls": 1,
+          "answer": "ORD-42",
+          "ttl": -2
+        },
+        {
+          "label": "read-original-again",
+          "code": 200,
+          "backend_calls": 0,
+          "answer": "Noted.",
+          "ttl": 86400
+        }
+      ],
+      "deliveries": {
+        "no-context": [
+          {
+            "role": "user",
+            "content": "Which order number did I mention?"
+          }
+        ],
+        "linked": [
+          {
+            "role": "user",
+            "content": "Remember this order number ORD-42. Reply with Noted."
+          },
+          {
+            "role": "assistant",
+            "content": "Noted."
+          },
+          {
+            "role": "user",
+            "content": "Which order number did I mention?"
+          }
+        ],
+        "manual": [
+          {
+            "role": "user",
+            "content": "Remember this order number ORD-42. Reply with Noted."
+          },
+          {
+            "role": "assistant",
+            "content": "Noted."
+          },
+          {
+            "role": "user",
+            "content": "Which order number did I mention?"
+          }
+        ]
+      }
+    },
+    {
+      "stage": "planned",
+      "utc": "2026-12-29T15:36:42.733328+00:00",
+      "router_status": "Running",
+      "management": {
+        "8380": 200,
+        "8381": "ConnectionRefusedError"
+      },
+      "chat_port": 9199
+    },
+    {
+      "stage": "changed",
+      "utc": "2026-12-29T15:36:53.815577+00:00",
+      "router_status": "Status unknown",
+      "management": {
+        "8380": "ConnectionRefusedError",
+        "8381": 200
+      },
+      "chat_port": 9199,
+      "calls": [
+        {
+          "label": "save",
+          "code": 200,
+          "backend_calls": 1,
+          "answer": "Noted.",
+          "ttl": 86400
+        },
+        {
+          "label": "read",
+          "code": 200,
+          "backend_calls": 0,
+          "answer": "Noted.",
+          "ttl": 86400
+        },
+        {
+          "label": "no-context",
+          "code": 200,
+          "backend_calls": 1,
+          "answer": "UNKNOWN",
+          "ttl": -2
+        },
+        {
+          "label": "linked",
+          "code": 200,
+          "backend_calls": 1,
+          "answer": "ORD-42",
+          "ttl": -2
+        },
+        {
+          "label": "try-read-transient",
+          "code": 404,
+          "backend_calls": 0,
+          "answer": null,
+          "ttl": null
+        },
+        {
+          "label": "manual",
+          "code": 200,
+          "backend_calls": 1,
+          "answer": "ORD-42",
+          "ttl": -2
+        },
+        {
+          "label": "read-original-again",
+          "code": 200,
+          "backend_calls": 0,
+          "answer": "Noted.",
+          "ttl": 86400
+        }
+      ],
+      "deliveries": {
+        "no-context": [
+          {
+            "role": "user",
+            "content": "Which order number did I mention?"
+          }
+        ],
+        "linked": [
+          {
+            "role": "user",
+            "content": "Remember this order number ORD-42. Reply with Noted."
+          },
+          {
+            "role": "assistant",
+            "content": "Noted."
+          },
+          {
+            "role": "user",
+            "content": "Which order number did I mention?"
+          }
+        ],
+        "manual": [
+          {
+            "role": "user",
+            "content": "Remember this order number ORD-42. Reply with Noted."
+          },
+          {
+            "role": "assistant",
+            "content": "Noted."
+          },
+          {
+            "role": "user",
+            "content": "Which order number did I mention?"
+          }
+        ]
+      }
+    },
+    {
+      "stage": "restored",
+      "utc": "2026-12-29T15:37:05.618716+00:00",
+      "router_status": "Running",
+      "management": {
+        "8380": 200,
+        "8381": "ConnectionRefusedError"
+      },
+      "chat_port": 9199,
+      "calls": [
+        {
+          "label": "save",
+          "code": 200,
+          "backend_calls": 1,
+          "answer": "Noted.",
+          "ttl": 86400
+        },
+        {
+          "label": "read",
+          "code": 200,
+          "backend_calls": 0,
+          "answer": "Noted.",
+          "ttl": 86400
+        },
+        {
+          "label": "no-context",
+          "code": 200,
+          "backend_calls": 1,
+          "answer": "UNKNOWN",
+          "ttl": -2
+        },
+        {
+          "label": "linked",
+          "code": 200,
+          "backend_calls": 1,
+          "answer": "ORD-42",
+          "ttl": -2
+        },
+        {
+          "label": "try-read-transient",
+          "code": 404,
+          "backend_calls": 0,
+          "answer": null,
+          "ttl": null
+        },
+        {
+          "label": "manual",
+          "code": 200,
+          "backend_calls": 1,
+          "answer": "ORD-42",
+          "ttl": -2
+        },
+        {
+          "label": "read-original-again",
+          "code": 200,
+          "backend_calls": 0,
+          "answer": "Noted.",
+          "ttl": 86400
+        }
+      ],
+      "deliveries": {
+        "no-context": [
+          {
+            "role": "user",
+            "content": "Which order number did I mention?"
+          }
+        ],
+        "linked": [
+          {
+            "role": "user",
+            "content": "Remember this order number ORD-42. Reply with Noted."
+          },
+          {
+            "role": "assistant",
+            "content": "Noted."
+          },
+          {
+            "role": "user",
+            "content": "Which order number did I mention?"
+          }
+        ],
+        "manual": [
+          {
+            "role": "user",
+            "content": "Remember this order number ORD-42. Reply with Noted."
+          },
+          {
+            "role": "assistant",
+            "content": "Noted."
+          },
+          {
+            "role": "user",
+            "content": "Which order number did I mention?"
+          }
+        ]
+      }
+    }
+  ],
+  "read_after_both_restarts": {
+    "same_id": true,
+    "status": 200,
+    "answer": "Noted."
+  }
+}

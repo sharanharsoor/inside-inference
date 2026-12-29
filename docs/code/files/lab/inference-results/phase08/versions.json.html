@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>versions.json · Inside Inference</title><meta name="description" content="versions.json · Code and data from Inside Inference"><meta name="author" content="Sharan Harsoor">
+<link rel="canonical" href="https://sharanharsoor.github.io/inside-inference/code/files/lab/inference-results/phase08/versions.json.html"><meta property="og:title" content="versions.json · Inside Inference"><meta property="og:type" content="article"><meta property="og:description" content="versions.json · Code and data from Inside Inference">
+<link rel="icon" href="../../../../../theme/mark.svg"><link rel="preload" href="../../../../../theme/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../../theme/reader.css"><link rel="stylesheet" href="../../../../../theme/code.css">
+<script defer src="../../../../../theme/read.js"></script></head><body data-root="../../../../../">
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast wide"><a class="brand" href="../../../../../index.html"><img width="32" height="32" alt="" src="../../../../../theme/mark.svg">Inside Inference</a><nav aria-label="Main"><a  href="../../../../../index.html#chapters">Chapters</a><a  href="../../../../../field-notes.html">Field notes</a><a  href="../../../../../laboratory.html">Labs</a><a  href="../../../../../about.html">About</a></nav>
+<div class="actions"><button data-search title="Search (⌘ K or Ctrl K)" aria-label="Search articles and labs" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg></button><a href="https://github.com/sharanharsoor/inside-inference" aria-label="GitHub repository" title="GitHub"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.45 11.45 0 0 0-3.62 22.31c.57.1.78-.25.78-.55v-2.12c-3.19.69-3.86-1.34-3.86-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.25.73-1.54-2.54-.28-5.22-1.27-5.22-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.15 1.17a11.2 11.2 0 0 1 5.73 0c2.18-1.48 3.14-1.17 3.14-1.17.63 1.58.24 2.74.12 3.03.73.8 1.18 1.82 1.18 3.07 0 4.4-2.68 5.37-5.23 5.65.41.35.78 1.06.78 2.14v3.11c0 .3.2.66.79.55A11.45 11.45 0 0 0 12 .8Z"/></svg></a></div></header>
+<main id="main"><article class="source-page"><nav><a href="../../../../../labs/llm-d.html">← Route across replicas</a></nav><div class="eyebrow">Complete file</div><h1>versions.json</h1>
+            <p>lab/inference-results/phase08/versions.json · <a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-results/phase08/versions.json">GitHub ↗</a></p><div class="snippet"><div><span>versions.json</span><a href="../../../../../lab/inference-results/phase08/versions.json" download="versions.json">Download</a><button type="button" data-copy hidden>Copy</button></div><pre tabindex="0"><code>{
+  "scope": "Checksums identify files and source versions. Request traces and unit-test logs establish behavior.",
+  "go": "go version go1.27.2 darwin/arm64",
+  "python": "Python 3.9.6",
+  "modules": {
+    "github.com/llm-d/llm-d-inference-sim": {
+      "version": "v0.8.2",
+      "commit": "a311a6c5d2f12afe008bca627ad3a9fd7e100558",
+      "module_checksum": "h1:Flumspegw+CKkJH/UBJs0cYtZj3frgyoKHd6NOsQpLg="
+    },
+    "github.com/llm-d/llm-d-router": {
+      "version": "v1.0.0",
+      "commit": "b9393d1a9f1d5a72ecd86f8d2b643ab54c2a9b92",
+      "module_checksum": "h1:Ucll7Nb9VRLRGplSy006AxMs2AxORZjULI5le/parEQ="
+    }
+  },
+  "binary_sha256": {
+    "kind": "0c8c7dbe5e23594a198b786c4bc13dacc101fa6196b0cb0b23a1ca44e61f4b4f",
+    "kubectl": "583beedaebe422e71d3f1a96acef8b1fef86ea2f09a45ad01aa6c9ce287c1380",
+    "queue-adapter-linux": "6906994b2b273b36aea1b101ff1f471f9b5f44a6aa31d2fe31558afa828e26b0",
+    "score": "13829453332b878075de8cc51ad19d1dd5f7ada481c40235968a0c1fe8bf3833",
+    "sim-bridge": "a62a0f5ab30c23c1a54c512e9237894a6aef5a21a33d3148c17cea6041f3731a",
+    "simulator": "02b42edd9486c4e6d1f9dd784d9369a1d4c5470bfda0315ce93d70cfec84ee3f",
+    "simulator-linux": "cf01ede135d94deee8cd8d6a329a11ebb9740479ea46f8d6cd7d1c6caa636dac"
+  },
+  "asset_sha256": {
+    "base/bridge.yaml": "273244b3a767c6a90871ef93194583af328ad7c4458afa9ddc2a9ff9c6be3e51",
+    "base/kustomization.yaml": "6de20ef9f1d05bfed2b5a7cad6cfda6b3021f4e5c74ce7eba6587b29ff5553b5",
+    "broken/kustomization.yaml": "362eae823d6c3bc5df1479169ef141d14f6ab700b2002827c520a0637a119320",
+    "build-adapter.sh": "2a7832a48cd9eaf253de31729222d1c36ac3ec590c6fdbe0a27c18c29f27b7da",
+    "build-bridge.sh": "864c5cdc352ef1e388789c969eecd01ed3c526079ba8ad344cd016409c5e4acc",
+    "check_epp.py": "5f3a017127af1d009a6cebb5ea8f0db37fa1821a85a6ca94ad4b86428959e52a",
+    "check_evidence.py": "e331e792f71874e0954ab9b5a6404a4d63f0db6d33075728c9dec6b2fb16df74",
+    "check_scaling.py": "c2cc000e39c42ebfa480d944ebadbe493480d4ffe4929d8a120629ea4a051d11",
+    "draw_prefix.py": "333864f3c3dc1178ea4337f885311bd97a220615754947d5f38b5e4e6ffb63fe",
+    "draw_reuse.py": "24cc963fac12ef3c5003b687c78aa3595dead93a208b8451bbbbf08f2993627f",
+    "draw_scaling.py": "4eefdd99feadb08314ce3d5d1a0ef759ae724fe386f46ca92c33b9e161b31722",
+    "endpoints.json": "5825b0a31758df827a39907db5f0658dacf37f408b23c434aba00fbe947246cb",
+    "epp.yaml": "1efe53e0099e9797af3831567f77f2759f631e4a4886ae28e06c8b4f2e0377c8",
+    "epp_clients.py": "f04be37d42cff31c31f40b90aa0ecc3bdaa5d48b3a9540a940bc522dc49d9adf",
+    "epp_lab.py": "e2fe9faedc7983ac4eb7a6ad1843224ece9eecf3fd46e8570244edc92171360d",
+    "epp_live.yaml": "5fb905aad0d90d4084e3e742e96a7a1bb0c3a2908f4a882d620211a88b4ae845",
+    "epp_prefix.yaml": "5b0a93f03994cd5faa509137544710f978ecf5a97d279a704069657d7b7463c3",
+    "epp_prefix_clients.py": "f33f4e1c03355ca31edb76d18b0ecd86fa37b619087590e372c0e19e2f47cc1b",
+    "hpa.yaml": "4b833497eef8b51881aebf6fad9836646195ebe939ac10f17d71cd57dcbeedf3",
+    "kind_lab.py": "28237661fe23913d4652a455275bcada1e651f1e867e95eb29119158b3445e6c",
+    "prefix.svg": "40c8fa563fcdc6584a43a915034c69a0116ac8a881421e057bb363c8186e837f",
+    "prepare-kind.sh": "9f9c7aa574729c8dda34c872a87c783bb565b100eab593030acc5ba7981e09a5",
+    "proxy.yaml": "023260bb69e19f9c49838634617830c219f160b93a88ca5283c40e3f9e8e5980",
+    "queue.yaml": "b718f487c7407c81ef9b1b982a25f7f7018c6536d718e985fc96019a082bb7d3",
+    "queue_adapter.go": "679420f4aefff14e3cc4fbb2abf4b3a503bc59f17d4c260e9970c72b5e1706f6",
+    "queue_clients.py": "8e57383d918b55f5b477b2e1c6cc7ad2281adc9bf3b84ec077d18c2d3799eba9",
+    "queue_lab.py": "ec1972c63a0361603ca1afdc2dfb8833a7b99024853507f71d86f81ca04e5afc",
+    "replica_lab.py": "9d57d67040d09910ecea2511567a10bc28de9dff3108753cc9c21d0b9529a260",
+    "routes.svg": "a2e56bde86390989983bf84e3e269819154daea354724f81eb8a8a3ba73b628f",
+    "scaling.svg": "8e706a5e88e314950c4b3497e896bef23d3ee6b78aedd9fedce5c1ac1c2beb7e",
+    "score.go": "207a9c9cce96348d22d9279e93dc02a82cc916913ef53be5f1f16004dc1b6fef",
+    "scored_route.py": "92bbfd4bd20d18bf4cd69e89dde78da0067c51382a58e407343da0b32b574d1a",
+    "scores.json": "2c6b0ad89ea7848f136efbed765904b60558c79a8e82519fa5116ddb45b62900",
+    "sim.yaml": "f92039f882545b891a2349385ebfeb7223a9e98748d903ae0fb6c14761da9245",
+    "sim_bridge.go": "360c6e9fb9f9542625e3e4ee600705d06929e7e00be297a82c7e927baff03184",
+    "test-scorers.sh": "9db128c19166122cc343d630e1447dbdaef1be799c86864f3a8b208e2e5e70cf"
+  }
+}
+</code></pre></div>
+            <h2 id="uses">Where this file is used</h2><ul><li><a href="../../../../../labs/llm-d.html">Route across replicas</a></li></ul><p><a href="../../../../../inside-inference-code.zip">Download all chapters’ code and data (ZIP)</a></p></article></main>
+<footer class="wide"><a class="brand" href="../../../../../index.html"><img width="32" height="32" alt="" src="../../../../../theme/mark.svg">Inside Inference</a><span>Written by <a href="https://github.com/sharanharsoor">Sharan Harsoor</a></span><a href="https://github.com/sharanharsoor/inside-inference/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="#main">Back to top ↑</a></footer>
+<dialog aria-label="Search"><form method="dialog"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg><input type="search" placeholder="Search chapters, notes and labs" aria-label="Search chapters, notes and labs" autocomplete="off"><button aria-label="Close search">Esc</button></form><div id="matches" aria-live="polite"></div></dialog>
+</body></html>

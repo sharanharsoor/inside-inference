@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>scored_route.py · Inside Inference</title><meta name="description" content="scored_route.py · Code and data from Inside Inference"><meta name="author" content="Sharan Harsoor">
+<link rel="canonical" href="https://sharanharsoor.github.io/inside-inference/code/files/lab/inference-learning-workbook/assets/phase-08/scored_route.py.html"><meta property="og:title" content="scored_route.py · Inside Inference"><meta property="og:type" content="article"><meta property="og:description" content="scored_route.py · Code and data from Inside Inference">
+<link rel="icon" href="../../../../../../theme/mark.svg"><link rel="preload" href="../../../../../../theme/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../../../theme/reader.css"><link rel="stylesheet" href="../../../../../../theme/code.css">
+<script defer src="../../../../../../theme/read.js"></script></head><body data-root="../../../../../../">
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast wide"><a class="brand" href="../../../../../../index.html"><img width="32" height="32" alt="" src="../../../../../../theme/mark.svg">Inside Inference</a><nav aria-label="Main"><a  href="../../../../../../index.html#chapters">Chapters</a><a  href="../../../../../../field-notes.html">Field notes</a><a  href="../../../../../../laboratory.html">Labs</a><a  href="../../../../../../about.html">About</a></nav>
+<div class="actions"><button data-search title="Search (⌘ K or Ctrl K)" aria-label="Search articles and labs" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg></button><a href="https://github.com/sharanharsoor/inside-inference" aria-label="GitHub repository" title="GitHub"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.45 11.45 0 0 0-3.62 22.31c.57.1.78-.25.78-.55v-2.12c-3.19.69-3.86-1.34-3.86-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.25.73-1.54-2.54-.28-5.22-1.27-5.22-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.15 1.17a11.2 11.2 0 0 1 5.73 0c2.18-1.48 3.14-1.17 3.14-1.17.63 1.58.24 2.74.12 3.03.73.8 1.18 1.82 1.18 3.07 0 4.4-2.68 5.37-5.23 5.65.41.35.78 1.06.78 2.14v3.11c0 .3.2.66.79.55A11.45 11.45 0 0 0 12 .8Z"/></svg></a></div></header>
+<main id="main"><article class="source-page"><nav><a href="#uses">Jump to examples using this file ↓</a></nav><div class="eyebrow">Complete file</div><h1>scored_route.py</h1>
+            <p>lab/inference-learning-workbook/assets/phase-08/scored_route.py · <a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/assets/phase-08/scored_route.py">GitHub ↗</a></p><div class="snippet"><div><span>scored_route.py</span><a href="../../../../../../lab/inference-learning-workbook/assets/phase-08/scored_route.py" download="scored_route.py">Download</a><button type="button" data-copy hidden>Copy</button></div><pre tabindex="0"><code>"""Drive real llm-d scorers from live simulator counters through a local teaching policy."""
+import argparse
+import json
+import statistics
+import subprocess
+import time
+from pathlib import Path
+
+from replica_lab import pair
+
+
+def trial(binaries, queue_weight, prefix_weight, tag):
+    # Separate processes for every condition ensure B starts cold.
+    with pair(binaries / "sim-bridge", 400) as (a, b):
+        first = a.request("X", "warm1")
+        repeat = a.request("X", "warm2")
+        assert first["hits"] == 0 and repeat["hits"] == 16
+        assert b.metrics()["queries"] == 0
+
+        # Only X goes to A. A's last measured hit gives us a local prefix estimate.
+        # A deployed router would use a producer instead of this controlled assumption.
+        a.complete("X", "active", "background")
+        a.observe(lambda m: m["running"] == 1)
+        a.complete("X", "waiting", "background")
+        load = {"A": a.observe(lambda m: m["running"] == m["waiting"] == 1),
+                "B": b.metrics()}
+        assert load["B"]["running"] == load["B"]["waiting"] == 0
+        inputs = [
+            {"Replica": "A", "Waiting": load["A"]["waiting"], "Matched": repeat["hits"] // 8},
+            {"Replica": "B", "Waiting": load["B"]["waiting"], "Matched": 0},
+        ]
+        start = time.perf_counter()
+        upstream = subprocess.run(
+            [str((binaries / "score").resolve())], text=True, check=True,
+            input=json.dumps([inputs]), capture_output=True, timeout=5)
+        scores = json.loads(upstream.stdout)[0]
+        combined = {s["Replica"]: (s["QueueScore"] * queue_weight
+                                   + s["PrefixScore"] * prefix_weight) for s in scores}
+        assert combined == {"A": prefix_weight, "B": queue_weight}
+        chosen = max((a, b), key=lambda r: combined[r.name])
+        check = a.metrics()
+        if check["running"] != 1 or check["waiting"] != 1:
+            raise RuntimeError("The queue drained during scoring. Retry with a longer delay.")
+        sent = time.perf_counter()
+        reply = chosen.complete("X", tag)
+        end = time.perf_counter()
+        assert reply["pod_header"] == chosen.name
+        held = [a.complete("X", rid, "finish") for rid in ("active", "waiting")]
+        final = {"A": a.observe(lambda m: m["running"] == m["waiting"] == 0),
+                 "B": b.metrics()}
+        extra = int(chosen is a)
+        # Skip per-request counter attribution when several requests overlapped.
+        assert final["A"]["queries"] == 17 * (4 + extra)
+        assert final["A"]["hits"] == 16 * (3 + extra)
+        assert final["B"]["queries"] == 17 * (1 - extra)
+        assert final["B"]["hits"] == 0
+        return {
+            "condition": tag, "warm_hit_deltas": [first["hits"], repeat["hits"]],
+            "load_at_scoring": load, "A_before_dispatch": check, "plugin_scores": scores,
+            "weights": {"queue": queue_weight, "prefix": prefix_weight},
+            "lab_scores": combined, "selected": chosen.name, "response": reply,
+            "background_responses": held, "final_metrics": final,
+            "score_through_echo_ms": round((end - start) * 1000, 2),
+            "dispatch_through_echo_ms": round((end - sent) * 1000, 2),
+        }
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("binaries", type=Path)
+    parser.add_argument("output", type=Path)
+    args = parser.parse_args()
+    # Warm the bridge executable before creating any queue.
+    subprocess.run([str((args.binaries / "score").resolve())], input="[]",
+                   capture_output=True, text=True, timeout=10, check=True)
+    conditions = [("queue", 2, 1), ("prefix", 1, 2)]
+    records = []
+    for n in range(3):
+        for name, q, p in (conditions if n % 2 == 0 else reversed(conditions)):
+            row = trial(args.binaries, q, p, name + str(n + 1))
+            print(row["condition"], row["lab_scores"], row["response"]["pod_header"],
+                  row["response"]["http"], row["dispatch_through_echo_ms"], "ms", flush=True)
+            records.append(row)
+    report = {
+        "upstream": "llm-d-router v1.0.0 queue and prefix scorers, llm-d-inference-sim v0.8.2",
+        "workbook": "history-based prefix estimate, weighted sum, maximum picker and dispatch",
+        "scope": "Two independent HTTP simulator processes. No live gateway, EPP service or GPU.",
+        "delay_ms_per_simulator_request": 400,
+        "median_dispatch_through_echo_ms": {
+            name: statistics.median(r["dispatch_through_echo_ms"] for r in records
+                                    if r["condition"].startswith(name))
+            for name, _, _ in conditions
+        },
+        "trials": records,
+    }
+    args.output.write_text(json.dumps(report, indent=2) + "\n")
+    print(report["median_dispatch_through_echo_ms"])
+
+
+if __name__ == "__main__":
+    main()
+</code></pre></div>
+            <h2 id="uses">Where this file is used</h2><ul><li><a href="../../../../../../chapters/llm-d.html">The replica that forgot the prompt</a></li><li><a href="../../../../../../labs/llm-d.html">Route across replicas</a></li></ul><p><a href="../../../../../../inside-inference-code.zip">Download all chapters’ code and data (ZIP)</a></p></article></main>
+<footer class="wide"><a class="brand" href="../../../../../../index.html"><img width="32" height="32" alt="" src="../../../../../../theme/mark.svg">Inside Inference</a><span>Written by <a href="https://github.com/sharanharsoor">Sharan Harsoor</a></span><a href="https://github.com/sharanharsoor/inside-inference/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="#main">Back to top ↑</a></footer>
+<dialog aria-label="Search"><form method="dialog"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg><input type="search" placeholder="Search chapters, notes and labs" aria-label="Search chapters, notes and labs" autocomplete="off"><button aria-label="Close search">Esc</button></form><div id="matches" aria-live="polite"></div></dialog>
+</body></html>

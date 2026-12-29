@@ -81,9 +81,9 @@ queues messages. Here its <code>ipc://</code> transport uses Unix domain sockets
 the same machine. Linux supports this too. No separate broker is required.</p>
 <p>The following read-only commands use the PIDs from this launch. After a
 restart, take the new PIDs from the startup log.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>lsof<span class="w"> </span>-nP<span class="w"> </span>-a<span class="w"> </span>-p<span class="w"> </span><span class="m">66221</span>,66278<span class="w"> </span>-iTCP:8010<span class="w"> </span>-sTCP:LISTEN
-lsof<span class="w"> </span>-nP<span class="w"> </span>-a<span class="w"> </span>-p<span class="w"> </span><span class="m">66221</span>,66278<span class="w"> </span>-U
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 01</summary><div class="snippet"><div><span>bash</span><a download="first-chat-and-ipc-01.sh" href="../../../../commands/lab/inference-learning-workbook/assets/phase-04/first-chat-and-ipc/01.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>lsof -nP -a -p 66221,66278 -iTCP:8010 -sTCP:LISTEN
+lsof -nP -a -p 66221,66278 -U
+</code></pre></div></details>
 <p>The API process held the TCP listener on file descriptor 10. In the Unix
 socket listing, the peer address after <code>-&gt;</code> on an engine row matched the
 <code>DEVICE</code> value on an API row. The observed pairs were as follows.</p>

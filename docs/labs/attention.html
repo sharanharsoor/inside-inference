@@ -10,7 +10,7 @@
 <div class="actions"><button data-search title="Search (⌘ K or Ctrl K)" aria-label="Search articles and labs" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg></button><a href="https://github.com/sharanharsoor/inside-inference" aria-label="GitHub repository" title="GitHub"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.45 11.45 0 0 0-3.62 22.31c.57.1.78-.25.78-.55v-2.12c-3.19.69-3.86-1.34-3.86-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.25.73-1.54-2.54-.28-5.22-1.27-5.22-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.15 1.17a11.2 11.2 0 0 1 5.73 0c2.18-1.48 3.14-1.17 3.14-1.17.63 1.58.24 2.74.12 3.03.73.8 1.18 1.82 1.18 3.07 0 4.4-2.68 5.37-5.23 5.65.41.35.78 1.06.78 2.14v3.11c0 .3.2.66.79.55A11.45 11.45 0 0 0 12 .8Z"/></svg></a></div></header>
 <main id="main"><article class="reading">
     <header class="intro"><div class="eyebrow">Lab 03 &nbsp; / &nbsp; Tokens &amp; attention</div><h1>Build a decoder</h1><div class="lede"></div>
-    <div class="by">Sharan Harsoor &nbsp; · &nbsp; 34 min read · <a href="../chapters/attention.html">Read the chapter</a></div><details class="toc"><summary>In this article</summary><a href="#what-this-phase-adds">What this phase adds</a><a href="#the-connection-to-the-d3-experiment">The connection to the D3 experiment</a><a href="#setup-and-resource-budget">Setup and resource budget</a><a href="#lab-31-text-becomes-tokens">Lab 3.1: Text becomes tokens</a><a href="#lab-32-one-tiny-forward-pass">Lab 3.2: One tiny forward pass</a><a href="#lab-33-predict-before-timing">Lab 3.3: Predict before timing</a><a href="#lab-34-choose-a-token-from-the-models-scores">Lab 3.4: choose a token from the model&#x27;s scores</a><a href="#a-small-attention-exercise-without-model-downloads">A small attention exercise, without model downloads</a><a href="#troubleshooting-reset-and-evidence">Troubleshooting, reset, and evidence</a><a href="#completion-checklist">Completion checklist</a><a href="#primary-references">Primary references</a></details></header>
+    <div class="by">Sharan Harsoor &nbsp; · &nbsp; 34 min read · <a href="../chapters/attention.html">Read the chapter</a> · <a href="../inside-inference-code.zip" download>Code &amp; data (ZIP)</a></div><details class="toc"><summary>In this article</summary><a href="#what-this-phase-adds">What this phase adds</a><a href="#the-connection-to-the-d3-experiment">The connection to the D3 experiment</a><a href="#setup-and-resource-budget">Setup and resource budget</a><a href="#lab-31-text-becomes-tokens">Lab 3.1: Text becomes tokens</a><a href="#lab-32-one-tiny-forward-pass">Lab 3.2: One tiny forward pass</a><a href="#lab-33-predict-before-timing">Lab 3.3: Predict before timing</a><a href="#lab-34-choose-a-token-from-the-models-scores">Lab 3.4: choose a token from the model&#x27;s scores</a><a href="#a-small-attention-exercise-without-model-downloads">A small attention exercise, without model downloads</a><a href="#troubleshooting-reset-and-evidence">Troubleshooting, reset, and evidence</a><a href="#completion-checklist">Completion checklist</a><a href="#primary-references">Primary references</a></details></header>
     <div class="prose"><p><a href="../lab/inference-learning-workbook/README.html">Index</a> | <a href="model-selection.html">Previous: Semantic Router internals</a> | <a href="vllm.html">Next: vLLM</a></p>
 <p>The 17 December 2026 record follows one hash-table question from text to generated tokens. Use the <a href="experiments.html">lab record</a> to find the original results. For each replay, predict the shape or count before running the helper and compare your measurement with the saved result.</p>
 <h2 id="what-this-phase-adds">What this phase adds<a aria-label="Link to What this phase adds" class="anchor" href="#what-this-phase-adds">#</a></h2>
@@ -56,18 +56,18 @@ RAM before loading weights. This float32 choice does not change D3's BF16 runtim
 already has an environment, inspect its saved package versions before changing
 it. After a reboot, rerun the exports to restore shell variables. The environment
 and downloaded files persist; there is no persistent model server to restart.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="nb">export</span><span class="w"> </span><span class="nv">SR_BOOK</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/inference-learning-workbook"</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">INFERENCE_LAB</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/Projects/learning/inference-lab"</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">PHASE3</span><span class="o">=</span><span class="s2">"</span><span class="nv">$INFERENCE_LAB</span><span class="s2">/inference-foundations"</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">PHASE3_MODEL_ID</span><span class="o">=</span>HuggingFaceTB/SmolLM2-135M-Instruct
-<span class="nb">export</span><span class="w"> </span><span class="nv">PHASE3_MODEL_REVISION</span><span class="o">=</span>12fd25f77366fa6b3b4b768ec3050bf629380bac
-mkdir<span class="w"> </span>-p<span class="w"> </span><span class="s2">"</span><span class="nv">$PHASE3</span><span class="s2">/evidence"</span>
-uv<span class="w"> </span>venv<span class="w"> </span>--python<span class="w"> </span><span class="m">3</span>.12<span class="w"> </span><span class="s2">"</span><span class="nv">$PHASE3</span><span class="s2">/.venv"</span>
-uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>--python<span class="w"> </span><span class="s2">"</span><span class="nv">$PHASE3</span><span class="s2">/.venv/bin/python"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-r<span class="w"> </span><span class="s2">"</span><span class="nv">$SR_BOOK</span><span class="s2">/assets/phase-03/requirements-macos-cpu.txt"</span>
-uv<span class="w"> </span>pip<span class="w"> </span>freeze<span class="w"> </span>--python<span class="w"> </span><span class="s2">"</span><span class="nv">$PHASE3</span><span class="s2">/.venv/bin/python"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$PHASE3</span><span class="s2">/evidence/python-environment.txt"</span>
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 01</summary><div class="snippet"><div><span>bash</span><a download="attention-01.sh" href="../commands/labs/attention/01.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>export SR_BOOK="$HOME/inference-learning-workbook"
+export INFERENCE_LAB="$HOME/Projects/learning/inference-lab"
+export PHASE3="$INFERENCE_LAB/inference-foundations"
+export PHASE3_MODEL_ID=HuggingFaceTB/SmolLM2-135M-Instruct
+export PHASE3_MODEL_REVISION=12fd25f77366fa6b3b4b768ec3050bf629380bac
+mkdir -p "$PHASE3/evidence"
+uv venv --python 3.12 "$PHASE3/.venv"
+uv pip install --python "$PHASE3/.venv/bin/python" \
+  -r "$SR_BOOK/assets/phase-03/requirements-macos-cpu.txt"
+uv pip freeze --python "$PHASE3/.venv/bin/python" \
+  &gt; "$PHASE3/evidence/python-environment.txt"
+</code></pre></div></details>
 <p>A missing compatible macOS ARM64 wheel is a setup issue to resolve explicitly.
 Do not substitute a CUDA wheel or upgrade the working D3 environment.</p>
 <h2 id="lab-31-text-becomes-tokens">Lab 3.1: Text becomes tokens<a aria-label="Link to Lab 3.1: Text becomes tokens" class="anchor" href="#lab-31-text-becomes-tokens">#</a></h2>
@@ -87,15 +87,15 @@ whole formatted prompt. We will print it, rather than guess the overhead.</p>
     I -. Next checkpoint .-&gt; F[Model forward pass]</pre></details></figcaption></figure><p>First fetch just the pinned tokenizer and configuration files. The helper's
 explicit file allowlist excludes weights and custom Python code. Its saved
 identity labels this stage <code>tokenizer_assets_only</code>.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="s2">"</span><span class="nv">$PHASE3</span><span class="s2">/.venv/bin/python"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span><span class="s2">"</span><span class="nv">$SR_BOOK</span><span class="s2">/assets/phase-03/download_tokenizer.py"</span><span class="w"> </span>--lab<span class="w"> </span><span class="s2">"</span><span class="nv">$PHASE3</span><span class="s2">"</span>
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 02</summary><div class="snippet"><div><span>bash</span><a download="attention-02.sh" href="../commands/labs/attention/02.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>"$PHASE3/.venv/bin/python" \
+  "$SR_BOOK/assets/phase-03/download_tokenizer.py" --lab "$PHASE3"
+</code></pre></div></details>
 <p>Next run locally. <code>HF_HUB_OFFLINE=1</code> and <code>local_files_only=True</code> prevent hidden
 downloads during inspection; <code>trust_remote_code=False</code> disables loading custom
 repository code. The helper loads a tokenizer, not a neural network model.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="nv">HF_HUB_OFFLINE</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="s2">"</span><span class="nv">$PHASE3</span><span class="s2">/.venv/bin/python"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span><span class="s2">"</span><span class="nv">$SR_BOOK</span><span class="s2">/assets/phase-03/inspect_tokenization.py"</span><span class="w"> </span>--lab<span class="w"> </span><span class="s2">"</span><span class="nv">$PHASE3</span><span class="s2">"</span>
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 03</summary><div class="snippet"><div><span>bash</span><a download="attention-03.sh" href="../commands/labs/attention/03.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>HF_HUB_OFFLINE=1 "$PHASE3/.venv/bin/python" \
+  "$SR_BOOK/assets/phase-03/inspect_tokenization.py" --lab "$PHASE3"
+</code></pre></div></details>
 <p>Look at the five short examples, the rendered chat and the two token counts.
 The counts compare the raw hash-table question with the complete formatted chat.
 There is no generated answer yet. Some printed vocabulary pieces can look odd
@@ -107,7 +107,7 @@ explicitly set <code>return_dict=False</code> when we want a list of IDs rather 
 structured batch. <a href="https://huggingface.co/docs/transformers/v5.17.0/chat_templating">Versioned chat-template guide</a>.</p>
 <p>Explain why the formatted chat can contain more tokens than the visible question and why spacing can change tokenization. Save the actual counts in <code>evidence/tokenization.json</code>. Use those IDs in Lab 3.2 to inspect the next-token scores.</p>
 <h3 id="observed-tokenizer-checkpoint">Observed tokenizer checkpoint<a aria-label="Link to Observed tokenizer checkpoint" class="anchor" href="#observed-tokenizer-checkpoint">#</a></h3>
-<p>The <a href="../lab/inference-results/phase03/tokenization.json">tokenizer result</a> shows 2 tokens for <code>hello world</code>, 2 for <code>Hello world</code>
+<p>The <a href="../code/files/lab/inference-results/phase03/tokenization.json.html">tokenizer result</a> shows 2 tokens for <code>hello world</code>, 2 for <code>Hello world</code>
 with a different first ID, and 3 for the double-space version. <code>invoice 12345</code>
 has 13 characters but 8 tokens; <code>发票 12345</code> has 8 characters but 11 tokens.
 The local tokenizer JSON confirms BPE with a ByteLevel pretokenizer/decoder and
@@ -127,27 +127,27 @@ was run in that checkpoint.</p>
 <p>Keep the same tokenizer and the same hash-table question. We now add the learned
 parameters needed for numerical computation. This downloads one pinned weight
 file; it does not start a model service or run inference.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="nb">export</span><span class="w"> </span><span class="nv">SR_BOOK</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/inference-learning-workbook"</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">PHASE3</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/Projects/learning/inference-lab/inference-foundations"</span>
+<details class="work-step"><summary>View code · bash · 04</summary><div class="snippet"><div><span>bash</span><a download="attention-04.sh" href="../commands/labs/attention/04.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>export SR_BOOK="$HOME/inference-learning-workbook"
+export PHASE3="$HOME/Projects/learning/inference-lab/inference-foundations"
 
-<span class="s2">"</span><span class="nv">$PHASE3</span><span class="s2">/.venv/bin/python"</span><span class="w"> </span>-<span class="w"> </span><span class="s">&lt;&lt;'PY'</span>
-<span class="s">import os</span>
-<span class="s">from pathlib import Path</span>
-<span class="s">from huggingface_hub import hf_hub_download</span>
-<span class="s">path = hf_hub_download(</span>
-<span class="s">    repo_id="HuggingFaceTB/SmolLM2-135M-Instruct",</span>
-<span class="s">    revision="12fd25f77366fa6b3b4b768ec3050bf629380bac",</span>
-<span class="s">    filename="model.safetensors",</span>
-<span class="s">    local_dir=Path(os.environ["PHASE3"]) / "model",</span>
-<span class="s">)</span>
-<span class="s">print("Downloaded weight file:", path)</span>
-<span class="s">print("Model execution has not been tested by this download.")</span>
-<span class="s">PY</span>
-</code></pre></div>
+"$PHASE3/.venv/bin/python" - &lt;&lt;'PY'
+import os
+from pathlib import Path
+from huggingface_hub import hf_hub_download
+path = hf_hub_download(
+    repo_id="HuggingFaceTB/SmolLM2-135M-Instruct",
+    revision="12fd25f77366fa6b3b4b768ec3050bf629380bac",
+    filename="model.safetensors",
+    local_dir=Path(os.environ["PHASE3"]) / "model",
+)
+print("Downloaded weight file:", path)
+print("Model execution has not been tested by this download.")
+PY
+</code></pre></div></details>
 <h3 id="guided-checkpoint-32a-one-forward-one-next-token-choice">Guided checkpoint 3.2a: one forward, one next-token choice<a aria-label="Link to Guided checkpoint 3.2a: one forward, one next-token choice" class="anchor" href="#guided-checkpoint-32a-one-forward-one-next-token-choice">#</a></h3>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="nv">HF_HUB_OFFLINE</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="s2">"</span><span class="nv">$PHASE3</span><span class="s2">/.venv/bin/python"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span><span class="s2">"</span><span class="nv">$SR_BOOK</span><span class="s2">/assets/phase-03/first_forward.py"</span><span class="w"> </span>--lab<span class="w"> </span><span class="s2">"</span><span class="nv">$PHASE3</span><span class="s2">"</span>
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 05</summary><div class="snippet"><div><span>bash</span><a download="attention-05.sh" href="../commands/labs/attention/05.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>HF_HUB_OFFLINE=1 "$PHASE3/.venv/bin/python" \
+  "$SR_BOOK/assets/phase-03/first_forward.py" --lab "$PHASE3"
+</code></pre></div></details>
 <p>The helper reuses and checks the exact token IDs saved in Lab 3.1, loads the
 model on CPU in float32, and calls it once with caching disabled. The model
 computes next-token scores at every input position. We inspect the last
@@ -161,7 +161,7 @@ largest logit. A token's probability is not confidence that an answer is true.</
 back into the model, so it does not generate a complete answer. The result is
 saved in <code>evidence/first-forward.json</code>. Identify the position that predicts the next token before inspecting the output below.</p>
 <h3 id="observed-first-forward">Observed first forward<a aria-label="Link to Observed first forward" class="anchor" href="#observed-first-forward">#</a></h3>
-<p>The <a href="../lab/inference-results/phase03/first-forward.json">15 December forward pass</a> produced input shape [1, 38], logits shape
+<p>The <a href="../code/files/lab/inference-results/phase03/first-forward.json.html">15 December forward pass</a> produced input shape [1, 38], logits shape
 [1, 38, 49152], and last-position logits shape [49152]. Thus there is one batch
 item, 38 input positions, and 49152 vocabulary scores per position. We inspect
 the final position to select the next token after the complete chat prompt.
@@ -178,10 +178,10 @@ token conditioned on that expanded sequence. Repeating this is autoregressive
 generation. The helper below uses greedy argmax at each step and deliberately
 recomputes the entire prefix with caching disabled. This makes the repeated
 work visible before we introduce the KV optimization.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="nv">HF_HUB_OFFLINE</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="s2">"</span><span class="nv">$PHASE3</span><span class="s2">/.venv/bin/python"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span><span class="s2">"</span><span class="nv">$SR_BOOK</span><span class="s2">/assets/phase-03/greedy_decode.py"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--lab<span class="w"> </span><span class="s2">"</span><span class="nv">$PHASE3</span><span class="s2">"</span><span class="w"> </span>--max-new-tokens<span class="w"> </span><span class="m">12</span>
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 06</summary><div class="snippet"><div><span>bash</span><a download="attention-06.sh" href="../commands/labs/attention/06.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>HF_HUB_OFFLINE=1 "$PHASE3/.venv/bin/python" \
+  "$SR_BOOK/assets/phase-03/greedy_decode.py" \
+  --lab "$PHASE3" --max-new-tokens 12
+</code></pre></div></details>
 <p>Read each row: step, number of input tokens, selected ID and its decoded piece.
 With the saved 38-token input, successive prefix lengths should be 38, 39, 40
 and so on until stopping. The limit is 12 newly selected tokens, not 12 total
@@ -191,7 +191,7 @@ records the steps and stop reason.</p>
 <p>The next question is why the model must repeatedly recompute the growing prompt
 in this version, and which prior work can instead be retained as KV state.</p>
 <h3 id="observed-full-prefix-generation">Observed full-prefix generation<a aria-label="Link to Observed full-prefix generation" class="anchor" href="#observed-full-prefix-generation">#</a></h3>
-<p>The <a href="../lab/inference-results/phase03/greedy-decode.json">greedy decoder</a> selected twelve tokens while input lengths grew from 38 to 49.
+<p>The <a href="../code/files/lab/inference-results/phase03/greedy-decode.json.html">greedy decoder</a> selected twelve tokens while input lengths grew from 38 to 49.
 The decoded text was <code>A hash table, also known as a hash map or hash</code>, and the
 reported stop reason was <code>max_new_tokens</code>. An unfinished sentence is consistent
 with the deliberate twelve-token limit. This run did not report selecting EOS.
@@ -218,10 +218,10 @@ attention tensors live in the Python process's RAM.</p>
 compares last-position logits within explicit float32 tolerances and requires
 identical greedy token IDs at every step. The uncached reference never receives
 a cache. Both paths execute for validation, so this is not a speed benchmark.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="nv">HF_HUB_OFFLINE</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="s2">"</span><span class="nv">$PHASE3</span><span class="s2">/.venv/bin/python"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span><span class="s2">"</span><span class="nv">$SR_BOOK</span><span class="s2">/assets/phase-03/compare_kv_decode.py"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--lab<span class="w"> </span><span class="s2">"</span><span class="nv">$PHASE3</span><span class="s2">"</span><span class="w"> </span>--max-new-tokens<span class="w"> </span><span class="m">12</span>
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 07</summary><div class="snippet"><div><span>bash</span><a download="attention-07.sh" href="../commands/labs/attention/07.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>HF_HUB_OFFLINE=1 "$PHASE3/.venv/bin/python" \
+  "$SR_BOOK/assets/phase-03/compare_kv_decode.py" \
+  --lab "$PHASE3" --max-new-tokens 12
+</code></pre></div></details>
 <p>Predict before running: row one should show 38 uncached input tokens, 38 fresh
 cached-path input tokens, and 38 retained KV positions. Row two should show
 39, 1 and 39 respectively. If twelve steps complete, the separate path totals
@@ -234,7 +234,7 @@ Inspect <code>all_step_logits_close</code>, <code>all_step_greedy_tokens_match</
 lengths, and first-layer K/V shapes. The result is saved in
 <code>evidence/kv-decode-comparison.json</code>. Keep any failed numerical assertion and its
 traceback; do not widen tolerances merely to get a pass.</p>
-<p>The <a href="../lab/inference-results/phase03/kv-decode-comparison.json">paired run</a> was recorded on 15 December 2026 at 10:54:15.097536 UTC. The results were received on 16 December. Across twelve paired steps, all logits comparisons passed and all greedy token IDs matched. The
+<p>The <a href="../code/files/lab/inference-results/phase03/kv-decode-comparison.json.html">paired run</a> was recorded on 15 December 2026 at 10:54:15.097536 UTC. The results were received on 16 December. Across twelve paired steps, all logits comparisons passed and all greedy token IDs matched. The
 largest reported absolute logit difference was 0.00007343292236328125, so do
 not describe the logits as bitwise identical.</p>
 <p>The observed totals were 522 uncached input positions and 49 fresh cached
@@ -354,9 +354,9 @@ will inspect their tensor consequences, not choose new architectural counts.</p>
 Hooks record tensor shapes as the existing forward executes. It performs one
 prompt prefill, then feeds the selected token into one cached decode forward.
 It snapshots each phase before the cache is mutated by the next phase.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="nv">HF_HUB_OFFLINE</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="s2">"</span><span class="nv">$PHASE3</span><span class="s2">/.venv/bin/python"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span><span class="s2">"</span><span class="nv">$SR_BOOK</span><span class="s2">/assets/phase-03/inspect_qkv.py"</span><span class="w"> </span>--lab<span class="w"> </span><span class="s2">"</span><span class="nv">$PHASE3</span><span class="s2">"</span>
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 09</summary><div class="snippet"><div><span>bash</span><a download="attention-09.sh" href="../commands/labs/attention/09.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>HF_HUB_OFFLINE=1 "$PHASE3/.venv/bin/python" \
+  "$SR_BOOK/assets/phase-03/inspect_qkv.py" --lab "$PHASE3"
+</code></pre></div></details>
 <p>Before running, predict these shape relationships from the config:</p>
 <ul>
 <li>Prompt representation entering each projection: [1,38,576].</li>
@@ -375,7 +375,7 @@ key_positions], so expected prefill and decode shapes are [1,9,38,38] and
 implementation expands them across query-head groups when computing attention.</p>
 <p>Read the config fields, prefill projection shapes, cached K/V shapes and
 attention-weight shapes. The result is saved in evidence/qkv-inspection.json.
-The existing environment and model files are sufficient. The <a href="../lab/inference-results/phase03/qkv-inspection.json">complete Q/K/V record</a> is timestamped 16 December 2026, 10:07:42.843539 UTC. The 17 December review used that file to check the partial console output without repeating inference.</p>
+The existing environment and model files are sufficient. The <a href="../code/files/lab/inference-results/phase03/qkv-inspection.json.html">complete Q/K/V record</a> is timestamped 16 December 2026, 10:07:42.843539 UTC. The 17 December review used that file to check the partial console output without repeating inference.</p>
 <p>The receipt confirms prompt Q [1,38,576], K/V [1,38,192], retained K/V
 [1,3,38,64], and attention weights [1,9,38,38]. The cached decode uses one
 fresh position: Q [1,1,576], K/V [1,1,192], retained K/V [1,3,39,64],
@@ -390,103 +390,103 @@ KV head count and tensor sizes to memory, and then measure prefill/decode work.<
 <h3 id="optional-consolidated-tensor-cache-and-generation-reference">Optional consolidated tensor, cache and generation reference<a aria-label="Link to Optional consolidated tensor, cache and generation reference" class="anchor" href="#optional-consolidated-tensor-cache-and-generation-reference">#</a></h3>
 <p>The following reference combines the checks above in a single walkthrough. Use the smaller helper above to isolate Q/K/V inspection.</p>
 <h3 id="verify-imports-and-downloaded-file-identities">Verify imports and downloaded-file identities<a aria-label="Link to Verify imports and downloaded-file identities" class="anchor" href="#verify-imports-and-downloaded-file-identities">#</a></h3>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="s2">"</span><span class="nv">$PHASE3</span><span class="s2">/.venv/bin/python"</span><span class="w"> </span>-<span class="w"> </span><span class="s">&lt;&lt;'PY'</span>
-<span class="s">import hashlib</span>
-<span class="s">import json</span>
-<span class="s">import os</span>
-<span class="s">from pathlib import Path</span>
-<span class="s">import torch</span>
-<span class="s">import transformers</span>
-<span class="s">root = Path(os.environ["PHASE3"])</span>
-<span class="s">print("torch", torch.__version__, "transformers", transformers.__version__)</span>
-<span class="s">print("CPU teaching lane; MPS available:", torch.backends.mps.is_available())</span>
-<span class="s">print("Model config:", json.loads((root / "model" / "config.json").read_text()))</span>
-<span class="s">records = []</span>
-<span class="s">for path in sorted((root / "model").iterdir()):</span>
-<span class="s">    if path.is_file():</span>
-<span class="s">        digest = hashlib.file_digest(path.open("rb"), "sha256").hexdigest()</span>
-<span class="s">        records.append({"file": path.name, "bytes": path.stat().st_size, "sha256": digest})</span>
-<span class="s">(root / "evidence" / "artifact-manifest.json").write_text(json.dumps(records, indent=2))</span>
-<span class="s">print("Saved file identities. Import success does not yet prove model execution.")</span>
-<span class="s">PY</span>
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 10</summary><div class="snippet"><div><span>bash</span><a download="attention-10.sh" href="../commands/labs/attention/10.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>"$PHASE3/.venv/bin/python" - &lt;&lt;'PY'
+import hashlib
+import json
+import os
+from pathlib import Path
+import torch
+import transformers
+root = Path(os.environ["PHASE3"])
+print("torch", torch.__version__, "transformers", transformers.__version__)
+print("CPU teaching lane; MPS available:", torch.backends.mps.is_available())
+print("Model config:", json.loads((root / "model" / "config.json").read_text()))
+records = []
+for path in sorted((root / "model").iterdir()):
+    if path.is_file():
+        digest = hashlib.file_digest(path.open("rb"), "sha256").hexdigest()
+        records.append({"file": path.name, "bytes": path.stat().st_size, "sha256": digest})
+(root / "evidence" / "artifact-manifest.json").write_text(json.dumps(records, indent=2))
+print("Saved file identities. Import success does not yet prove model execution.")
+PY
+</code></pre></div></details>
 <p>The attention operation uses Q to form scores against K, normalizes those scores, and combines V. The output then passes through the rest of the decoder layers and the vocabulary projection to produce logits. For MHA, each query head has its own K/V head; MQA shares one K/V head; GQA shares K/V heads across groups of query heads. We will read the actual model's head counts rather than guessing its variant.</p>
 <p>The script uses eager attention, float32, CPU, one batch, and a short prompt. This favors inspectable tensors over speed. Q/K/V projection hooks show linear-projection outputs before head reshaping and positional transformations; the retained cache tensors show the state actually handed to subsequent steps.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>cat<span class="w"> </span>&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$PHASE3</span><span class="s2">/inspect_forward.py"</span><span class="w"> </span><span class="s">&lt;&lt;'PY'</span>
-<span class="s">import json</span>
-<span class="s">import os</span>
-<span class="s">from pathlib import Path</span>
-<span class="s">import torch</span>
-<span class="s">from transformers import AutoModelForCausalLM, AutoTokenizer</span>
+<details class="work-step"><summary>View code · bash · 11</summary><div class="snippet"><div><span>bash</span><a download="attention-11.sh" href="../commands/labs/attention/11.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>cat &gt; "$PHASE3/inspect_forward.py" &lt;&lt;'PY'
+import json
+import os
+from pathlib import Path
+import torch
+from transformers import AutoModelForCausalLM, AutoTokenizer
 
-<span class="s">root = Path(os.environ["PHASE3"])</span>
-<span class="s">torch.set_num_threads(4)</span>
-<span class="s">torch.manual_seed(7)</span>
-<span class="s">tokenizer = AutoTokenizer.from_pretrained(root / "model", local_files_only=True, trust_remote_code=False)</span>
-<span class="s">model = AutoModelForCausalLM.from_pretrained(</span>
-<span class="s">    root / "model", local_files_only=True, trust_remote_code=False,</span>
-<span class="s">    dtype=torch.float32, attn_implementation="eager").to("cpu").eval()</span>
-<span class="s">messages = [{"role": "user", "content": "The capital of France is"}]</span>
-<span class="s">input_ids = tokenizer.apply_chat_template(messages, tokenize=True, add_generation_prompt=True,</span>
-<span class="s">                                          return_tensors="pt", return_dict=False)</span>
-<span class="s">projection_shapes = {}</span>
-<span class="s">def capture(name):</span>
-<span class="s">    def hook(module, inputs, output):</span>
-<span class="s">        projection_shapes[name] = list(output.shape)</span>
-<span class="s">    return hook</span>
-<span class="s">attention = model.model.layers[0].self_attn</span>
-<span class="s">hooks = [getattr(attention, name).register_forward_hook(capture(name))</span>
-<span class="s">         for name in ("q_proj", "k_proj", "v_proj")]</span>
-<span class="s">with torch.inference_mode():</span>
-<span class="s">    output = model(input_ids=input_ids, use_cache=True,</span>
-<span class="s">                   output_hidden_states=True, output_attentions=True)</span>
-<span class="s">for hook in hooks:</span>
-<span class="s">    hook.remove()</span>
-<span class="s">probabilities = output.logits[0, -1].softmax(dim=-1)</span>
-<span class="s">values, indices = probabilities.topk(5)</span>
-<span class="s">top = [{"id": int(index), "text": tokenizer.decode([int(index)]), "probability": float(value)}</span>
-<span class="s">       for index, value in zip(indices, values)]</span>
-<span class="s">cache = output.past_key_values</span>
-<span class="s">first_layer = cache.layers[0]</span>
-<span class="s">summary = {</span>
-<span class="s">    "input_ids_shape": list(input_ids.shape), "logits_shape": list(output.logits.shape),</span>
-<span class="s">    "hidden_state_shape": list(output.hidden_states[-1].shape),</span>
-<span class="s">    "projection_shapes_before_head_reshape": projection_shapes,</span>
-<span class="s">    "first_layer_attention_shape": list(output.attentions[0].shape),</span>
-<span class="s">    "first_layer_K_shape": list(first_layer.keys.shape),</span>
-<span class="s">    "first_layer_V_shape": list(first_layer.values.shape),</span>
-<span class="s">    "query_heads": model.config.num_attention_heads,</span>
-<span class="s">    "kv_heads": model.config.num_key_value_heads,</span>
-<span class="s">    "layers": model.config.num_hidden_layers,</span>
-<span class="s">    "cache_prompt_length": cache.get_seq_length(), "top_next_tokens": top,</span>
-<span class="s">}</span>
-<span class="s">next_id = output.logits[:, -1, :].argmax(dim=-1, keepdim=True)</span>
-<span class="s">extended_ids = torch.cat([input_ids, next_id], dim=-1)</span>
-<span class="s">with torch.inference_mode():</span>
-<span class="s">    incremental = model(input_ids=next_id, past_key_values=cache,</span>
-<span class="s">                        attention_mask=torch.ones_like(extended_ids), use_cache=True)</span>
-<span class="s">    recomputed = model(input_ids=extended_ids, use_cache=False)</span>
-<span class="s">torch.testing.assert_close(incremental.logits[:, -1], recomputed.logits[:, -1], atol=1e-4, rtol=1e-4)</span>
-<span class="s">summary["cache_after_one_decode_forward"] = cache.get_seq_length()</span>
-<span class="s">summary["greedy_first_token"] = tokenizer.decode(next_id[0])</span>
-<span class="s">summary["cached_vs_full_last_logits_close"] = True</span>
-<span class="s">summary["parameter_tensor_bytes"] = sum(p.numel() * p.element_size() for p in model.parameters())</span>
-<span class="s">summary["live_logical_kv_tensor_bytes"] = sum(</span>
-<span class="s">    layer.keys.numel() * layer.keys.element_size() + layer.values.numel() * layer.values.element_size()</span>
-<span class="s">    for layer in cache.layers)</span>
-<span class="s">print(json.dumps(summary, indent=2))</span>
-<span class="s">(root / "evidence" / "forward-pass.json").write_text(json.dumps(summary, indent=2))</span>
-<span class="s">with torch.inference_mode():</span>
-<span class="s">    greedy = model.generate(input_ids, max_new_tokens=24, do_sample=False,</span>
-<span class="s">                            pad_token_id=tokenizer.eos_token_id)</span>
-<span class="s">    sampled = model.generate(input_ids, max_new_tokens=24, do_sample=True,</span>
-<span class="s">                             temperature=0.8, top_p=0.9, pad_token_id=tokenizer.eos_token_id)</span>
-<span class="s">print("GREEDY:", tokenizer.decode(greedy[0, input_ids.shape[1]:], skip_special_tokens=True))</span>
-<span class="s">print("SAMPLED:", tokenizer.decode(sampled[0, input_ids.shape[1]:], skip_special_tokens=True))</span>
-<span class="s">PY</span>
-<span class="s2">"</span><span class="nv">$PHASE3</span><span class="s2">/.venv/bin/python"</span><span class="w"> </span>-m<span class="w"> </span>py_compile<span class="w"> </span><span class="s2">"</span><span class="nv">$PHASE3</span><span class="s2">/inspect_forward.py"</span>
-<span class="s2">"</span><span class="nv">$PHASE3</span><span class="s2">/.venv/bin/python"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$PHASE3</span><span class="s2">/inspect_forward.py"</span>
-</code></pre></div>
+root = Path(os.environ["PHASE3"])
+torch.set_num_threads(4)
+torch.manual_seed(7)
+tokenizer = AutoTokenizer.from_pretrained(root / "model", local_files_only=True, trust_remote_code=False)
+model = AutoModelForCausalLM.from_pretrained(
+    root / "model", local_files_only=True, trust_remote_code=False,
+    dtype=torch.float32, attn_implementation="eager").to("cpu").eval()
+messages = [{"role": "user", "content": "The capital of France is"}]
+input_ids = tokenizer.apply_chat_template(messages, tokenize=True, add_generation_prompt=True,
+                                          return_tensors="pt", return_dict=False)
+projection_shapes = {}
+def capture(name):
+    def hook(module, inputs, output):
+        projection_shapes[name] = list(output.shape)
+    return hook
+attention = model.model.layers[0].self_attn
+hooks = [getattr(attention, name).register_forward_hook(capture(name))
+         for name in ("q_proj", "k_proj", "v_proj")]
+with torch.inference_mode():
+    output = model(input_ids=input_ids, use_cache=True,
+                   output_hidden_states=True, output_attentions=True)
+for hook in hooks:
+    hook.remove()
+probabilities = output.logits[0, -1].softmax(dim=-1)
+values, indices = probabilities.topk(5)
+top = [{"id": int(index), "text": tokenizer.decode([int(index)]), "probability": float(value)}
+       for index, value in zip(indices, values)]
+cache = output.past_key_values
+first_layer = cache.layers[0]
+summary = {
+    "input_ids_shape": list(input_ids.shape), "logits_shape": list(output.logits.shape),
+    "hidden_state_shape": list(output.hidden_states[-1].shape),
+    "projection_shapes_before_head_reshape": projection_shapes,
+    "first_layer_attention_shape": list(output.attentions[0].shape),
+    "first_layer_K_shape": list(first_layer.keys.shape),
+    "first_layer_V_shape": list(first_layer.values.shape),
+    "query_heads": model.config.num_attention_heads,
+    "kv_heads": model.config.num_key_value_heads,
+    "layers": model.config.num_hidden_layers,
+    "cache_prompt_length": cache.get_seq_length(), "top_next_tokens": top,
+}
+next_id = output.logits[:, -1, :].argmax(dim=-1, keepdim=True)
+extended_ids = torch.cat([input_ids, next_id], dim=-1)
+with torch.inference_mode():
+    incremental = model(input_ids=next_id, past_key_values=cache,
+                        attention_mask=torch.ones_like(extended_ids), use_cache=True)
+    recomputed = model(input_ids=extended_ids, use_cache=False)
+torch.testing.assert_close(incremental.logits[:, -1], recomputed.logits[:, -1], atol=1e-4, rtol=1e-4)
+summary["cache_after_one_decode_forward"] = cache.get_seq_length()
+summary["greedy_first_token"] = tokenizer.decode(next_id[0])
+summary["cached_vs_full_last_logits_close"] = True
+summary["parameter_tensor_bytes"] = sum(p.numel() * p.element_size() for p in model.parameters())
+summary["live_logical_kv_tensor_bytes"] = sum(
+    layer.keys.numel() * layer.keys.element_size() + layer.values.numel() * layer.values.element_size()
+    for layer in cache.layers)
+print(json.dumps(summary, indent=2))
+(root / "evidence" / "forward-pass.json").write_text(json.dumps(summary, indent=2))
+with torch.inference_mode():
+    greedy = model.generate(input_ids, max_new_tokens=24, do_sample=False,
+                            pad_token_id=tokenizer.eos_token_id)
+    sampled = model.generate(input_ids, max_new_tokens=24, do_sample=True,
+                             temperature=0.8, top_p=0.9, pad_token_id=tokenizer.eos_token_id)
+print("GREEDY:", tokenizer.decode(greedy[0, input_ids.shape[1]:], skip_special_tokens=True))
+print("SAMPLED:", tokenizer.decode(sampled[0, input_ids.shape[1]:], skip_special_tokens=True))
+PY
+"$PHASE3/.venv/bin/python" -m py_compile "$PHASE3/inspect_forward.py"
+"$PHASE3/.venv/bin/python" "$PHASE3/inspect_forward.py"
+</code></pre></div></details>
 <p>Expected relationships, rather than invented output numbers:</p>
 <ul>
 <li>Input IDs: <code>[batch, prompt_tokens]</code>.</li>
@@ -530,10 +530,10 @@ to exact lengths. These are controlled inputs to the real model, rather than
 an answer-quality test. It deliberately keeps selecting a fixed number of
 argmax tokens even if EOS occurs, so an early stop cannot change the workload.
 This stopping choice is for this computation experiment.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="nv">HF_HUB_OFFLINE</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="s2">"</span><span class="nv">$PHASE3</span><span class="s2">/.venv/bin/python"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span><span class="s2">"</span><span class="nv">$SR_BOOK</span><span class="s2">/assets/phase-03/time_prefill_decode.py"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--lab<span class="w"> </span><span class="s2">"</span><span class="nv">$PHASE3</span><span class="s2">"</span><span class="w"> </span>--repetitions<span class="w"> </span><span class="m">3</span>
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 12</summary><div class="snippet"><div><span>bash</span><a download="attention-12.sh" href="../commands/labs/attention/12.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>HF_HUB_OFFLINE=1 "$PHASE3/.venv/bin/python" \
+  "$SR_BOOK/assets/phase-03/time_prefill_decode.py" \
+  --lab "$PHASE3" --repetitions 3
+</code></pre></div></details>
 <p>The helper first performs one unmeasured warm-up trial for each of the four
 cases. Measured cases are interleaved across repetitions. Every trial begins
 with a fresh request cache; previous trials' K/V are not reused. Loaded model
@@ -561,13 +561,13 @@ selected token has not undergone another forward. This explains both the
 logical-memory counts and the number of measured later-token intervals.</p>
 <p>The helper passed source and syntax checks. Keep slow trials alongside fast ones. Reporting the median, minimum and maximum makes variability visible.</p>
 <h3 id="observed-timing-results-and-what-they-mean">Observed timing results and what they mean<a aria-label="Link to Observed timing results and what they mean" class="anchor" href="#observed-timing-results-and-what-they-mean">#</a></h3>
-<p>The <a href="../lab/inference-results/phase03/prefill-decode-timing.json">CPU timing record</a> is timestamped 16 December 2026, 19:03:46.663251 UTC. It contains four warm-ups and twelve measured trials, three per case, using float32 on four threads. An independent standard-library analysis recomputed all metric medians, minima and maxima from the raw trials and checked cache lengths and logical bytes. That analysis used the original measurements without a new timing run.</p>
+<p>The <a href="../code/files/lab/inference-results/phase03/prefill-decode-timing.json.html">CPU timing record</a> is timestamped 16 December 2026, 19:03:46.663251 UTC. It contains four warm-ups and twelve measured trials, three per case, using float32 on four threads. An independent standard-library analysis recomputed all metric medians, minima and maxima from the raw trials and checked cache lengths and logical bytes. That analysis used the original measurements without a new timing run.</p>
 <figure><a href="../lab/inference-learning-workbook/assets/phase-03/timing-results/timing-overview.png"><img alt="Observed first-token and total-local latency" loading="lazy" src="../lab/inference-learning-workbook/assets/phase-03/timing-results/timing-overview.png"/></a><figcaption>Observed first-token and total-local latency</figcaption></figure>
 <p>The figure uses medians; whiskers are the observed minimum and maximum across
 three trials, not confidence intervals. The two panels use separately labeled
-millisecond scales. <a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/assets/phase-03/timing-results/plot_timing.py">Plot source</a>,
+millisecond scales. <a href="../code/files/lab/inference-learning-workbook/assets/phase-03/timing-results/plot_timing.py.html">Plot source</a>,
 <a href="../lab/inference-learning-workbook/assets/phase-03/timing-results/timing-overview.svg">vector figure</a>, and the
-<a href="../lab/inference-learning-workbook/assets/phase-03/timing-results/observed-timings.json">preserved raw receipt</a>
+<a href="../code/files/lab/inference-learning-workbook/assets/phase-03/timing-results/observed-timings.json.html">preserved raw receipt</a>
 are maintained beside the image for later articles.</p>
 <p>Holding selected output at 8 tokens, increasing input from 64 to 256 changed
 median first-token-ready time from 37.87 to 74.95 ms, and total-local time from
@@ -616,7 +616,7 @@ This dataset is not a profile showing which component dominates elapsed time.</p
 <p>The plot uses the 32-output cases: 31 later decode forwards in each of three
 trials. Lines are the median at each output position and bands are the observed
 minimum and maximum, with all trials retained. Output position 1 came from
-prefill and is outside this plot. <a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/assets/phase-03/timing-results/plot_decode_steps.py">Plot source</a>
+prefill and is outside this plot. <a href="../code/files/lab/inference-learning-workbook/assets/phase-03/timing-results/plot_decode_steps.py.html">Plot source</a>
 and <a href="../lab/inference-learning-workbook/assets/phase-03/timing-results/decode-step-timings.svg">vector figure</a> are
 preserved with the same raw timing receipt. The PNG was visually inspected.</p>
 <p>Per-position medians range from 10.8865 to 12.9277 ms for the 64-token prompt,
@@ -636,20 +636,20 @@ This is different from claiming that attention cost is independent of context.
 Longer histories can make individual steps slower; hardware, kernels, caching
 and scheduling affect how that work appears in measured latency.</p>
 <h3 id="read-the-saved-request-timelines-after-completing-the-timing-run">Read the saved request timelines after completing the timing run<a aria-label="Link to Read the saved request timelines after completing the timing run" class="anchor" href="#read-the-saved-request-timelines-after-completing-the-timing-run">#</a></h3>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="s2">"</span><span class="nv">$PHASE3</span><span class="s2">/.venv/bin/python"</span><span class="w"> </span>-<span class="w"> </span><span class="s">&lt;&lt;'PY'</span>
-<span class="s">import json</span>
-<span class="s">import os</span>
-<span class="s">from pathlib import Path</span>
-<span class="s">receipt = json.loads((Path(os.environ["PHASE3"]) / "evidence" / "prefill-decode-timing.json").read_text())</span>
-<span class="s">for row in receipt["trials"]:</span>
-<span class="s">    if row["repetition"] == 0:</span>
-<span class="s">        times = row["ready_times_ms"]</span>
-<span class="s">        print(f'Input {row["prompt_tokens"]}, output {row["output_tokens"]}')</span>
-<span class="s">        print("First token ready at", round(times[0], 3), "milliseconds")</span>
-<span class="s">        print("First five later intervals in ms:", [round(b-a, 3) for a, b in zip(times, times[1:])][:5])</span>
-<span class="s">        print("Total local milliseconds:", round(row["total_local_ms"], 3))</span>
-<span class="s">PY</span>
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 13</summary><div class="snippet"><div><span>bash</span><a download="attention-13.sh" href="../commands/labs/attention/13.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>"$PHASE3/.venv/bin/python" - &lt;&lt;'PY'
+import json
+import os
+from pathlib import Path
+receipt = json.loads((Path(os.environ["PHASE3"]) / "evidence" / "prefill-decode-timing.json").read_text())
+for row in receipt["trials"]:
+    if row["repetition"] == 0:
+        times = row["ready_times_ms"]
+        print(f'Input {row["prompt_tokens"]}, output {row["output_tokens"]}')
+        print("First token ready at", round(times[0], 3), "milliseconds")
+        print("First five later intervals in ms:", [round(b-a, 3) for a, b in zip(times, times[1:])][:5])
+        print("Total local milliseconds:", round(row["total_local_ms"], 3))
+PY
+</code></pre></div></details>
 <p>These are local token-ready times. Client-visible first text includes other work
 such as request transport, server queues, tokenization and delivery. Do not label
 these measurements as an HTTP time-to-first-token benchmark. Hardware and the
@@ -676,10 +676,10 @@ still picks the largest score. The helper reports the scaled argmax rather
 than treating small floating-point tie behavior as a separate model failure.
 Temperature here acts on final vocabulary logits after the forward. Earlier
 attention softmax over token positions is a different operation inside layers.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="nv">HF_HUB_OFFLINE</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="s2">"</span><span class="nv">$PHASE3</span><span class="s2">/.venv/bin/python"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span><span class="s2">"</span><span class="nv">$SR_BOOK</span><span class="s2">/assets/phase-03/inspect_sampling.py"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--lab<span class="w"> </span><span class="s2">"</span><span class="nv">$PHASE3</span><span class="s2">"</span><span class="w"> </span>--draws<span class="w"> </span><span class="m">20</span><span class="w"> </span>--seed<span class="w"> </span><span class="m">123</span>
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 15</summary><div class="snippet"><div><span>bash</span><a download="attention-15.sh" href="../commands/labs/attention/15.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>HF_HUB_OFFLINE=1 "$PHASE3/.venv/bin/python" \
+  "$SR_BOOK/assets/phase-03/inspect_sampling.py" \
+  --lab "$PHASE3" --draws 20 --seed 123
+</code></pre></div></details>
 <p>The helper prints the greedy choice and, for each temperature, the five largest
 full-vocabulary probabilities plus counts from twenty independent draws. The
 five displayed entries do not filter the sampling pool: no additional top-k
@@ -698,7 +698,7 @@ and why different temperatures need not produce different tokens every time.</li
 this experiment repeatable in the pinned environment. It does not establish
 identical samples across library versions or hardware. Temperature does not
 retrain the weights or guarantee improved factual correctness.</p>
-<p>The helper saves <code>evidence/sampling-inspection.json</code>. The <a href="../lab/inference-results/phase03/sampling-inspection.json">17 December 2026 result</a>, recorded at 05:26:21.760893 UTC, shows one CPU float32 forward over 38 input tokens.
+<p>The helper saves <code>evidence/sampling-inspection.json</code>. The <a href="../code/files/lab/inference-results/phase03/sampling-inspection.json.html">17 December 2026 result</a>, recorded at 05:26:21.760893 UTC, shows one CPU float32 forward over 38 input tokens.
 The highest-scoring token remained <code>A</code> (ID 49) at every temperature.</p>
 <p>Observed probabilities and finite draw counts for <code>A</code> were:</p>
 <ul>
@@ -706,7 +706,7 @@ The highest-scoring token remained <code>A</code> (ID 49) at every temperature.<
 <li>T=1.0: probability 0.5552661, selected 14 of 20 times.</li>
 <li>T=1.5: probability 0.2928015, selected 8 of 20 times.</li>
 </ul>
-<p>A standard-library check compared all saved frequencies with the sampled IDs in the <a href="../lab/inference-learning-workbook/assets/phase-03/sampling-results/first-token-draws.json">archived result</a> without rerunning the model. The distribution became less concentrated as temperature rose. Twenty draws cannot establish accuracy or calibration.</p>
+<p>A standard-library check compared all saved frequencies with the sampled IDs in the <a href="../code/files/lab/inference-learning-workbook/assets/phase-03/sampling-results/first-token-draws.json.html">archived result</a> without rerunning the model. The distribution became less concentrated as temperature rose. Twenty draws cannot establish accuracy or calibration.</p>
 <h3 id="checkpoint-34b-sampled-tokens-become-new-input">Checkpoint 3.4b: sampled tokens become new input<a aria-label="Link to Checkpoint 3.4b: sampled tokens become new input" class="anchor" href="#checkpoint-34b-sampled-tokens-become-new-input">#</a></h3>
 <p>The previous experiment repeatedly chose one next token from fixed logits.
 A real continuation instead appends each selected token, then asks the model
@@ -726,10 +726,10 @@ continuations from the same prompt:</p>
 where applicable. After prefill, each selected token is fed into the next
 cached forward. No additional top-k or top-p filtering is used. The output
 limit is 24 newly selected tokens, with earlier EOS stopping enabled.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="nv">HF_HUB_OFFLINE</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="s2">"</span><span class="nv">$PHASE3</span><span class="s2">/.venv/bin/python"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span><span class="s2">"</span><span class="nv">$SR_BOOK</span><span class="s2">/assets/phase-03/generate_sampling.py"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--lab<span class="w"> </span><span class="s2">"</span><span class="nv">$PHASE3</span><span class="s2">"</span><span class="w"> </span>--max-new-tokens<span class="w"> </span><span class="m">24</span>
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 16</summary><div class="snippet"><div><span>bash</span><a download="attention-16.sh" href="../commands/labs/attention/16.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>HF_HUB_OFFLINE=1 "$PHASE3/.venv/bin/python" \
+  "$SR_BOOK/assets/phase-03/generate_sampling.py" \
+  --lab "$PHASE3" --max-new-tokens 24
+</code></pre></div></details>
 <p>The console shows the first six token pieces, decoded continuation, actual
 selected count and stop reason for each case. The full per-step selection
 probabilities, IDs and cache lengths are saved in evidence/sampled-generations.json.
@@ -741,10 +741,10 @@ the contexts have diverged. That is why we first held logits fixed in 3.4a.
 Reusing seed 123 also does not promise matching the previous twenty-draw
 experiment, whose sampling call shape and draw count differ. Seed scope is the
 pinned CPU stack, not universal cross-version or hardware reproducibility.</p>
-<p>The <a href="../lab/inference-results/phase03/sampled-generations.json">continuation record</a> is timestamped 17 December 2026, 12:47:32.077503 UTC. The review checked token IDs, counts, one-token cached inputs and cache lengths. All five runs selected
+<p>The <a href="../code/files/lab/inference-results/phase03/sampled-generations.json.html">continuation record</a> is timestamped 17 December 2026, 12:47:32.077503 UTC. The review checked token IDs, counts, one-token cached inputs and cache lengths. All five runs selected
 24 tokens and stopped at the cap. Each final cache held 61 processed positions
 for a 38-token prompt plus 24 selected outputs. The last selected token was
-not processed again. <a href="../lab/inference-learning-workbook/assets/phase-03/sampling-results/full-generations.json">Raw receipt</a>.</p>
+not processed again. <a href="../code/files/lab/inference-learning-workbook/assets/phase-03/sampling-results/full-generations.json.html">Raw receipt</a>.</p>
 <p>Relative to greedy token IDs, T=1/seed123 first diverged at output position 4,
 T=1/seed456 at position 8, T=0.5/seed123 at position 21, and T=1.5/seed123 at
 position 4. Thus the low-temperature run shared the first twenty greedy tokens
@@ -756,22 +756,22 @@ are not an answer-quality benchmark.</p>
 <p>The review used saved generations. The optional attention exercise and written explanation below are independent practice. One provenance check remains open. <code>tokenizer-identity.json</code> covers only the tokenizer and configuration files. The full current weight file hash has not been independently checked. Verify it before publication or strict model and engine comparisons. Preserve the working Phase 3 environment for later exercises.</p>
 <h2 id="a-small-attention-exercise-without-model-downloads">A small attention exercise, without model downloads<a aria-label="Link to A small attention exercise, without model downloads" class="anchor" href="#a-small-attention-exercise-without-model-downloads">#</a></h2>
 <p>This optional exercise checks the formula with tiny tensors. It does not simulate an entire trained model or an optimized attention kernel.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="s2">"</span><span class="nv">$PHASE3</span><span class="s2">/.venv/bin/python"</span><span class="w"> </span>-<span class="w"> </span><span class="s">&lt;&lt;'PY'</span>
-<span class="s">import torch</span>
-<span class="s">torch.manual_seed(7)</span>
-<span class="s">q, k, v = (torch.randn(1, 2, 4, 8) for _ in range(3))</span>
-<span class="s">scores = q @ k.transpose(-2, -1) / (q.shape[-1] ** 0.5)</span>
-<span class="s">future = torch.triu(torch.ones(4, 4, dtype=torch.bool), diagonal=1)</span>
-<span class="s">scores = scores.masked_fill(future, float("-inf"))</span>
-<span class="s">weights = scores.softmax(dim=-1)</span>
-<span class="s">output = weights @ v</span>
-<span class="s">print("Q/K/V:", q.shape, k.shape, v.shape)</span>
-<span class="s">print("Scores and attention weights:", scores.shape, weights.shape)</span>
-<span class="s">print("Output:", output.shape)</span>
-<span class="s">print("Attention row sums:", weights.sum(dim=-1))</span>
-<span class="s">print("First query weights:", weights[0, 0, 0])</span>
-<span class="s">PY</span>
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 17</summary><div class="snippet"><div><span>bash</span><a download="attention-17.sh" href="../commands/labs/attention/17.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>"$PHASE3/.venv/bin/python" - &lt;&lt;'PY'
+import torch
+torch.manual_seed(7)
+q, k, v = (torch.randn(1, 2, 4, 8) for _ in range(3))
+scores = q @ k.transpose(-2, -1) / (q.shape[-1] ** 0.5)
+future = torch.triu(torch.ones(4, 4, dtype=torch.bool), diagonal=1)
+scores = scores.masked_fill(future, float("-inf"))
+weights = scores.softmax(dim=-1)
+output = weights @ v
+print("Q/K/V:", q.shape, k.shape, v.shape)
+print("Scores and attention weights:", scores.shape, weights.shape)
+print("Output:", output.shape)
+print("Attention row sums:", weights.sum(dim=-1))
+print("First query weights:", weights[0, 0, 0])
+PY
+</code></pre></div></details>
 <p>Explain why the first causal query can attend only to itself, why the score matrix is square for this prefill example, and why a one-token decode query produces a different query-length dimension. Dropout, masking details, rotary positions, GQA head replication, and optimized kernels add implementation details that this toy omits.</p>
 <h2 id="troubleshooting-reset-and-evidence">Troubleshooting, reset, and evidence<a aria-label="Link to Troubleshooting, reset, and evidence" class="anchor" href="#troubleshooting-reset-and-evidence">#</a></h2>
 <ul>

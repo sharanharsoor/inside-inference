@@ -1,0 +1,11 @@
+{
+  "model": "auto",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Please explain this invoice."
+    }
+  ],
+  "stream": false,
+  "max_tokens": 32
+}

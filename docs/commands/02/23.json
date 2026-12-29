@@ -1,0 +1,11 @@
+{
+  "subject": {
+    "type": "choice",
+    "instructions": "Choose the primary subject needed to fulfill this request.",
+    "criteria": {
+      "computer science": "Programming, algorithms, data structures, or debugging software.",
+      "math": "Mathematical calculations, algebra, calculus, or proofs.",
+      "other": "A primary subject outside computer science and mathematics."
+    }
+  }
+}

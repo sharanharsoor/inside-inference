@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>pool_trial.py · Inside Inference</title><meta name="description" content="pool_trial.py · Code and data from Inside Inference"><meta name="author" content="Sharan Harsoor">
+<link rel="canonical" href="https://sharanharsoor.github.io/inside-inference/code/files/lab/inference-learning-workbook/assets/phase-09/pool_trial.py.html"><meta property="og:title" content="pool_trial.py · Inside Inference"><meta property="og:type" content="article"><meta property="og:description" content="pool_trial.py · Code and data from Inside Inference">
+<link rel="icon" href="../../../../../../theme/mark.svg"><link rel="preload" href="../../../../../../theme/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../../../theme/reader.css"><link rel="stylesheet" href="../../../../../../theme/code.css">
+<script defer src="../../../../../../theme/read.js"></script></head><body data-root="../../../../../../">
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast wide"><a class="brand" href="../../../../../../index.html"><img width="32" height="32" alt="" src="../../../../../../theme/mark.svg">Inside Inference</a><nav aria-label="Main"><a  href="../../../../../../index.html#chapters">Chapters</a><a  href="../../../../../../field-notes.html">Field notes</a><a  href="../../../../../../laboratory.html">Labs</a><a  href="../../../../../../about.html">About</a></nav>
+<div class="actions"><button data-search title="Search (⌘ K or Ctrl K)" aria-label="Search articles and labs" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg></button><a href="https://github.com/sharanharsoor/inside-inference" aria-label="GitHub repository" title="GitHub"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.45 11.45 0 0 0-3.62 22.31c.57.1.78-.25.78-.55v-2.12c-3.19.69-3.86-1.34-3.86-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.25.73-1.54-2.54-.28-5.22-1.27-5.22-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.15 1.17a11.2 11.2 0 0 1 5.73 0c2.18-1.48 3.14-1.17 3.14-1.17.63 1.58.24 2.74.12 3.03.73.8 1.18 1.82 1.18 3.07 0 4.4-2.68 5.37-5.23 5.65.41.35.78 1.06.78 2.14v3.11c0 .3.2.66.79.55A11.45 11.45 0 0 0 12 .8Z"/></svg></a></div></header>
+<main id="main"><article class="source-page"><nav><a href="#uses">Jump to examples using this file ↓</a></nav><div class="eyebrow">Complete file</div><h1>pool_trial.py</h1>
+            <p>lab/inference-learning-workbook/assets/phase-09/pool_trial.py · <a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/assets/phase-09/pool_trial.py">GitHub ↗</a></p><div class="snippet"><div><span>pool_trial.py</span><a href="../../../../../../lab/inference-learning-workbook/assets/phase-09/pool_trial.py" download="pool_trial.py">Download</a><button type="button" data-copy hidden>Copy</button></div><pre tabindex="0"><code>"""Send a real query following either no load or a verified queue on replica A or B."""
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime,timezone
+from pathlib import Path
+import http.client,json,subprocess,sys,time
+
+# Execute the load generator inside the common loopback namespace.
+inside=r'''
+import json,sys,time,urllib.request
+replicas={"a":"127.0.0.2:18001","b":"127.0.0.3:18002"}
+mode=sys.argv[1]
+opener=urllib.request.build_opener(urllib.request.ProxyHandler({}))
+if mode in replicas:
+    data=dict(model="lab-engine",prompt="Counting integers from one to a hundred in order\n1,2,3,",
+              stream=False,max_tokens=96,temperature=0,ignore_eos=True)
+    req=urllib.request.Request("http://"+replicas[mode]+"/v1/completions",json.dumps(data).encode(),
+                              {"Content-Type":"application/json"})
+    with opener.open(req,timeout=90) as r:
+        reply=json.load(r)
+        print(json.dumps(dict(code=r.status,usage=reply["usage"],id=reply["id"])))
+else:
+    snapshots={}
+    for k,addr in replicas.items():
+        with opener.open("http://"+addr+"/metrics",timeout=5) as r:
+            lines=r.read().decode().splitlines()
+        values={}
+        for field in ("num_requests_running","num_requests_waiting","request_success_total","generation_tokens_total"):
+            selected=[line.split("}")[1].split()[0] for line in lines if line.startswith("vllm:"+field+"{")]
+            assert selected
+            values[field]=sum(map(float,selected))
+        snapshots[addr]=values
+    print(json.dumps(snapshots))
+'''
+def local(task):
+    return json.loads(subprocess.check_output(["docker","exec","-i","pool9-host","python","-",task],
+        input=inside,text=True,timeout=115))
+def logs(*args):
+    return subprocess.run(["docker",*args],text=True,stdout=subprocess.PIPE,
+                           stderr=subprocess.STDOUT,check=True,timeout=10).stdout.splitlines()
+def probe():
+    payload=dict(model="auto",messages=[dict(role="user",content="Reply only with the word Blue.")],
+                 max_tokens=12,temperature=0,stream=False)
+    c=http.client.HTTPConnection("127.0.0.1",9199,timeout=60)
+    start=time.perf_counter()
+    try:
+        c.request("POST","/v1/chat/completions",json.dumps(payload),{"Content-type":"application/json"})
+        resp=c.getresponse()
+        data=json.loads(resp.read())
+        assert resp.status==200,(resp.status,data)
+        return dict(ms=round((time.perf_counter()-start)*1000,3),id=data["id"],model=data["model"],
+                    alias=resp.getheader("x-vsr-selected-model"),decision=resp.getheader("x-vsr-selected-decision"),
+                    path=resp.getheader("x-vsr-response-path"),usage=data["usage"],
+                    answer=data["choices"][0]["message"]["content"])
+    finally:
+        c.close()
+def joined(uid):
+    for _ in range(35):
+        incoming=[s for s in logs("exec","deep-lab-vllm-sr-envoy-container","tail","-n","25",
+                        "/var/log/envoy_access.log") if uid in s]
+        pool=[json.loads(s) for s in logs("logs","--tail","80","pool9-proxy") if uid in s and s.startswith("{")]
+        router=[json.loads(s) for s in logs("logs","--tail","350","deep-lab-vllm-sr-router-container")
+                if uid in s and '"msg":"routing_decision"' in s]
+        if len(incoming)==len(pool)==len(router)==1:
+            r=router[0]
+            return dict(front=incoming[0],router={k:r[k] for k in ("request_id","original_model","decision","selected_model","routing_latency_ms")},picker=pool[0])
+        time.sleep(.25)
+    raise RuntimeError("Could not join the three access records")
+addr={"a":"127.0.0.2:18001","b":"127.0.0.3:18002"}
+def trial(load):
+    before=local("snapshot")
+    assert all(x["num_requests_waiting"]==x["num_requests_running"]==0 for x in before.values())
+    with ThreadPoolExecutor(2) as ex:
+        futures=[ex.submit(local,load) for i in range(2)] if load else []
+        snap=before
+        if load:
+            for _ in range(25):
+                snap=local("snapshot")
+                if snap[addr[load]]["num_requests_waiting"]&gt;=1:
+                    break
+                time.sleep(.05)
+            else: raise RuntimeError("No live queue")
+        time.sleep(.35)
+        snap=local("snapshot")
+        answer=probe()
+        during=local("snapshot")
+        extra=[f.result() for f in futures]
+    time.sleep(.4)
+    after=local("snapshot")
+    uid=answer["id"].removeprefix("chatcmpl-")
+    trace=joined(uid)
+    chosen=trace["picker"]["upstream"]
+    print(load,snap,answer,trace["picker"],flush=True)
+    deltas={ep:int(after[ep]["request_success_total"]-before[ep]["request_success_total"]) for ep in before}
+    assert deltas=={ep:(2 if ep==addr.get(load) else 0)+int(ep==chosen) for ep in before},deltas
+    assert all(x["usage"]["completion_tokens"]==96 for x in extra)
+    assert trace["picker"]["target"]==chosen and trace["router"]["selected_model"]==answer["alias"]
+    assert answer["model"]=="lab-engine" and answer["path"]=="upstream"
+    return dict(load=load,before=before,queued=snap,after_answer=during,after=after,completed=deltas,
+                background=extra,answer=answer,trace=trace)
+if __name__=="__main__":
+    path=Path(sys.argv[1])
+    assert not path.exists()
+    record=dict(utc=datetime.now(timezone.utc).isoformat(),runtime="2 Qwen vLLM CPU replicas, SR v0.4.0, EPP v1.0.0, static discovery",runs=[])
+    for busy in [None,"a","b","a","b",None]:
+        record["runs"].append(trial(busy))
+        path.write_text(json.dumps(record,indent=2)+"\n")
+</code></pre></div>
+            <h2 id="uses">Where this file is used</h2><ul><li><a href="../../../../../../chapters/integration.html">The answer that never came back</a></li><li><a href="../../../../../09/04.html">Trace the reply to its replica</a></li><li><a href="../../../../../../lab/inference-learning-workbook/assets/phase-09/real-pool.html">One model, two replicas and two routing decisions</a></li></ul><p><a href="../../../../../../inside-inference-code.zip">Download all chapters’ code and data (ZIP)</a></p></article></main>
+<footer class="wide"><a class="brand" href="../../../../../../index.html"><img width="32" height="32" alt="" src="../../../../../../theme/mark.svg">Inside Inference</a><span>Written by <a href="https://github.com/sharanharsoor">Sharan Harsoor</a></span><a href="https://github.com/sharanharsoor/inside-inference/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="#main">Back to top ↑</a></footer>
+<dialog aria-label="Search"><form method="dialog"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg><input type="search" placeholder="Search chapters, notes and labs" aria-label="Search chapters, notes and labs" autocomplete="off"><button aria-label="Close search">Esc</button></form><div id="matches" aria-live="polite"></div></dialog>
+</body></html>

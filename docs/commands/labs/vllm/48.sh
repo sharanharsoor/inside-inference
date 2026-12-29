@@ -1,0 +1,6 @@
+v49="$ENGINE_LAB/.venv-metal313/lib/python3.13/site-packages/vllm"
+sed -n '51,63p' "$v49/entrypoints/openai/models/serving.py"
+sed -n '831,839p;980,991p' "$v49/v1/engine/async_llm.py"
+sed -n '1386,1389p' "$v49/v1/engine/core_client.py"
+sed -n '607,612p;731,737p' "$v49/v1/engine/core.py"
+sed -n '3284,3306p;3369,3379p;3391,3404p' "$v49/v1/core/sched/scheduler.py"

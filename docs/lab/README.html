@@ -14,10 +14,10 @@
     <div class="prose"><p><a href="../labs/experiments.html">Start with the experiment index</a> or <a href="../labs/the-request.html">follow the first request</a>. Keep the workbook and measurements side by side. An ordinary Markdown reader can open each chapter. For diagrams in code blocks choose a reader that supports Mermaid. You can inspect the measurements without a cloud account or a running engine.</p>
 <h2 id="verify-the-saved-results">Verify the saved results<a aria-label="Link to Verify the saved results" class="anchor" href="#verify-the-saved-results">#</a></h2>
 <p>Open a terminal in this folder. The first command reads saved data and checks the file manifest. It requires Python 3.10 or newer. The second rebuilds several measurements from log excerpts and runs two offline test suites using temporary copies. The third checks chapter links and parses shell examples with zsh. These checks do not download models or start services.</p>
-<div class="snippet"><div><span>bash</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>python3<span class="w"> </span>-B<span class="w"> </span>inference-learning-workbook/check_results.py
-python3<span class="w"> </span>-B<span class="w"> </span>inference-learning-workbook/rebuild_traces.py
-python3<span class="w"> </span>-B<span class="w"> </span>inference-learning-workbook/validate_workbook.py
-</code></pre></div>
+<details class="work-step"><summary>View code · bash · 01</summary><div class="snippet"><div><span>bash</span><a download="README-01.sh" href="../commands/lab/README/01.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>python3 -B inference-learning-workbook/check_results.py
+python3 -B inference-learning-workbook/rebuild_traces.py
+python3 -B inference-learning-workbook/validate_workbook.py
+</code></pre></div></details>
 <p>The manifest covers this public edition. Its five standalone diagrams and editable sources are adapted for offline use, and the SGLang installation reference has moved. The recorded measurements are unchanged. Editing your copy changes its checksums. Keep a clean copy for comparison. Offline checks verify evidence consistency. To make a new measurement use the chapter's live commands and a fresh lab directory.</p>
 <h2 id="what-is-here">What is here<a aria-label="Link to What is here" class="anchor" href="#what-is-here">#</a></h2>
 <ul>

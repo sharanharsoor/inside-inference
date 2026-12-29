@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The missing fiftieth token · Inside Inference</title><meta name="description" content="We gave a language model 38 tokens and watched it write 12 more. At the end we counted 50 tokens in the conversation and 49 in the model&#x27;s cache. Finding the missing one explains how an answer gets wr"><meta name="author" content="Sharan Harsoor">
-<link rel="canonical" href="https://sharanharsoor.github.io/inside-inference/chapters/attention.html"><meta property="og:title" content="The missing fiftieth token · Inside Inference"><meta property="og:type" content="article"><meta property="og:description" content="We gave a language model 38 tokens and watched it write 12 more. At the end we counted 50 tokens in the conversation and 49 in the model&#x27;s cache. Finding the missing one explains how an answer gets wr">
+<title>The missing fiftieth token · Inside Inference</title><meta name="description" content="We gave a language model 38 tokens and watched it write 12 more. Then we stopped the program and counted. There were 50 tokens in the conversation and 49 in the model&#x27;s cache. I thought we&#x27;d lost the "><meta name="author" content="Sharan Harsoor">
+<link rel="canonical" href="https://sharanharsoor.github.io/inside-inference/chapters/attention.html"><meta property="og:title" content="The missing fiftieth token · Inside Inference"><meta property="og:type" content="article"><meta property="og:description" content="We gave a language model 38 tokens and watched it write 12 more. Then we stopped the program and counted. There were 50 tokens in the conversation and 49 in the model&#x27;s cache. I thought we&#x27;d lost the ">
 <link rel="icon" href="../theme/mark.svg"><link rel="preload" href="../theme/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../theme/reader.css"><link rel="stylesheet" href="../theme/code.css">
 <script defer src="../theme/read.js"></script></head><body data-root="../">
@@ -9,89 +9,300 @@
 <header class="mast wide"><a class="brand" href="../index.html"><img width="32" height="32" alt="" src="../theme/mark.svg">Inside Inference</a><nav aria-label="Main"><a aria-current="page" href="../index.html#chapters">Chapters</a><a  href="../field-notes.html">Field notes</a><a  href="../laboratory.html">Labs</a><a  href="../about.html">About</a></nav>
 <div class="actions"><button data-search title="Search (⌘ K or Ctrl K)" aria-label="Search articles and labs" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg></button><a href="https://github.com/sharanharsoor/inside-inference" aria-label="GitHub repository" title="GitHub"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.45 11.45 0 0 0-3.62 22.31c.57.1.78-.25.78-.55v-2.12c-3.19.69-3.86-1.34-3.86-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.25.73-1.54-2.54-.28-5.22-1.27-5.22-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.15 1.17a11.2 11.2 0 0 1 5.73 0c2.18-1.48 3.14-1.17 3.14-1.17.63 1.58.24 2.74.12 3.03.73.8 1.18 1.82 1.18 3.07 0 4.4-2.68 5.37-5.23 5.65.41.35.78 1.06.78 2.14v3.11c0 .3.2.66.79.55A11.45 11.45 0 0 0 12 .8Z"/></svg></a></div></header>
 <main id="main"><article class="reading">
-    <header class="intro"><div class="eyebrow">Chapter 03 &nbsp; / &nbsp; Tokens &amp; attention</div><h1>The missing fiftieth token</h1><div class="lede"><p>We gave a language model 38 tokens and watched it write 12 more. At the end we counted 50 tokens in the conversation and 49 in the model's cache. Finding the missing one explains how an answer gets written.</p></div>
-    <div class="by">Sharan Harsoor &nbsp; · &nbsp; 7 min read · <a href="../labs/attention.html">Run the lab</a></div><details class="toc"><summary>In this article</summary><a href="#where-the-extra-thirty-tokens-came-from">Where the extra thirty tokens came from</a><a href="#how-the-letter-a-got-elected">How the letter A got elected</a><a href="#do-we-have-to-read-it-all-again">Do we have to read it all again?</a><a href="#what-the-model-writes-in-the-margin">What the model writes in the margin</a><a href="#read-the-shape-of-the-work">Read the shape of the work</a><a href="#two-waits-inside-one-answer">Two waits inside one answer</a></details></header>
+    <header class="intro"><div class="eyebrow">Chapter 03 &nbsp; / &nbsp; Tokens &amp; attention</div><h1>The missing fiftieth token</h1><div class="lede"><p>We gave a language model 38 tokens and watched it write 12 more. Then we stopped the program and counted. There were 50 tokens in the conversation and 49 in the model's cache. I thought we'd lost the last one.</p></div>
+    <div class="by">Sharan Harsoor &nbsp; · &nbsp; 27 min read · <a href="#run-the-experiments-yourself">Run the lab</a> · <a href="../inside-inference-code.zip" download>Code &amp; data (ZIP)</a></div><details class="toc"><summary>In this article</summary><a href="#stop-after-the-first-letter">Stop after the first letter</a><a href="#where-the-extra-thirty-tokens-came-from">Where the extra thirty tokens came from</a><a href="#how-the-letter-a-got-elected">How the letter A got elected</a><a href="#do-we-have-to-read-it-all-again">Do we have to read it all again?</a><a href="#what-the-model-writes-in-the-margin">What the model writes in the margin</a><a href="#nine-readers-three-sets-of-books">Nine readers, three sets of books</a><a href="#find-the-missing-position">Find the missing position</a><a href="#the-two-invoices-one-layer-deeper">The two invoices, one layer deeper</a><a href="#two-waits-inside-one-answer">Two waits inside one answer</a><a href="#what-if-the-first-letter-had-been-different">What if the first letter had been different?</a><a href="#run-the-experiments-yourself">Run the experiments yourself</a><a href="#someone-else-is-waiting">Someone else is waiting</a></details></header>
     <div class="prose">
-<h2 id="where-the-extra-thirty-tokens-came-from">Where the extra thirty tokens came from<a aria-label="Link to Where the extra thirty tokens came from" class="anchor" href="#where-the-extra-thirty-tokens-came-from">#</a></h2>
-<p>The whole user message was seven words long.</p>
+<h2 id="stop-after-the-first-letter">Stop after the first letter<a aria-label="Link to Stop after the first letter" class="anchor" href="#stop-after-the-first-letter">#</a></h2>
+<p>In <a href="model-selection.html">Chapter 2</a> we stood outside two tutoring rooms and watched the same question go through different doors. We could count how often a tutor was called. We could even mark the answer wrong. Between the question going in and the answer coming out, though, there was an entire lesson we couldn't see.</p>
+<p>Let's sit beside the smaller tutor, <a href="https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct">SmolLM2-135M-Instruct</a>. We'll run a copy directly on the CPU, where we can stop it as often as we like. Here's the question we brought with us.</p>
 <blockquote>
 <p>Explain how a hash table handles collisions.</p>
 </blockquote>
-<p>For this experiment we took SmolLM2-135M-Instruct out of the serving stack and ran it directly on a CPU. That let us stop between any two words, inspect the numbers, and even make the model do the same work twice in different ways.</p>
-<p>A <strong>tokenizer</strong> maps text to numbered pieces from a fixed vocabulary. This one encoded the sentence in eight pieces, including the final period. A space can belong to a word. An extra space can get a number of its own. The <a href="../lab/inference-results/phase03/tokenization.json">tokenizer trace</a> makes this easy to see.</p>
-<div class="snippet"><div><span>text</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>"hello world"     28120       905
-"Hello world"     19556       905
-"hello  world"    28120  216  905
+<p>Imagine I have a switch that cuts the power the moment the first letter appears. I throw the switch. On the screen is an <code>A</code>.</p>
+<p>How much of the rest of the answer did we interrupt? Was there already a sentence in memory, waiting for a program to reveal it one character at a time?</p>
+<p>Keep that picture in mind. We'll look at the actual object that came back from the model, then follow one letter into its next call. And before we leave, we'll bring back the two invoices from the shop. There really <em>is</em> some work we can safely share between them.</p>
+<p>You can follow the measurements here with nothing installed. Each <strong>View code</strong> link opens a separate page with the command, its source files and the data behind it. The short checks read the saved run using Python 3.9 or newer from the unpacked <a href="../inside-inference-code.zip">code and data</a> folder. To produce your own measurements, <a href="#run-the-experiments-yourself">run the CPU experiment</a> at the end.</p>
+<h2 id="where-the-extra-thirty-tokens-came-from">Where the extra thirty tokens came from<a aria-label="Link to Where the extra thirty tokens came from" class="anchor" href="#where-the-extra-thirty-tokens-came-from">#</a></h2>
+<p>Start with a pencil. How many words are in the question?</p>
+<p>I count seven. When I handed the same sentence to our <strong>tokenizer</strong>, the program that breaks text into numbered pieces, it gave me eight. When I asked it to prepare the sentence for a chat, it gave me <strong>38</strong>. The model hadn't even loaded yet.</p>
+<p>Let's try something small enough to catch the tokenizer in the act. Read the three greetings slowly. The last one has two spaces between the words.</p>
+<a class="view-code" href="../code/03/01.html" id="example-01">View code <span>Count the pieces of the chat</span></a>
+<div class="snippet" id="example-02"><div><span>Offline output</span><a aria-label="Source for this result. Count the pieces of the chat" href="../code/03/01.html">Source</a></div><pre tabindex="0"><code>HuggingFaceTB/SmolLM2-135M-Instruct
+'hello world'  2 tokens  [28120, 905]
+'Hello world'  2 tokens  [19556, 905]
+'hello  world'  3 tokens  [28120, 216, 905]
+'invoice 12345'  8 tokens  [9359, 9628, 216, 33, 34, 35, 36, 37]
+'发票 12345'  11 tokens  [12034, 235, 178, 115, 118, 216, 33, 34, 35, 36, 37]
+
+&lt;|im_start|&gt;system
+You are a helpful AI assistant named SmolLM, trained by Hugging Face&lt;|im_end|&gt;
+&lt;|im_start|&gt;user
+Explain how a hash table handles collisions.&lt;|im_end|&gt;
+&lt;|im_start|&gt;assistant
+
+Question 8   Formatted 38   Difference 30
 </code></pre></div>
-<p>The model was trained to continue a particular conversation format. A <a href="https://huggingface.co/docs/transformers/chat_templating">chat template</a> arranges the messages into that format. Here it added a default system message, markers around the turns, line breaks and the opening of the assistant's reply. Those additions brought the eight tokens to 38.</p>
-<p>Already there's a useful debugging trick. If two programs claim to have sent the same prompt, compare the token IDs that actually entered the model. The instruction printed in a chat window may account for a surprisingly small fraction of them.</p>
+<p>The number 28120 is the address of <code>hello</code> in this tokenizer's vocabulary. Change the first letter to a capital and you get 19556. The second number, 905, survives both changes. Decode 905 on its own and you get <code>' world'</code>, including the space on the left. When we added a second space, 216 took care of the extra one.</p>
+<p>Now look at the invoice number. Five digits took five tokens. The letters in <code>invoice</code> took two, <code>inv</code> and <code>oice</code>. The two characters in <code>发票</code> took five here. This tokenizer can represent a character with multiple pieces of its encoded bytes. A shorter line on the screen can cost more positions in a model. That's a reason to count with the tokenizer you plan to serve.</p>
+<p>In our question the period takes the eighth place. Where are the other thirty?</p>
+<p>Think of a play. Someone hands an actor a page with two lines of dialogue. The page also says <em>who speaks first</em>, <em>where the previous line ends</em> and <em>whose turn is next</em>. Leave those out and the actor has to guess whether to answer the question or carry on asking it.</p>
+<p>The <strong>chat template</strong> is the set of printing instructions for that page. Our application supplied one user message. The template supplied the default system message you saw above, the speakers' names and the turn markers. We also asked it to start an empty assistant turn. That's what <code>add_generation_prompt=True</code> does for <a href="https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct/blob/12fd25f77366fa6b3b4b768ec3050bf629380bac/tokenizer_config.json#L146">this template</a>. A different model can use <a href="https://huggingface.co/docs/transformers/chat_templating">different conventions</a>.</p>
+<figure><a href="../art/token-prompt.svg"><img alt="Read down the right column. The system turn, user header, closing markers and assistant cue contribute 21 + 3 + 2 + 4 positions. Our eight pieces fit between them." height="368" loading="lazy" src="../art/token-prompt.svg" width="600"/></a><figcaption>Read down the right column. The system turn, user header, closing markers and assistant cue contribute 21 + 3 + 2 + 4 positions. Our eight pieces fit between them.</figcaption></figure>
+<p>The last four IDs were 1, 520, 9531 and 198. I expected the last token to be the period in <code>collisions.</code> It was <strong>a newline after the word assistant</strong>. That's where the model stood when we asked what should come next.</p>
+<p>One useful check before comparing two model servers is to print their formatted prompts and compare the actual IDs. Here we turned the messages directly into IDs, then separately printed the template and tokenized that text without adding a second set of special tokens. The two lists matched all the way to 198.</p>
 <h2 id="how-the-letter-a-got-elected">How the letter A got elected<a aria-label="Link to How the letter A got elected" class="anchor" href="#how-the-letter-a-got-elected">#</a></h2>
-<p>A <strong>forward pass</strong> applies the model's learned numerical parameters, its weights, to the input. In this run each token ID selected an initial list of numbers. Thirty successive layers transformed those lists, combining information across the conversation and processing each position. At the end, the model produced scores called <strong>logits</strong>.</p>
-<p>The <a href="../lab/inference-results/phase03/first-forward.json">first pass</a> returned an array of shape <code>[1, 38, 49152]</code>. Read that as one conversation, 38 input positions, 49,152 possible next tokens at each position. Each row predicts what follows that point in the text. Only the last row looks out over the unfinished edge of the conversation.</p>
-<div class="snippet"><div><span>python</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code><span class="n">scores</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">logits</span><span class="p">[:,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="p">:]</span>
-<span class="n">next_id</span> <span class="o">=</span> <span class="n">scores</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">dim</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span> <span class="n">keepdim</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<p>Now we can load the weights. These are the numbers learned during training. We keep them fixed during this experiment. One trip through the model with our 38 IDs is a <strong>forward pass</strong>. We asked for one pass, with caching off, and stopped before feeding anything back.</p>
+<a class="view-code" href="../code/03/03.html" id="example-03">View code <span>Read the scores for the first token</span></a>
+<div class="snippet" id="example-04"><div><span>Offline output</span><a aria-label="Source for this result. Read the scores for the first token" href="../code/03/03.html">Source</a></div><pre tabindex="0"><code>Input [1, 38]   Logits [1, 38, 49152]   Last [49152]
+   ID  Token   Probability
+   49  'A'          55.53%
+37519  'Hash'       18.61%
+  788  'In'         16.53%
+ 2427  'When'        2.25%
+   56  'H'           2.15%
+Greedy choice 'A' (ID 49)
 </code></pre></div>
-<p>The <code>-1</code> selects the last position. The second line takes the ID with the largest score, a rule called <strong>greedy decoding</strong>. To see how close the race was we applied <em>softmax</em>, which turns the scores into positive weights summing to one. The leading candidates were <code>A</code> at 55.53%, <code>Hash</code> at 18.61% and <code>In</code> at 16.53%.</p>
-<p>Token 49, the letter A, won. That's a preference for how to begin a sentence. The model has yet to say anything about collisions.</p>
-<p>Processing the initial prompt is called <strong>prefill</strong>. We already have the scores for the first output token at the end of prefill. A second call is necessary when we want to find out what follows A.</p>
+<p>Read those brackets like the dimensions of a ledger. The first <code>1</code> means one conversation. It has 38 rows, one per input position. Across each row are 49,152 columns, one per possible token ID in this model's output vocabulary.</p>
+<p>What lives in a cell? A <strong>logit</strong>, a score the model gives one possible continuation. Each row answers a slightly different question. The row for <code>handles</code> has read up to and including <code>handles</code>. It can make a prediction about what comes after that word. We already have the next piece of the question, so that row isn't where we want to start writing the reply.</p>
+<p>The final row has seen the whole page, right through that newline. That's the row we take. In the <a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/assets/phase-03/first_forward.py#L35-L46">forward-pass experiment</a>, <code>[0, -1, :]</code> means the first conversation, its last position, and every column.</p>
+<figure><a href="../art/token-logits.svg"><img alt="Only the five largest probabilities from the newline's row are shown. The model also assigned probability to thousands of other continuations." height="371" loading="lazy" src="../art/token-logits.svg" width="600"/></a><figcaption>Only the five largest probabilities from the newline's row are shown. The model also assigned probability to thousands of other continuations.</figcaption></figure>
+<p><strong>Softmax</strong> turns those competing scores into positive shares that add up to one, apart from rounding. Exponentiate each score, then divide by the sum of all the exponentials. A common numerical trick is to subtract the largest score from every score first. The common factor cancels and the ratios stay the same.</p>
+<p>We chose the largest score. This is <strong>greedy decoding</strong>. It would have picked ID 49 even if we'd skipped softmax because the conversion preserves the ranking. We used probabilities to see how close the race was.</p>
+<p>The 55.53% belongs to one possible next token. It says nothing directly about the chances that the explanation of collisions will be correct.</p>
+<p>So what did our switch interrupt? The model returned numbers. Our program chose 49 and the tokenizer turned it into <code>A</code>. There was no finished paragraph for the program to uncover. Even the scores for the <em>second</em> piece of the answer still had to be computed with <code>A</code> in the input.</p>
 <h2 id="do-we-have-to-read-it-all-again">Do we have to read it all again?<a aria-label="Link to Do we have to read it all again?" class="anchor" href="#do-we-have-to-read-it-all-again">#</a></h2>
-<p>One perfectly serviceable way to continue is to append A to the input and run the model on all 39 tokens. It picks <code> hash</code>, including the space. Append that, run it on all 40 and get <code> table</code>. We kept going until the twelfth choice.</p>
-<div class="snippet"><div><span>text</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>A hash table, also known as a hash map or hash
-</code></pre></div>
-<p>The sentence stops awkwardly because we deliberately capped the run. Here is the bill for those twelve calls, measured in input positions.</p>
-<div class="snippet"><div><span>text</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>38 + 39 + 40 + ... + 49 = 12 × (38 + 49) / 2 = 522
-</code></pre></div>
-<p>That feels like a student starting a fresh set of reading notes every time they turn a page. To reuse the notes we need to know which ones stay valid when the next page arrives.</p>
+<p>We could take the 38 tokens, append <code>A</code>, send all 39 through the model and select the winner from the new last row. That gives us <code>' hash'</code>. Now append that too and send 40. This works. It's the <a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/assets/phase-03/greedy_decode.py#L30-L51">first decoder we wrote</a>.</p>
+<p>The word <strong>autoregressive</strong> describes that dependency. A choice we just made becomes part of the input for the next choice. We don't get to pick all twelve pieces independently from twelve rows of the original prompt.</p>
+<p>Try doing this on paper. Each time you finish a word, copy the entire page onto a fresh sheet before writing the next word. By the third sheet you might ask which parts of the work on your first sheet could possibly have changed.</p>
+<figure><a href="../art/token-ledger.svg"><img alt="Two runs choose the second piece. The upper run starts from 39 input IDs. The lower one brings back saved numbers for 38 positions and supplies just A." height="346" loading="lazy" src="../art/token-ledger.svg" width="600"/></a><figcaption>Two runs choose the second piece. The upper run starts from 39 input IDs. The lower one brings back saved numbers for 38 positions and supplies just A.</figcaption></figure>
+<p>There's a rule in this model that lets us answer that question. When a position reads the sequence, it can look at itself and at positions to its left. It can't look to its right. This is <strong>causal attention</strong>.</p>
+<figure><a href="../art/token-causal.svg"><img alt="Read across a row. Even when we process the complete phrase together, the row for A cannot consult hash or table. The first column groups all 38 prompt positions." height="360" loading="lazy" src="../art/token-causal.svg" width="600"/></a><figcaption>Read across a row. Even when we process the complete phrase together, the row for A cannot consult hash or table. The first column groups all 38 prompt positions.</figcaption></figure>
+<p>The rule applies even if we already know the entire prompt. We can calculate many rows together by hiding disallowed cells before softmax. This is the <strong>causal mask</strong>. It's how the initial read, called <strong>prefill</strong>, can process a whole page at once without letting an earlier row peek at a later one.</p>
+<p>When <code>A</code> arrives, the old newline still sees exactly what it saw before. So does every position before it. With this model in evaluation mode, the same weights, positions and preceding text give us the same old work to reuse, up to numerical precision. The question is which part to keep.</p>
 <h2 id="what-the-model-writes-in-the-margin">What the model writes in the margin<a aria-label="Link to What the model writes in the margin" class="anchor" href="#what-the-model-writes-in-the-margin">#</a></h2>
-<p>Inside each layer, <strong>attention</strong> lets one position draw on information from other positions. A useful picture is a stack of index cards. Each card has a label for finding it and some writing worth retrieving. A reader brings a question. Several cards might be relevant, each to a different degree.</p>
-<p>In the model, the question is a vector called a <strong>query</strong>. Each position contributes a <strong>key</strong> to compare with that query and a <strong>value</strong> carrying information to mix into the result. A vector here is simply an ordered list of numbers. The comparisons give us a weight for each visible position. For one attention head, a single parallel reader in the layer, the calculation looks like this.</p>
-<div class="snippet"><div><span>text</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>score[i]  = dot(query, key[i]) / sqrt(64)
-weight    = softmax(scores)
-result    = sum over i of weight[i] × value[i]
+<p>Suppose you walk into a library and ask, “Where do I find the explanation of collisions?” You carry a question. The catalog gives you something to match it against. The books contain the material you can take away.</p>
+<p>An <strong>attention head</strong> is one small computation that does all three jobs with lists of numbers called vectors. It makes a <strong>query</strong> (Q) for the position doing the looking, a <strong>key</strong> (K) for each position it might consult, and a <strong>value</strong> (V) containing information that position can contribute.</p>
+<p>The library picture breaks down in a useful way. You usually pick one book. An attention head can take a little from every visible position.</p>
+<h3 id="try-it-with-two-books">Try it with two books<a aria-label="Link to Try it with two books" class="anchor" href="#try-it-with-two-books">#</a></h3>
+<p>Suppose a query matches two keys. After scoring and normalizing, they get a quarter and three quarters of the weight. Look at just one coordinate in their value vectors. If the books offer 4 and 12 in that coordinate, the result is ¼ × 4 + ¾ × 12 = <strong>10</strong>.</p>
+<p>Now keep the same books and ask a different question. If the weights switch places, the result becomes ¾ × 4 + ¼ × 12 = <strong>6</strong>. We changed what we took away without rewriting either book.</p>
+<p>This is why the name <strong>KV cache</strong> can be confusing. K and V are the two things we save. We never needed a multiplication called K times V. The two multiplications in <a href="https://arxiv.org/pdf/1706.03762#page=4">scaled dot-product attention</a> do different jobs.</p>
+<ol>
+<li><strong>Q × Kᵀ</strong> compares a query with every visible key. Multiply corresponding coordinates and sum them. That gives a single score per key. The superscript T turns the rows of keys into columns so the products line up.</li>
+<li>Divide those scores by the square root of the head width, hide future positions and apply softmax across positions. Our width is 64, so we divide by 8. The scaling keeps a sum of many products from growing too large for a useful spread of weights.</li>
+<li><strong>Weights × V</strong> takes the weighted mixture we just calculated, once for each of the 64 coordinates.</li>
+</ol>
+<p>We've met softmax twice. Inside attention it distributes weight over <strong>positions we can read</strong>. At the very end of the model it gives probabilities for <strong>tokens we might write</strong>. A position that gets a lot of attention need never be copied into the reply.</p>
+<h3 id="follow-one-position-through-the-model">Follow one position through the model<a aria-label="Link to Follow one position through the model" class="anchor" href="#follow-one-position-through-the-model">#</a></h3>
+<p>Each ID first looks up a row of 576 learned numbers, its <strong>embedding</strong>. A layer receives a vector for each position. It adjusts the scale of the numbers, then uses three learned matrices to produce queries, keys and values. A projection is just such a change of coordinates, with the output width chosen by the model designer.</p>
+<p>Order matters. “The dog chased the cat” and “The cat chased the dog” have much the same inventory of words. This model uses <a href="https://arxiv.org/abs/2104.09864">rotary position embeddings</a>, often shortened to <strong>RoPE</strong>. It rotates pairs of coordinates in Q and K by angles that depend on position. Their dot product can then reflect the distance between the positions. In <a href="https://github.com/huggingface/transformers/blob/v5.17.0/src/transformers/models/llama/modeling_llama.py#L251-L280">this implementation</a>, the cache receives the rotated keys and the values. Once a query has produced its row, we can let it go.</p>
+<p>The layer combines the heads' results, projects them back to 576 numbers and adds that update to the incoming vector. Then a small neural network called the <strong>MLP</strong> transforms each position separately and contributes another update. Those additions, the <strong>residual connections</strong>, let the layer preserve what came in while adding what it learned. You can see both additions in <a href="https://github.com/huggingface/transformers/blob/v5.17.0/src/transformers/models/llama/modeling_llama.py#L305-L324">one decoder layer</a>.</p>
+<p>The updated vectors go into the next layer. This happens <a href="https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct/blob/12fd25f77366fa6b3b4b768ec3050bf629380bac/config.json">30 times</a>. Each layer keeps its own keys and values. After the last layer and a final normalization, <a href="https://github.com/huggingface/transformers/blob/v5.17.0/src/transformers/models/llama/modeling_llama.py#L467-L489">the output projection</a> turns each 576-number vector into that row of 49,152 scores.</p>
+<p>There's quite a bit of machinery between a newline and an <code>A</code>.</p>
+<h2 id="nine-readers-three-sets-of-books">Nine readers, three sets of books<a aria-label="Link to Nine readers, three sets of books" class="anchor" href="#nine-readers-three-sets-of-books">#</a></h2>
+<p>I put a hook on the first layer. A hook lets us record what enters or leaves a calculation without changing its result. We watched the entire prompt go through, then fed back the single ID for <code>A</code>. Read just the first two rows of numbers for now.</p>
+<a class="view-code" href="../code/03/05.html" id="example-05">View code <span>Inspect the attention shapes</span></a>
+<div class="snippet" id="example-06"><div><span>Offline output</span><a aria-label="Source for this result. Inspect the attention shapes" href="../code/03/05.html">Source</a></div><pre tabindex="0"><code>Layer 0   9 query heads   3 KV heads   64 values per head
+3 queries per shared key and value at each position
+
+              Prefill           After feeding 'A'
+Layer input   [1, 38, 576]      [1, 1, 576]
+Q projection  [1, 38, 576]      [1, 1, 576]
+K projection  [1, 38, 192]      [1, 1, 192]
+V projection  [1, 38, 192]      [1, 1, 192]
+Attention     [1, 9, 38, 38]    [1, 9, 1, 39]
+Cached K      [1, 3, 38, 64]    [1, 3, 39, 64]
+Cached V      [1, 3, 38, 64]    [1, 3, 39, 64]
 </code></pre></div>
-<p>The dot product multiplies matching entries and adds them up. The 64 is the width of each head in this model. The <a href="https://arxiv.org/pdf/1706.03762#page=4">original Transformer paper, section 3.2</a>, explains the scaling and the weighted sum.</p>
-<p>The crucial rule is <strong>causality</strong>. Each position may look at itself and earlier positions. Adding a word at the end can't change what an earlier position could see. With the same model and prefix we can retain the old keys and values at every layer. Tomorrow's query can compare itself with yesterday's keys. Yesterday's query has already done its job.</p>
-<p>That's the <strong>key-value cache</strong>, usually shortened to KV cache. It holds numerical state for continuing a sequence. A saved transcript could be used to rebuild it. A saved answer to a nearby question would be no help.</p>
-<h2 id="read-the-shape-of-the-work">Read the shape of the work<a aria-label="Link to Read the shape of the work" class="anchor" href="#read-the-shape-of-the-work">#</a></h2>
-<p>The <a href="../lab/inference-results/phase03/qkv-inspection.json">first-layer inspection</a> shows nine query heads sharing three sets of keys and values. Each group of three readers shares a card collection. This arrangement is called <a href="https://aclanthology.org/2023.emnlp-main.298/">grouped-query attention</a>. The <a href="https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct/blob/12fd25f77366fa6b3b4b768ec3050bf629380bac/config.json">checkpoint configuration</a> gives the layer and head counts.</p>
+<p>During prefill, one conversation had 38 fresh positions with 576 numbers apiece. On the second pass the layer saw one fresh position with 576 numbers. This is the beginning of <strong>decode</strong>, the part where we extend the answer with the help of what we kept.</p>
+<p>There's something odd about the widths. Q leaves its projection with 576 numbers. K and V get only 192 each. Did we throw two thirds of the work away?</p>
+<p>Split the widths into bundles of 64. We have room for nine query heads and three sets of keys and values. This arrangement is called <strong>grouped-query attention</strong>, or GQA.</p>
+<figure><a href="../art/token-heads.svg"><img alt="Follow the top row. At each visible position Q0, Q1 and Q2 all consult the same K0 and V0. Each query still computes its own scores and mixture." height="336" loading="lazy" src="../art/token-heads.svg" width="600"/></a><figcaption>Follow the top row. At each visible position Q0, Q1 and Q2 all consult the same K0 and V0. Each query still computes its own scores and mixture.</figcaption></figure>
+<p>This is part of how this checkpoint was trained. We're using the weights it has. There's no step in our loop where we compute nine separate key heads and discard six. An architecture with nine independent sets would have more freedom to learn different representations. Whether that improves an answer is an experiment involving trained models. <a href="https://aclanthology.org/2023.emnlp-main.298/">Ainslie and colleagues</a> found that models they adapted to GQA could approach the quality of multi-head attention in their evaluations.</p>
+<p>We <em>can</em> settle the space question with arithmetic. For one position we keep two kinds of vectors, at 30 layers, with three KV heads each, 64 numbers per head and four bytes per number because this run uses float32.</p>
+<p><strong>2 × 30 × 3 × 64 × 4 = 46,080 bytes, or 45 KiB per token.</strong></p>
+<p>With nine KV heads and everything else held equal we'd keep 135 KiB. With one shared KV head we'd keep 15 KiB. We're counting just the K and V tensors for one sequence. The weights, temporary calculations and memory reserved by the allocator have separate bills.</p>
+<h3 id="watch-three-queries-look-at-the-very-same-a">Watch three queries look at the very same A<a aria-label="Link to Watch three queries look at the very same A" class="anchor" href="#watch-three-queries-look-at-the-very-same-a">#</a></h3>
+<p>What if the three queries end up doing the same thing? Let's calculate their answers ourselves. We saved the actual keys and values they used, reconstructed the rotated queries and took a second measurement just before the output projection. The first table is the comparison. Leave the bottom four lines for a moment.</p>
+<a class="view-code" href="../code/03/07.html" id="example-07">View code <span>Rebuild the three mixtures and check call 13</span></a>
+<div class="snippet" id="example-08"><div><span>Offline output</span><a aria-label="Source for this result. Rebuild the three mixtures and check call 13" href="../code/03/07.html">Source</a></div><pre tabindex="0"><code>Call 2 reads 'A'. Prompt K and V unchanged in 30/30 layers.
+Layer 0, KV head 0, all 39 positions visible.
+Head   Dot at A    / 8   Weight at A    Mix[0]   Observed[0]
+   0     23.250   2.906      0.054826   0.002051      0.002051
+   1      8.995   1.124      0.026726   0.006967      0.006967
+   2     12.772   1.597      0.033319   0.007318      0.007318
+Max absolute error across 3 x 64 coordinates: 7.45e-09
+
+Call  Fed in   Cache before -&gt; after   Chosen    Text length
+   1  prompt            0 -&gt; 38     'A'              39
+   2  'A'              38 -&gt; 39     ' hash'          40
+  12  ' or'            48 -&gt; 49     ' hash'          50
+  13  ' hash'          49 -&gt; 50     ' table'         51
+</code></pre></div>
+<p>Pick the line for head 0. At the position occupied by <code>A</code>, the query's dot product with that position's key was 23.250. Divide by 8 and we get about 2.906. To turn it into a weight we need <strong>all 39 scores</strong>. The exponential of this one divided by the sum across all 39 gives 0.054826. About 5.5% of the mixture goes to <code>A</code> itself.</p>
+<p>Look at just the first coordinate of the value vector belonging to <code>A</code>. It was about −0.01235. Its contribution was therefore about −0.000677. The other 38 positions contributed about +0.002729 together. Add them using the unrounded values and the result is +0.002051, just what the model handed to its next projection.</p>
+<p>Now run a finger down the weight column. Head 1 gave the very same <code>A</code> about 2.7%. Head 2 gave it about 3.3%. The query changed, so the mix changed. We checked <strong>all 192 output coordinates</strong> for those three heads. The largest absolute difference was less than eight billionths. The <a href="https://github.com/sharanharsoor/inside-inference/blob/main/tools/attention_probe.py#L24-L63">calculation</a> uses the same order of operations as <a href="https://github.com/huggingface/transformers/blob/v5.17.0/src/transformers/models/llama/modeling_llama.py#L179-L213">this attention implementation</a>.</p>
+<p>Return to the row labelled <em>Attention</em> in the earlier table. During prefill each of nine heads had a 38 by 38 grid, with future positions masked. When <code>A</code> went in, each had a <strong>1 by 39</strong> strip. That little strip explains both the saving and the work we still have to do. We only made one new query per head. It still had to consult a growing collection of keys and values.</p>
+<p>We deliberately asked PyTorch for the straightforward implementation so we could inspect those weights. A fast GPU implementation can calculate the same attention operation without writing out the whole grid to GPU memory. <a href="https://arxiv.org/abs/2205.14135">FlashAttention</a> processes tiles and maintains the normalization as it goes. <a href="https://arxiv.org/abs/2603.05451">FlashAttention-4</a> revisits how to schedule this work for Blackwell GPUs. The temporary grid and the K and V vectors retained for the next call are two different memory costs.</p>
+<h2 id="find-the-missing-position">Find the missing position<a aria-label="Link to Find the missing position" class="anchor" href="#find-the-missing-position">#</a></h2>
+<p>Let's use the same model twice. On one path we'll feed it the entire growing conversation every time. On the other we'll pass the previous cache and only the pending token. Before looking at the totals, predict the second row. How many tokens should we feed to each path? How many should the second path have saved when it finishes?</p>
+<a class="view-code" href="../code/03/09.html" id="example-09">View code <span>Compare the two decoders</span></a>
+<div class="snippet" id="example-10"><div><span>Offline output</span><a aria-label="Source for this result. Compare the two decoders" href="../code/03/09.html">Source</a></div><pre tabindex="0"><code>Step  Full  Old KV  Fresh  KV after     ID  Chosen
+   1    38       0     38        38     49  'A'
+   2    39      38      1        39  15345  ' hash'
+   3    40      39      1        40   3252  ' table'
+   4    41      40      1        41     28  ','
+   5    42      41      1        42    597  ' also'
+   6    43      42      1        43   1343  ' known'
+   7    44      43      1        44    347  ' as'
+   8    45      44      1        45    253  ' a'
+   9    46      45      1        46  15345  ' hash'
+  10    47      46      1        47   4141  ' map'
+  11    48      47      1        48    355  ' or'
+  12    49      48      1        49  15345  ' hash'
+
+Full inputs 522   Fresh inputs 49   Prompt + output 50
+All 12 choices match. Largest absolute logit gap 7.34e-05
+A hash table, also known as a hash map or hash
+</code></pre></div>
+<p>Read row two across. <strong>Full 39</strong> belongs to the comparison run. <strong>Old KV 38</strong> and <strong>Fresh 1</strong> belong to the cached run. We know more than the length. Our <a href="https://github.com/sharanharsoor/inside-inference/blob/main/tools/attention_probe.py#L106-L165">extra measurement</a> compared the earlier keys and values before and after feeding <code>A</code>. The original 38 positions were unchanged in all 30 layers.</p>
+<p>Where is that cache running? Right here in the Python process. The model returns a Transformers cache object through <code>past_key_values</code>. The next call receives the object back. In this version the <a href="https://github.com/huggingface/transformers/blob/v5.17.0/src/transformers/models/llama/modeling_llama.py#L380-L413">model loop</a> tracks where the new positions begin and the <a href="https://github.com/huggingface/transformers/blob/v5.17.0/src/transformers/cache_utils.py#L129-L148">dynamic cache</a> appends keys and values. No database, model server or separate cache service was running this loop.</p>
+<p>The full path read 38 + 39 + … + 49 = <strong>522 input positions</strong>. The cached path read 38 + 11 = <strong>49 fresh positions</strong>. Both made twelve calls. Dividing 522 by 49 would tell us a ratio of positions. It would be a poor way to predict elapsed time, because positions can run together and different calls have different amounts of history to consult.</p>
+<p>There's a subtle trap in declaring the two runs equivalent. Two quite different distributions might both choose <code>A</code>. Our <a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/assets/phase-03/compare_kv_decode.py#L43-L81">comparison loop</a> checked all 49,152 final logits on every step, with absolute and relative tolerances of 0.0001. It also required identical winning IDs. Both checks passed at every step. Slightly different floating-point results can occur when the shapes of the matrix operations change.</p>
+<p>Now look at the very last line of the answer. It ends halfway through a thought.</p>
+<blockquote>
+<p>A hash table, also known as a hash map or hash</p>
+</blockquote>
+<p>We stopped at our limit of twelve choices. The model had just consumed <code>' or'</code>. It picked <code>' hash'</code> and we appended it to the text. <strong>We hadn't fed it back yet.</strong></p>
+<figure><a href="../art/token-pending.svg"><img alt="The cache records inputs that have passed through the layers. The letter or word on the right is available to the reader as soon as we choose it." height="354" loading="lazy" src="../art/token-pending.svg" width="600"/></a><figcaption>The cache records inputs that have passed through the layers. The letter or word on the right is available to the reader as soon as we choose it.</figcaption></figure>
+<p>I wanted to catch that last token entering the cache. So we went one call further. Look again at the bottom of the three-head experiment. Call 13 took <code>' hash'</code>, grew the cache from 49 to <strong>50</strong> and selected <code>' table'</code>. By then the text had 51 tokens. Our missing position had moved.</p>
+<p>That's the answer to the puzzle for this loop. The text counts what we've <em>chosen</em>. The cache covers what we've <em>processed</em>. A program that consumes the final choice before saving its state can end with different counts.</p>
+<h2 id="the-two-invoices-one-layer-deeper">The two invoices, one layer deeper<a aria-label="Link to The two invoices, one layer deeper" class="anchor" href="#the-two-invoices-one-layer-deeper">#</a></h2>
+<p>At the shop we got into trouble because we shared an answer. Now that we've seen what a model saves, let's ask a more careful question. Which calculations could the second invoice borrow from the first?</p>
+<blockquote>
+<p>What is the total on invoice number 17?</p>
+<p>What is the total on invoice number 18?</p>
+</blockquote>
+<p>Cover everything after the first digit with your hand. Until you uncover the 7 or the 8, you're reading the same thing. The model is too. So far, so good. Now look at the question marks. Same symbol, same position. Could we borrow those too?</p>
+<figure><a href="../art/token-fork.svg"><img alt="The two formatted prompts agree through the digit 1. The question mark comes after the first difference. We measured it separately at each layer." height="348" loading="lazy" src="../art/token-fork.svg" width="600"/></a><figcaption>The two formatted prompts agree through the digit 1. The question mark comes after the first difference. We measured it separately at each layer.</figcaption></figure>
+<p>We ran both formatted questions independently. Then we took the first cache, cut it back to the common beginning, or <strong>prefix</strong>, and sent just the remaining pieces of the second question. We waited to see whether the final scores agreed with a completely fresh read of invoice 18.</p>
+<a class="view-code" href="../code/03/11.html" id="example-11">View code <span>Check the question marks layer by layer</span></a>
+<div class="snippet" id="example-12"><div><span>Offline output</span><a aria-label="Source for this result. Check the question marks layer by layer" href="../code/03/11.html">Source</a></div><pre tabindex="0"><code>Each chat: 41 tokens. Shared prefix: 33. Fresh suffix: 8.
+First difference at index 33: '7' (ID 39) vs '8' (ID 40).
+Identical prefix K and V in 30 layers.
+Same '?' at index 34, maximum absolute differences:
+Layer          K          V
+    0   0.000000   0.000000
+    1   0.016628   0.005531
+   29   0.114781   0.156748
+Invoice 18 top ID: full 504, reused 504.
+49,152 final logits close. Max difference 4.77e-05.
+</code></pre></div>
+<p>Each formatted question occupied 41 positions. The first 33 matched exactly. The trace counts from zero, so index 33 means the 34th token. That's the digit. The eight positions to recompute were the new digit, the question mark, the end marker, a newline and the four pieces of the assistant cue.</p>
+<p>The model numbers its layers from zero. At the entrance to layer 0, both question marks have the same embedding and position. We measured identical keys and values there. Inside that layer, though, the question mark gets to look left. One copy sees a 7 and the other sees an 8. By the time the two vectors enter <strong>layer 1</strong>, even the keys and values for that apparently unchanged punctuation differ.</p>
+<p>Think back to the play. The line “Really?” is identical on paper whether the previous line was “You've won” or “You've been fired.” By the second reading, the actor delivers it differently.</p>
+<p>Our <a href="https://github.com/sharanharsoor/inside-inference/blob/main/tools/prefix_probe.py#L102-L132">prefix experiment</a> reused the first 33 positions and recalculated all eight remaining ones. The scores agreed within tolerance across the entire vocabulary. Neither path was asked to supply an invoice amount. The shop still needs its ledger.</p>
+<p>This is a useful place to separate three meanings of <em>remembering</em>.</p>
 <div class="table" tabindex="0"><table>
 <thead>
 <tr>
-<th>First layer</th>
-<th style="text-align:right">Prompt pass</th>
-<th style="text-align:right">Next pass with A</th>
+<th>What comes back?</th>
+<th>What can we do with it?</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Fresh positions</td>
-<td style="text-align:right">38</td>
-<td style="text-align:right">1</td>
+<td>A stored turn from <a href="semantic-router.html">Chapter 1</a></td>
+<td>Retrieve what the customer and assistant said.</td>
 </tr>
 <tr>
-<td>Cached positions after the pass</td>
-<td style="text-align:right">38</td>
-<td style="text-align:right">39</td>
+<td>An answer from <a href="model-selection.html">Chapter 2</a></td>
+<td>Skip a backend call if the reply is still appropriate.</td>
 </tr>
 <tr>
-<td>Attention weights per query head</td>
-<td style="text-align:right">38 × 38</td>
-<td style="text-align:right">1 × 39</td>
+<td>Keys and values for a matching prefix</td>
+<td>Continue computation from that point and make a fresh choice.</td>
 </tr>
 </tbody>
 </table></div>
-<p>That last cell is the heart of the experiment. During <strong>decode</strong>, the phase that extends the answer, we fed in one new token. Each new query still had 39 keys to consider. As the answer grows, so does the collection it can consult. <a href="https://huggingface.co/docs/transformers/cache_explanation">The Transformers cache guide</a> shows how an implementation appends that state.</p>
-<p>We ran the <a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/assets/phase-03/compare_kv_decode.py">two paths side by side</a> using the same CPU model and 32-bit floating-point numbers. At each step the program compared the last row of scores with absolute and relative tolerances of 0.0001, then checked the winning IDs for exact equality. Both checks <a href="../lab/inference-results/phase03/kv-decode-comparison.json">passed at all twelve steps</a>.</p>
-<div class="snippet"><div><span>text</span><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>Fresh positions with KV = 38 + 11 × 1 = 49
-Conversation length     = 38 + 12     = 50
-</code></pre></div>
-<p>There's our missing token. The twelfth call consumed the eleventh choice, <code> or</code>, and predicted <code> hash</code>. We stopped before feeding that final choice back in. Both paths made twelve calls. The difference between 522 and 49 measures how many positions went into those calls. Dividing those numbers won't tell us the speedup.</p>
+<h3 id="what-if-the-same-document-moves">What if the same document moves?<a aria-label="Link to What if the same document moves?" class="anchor" href="#what-if-the-same-document-moves">#</a></h3>
+<p>A search application might put the same ten-page manual after a different customer question on every request. The manual is identical. Its left context has changed. Our question mark is the smallest version of that problem.</p>
+<p><a href="https://arxiv.org/abs/2405.16444">CacheBlend</a> explores recomputing selected parts of cached passages so the passages can influence one another. Two 2026 preprints suggest useful tests before adopting that idea. <a href="https://arxiv.org/abs/2610.13060">KV-Repurpose</a> reports that straightforward reuse held up better on some single-document tasks than on reasoning across documents. <a href="https://arxiv.org/abs/2610.05833">Request Order Matters</a> found that, under selective recomputation in a rolling document workload, the answer to a fixed prompt could depend on which requests came before it.</p>
+<p>There's an experiment here that should sound familiar. In Chapter 2 we changed which invoice came first. For a system that reuses passages, try the same reversal, hold the final prompt fixed, and compare both runs with a clean prefill. Measure the answer as well as the time saved. Our exact-prefix check establishes agreement for this pair of prompts. It doesn't settle what happens when a document moves.</p>
 <h2 id="two-waits-inside-one-answer">Two waits inside one answer<a aria-label="Link to Two waits inside one answer" class="anchor" href="#two-waits-inside-one-answer">#</a></h2>
-<p>For timing we used <a href="../lab/inference-results/phase03/prefill-decode-timing.json">four controlled workloads</a> with repeated text cut to exact token lengths. We warmed up each case, used four CPU threads and timed three repetitions with early stopping disabled.</p>
-<figure><a href="../lab/inference-learning-workbook/assets/phase-03/timing-results/timing-overview.png"><img alt="Median time until the first and final tokens were ready for 64 or 256 input tokens and 8 or 32 output tokens. Whiskers show the three trials' range." loading="lazy" src="../lab/inference-learning-workbook/assets/phase-03/timing-results/timing-overview.png"/></a><figcaption>Median time until the first and final tokens were ready for 64 or 256 input tokens and 8 or 32 output tokens. Whiskers show the three trials' range.</figcaption></figure>
-<p>Hold the output at 32 tokens. Increasing the input from 64 to 256 moved median prefill time from 38.41 to 74.63 milliseconds. The median of the trials' average decode times moved from 11.67 to 13.31 milliseconds per pass. That smaller increase is consistent with one new query reading a longer history. Two prompt lengths and three trials apiece give us little basis for predicting the next machine's timings.</p>
-<p>There's another source of variation. A model can <a href="https://huggingface.co/blog/how-to-generate">sample from the distribution</a> instead of taking the largest score. Dividing the scores by a positive <strong>temperature</strong> below one sharpens that distribution. At 0.5 the <a href="../lab/inference-results/phase03/sampling-inspection.json">probability of A</a> rose to 83.03%. Each sampled choice becomes the next input, so <a href="../lab/inference-results/phase03/sampled-generations.json">two runs</a> can start with “A hash table” and disagree by the very next token.</p>
-<p>Everything on the chart happens inside one program. The student still has to wait for the server to schedule the work and deliver text. Suppose the first student is midway through a long answer when a second student sends vLLM a short question. Does the second student have to wait for the first one to finish?</p>
+<p>If a model only processes one fresh token at a time after prefill, should writing the next word take the same time for a ten-word note and a thousand-word letter?</p>
+<p>Picture a librarian writing one new catalog card, then consulting every card already on the desk. Writing the card is a fixed amount of work. Looking through the collection is a different matter. Our 1 by 39 attention strip would be 1 by 1,001 after a thousand prompt tokens and one new input. The numbers haven't become bigger. There are <strong>more numbers to read and combine</strong>.</p>
+<p>Let's change one thing at a time. We repeated the same sentence and cut its token IDs to exact lengths, leaving the chat template out. We kept the model loaded, used four CPU threads, warmed up each case once and timed three trials. We disabled early stopping so each run would make the requested number of choices, even if the model picked an end marker.</p>
+<a class="view-code" href="../code/03/13.html" id="example-13">View code <span>Compare four measured workloads</span></a>
+<div class="snippet" id="example-14"><div><span>Offline output</span><a aria-label="Source for this result. Compare four measured workloads" href="../code/03/13.html">Source</a></div><pre tabindex="0"><code>CPU   4 threads   3 timed trials per row
+Medians in ms. Decode is the mean per forward within a trial.
+Input  Output  Prefill  First ready  Decode   Total
+   64       8    37.82        37.87   11.64  119.79
+  256       8    74.90        74.95   13.72  171.58
+   64      32    38.41        38.46   11.67  402.45
+  256      32    74.63        74.68   13.31  488.72
+</code></pre></div>
+<p>Start with the <strong>last row</strong>. Follow one answer from left to right.</p>
+<ul>
+<li><strong>Prefill, 74.63 ms.</strong> Process the 256 input positions in one forward pass and populate the cache. The final scores for the first choice are already available.</li>
+<li><strong>First ready, 74.68 ms.</strong> The timer still starts at the beginning of prefill. We've now selected the first token. These two clocks overlap. Adding them would charge for the prompt twice.</li>
+<li><strong>Decode, 13.31 ms.</strong> There are 31 further model calls to reach 32 choices. We measured just those forward passes, averaged them within each trial and took the middle of the three averages.</li>
+<li><strong>Total, 488.72 ms.</strong> This clock includes the surrounding Python loop and token choices. It stops after the last choice. Separate medians and an average aren't required to add up exactly.</li>
+</ul>
+<figure><a href="../art/token-clocks.svg"><img alt="The left dot is when we could show the first token. The right dot is when we had the answer. The thin end marks span the three trials. Follow the two long rows to see the cost of 31 sequential steps." height="391" loading="lazy" src="../art/token-clocks.svg" width="600"/></a><figcaption>The left dot is when we could show the first token. The right dot is when we had the answer. The thin end marks span the three trials. Follow the two long rows to see the cost of 31 sequential steps.</figcaption></figure>
+<p>Compare the bottom two rows. Quadrupling the input moved prefill from 38.41 to 74.63 ms. Decode moved from 11.67 to 13.31 ms per forward. A lot of the work for a fresh position, including the projections and the MLP, has the same shape either way. The longer attention strip gives us a reason to expect some extra work. Two lengths on one CPU can't establish a general timing curve.</p>
+<p>Now compare the two 64-token inputs. The first token appeared at about 38 ms both times. Asking for 24 more choices moved the finish from about 120 to 402 ms. The model could read many known positions together. With our decoder each new choice had to wait for the one before it.</p>
+<p>A second <a href="../code/files/examples/tokens/repeated-timing.json.html">run in a fresh environment</a> finished the 256-in, 32-out case in a median of 439.31 ms. The token counts still matched. That's why I'd check the counts first when reproducing this experiment. Loading weights, waiting in a server queue, sending over a network and rendering text in a client all sit outside our <a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/assets/phase-03/time_prefill_decode.py#L46-L85">timing loop</a>. A user's <strong>time to first token</strong>, or TTFT, can include quite a bit more.</p>
+<h2 id="what-if-the-first-letter-had-been-different">What if the first letter had been different?<a aria-label="Link to What if the first letter had been different?" class="anchor" href="#what-if-the-first-letter-had-been-different">#</a></h2>
+<p>We keep saying the model <em>chose</em> <code>A</code>. By now we can be more precise. The model produced scores. We supplied the rule that chose the token. Let's keep the same row of scores and change only that rule.</p>
+<p>Imagine writing the candidate IDs on raffle tickets in proportion to their probabilities. Now draw a ticket instead of always giving the prize to the biggest pile. That's <strong>sampling</strong>. A positive <strong>temperature</strong> divides the scores before softmax. At 0.5 we double the gaps between scores, concentrating tickets in the larger piles. At 1.5 we narrow the gaps. The leading candidate keeps its rank.</p>
+<p>The first experiment draws a ticket, puts it back and draws again from that <em>same first row</em>. The second writes 24 pieces, feeding each choice back into the next call. Watch for the fourth piece.</p>
+<a class="view-code" href="../code/03/15.html" id="example-15">View code <span>Replay the two sampling experiments</span></a>
+<div class="snippet" id="example-16"><div><span>Offline output</span><a aria-label="Source for this result. Replay the two sampling experiments" href="../code/03/15.html">Source</a></div><pre tabindex="0"><code>First token only, reset seed 123 per temperature
+Temp   P(A)     A draws  Distinct IDs
+ 0.5   83.03%   19/20       2
+ 1.0   55.53%   14/20       3
+ 1.5   29.28%    8/20      11
+
+T = 1.0, shared output 'A hash table'
+Seed 123   Choice 4   ID 365   ' ('
+A hash table (or Hash index) is a dynamic array of hash tables
+that uses a process called heapsort to
+Seed 456   Choice 4   ID 28   ','
+A hash table, also known as an unordered collection, is designed
+to store a large number of unique data items in
+</code></pre></div>
+<p>At temperature 1, <code>A</code> had 55.53% of the probability and won 14 of 20 draws. A probability describes the drawing procedure. Twenty draws needn't match those proportions exactly.</p>
+<p>Below that table the two generations start with the same three pieces, <code>A hash table</code>. One draws an opening parenthesis with a leading space and the other a comma. Now the histories differ. Each future query can read a different fourth position. The seed sets the starting state of the random number generator, which helps us repeat the experiment with the same software and hardware.</p>
+<p>Did you notice <em>heapsort</em> in the first answer? Heapsort is a sorting algorithm. In a hash table, two keys can land in the same bucket. A table might keep both entries in that bucket and compare keys, or it might probe for another slot. Neither explanation requires heapsort. We just reproduced an error perfectly.</p>
+<p>Even <a href="../code/files/lab/inference-results/phase03/greedy-decode.json.html">the longer greedy answer</a> claims that the hash function generates a unique index for each key. That's precisely the guarantee that would have prevented this collision. We can verify the cache, reproduce the tokens and still need the kind of answer check we used in the tutoring rooms.</p>
+<p>For a larger experiment, <a href="https://arxiv.org/abs/2611.22148">Long-Context Generation Is a Sampling Problem</a> compares sampling policies across 29 models. The authors study how limiting the candidates available for a draw affects long generations at high temperature. Our small experiment leaves the whole vocabulary available. If you compare two servers, record whether they keep only the top few choices or cut the list at a cumulative probability. Matching the temperature alone leaves room for different answers.</p>
+<h2 id="run-the-experiments-yourself">Run the experiments yourself<a aria-label="Link to Run the experiments yourself" class="anchor" href="#run-the-experiments-yourself">#</a></h2>
+<p>There are two ways in. To check the tables, unpack <a href="../inside-inference-code.zip">the code and data</a>, open a terminal inside <code>inside-inference</code> and use the short commands beside each result. They read local JSON. You can run those checks in any order.</p>
+<p>To actually make the model choose tokens, start here in the same folder. I ran these steps on an Apple M4 Pro using the CPU, Python 3.12, PyTorch 2.12.1 and Transformers 5.17.0. You'll need <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a>, a Bash or Zsh terminal and internet access for the setup. No model account or running gateway was needed. Keep one terminal open so the paths carry over.</p>
+<h3 id="prepare-a-place-for-the-new-run">Prepare a place for the new run<a aria-label="Link to Prepare a place for the new run" class="anchor" href="#prepare-a-place-for-the-new-run">#</a></h3>
+<p>This creates a fresh temporary directory, prints its name and installs the pinned CPU environment there. Keep that path if you want to examine the raw JSON later. Our saved runs stay untouched.</p>
+<a class="view-code" href="../code/03/17.html" id="example-17">View code <span>Create the CPU environment</span></a>
+<p>Download just the tokenizer and its configuration at the pinned revision. The inspection writes <code>tokenization.json</code>. Later experiments read it to make sure they are starting with the same prompt. Stop here if the counts differ from 8 and 38.</p>
+<a class="view-code" href="../code/03/18.html" id="example-18">View code <span>Download and verify the tokenizer</span></a>
+<h3 id="load-the-model-and-stop-at-a">Load the model and stop at A<a aria-label="Link to Load the model and stop at A" class="anchor" href="#load-the-model-and-stop-at-a">#</a></h3>
+<p>Now fetch the matching <a href="https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct/tree/12fd25f77366fa6b3b4b768ec3050bf629380bac">weight file</a>, about 269 MB. The address is fixed to the same revision as the tokenizer. After this download we can stay offline for the remaining commands. The first pass should end with greedy ID 49.</p>
+<a class="view-code" href="../code/03/19.html" id="example-19">View code <span>Download the weights and run one pass</span></a>
+<h3 id="catch-the-fiftieth-token">Catch the fiftieth token<a aria-label="Link to Catch the fiftieth token" class="anchor" href="#catch-the-fiftieth-token">#</a></h3>
+<p>Run a longer greedy control, then compare the first twelve choices with and without a cache. The next two programs inspect the projections and take the one extra step that resolves the puzzle. Look for the pair of totals 522 and 49, then the cache growing from 49 to 50.</p>
+<a class="view-code" href="../code/03/20.html" id="example-20">View code <span>Compare decoders and inspect call 13</span></a>
+<h3 id="put-the-invoices-back-on-the-counter">Put the invoices back on the counter<a aria-label="Link to Put the invoices back on the counter" class="anchor" href="#put-the-invoices-back-on-the-counter">#</a></h3>
+<p>This compares two full reads against a third pass that carries the first 33 positions over. The <a href="https://github.com/huggingface/transformers/blob/v5.17.0/src/transformers/cache_utils.py#L167-L189">cache crop operation</a> removes the last eight positions from the first cache before the second suffix goes in. Check the question mark at layers 0 and 1.</p>
+<a class="view-code" href="../code/03/21.html" id="example-21">View code <span>Reuse 33 positions for invoice 18</span></a>
+<h3 id="start-the-clocks-and-change-the-draw">Start the clocks and change the draw<a aria-label="Link to Start the clocks and change the draw" class="anchor" href="#start-the-clocks-and-change-the-draw">#</a></h3>
+<p>Run the timing experiment when the machine is quiet. Then inspect one fixed distribution and generate continuations with different seeds. The final command lists your own measurements. To see where a run diverged, compare the prompt IDs first, then the first differing choice, then the timings.</p>
+<a class="view-code" href="../code/03/22.html" id="example-22">View code <span>Measure latency and sample new answers</span></a>
+<p>Each process exits when its measurement is done. Nothing is listening on a port. The temporary directory still contains the weights, environment and results. Save what you want to keep before your system clears temporary storage. If you stay in this shell, clear <code>HF_HUB_OFFLINE</code> with <code>unset HF_HUB_OFFLINE</code> before downloading another model.</p>
+<h2 id="someone-else-is-waiting">Someone else is waiting<a aria-label="Link to Someone else is waiting" class="anchor" href="#someone-else-is-waiting">#</a></h2>
+<p>Go back to the instant we stopped after <code>A</code>. The first reader can see a letter. The model has finished a forward pass. We have 38 positions saved and a single token waiting to go back in.</p>
+<p>At that very instant a second reader arrives with a short question.</p>
+<p>Our loop has no way to let them in. It will happily spend the next hundred calls finishing the first answer. Yet there's a moment between every two choices when a program gets control back. What if that program could put the first reader's one new token and the second reader's whole question into the same step?</p>
+<p><a href="vllm.html">In Chapter 4 we find that moment in a vLLM log.</a> The second reader gets all 24 tokens of their answer while the first is still watching words appear.</p>
 </div><section class="related"><h2>Keep exploring</h2><p><a href="../labs/attention.html">Build a decoder</a> <span class="arrow" aria-hidden="true">→</span></p><p><a href="../notes/heads.html">Nine readers, three sets of notes</a> <span class="arrow" aria-hidden="true">→</span></p><p><a href="../notes/kernels.html">The two warnings before a correct answer</a> <span class="arrow" aria-hidden="true">→</span></p><p><a href="../notes/reading.html">Where to look when the diagram ends</a> <span class="arrow" aria-hidden="true">→</span></p></section>
     <div class="feedback"><a href="https://github.com/sharanharsoor/inside-inference/blob/main/chapters/03.md">Read the Markdown ↗</a><a href="https://github.com/sharanharsoor/inside-inference/edit/main/chapters/03.md">Suggest an edit ↗</a></div>
     <nav class="pagepair" aria-label="Continue reading"><a href="model-selection.html"><small>← Previous</small>The invoice that changed its total</a><a href="vllm.html"><small>Next →</small>The moment vLLM lets someone else in</a></nav></article></main>
