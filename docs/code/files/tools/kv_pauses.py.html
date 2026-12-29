@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>kv_pauses.py · Inside Inference</title><meta name="description" content="kv_pauses.py · Code and data from Inside Inference"><meta name="author" content="Sharan Harsoor">
+<link rel="canonical" href="https://sharanharsoor.github.io/inside-inference/code/files/tools/kv_pauses.py.html"><meta property="og:title" content="kv_pauses.py · Inside Inference"><meta property="og:type" content="article"><meta property="og:description" content="kv_pauses.py · Code and data from Inside Inference">
+<link rel="icon" href="../../../theme/mark.svg"><link rel="preload" href="../../../theme/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../theme/reader.css"><link rel="stylesheet" href="../../../theme/code.css">
+<script defer src="../../../theme/read.js"></script></head><body data-root="../../../">
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast wide"><a class="brand" href="../../../index.html"><img width="32" height="32" alt="" src="../../../theme/mark.svg">Inside Inference</a><nav aria-label="Main"><a  href="../../../index.html#chapters">Chapters</a><a  href="../../../field-notes.html">Field notes</a><a  href="../../../laboratory.html">Labs</a><a  href="../../../about.html">About</a></nav>
+<div class="actions"><button data-search title="Search (⌘ K or Ctrl K)" aria-label="Search articles and labs" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg></button><a href="https://github.com/sharanharsoor/inside-inference" aria-label="GitHub repository" title="GitHub"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.45 11.45 0 0 0-3.62 22.31c.57.1.78-.25.78-.55v-2.12c-3.19.69-3.86-1.34-3.86-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.25.73-1.54-2.54-.28-5.22-1.27-5.22-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.15 1.17a11.2 11.2 0 0 1 5.73 0c2.18-1.48 3.14-1.17 3.14-1.17.63 1.58.24 2.74.12 3.03.73.8 1.18 1.82 1.18 3.07 0 4.4-2.68 5.37-5.23 5.65.41.35.78 1.06.78 2.14v3.11c0 .3.2.66.79.55A11.45 11.45 0 0 0 12 .8Z"/></svg></a></div></header>
+<main id="main"><article class="source-page"><nav><a href="#uses">Jump to examples using this file ↓</a></nav><div class="eyebrow">Complete file</div><h1>kv_pauses.py</h1>
+            <p>tools/kv_pauses.py · <a href="https://github.com/sharanharsoor/inside-inference/blob/main/tools/kv_pauses.py">GitHub ↗</a></p><div class="snippet"><div><span>kv_pauses.py</span><a href="../../../tools/kv_pauses.py" download="kv_pauses.py">Download</a><button type="button" data-copy hidden>Copy</button></div><pre tabindex="0"><code>"""Compare complete context and decode counts under two memory budgets."""
+
+import argparse
+import json
+import os
+from datetime import datetime, timezone
+from http.client import HTTPConnection
+from pathlib import Path
+from unittest.mock import patch
+
+from slot_probe import WEIGHT, batching, check_weights, server
+
+# slot_probe puts the archived lab programs on the import path.
+# isort: split
+import active_pressure as pressure
+import prefix_compare as probe
+
+
+def temporary_connection(host, port, *, timeout):
+    """Keep the original client's 150 s timeout and redirect its fixed lab port."""
+    if (host, port) != ("127.0.0.1", 18010):
+        raise ValueError("Unexpected pressure test address")
+    return HTTPConnection(host, int(os.environ["BATCH_PORT"]), timeout=timeout)
+
+
+def run(model, folder):
+    if not __debug__:
+        raise RuntimeError("Run with assertions enabled.")
+    model = model.resolve()
+    check_weights(model)
+    folder.mkdir(parents=True, exist_ok=False)
+    data = {
+        "weight_sha256": WEIGHT,
+        "observed_at_utc": datetime.now(timezone.utc).isoformat(),
+        "runs": [],
+    }
+    for mib in (32, 48):
+        log = folder / f"pool{mib}.log"
+        pairs = []
+        with (
+            server(model, 2, log, reuse=True, pool_bytes=mib * 2**20) as image,
+            patch.object(pressure, "HTTPConnection", temporary_connection),
+        ):
+            probe.PORT = int(os.environ["BATCH_PORT"])
+            version = json.loads(probe.fetch("/version"))["version"]
+            metrics, config = pressure.read()
+            probe.require(
+                metrics["prompt_tokens_total"] == 0
+                and config["enable_prefix_caching"] == "True"
+                and int(config["kv_cache_memory_bytes"]) == mib * 2**20,
+                "Incorrect CPU server",
+            )
+            for i, cap in enumerate([16, 128, 128, 128, 16]):
+                pair = pressure.runpair([60 + i * 2, 61 + i * 2], cap)
+                probe.save(folder / f"pool{mib}-pair{i}.json", pair)
+                pairs.append(
+                    {
+                        "limit": cap,
+                        "delta": pair["delta"],
+                        "finished": [
+                            {"finish": r["finish"], "usage": r["usage"]}
+                            for r in pair["requests"]
+                        ],
+                    }
+                )
+        rows = batching.read_steps(log, 0)
+        fields = ["step", "prefills", "prompt_positions", "decodes", "decode_positions"]
+        data["runs"].append(
+            {
+                "version": version,
+                "image": image,
+                "config": config,
+                "pairs": pairs,
+                "columns": fields,
+                "iterations": [[r[k] for k in fields] for r in rows],
+            }
+        )
+    probe.save(folder / "pauses.json", data)
+    read(folder / "pauses.json")
+
+
+def read(path):
+    data = json.loads(path.read_text())
+    require = probe.require
+    runs = data["runs"]
+    require(
+        len(runs) == 2
+        and runs[0]["image"] == runs[1]["image"]
+        and data["weight_sha256"] == WEIGHT,
+        "Mismatched setup",
+    )
+    print("Pool   stops   output   context   decode   scheduled")
+    for run in runs:
+        pairs = run["pairs"]
+        require(
+            [p["limit"] for p in pairs] == [16, 128, 128, 128, 16],
+            "Incomplete trial series",
+        )
+        for p in pairs:
+            require(
+                len(p["finished"]) == 2
+                and p["delta"]["generation_tokens_total"] == 2 * p["limit"]
+                and all(
+                    r["finish"] == "length"
+                    and r["usage"]["prompt_tokens"] == 1280
+                    and r["usage"]["completion_tokens"] == p["limit"]
+                    for r in p["finished"]
+                ),
+                "Incomplete pair",
+            )
+        require(
+            run["columns"]
+            == ["step", "prefills", "prompt_positions", "decodes", "decode_positions"],
+            "Unexpected iteration fields",
+        )
+        rows = run["iterations"]
+        require(
+            [r[0] for r in rows] == list(range(len(rows))) and len(rows) &gt; 0,
+            "Missing log rows",
+        )
+        mib = int(run["config"]["kv_cache_memory_bytes"]) // 2**20
+        stops = sum(p["delta"]["num_preemptions_total"] for p in pairs)
+        tokens = sum(p["delta"]["generation_tokens_total"] for p in pairs)
+        context = sum(r[2] for r in rows)
+        decode = sum(r[4] for r in rows)
+        print(
+            f"{mib} MiB {stops:5g} {tokens:8g} {context:9,} {decode:8,} {context + decode:11,}"
+        )
+    print("Stops count preemptions. All ten replies per pool finished.")
+
+
+if __name__ == "__main__":
+    cli = argparse.ArgumentParser(description=__doc__)
+    commands = cli.add_subparsers(dest="action", required=True)
+    commands.add_parser("read").add_argument("path", type=Path)
+    live = commands.add_parser("run")
+    live.add_argument("--model", required=True, type=Path)
+    live.add_argument("--out", required=True, type=Path)
+    args = cli.parse_args()
+    if args.action == "run":
+        run(args.model, args.out)
+    else:
+        read(args.path)
+</code></pre></div>
+            <h2 id="uses">Where this file is used</h2><ul><li><a href="../../../chapters/kv-cache.html">What survives when a reader leaves?</a></li><li><a href="../../05/15.html">Add context and decode positions in the repeat</a></li><li><a href="../../05/27.html">Compare two simultaneous readers in two pools</a></li></ul><p><a href="../../../inside-inference-code.zip">Download all chapters’ code and data (ZIP)</a></p></article></main>
+<footer class="wide"><a class="brand" href="../../../index.html"><img width="32" height="32" alt="" src="../../../theme/mark.svg">Inside Inference</a><span>Written by <a href="https://github.com/sharanharsoor">Sharan Harsoor</a></span><a href="https://github.com/sharanharsoor/inside-inference/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="#main">Back to top ↑</a></footer>
+<dialog aria-label="Search"><form method="dialog"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg><input type="search" placeholder="Search chapters, notes and labs" aria-label="Search chapters, notes and labs" autocomplete="off"><button aria-label="Close search">Esc</button></form><div id="matches" aria-live="polite"></div></dialog>
+</body></html>

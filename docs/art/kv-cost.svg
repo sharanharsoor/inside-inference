@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="368" viewBox="0 0 600 368" role="img" aria-labelledby="title desc">
+<title id="title">Is a local copy worth reading?</title>
+<desc id="desc">Each pair of bars uses the same CPU clock. Only the prefix length changes. At 512 positions reading and restoring saved state wins all eight pairs.</desc>
+<rect width="600" height="368" fill="#fffefa"/>
+<text x="22" y="31" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">TIME TO THE FIRST CHOICE   /   CPU</text>
+<path d="M16 47 H584" fill="none" stroke="#c6cdc7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"/>
+<text x="80" y="98" fill="#1c302f" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="19" text-anchor="end">4</text>
+<rect x="98" y="75" width="40.500800639999994" height="15" rx="2" fill="#a8361b" stroke="#a8361b" stroke-width="0"/>
+<text x="149.50080064" y="88" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16" text-anchor="start">21.1 ms</text>
+<rect x="98" y="97" width="42.83031936" height="15" rx="2" fill="#09665e" stroke="#09665e" stroke-width="0"/>
+<text x="151.83031936" y="110" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16" text-anchor="start">22.3 ms</text>
+<text x="80" y="161" fill="#1c302f" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="19" text-anchor="end">32</text>
+<rect x="98" y="138" width="54.52172064" height="15" rx="2" fill="#a8361b" stroke="#a8361b" stroke-width="0"/>
+<text x="163.52172064" y="151" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16" text-anchor="start">28.4 ms</text>
+<rect x="98" y="160" width="39.14676096" height="15" rx="2" fill="#09665e" stroke="#09665e" stroke-width="0"/>
+<text x="148.14676096" y="173" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16" text-anchor="start">20.4 ms</text>
+<text x="80" y="224" fill="#1c302f" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="19" text-anchor="end">128</text>
+<rect x="98" y="201" width="117.04356" height="15" rx="2" fill="#a8361b" stroke="#a8361b" stroke-width="0"/>
+<text x="226.04356" y="214" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16" text-anchor="start">61.0 ms</text>
+<rect x="98" y="223" width="50.33000064" height="15" rx="2" fill="#09665e" stroke="#09665e" stroke-width="0"/>
+<text x="159.33000064" y="236" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16" text-anchor="start">26.2 ms</text>
+<text x="80" y="287" fill="#1c302f" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="19" text-anchor="end">512</text>
+<rect x="98" y="264" width="379.05864" height="15" rx="2" fill="#a8361b" stroke="#a8361b" stroke-width="0"/>
+<text x="488.05864" y="277" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16" text-anchor="start">197.4 ms</text>
+<rect x="98" y="286" width="76.99599936" height="15" rx="2" fill="#09665e" stroke="#09665e" stroke-width="0"/>
+<text x="185.99599935999998" y="299" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16" text-anchor="start">40.1 ms</text>
+<path d="M16 320 H584" fill="none" stroke="#c6cdc7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"/>
+<text x="23" y="349" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">Prefix IDs</text>
+<rect x="166" y="334" width="17" height="17" rx="2" fill="#a8361b" stroke="#a8361b" stroke-width="1.5"/>
+<text x="191" y="349" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="start">Recompute</text>
+<rect x="360" y="334" width="17" height="17" rx="2" fill="#09665e" stroke="#09665e" stroke-width="1.5"/>
+<text x="385" y="349" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="start">Read and restore</text>
+</svg>

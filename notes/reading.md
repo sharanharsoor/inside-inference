@@ -40,6 +40,14 @@ Take the [three gaps in a long prompt](../chapters/04.md#measure-the-silence-bet
 
 For a second implementation, read the [SGLang authors’ introduction](https://www.lmsys.org/blog/2024-01-17-sglang/) before opening [the radix tree implementation](https://github.com/sgl-project/sglang/blob/v1.0.1/python/sglang/srt/mem_cache/radix_cache.py#L406-L450). Sketch an edge holding five IDs. Change the fourth ID and predict where the split goes. [Try the local tree exercise](../lab/inference-learning-workbook/assets/phase-06/radix-lab.html) and then [read the measured result](../chapters/06.md).
 
+## Can I reuse the first half of this page?
+
+After [the one-position edit](../chapters/05.md#move-one-edit-by-one-place), follow [the hash builder](https://github.com/vllm-project/vllm/blob/v0.35.0/vllm/v1/core/kv_cache_utils.py#L747-L777) into [the block lookup](https://github.com/vllm-project/vllm/blob/v0.35.0/vllm/v1/core/single_type_kv_cache_manager.py#L904-L957). How much of a 96-position prompt can the second caller skip? Read [the limit for the last position](https://github.com/vllm-project/vllm/blob/v0.35.0/vllm/v1/core/kv_cache_manager.py#L340-L356) before making your prediction.
+
+[Strata, Figure 2](https://www.usenix.org/system/files/osdi26-xie-zhiqiang.pdf#page=4) measures what a larger page costs in reuse. Follow [the vLLM offloading connector](https://vllm.ai/blog/2026-01-08-kv-offloading-connector) to see what it costs to move many small pages. Compare those systems with [the two-process file experiment](../chapters/05.md#can-the-work-outlive-the-process). Which costs did our timer leave out?
+
+Two preprints change the question again. [Penelope](https://arxiv.org/html/2611.00391v1) asks which piece would be cheapest to reconstruct. [CoRE](https://arxiv.org/html/2612.16206v1) asks which surviving pieces are still reachable. Try drawing a three-block sequence with a hole in the middle before reading either paper.
+
 ## My decoder is getting faster. What stayed the same?
 
 Before comparing generation speeds, read [assisted generation](https://huggingface.co/blog/assisted-generation). Write two sentences that share an opening but differ immediately after a comma. Now look at the [actual speculative replay](../lab/inference-learning-workbook/assets/phase-07/replay.html). Which draft tokens were scored against a history that ended up being rejected?

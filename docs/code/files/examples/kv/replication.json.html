@@ -1,0 +1,1542 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>replication.json · Inside Inference</title><meta name="description" content="replication.json · Code and data from Inside Inference"><meta name="author" content="Sharan Harsoor">
+<link rel="canonical" href="https://sharanharsoor.github.io/inside-inference/code/files/examples/kv/replication.json.html"><meta property="og:title" content="replication.json · Inside Inference"><meta property="og:type" content="article"><meta property="og:description" content="replication.json · Code and data from Inside Inference">
+<link rel="icon" href="../../../../theme/mark.svg"><link rel="preload" href="../../../../theme/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../theme/reader.css"><link rel="stylesheet" href="../../../../theme/code.css">
+<script defer src="../../../../theme/read.js"></script></head><body data-root="../../../../">
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast wide"><a class="brand" href="../../../../index.html"><img width="32" height="32" alt="" src="../../../../theme/mark.svg">Inside Inference</a><nav aria-label="Main"><a  href="../../../../index.html#chapters">Chapters</a><a  href="../../../../field-notes.html">Field notes</a><a  href="../../../../laboratory.html">Labs</a><a  href="../../../../about.html">About</a></nav>
+<div class="actions"><button data-search title="Search (⌘ K or Ctrl K)" aria-label="Search articles and labs" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg></button><a href="https://github.com/sharanharsoor/inside-inference" aria-label="GitHub repository" title="GitHub"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.45 11.45 0 0 0-3.62 22.31c.57.1.78-.25.78-.55v-2.12c-3.19.69-3.86-1.34-3.86-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.25.73-1.54-2.54-.28-5.22-1.27-5.22-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.15 1.17a11.2 11.2 0 0 1 5.73 0c2.18-1.48 3.14-1.17 3.14-1.17.63 1.58.24 2.74.12 3.03.73.8 1.18 1.82 1.18 3.07 0 4.4-2.68 5.37-5.23 5.65.41.35.78 1.06.78 2.14v3.11c0 .3.2.66.79.55A11.45 11.45 0 0 0 12 .8Z"/></svg></a></div></header>
+<main id="main"><article class="source-page"><nav><a href="#uses">Jump to examples using this file ↓</a></nav><div class="eyebrow">Complete file</div><h1>replication.json</h1>
+            <p>examples/kv/replication.json · <a href="https://github.com/sharanharsoor/inside-inference/blob/main/examples/kv/replication.json">GitHub ↗</a></p><div class="snippet"><div><span>replication.json</span><a href="../../../../examples/kv/replication.json" download="replication.json">Download</a><button type="button" data-copy hidden>Copy</button></div><pre tabindex="0"><code>{
+  "weight_sha256": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe",
+  "block_size": 32,
+  "order": [
+    "on",
+    "off"
+  ],
+  "runs": {
+    "on": {
+      "mode": "on",
+      "version": "0.35.0",
+      "model": "model",
+      "observed_at_utc": "2026-12-29T18:57:41.417092+00:00",
+      "trials": 5,
+      "prefix_tokens": 1024,
+      "output_limit": 16,
+      "rows": [
+        {
+          "label": "01-cold",
+          "tokens": 1033,
+          "prefix_hits": 0,
+          "computed": 1033,
+          "usage_cached": 0,
+          "server_ttft_ms": 2381.9196224212646,
+          "client_first_text_ms": 2383.4155411459506,
+          "client_total_ms": 2819.549333304167,
+          "deltas": {
+            "queries": 1033.0,
+            "hits": 0.0,
+            "cached": 0.0,
+            "prefill": 1033.0,
+            "prefill_n": 1.0,
+            "prompt": 1033.0,
+            "prompt_n": 1.0,
+            "ttft_s": 2.3819196224212646,
+            "ttft_n": 1.0
+          },
+          "warnings": [],
+          "text": " The answer is \"red\". Each record shows a red box containing three blue tokens",
+          "finish_reason": "length",
+          "usage": {
+            "prompt_tokens": 1033,
+            "total_tokens": 1049,
+            "completion_tokens": 16,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "idle_fraction": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "label": "01-warm",
+          "tokens": 1032,
+          "prefix_hits": 1024,
+          "computed": 8,
+          "usage_cached": 1024,
+          "server_ttft_ms": 34.08956527709961,
+          "client_first_text_ms": 35.72137514129281,
+          "client_total_ms": 470.02512495964766,
+          "deltas": {
+            "queries": 1032.0,
+            "hits": 1024.0,
+            "cached": 1024.0,
+            "prefill": 8.0,
+            "prefill_n": 1.0,
+            "prompt": 1032.0,
+            "prompt_n": 1.0,
+            "ttft_s": 0.03408956527709961,
+            "ttft_n": 1.0
+          },
+          "warnings": [],
+          "text": " Blue, because there is a record of 3 blue tokens in the red box",
+          "finish_reason": "length",
+          "usage": {
+            "prompt_tokens": 1032,
+            "total_tokens": 1048,
+            "completion_tokens": 16,
+            "prompt_tokens_details": {
+              "cached_tokens": 1024
+            }
+          },
+          "idle_fraction": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "label": "01-early-change",
+          "tokens": 1033,
+          "prefix_hits": 0,
+          "computed": 1033,
+          "usage_cached": 0,
+          "server_ttft_ms": 2388.3323669433594,
+          "client_first_text_ms": 2389.8688750341535,
+          "client_total_ms": 2825.139833148569,
+          "deltas": {
+            "queries": 1033.0,
+            "hits": 0.0,
+            "cached": 0.0,
+            "prefill": 1033.0,
+            "prefill_n": 1.0,
+            "prompt": 1033.0,
+            "prompt_n": 1.0,
+            "ttft_s": 2.3883323669433594,
+            "ttft_n": 1.0
+          },
+          "warnings": [],
+          "text": " Red\n\nStudent's response: The answer is B. Red.\nTeacher's response",
+          "finish_reason": "length",
+          "usage": {
+            "prompt_tokens": 1033,
+            "total_tokens": 1049,
+            "completion_tokens": 16,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "idle_fraction": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "label": "01-unrelated",
+          "tokens": 1032,
+          "prefix_hits": 0,
+          "computed": 1032,
+          "usage_cached": 0,
+          "server_ttft_ms": 2375.692129135132,
+          "client_first_text_ms": 2377.396791242063,
+          "client_total_ms": 2828.4449162892997,
+          "deltas": {
+            "queries": 1032.0,
+            "hits": 0.0,
+            "cached": 0.0,
+            "prefill": 1032.0,
+            "prefill_n": 1.0,
+            "prompt": 1032.0,
+            "prompt_n": 1.0,
+            "ttft_s": 2.375692129135132,
+            "ttft_n": 1.0
+          },
+          "warnings": [],
+          "text": " The birds are flying in the valley. (Record 0)\nThe birds are",
+          "finish_reason": "length",
+          "usage": {
+            "prompt_tokens": 1032,
+            "total_tokens": 1048,
+            "completion_tokens": 16,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "idle_fraction": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "label": "02-cold",
+          "tokens": 1033,
+          "prefix_hits": 0,
+          "computed": 1033,
+          "usage_cached": 0,
+          "server_ttft_ms": 2423.717975616455,
+          "client_first_text_ms": 2425.3914998844266,
+          "client_total_ms": 2891.728959046304,
+          "deltas": {
+            "queries": 1033.0,
+            "hits": 0.0,
+            "cached": 0.0,
+            "prefill": 1033.0,
+            "prefill_n": 1.0,
+            "prompt": 1033.0,
+            "prompt_n": 1.0,
+            "ttft_s": 2.423717975616455,
+            "ttft_n": 1.0
+          },
+          "warnings": [],
+          "text": " Red\n\nExplanation for a 7-year-old:\n\nImagine you have a big box",
+          "finish_reason": "length",
+          "usage": {
+            "prompt_tokens": 1033,
+            "total_tokens": 1049,
+            "completion_tokens": 16,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "idle_fraction": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "label": "02-warm",
+          "tokens": 1032,
+          "prefix_hits": 1024,
+          "computed": 8,
+          "usage_cached": 1024,
+          "server_ttft_ms": 36.232948303222656,
+          "client_first_text_ms": 38.546542171388865,
+          "client_total_ms": 499.760374892503,
+          "deltas": {
+            "queries": 1032.0,
+            "hits": 1024.0,
+            "cached": 1024.0,
+            "prefill": 8.0,
+            "prefill_n": 1.0,
+            "prompt": 1032.0,
+            "prompt_n": 1.0,
+            "ttft_s": 0.036232948303222656,
+            "ttft_n": 1.0
+          },
+          "warnings": [],
+          "text": " The answer is \"red\". There are three red boxes in the problem statement,",
+          "finish_reason": "length",
+          "usage": {
+            "prompt_tokens": 1032,
+            "total_tokens": 1048,
+            "completion_tokens": 16,
+            "prompt_tokens_details": {
+              "cached_tokens": 1024
+            }
+          },
+          "idle_fraction": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "label": "02-early-change",
+          "tokens": 1033,
+          "prefix_hits": 0,
+          "computed": 1033,
+          "usage_cached": 0,
+          "server_ttft_ms": 2406.6240787506104,
+          "client_first_text_ms": 2408.11812505126,
+          "client_total_ms": 2863.6171254329383,
+          "deltas": {
+            "queries": 1033.0,
+            "hits": 0.0,
+            "cached": 0.0,
+            "prefill": 1033.0,
+            "prefill_n": 1.0,
+            "prompt": 1033.0,
+            "prompt_n": 1.0,
+            "ttft_s": 2.4066240787506104,
+            "ttft_n": 1.0
+          },
+          "warnings": [],
+          "text": " The answer is \"blue\". Each record states that a red box contains three blue",
+          "finish_reason": "length",
+          "usage": {
+            "prompt_tokens": 1033,
+            "total_tokens": 1049,
+            "completion_tokens": 16,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "idle_fraction": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "label": "02-unrelated",
+          "tokens": 1032,
+          "prefix_hits": 0,
+          "computed": 1032,
+          "usage_cached": 0,
+          "server_ttft_ms": 2379.051446914673,
+          "client_first_text_ms": 2380.8415001258254,
+          "client_total_ms": 2827.8220416978,
+          "deltas": {
+            "queries": 1032.0,
+            "hits": 0.0,
+            "cached": 0.0,
+            "prefill": 1032.0,
+            "prefill_n": 1.0,
+            "prompt": 1032.0,
+            "prompt_n": 1.0,
+            "ttft_s": 2.379051446914673,
+            "ttft_n": 1.0
+          },
+          "warnings": [],
+          "text": " The birds are flying in the valley. (Record 0)\nThe birds are",
+          "finish_reason": "length",
+          "usage": {
+            "prompt_tokens": 1032,
+            "total_tokens": 1048,
+            "completion_tokens": 16,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "idle_fraction": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "label": "03-cold",
+          "tokens": 1033,
+          "prefix_hits": 0,
+          "computed": 1033,
+          "usage_cached": 0,
+          "server_ttft_ms": 2401.215076446533,
+          "client_first_text_ms": 2402.8187920339406,
+          "client_total_ms": 2856.64016706869,
+          "deltas": {
+            "queries": 1033.0,
+            "hits": 0.0,
+            "cached": 0.0,
+            "prefill": 1033.0,
+            "prefill_n": 1.0,
+            "prompt": 1033.0,
+            "prompt_n": 1.0,
+            "ttft_s": 2.401215076446533,
+            "ttft_n": 1.0
+          },
+          "warnings": [],
+          "text": " Red\n\nExplanation for a 7-year-old:\n\nImagine you have a big box",
+          "finish_reason": "length",
+          "usage": {
+            "prompt_tokens": 1033,
+            "total_tokens": 1049,
+            "completion_tokens": 16,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "idle_fraction": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "label": "03-warm",
+          "tokens": 1032,
+          "prefix_hits": 1024,
+          "computed": 8,
+          "usage_cached": 1024,
+          "server_ttft_ms": 35.678863525390625,
+          "client_first_text_ms": 37.302415817976,
+          "client_total_ms": 479.75337505340576,
+          "deltas": {
+            "queries": 1032.0,
+            "hits": 1024.0,
+            "cached": 1024.0,
+            "prefill": 8.0,
+            "prefill_n": 1.0,
+            "prompt": 1032.0,
+            "prompt_n": 1.0,
+            "ttft_s": 0.035678863525390625,
+            "ttft_n": 1.0
+          },
+          "warnings": [],
+          "text": " Blue\n\nWhat is a plausible reason why the answer \"Blue\" might be incorrect",
+          "finish_reason": "length",
+          "usage": {
+            "prompt_tokens": 1032,
+            "total_tokens": 1048,
+            "completion_tokens": 16,
+            "prompt_tokens_details": {
+              "cached_tokens": 1024
+            }
+          },
+          "idle_fraction": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "label": "03-early-change",
+          "tokens": 1033,
+          "prefix_hits": 0,
+          "computed": 1033,
+          "usage_cached": 0,
+          "server_ttft_ms": 2385.8633041381836,
+          "client_first_text_ms": 2387.4355000443757,
+          "client_total_ms": 2845.1343746855855,
+          "deltas": {
+            "queries": 1033.0,
+            "hits": 0.0,
+            "cached": 0.0,
+            "prefill": 1033.0,
+            "prefill_n": 1.0,
+            "prompt": 1033.0,
+            "prompt_n": 1.0,
+            "ttft_s": 2.3858633041381836,
+            "ttft_n": 1.0
+          },
+          "warnings": [],
+          "text": " Red\n\nStudent's response: The answer is B. Red.\nTeacher's response",
+          "finish_reason": "length",
+          "usage": {
+            "prompt_tokens": 1033,
+            "total_tokens": 1049,
+            "completion_tokens": 16,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "idle_fraction": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "label": "03-unrelated",
+          "tokens": 1032,
+          "prefix_hits": 0,
+          "computed": 1032,
+          "usage_cached": 0,
+          "server_ttft_ms": 2375.229597091675,
+          "client_first_text_ms": 2376.8535829149187,
+          "client_total_ms": 2833.1360830925405,
+          "deltas": {
+            "queries": 1032.0,
+            "hits": 0.0,
+            "cached": 0.0,
+            "prefill": 1032.0,
+            "prefill_n": 1.0,
+            "prompt": 1032.0,
+            "prompt_n": 1.0,
+            "ttft_s": 2.375229597091675,
+            "ttft_n": 1.0
+          },
+          "warnings": [],
+          "text": " The birds are flying in the valley. (Record 0)\nThe birds are",
+          "finish_reason": "length",
+          "usage": {
+            "prompt_tokens": 1032,
+            "total_tokens": 1048,
+            "completion_tokens": 16,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "idle_fraction": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "label": "04-cold",
+          "tokens": 1033,
+          "prefix_hits": 0,
+          "computed": 1033,
+          "usage_cached": 0,
+          "server_ttft_ms": 2395.588159561157,
+          "client_first_text_ms": 2397.382208611816,
+          "client_total_ms": 2896.9412497244775,
+          "deltas": {
+            "queries": 1033.0,
+            "hits": 0.0,
+            "cached": 0.0,
+            "prefill": 1033.0,
+            "prefill_n": 1.0,
+            "prompt": 1033.0,
+            "prompt_n": 1.0,
+            "ttft_s": 2.3955881595611572,
+            "ttft_n": 1.0
+          },
+          "warnings": [],
+          "text": " Red\n\nExplanation for a 7-year-old:\n\nImagine you have a big box",
+          "finish_reason": "length",
+          "usage": {
+            "prompt_tokens": 1033,
+            "total_tokens": 1049,
+            "completion_tokens": 16,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "idle_fraction": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "label": "04-warm",
+          "tokens": 1032,
+          "prefix_hits": 1024,
+          "computed": 8,
+          "usage_cached": 1024,
+          "server_ttft_ms": 36.9107723236084,
+          "client_first_text_ms": 38.825000170618296,
+          "client_total_ms": 476.2969999574125,
+          "deltas": {
+            "queries": 1032.0,
+            "hits": 1024.0,
+            "cached": 1024.0,
+            "prefill": 8.0,
+            "prefill_n": 1.0,
+            "prompt": 1032.0,
+            "prompt_n": 1.0,
+            "ttft_s": 0.0369107723236084,
+            "ttft_n": 1.0
+          },
+          "warnings": [],
+          "text": " Blue\nSolution: The record shows that a red box contains three blue tokens,",
+          "finish_reason": "length",
+          "usage": {
+            "prompt_tokens": 1032,
+            "total_tokens": 1048,
+            "completion_tokens": 16,
+            "prompt_tokens_details": {
+              "cached_tokens": 1024
+            }
+          },
+          "idle_fraction": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "label": "04-early-change",
+          "tokens": 1033,
+          "prefix_hits": 0,
+          "computed": 1033,
+          "usage_cached": 0,
+          "server_ttft_ms": 2384.3002319335938,
+          "client_first_text_ms": 2385.993666946888,
+          "client_total_ms": 2827.314291615039,
+          "deltas": {
+            "queries": 1033.0,
+            "hits": 0.0,
+            "cached": 0.0,
+            "prefill": 1033.0,
+            "prefill_n": 1.0,
+            "prompt": 1033.0,
+            "prompt_n": 1.0,
+            "ttft_s": 2.3843002319335938,
+            "ttft_n": 1.0
+          },
+          "warnings": [],
+          "text": " The answer is \"blue\". Each record shows that a red box contains three blue",
+          "finish_reason": "length",
+          "usage": {
+            "prompt_tokens": 1033,
+            "total_tokens": 1049,
+            "completion_tokens": 16,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "idle_fraction": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "label": "04-unrelated",
+          "tokens": 1032,
+          "prefix_hits": 0,
+          "computed": 1032,
+          "usage_cached": 0,
+          "server_ttft_ms": 2380.9900283813477,
+          "client_first_text_ms": 2382.626374717802,
+          "client_total_ms": 2935.1682499982417,
+          "deltas": {
+            "queries": 1032.0,
+            "hits": 0.0,
+            "cached": 0.0,
+            "prefill": 1032.0,
+            "prefill_n": 1.0,
+            "prompt": 1032.0,
+            "prompt_n": 1.0,
+            "ttft_s": 2.3809900283813477,
+            "ttft_n": 1.0
+          },
+          "warnings": [],
+          "text": " The birds are flying in the valley. (Record 0)\nThe birds are",
+          "finish_reason": "length",
+          "usage": {
+            "prompt_tokens": 1032,
+            "total_tokens": 1048,
+            "completion_tokens": 16,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "idle_fraction": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "label": "05-cold",
+          "tokens": 1033,
+          "prefix_hits": 0,
+          "computed": 1033,
+          "usage_cached": 0,
+          "server_ttft_ms": 2403.2132625579834,
+          "client_first_text_ms": 2405.3151248954237,
+          "client_total_ms": 2858.322416897863,
+          "deltas": {
+            "queries": 1033.0,
+            "hits": 0.0,
+            "cached": 0.0,
+            "prefill": 1033.0,
+            "prefill_n": 1.0,
+            "prompt": 1033.0,
+            "prompt_n": 1.0,
+            "ttft_s": 2.4032132625579834,
+            "ttft_n": 1.0
+          },
+          "warnings": [],
+          "text": " Red\n\nExplanation for a 7-year-old:\n\nImagine you have a big box",
+          "finish_reason": "length",
+          "usage": {
+            "prompt_tokens": 1033,
+            "total_tokens": 1049,
+            "completion_tokens": 16,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "idle_fraction": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "label": "05-warm",
+          "tokens": 1032,
+          "prefix_hits": 1024,
+          "computed": 8,
+          "usage_cached": 1024,
+          "server_ttft_ms": 35.42327880859375,
+          "client_first_text_ms": 37.9166672937572,
+          "client_total_ms": 502.23845802247524,
+          "deltas": {
+            "queries": 1032.0,
+            "hits": 1024.0,
+            "cached": 1024.0,
+            "prefill": 8.0,
+            "prefill_n": 1.0,
+            "prompt": 1032.0,
+            "prompt_n": 1.0,
+            "ttft_s": 0.03542327880859375,
+            "ttft_n": 1.0
+          },
+          "warnings": [],
+          "text": " Blue\n\nWhat is a step-by-step explanation of how we arrive at this answer",
+          "finish_reason": "length",
+          "usage": {
+            "prompt_tokens": 1032,
+            "total_tokens": 1048,
+            "completion_tokens": 16,
+            "prompt_tokens_details": {
+              "cached_tokens": 1024
+            }
+          },
+          "idle_fraction": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "label": "05-early-change",
+          "tokens": 1033,
+          "prefix_hits": 0,
+          "computed": 1033,
+          "usage_cached": 0,
+          "server_ttft_ms": 2387.558937072754,
+          "client_first_text_ms": 2389.5381670445204,
+          "client_total_ms": 2862.666249740869,
+          "deltas": {
+            "queries": 1033.0,
+            "hits": 0.0,
+            "cached": 0.0,
+            "prefill": 1033.0,
+            "prefill_n": 1.0,
+            "prompt": 1033.0,
+            "prompt_n": 1.0,
+            "ttft_s": 2.387558937072754,
+            "ttft_n": 1.0
+          },
+          "warnings": [],
+          "text": " The answer is \"blue\". Each record states that a red box contains three blue",
+          "finish_reason": "length",
+          "usage": {
+            "prompt_tokens": 1033,
+            "total_tokens": 1049,
+            "completion_tokens": 16,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "idle_fraction": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "label": "05-unrelated",
+          "tokens": 1032,
+          "prefix_hits": 0,
+          "computed": 1032,
+          "usage_cached": 0,
+          "server_ttft_ms": 2392.3122882843018,
+          "client_first_text_ms": 2394.08954186365,
+          "client_total_ms": 2835.35591699183,
+          "deltas": {
+            "queries": 1032.0,
+            "hits": 0.0,
+            "cached": 0.0,
+            "prefill": 1032.0,
+            "prefill_n": 1.0,
+            "prompt": 1032.0,
+            "prompt_n": 1.0,
+            "ttft_s": 2.3923122882843018,
+            "ttft_n": 1.0
+          },
+          "warnings": [],
+          "text": " The birds are flying in the valley. (Record 0)\nThe birds are",
+          "finish_reason": "length",
+          "usage": {
+            "prompt_tokens": 1032,
+            "total_tokens": 1048,
+            "completion_tokens": 16,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "idle_fraction": [
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "medians": {
+        "cold": {
+          "prefix_hits": 0,
+          "computed": 1033,
+          "server_ttft_ms": 2401.215076446533,
+          "client_first_text_ms": 2402.8187920339406
+        },
+        "warm": {
+          "prefix_hits": 1024,
+          "computed": 8,
+          "server_ttft_ms": 35.678863525390625,
+          "client_first_text_ms": 37.9166672937572
+        },
+        "early-change": {
+          "prefix_hits": 0,
+          "computed": 1033,
+          "server_ttft_ms": 2387.558937072754,
+          "client_first_text_ms": 2389.5381670445204
+        },
+        "unrelated": {
+          "prefix_hits": 0,
+          "computed": 1032,
+          "server_ttft_ms": 2379.051446914673,
+          "client_first_text_ms": 2380.8415001258254
+        }
+      },
+      "image": "sha256:b7ab9181b53ef5c88629acc750b1a701658b92aa10c4d916cca53d7282308710"
+    },
+    "off": {
+      "mode": "off",
+      "version": "0.35.0",
+      "model": "model",
+      "observed_at_utc": "2026-12-29T18:58:58.823494+00:00",
+      "trials": 5,
+      "prefix_tokens": 1024,
+      "output_limit": 16,
+      "rows": [
+        {
+          "label": "01-cold",
+          "tokens": 1033,
+          "prefix_hits": 0,
+          "computed": 1033,
+          "usage_cached": 0,
+          "server_ttft_ms": 2382.162094116211,
+          "client_first_text_ms": 2383.9116250164807,
+          "client_total_ms": 2840.605708770454,
+          "deltas": {
+            "queries": 0.0,
+            "hits": 0.0,
+            "cached": 0.0,
+            "prefill": 1033.0,
+            "prefill_n": 1.0,
+            "prompt": 1033.0,
+            "prompt_n": 1.0,
+            "ttft_s": 2.382162094116211,
+            "ttft_n": 1.0
+          },
+          "warnings": [],
+          "text": " The answer is \"red\". Each record shows a red box containing three blue tokens",
+          "finish_reason": "length",
+          "usage": {
+            "prompt_tokens": 1033,
+            "total_tokens": 1049,
+            "completion_tokens": 16,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "idle_fraction": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "label": "01-warm",
+          "tokens": 1032,
+          "prefix_hits": 0,
+          "computed": 1032,
+          "usage_cached": 0,
+          "server_ttft_ms": 2364.452838897705,
+          "client_first_text_ms": 2366.556042339653,
+          "client_total_ms": 2815.024707932025,
+          "deltas": {
+            "queries": 0.0,
+            "hits": 0.0,
+            "cached": 0.0,
+            "prefill": 1032.0,
+            "prefill_n": 1.0,
+            "prompt": 1032.0,
+            "prompt_n": 1.0,
+            "ttft_s": 2.364452838897705,
+            "ttft_n": 1.0
+          },
+          "warnings": [],
+          "text": " Blue, because there is a record of 3 blue tokens in the red box",
+          "finish_reason": "length",
+          "usage": {
+            "prompt_tokens": 1032,
+            "total_tokens": 1048,
+            "completion_tokens": 16,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "idle_fraction": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "label": "01-early-change",
+          "tokens": 1033,
+          "prefix_hits": 0,
+          "computed": 1033,
+          "usage_cached": 0,
+          "server_ttft_ms": 2373.023271560669,
+          "client_first_text_ms": 2374.5737499557436,
+          "client_total_ms": 2822.3803746514022,
+          "deltas": {
+            "queries": 0.0,
+            "hits": 0.0,
+            "cached": 0.0,
+            "prefill": 1033.0,
+            "prefill_n": 1.0,
+            "prompt": 1033.0,
+            "prompt_n": 1.0,
+            "ttft_s": 2.373023271560669,
+            "ttft_n": 1.0
+          },
+          "warnings": [],
+          "text": " Red\n\nStudent's response: The answer is B. Red.\nTeacher's response",
+          "finish_reason": "length",
+          "usage": {
+            "prompt_tokens": 1033,
+            "total_tokens": 1049,
+            "completion_tokens": 16,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "idle_fraction": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "label": "01-unrelated",
+          "tokens": 1032,
+          "prefix_hits": 0,
+          "computed": 1032,
+          "usage_cached": 0,
+          "server_ttft_ms": 2381.089687347412,
+          "client_first_text_ms": 2383.126167114824,
+          "client_total_ms": 2842.0400843024254,
+          "deltas": {
+            "queries": 0.0,
+            "hits": 0.0,
+            "cached": 0.0,
+            "prefill": 1032.0,
+            "prefill_n": 1.0,
+            "prompt": 1032.0,
+            "prompt_n": 1.0,
+            "ttft_s": 2.381089687347412,
+            "ttft_n": 1.0
+          },
+          "warnings": [],
+          "text": " The birds are flying in the valley. (Record 0)\nThe birds are",
+          "finish_reason": "length",
+          "usage": {
+            "prompt_tokens": 1032,
+            "total_tokens": 1048,
+            "completion_tokens": 16,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "idle_fraction": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "label": "02-cold",
+          "tokens": 1033,
+          "prefix_hits": 0,
+          "computed": 1033,
+          "usage_cached": 0,
+          "server_ttft_ms": 2374.1538524627686,
+          "client_first_text_ms": 2375.891374889761,
+          "client_total_ms": 2823.709750082344,
+          "deltas": {
+            "queries": 0.0,
+            "hits": 0.0,
+            "cached": 0.0,
+            "prefill": 1033.0,
+            "prefill_n": 1.0,
+            "prompt": 1033.0,
+            "prompt_n": 1.0,
+            "ttft_s": 2.3741538524627686,
+            "ttft_n": 1.0
+          },
+          "warnings": [],
+          "text": " Red\n\nExplanation for a 7-year-old:\n\nImagine you have a big box",
+          "finish_reason": "length",
+          "usage": {
+            "prompt_tokens": 1033,
+            "total_tokens": 1049,
+            "completion_tokens": 16,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "idle_fraction": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "label": "02-warm",
+          "tokens": 1032,
+          "prefix_hits": 0,
+          "computed": 1032,
+          "usage_cached": 0,
+          "server_ttft_ms": 2390.998601913452,
+          "client_first_text_ms": 2393.191124778241,
+          "client_total_ms": 2839.134832844138,
+          "deltas": {
+            "queries": 0.0,
+            "hits": 0.0,
+            "cached": 0.0,
+            "prefill": 1032.0,
+            "prefill_n": 1.0,
+            "prompt": 1032.0,
+            "prompt_n": 1.0,
+            "ttft_s": 2.390998601913452,
+            "ttft_n": 1.0
+          },
+          "warnings": [],
+          "text": " The answer is \"red\". There are three red boxes in the problem statement,",
+          "finish_reason": "length",
+          "usage": {
+            "prompt_tokens": 1032,
+            "total_tokens": 1048,
+            "completion_tokens": 16,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "idle_fraction": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "label": "02-early-change",
+          "tokens": 1033,
+          "prefix_hits": 0,
+          "computed": 1033,
+          "usage_cached": 0,
+          "server_ttft_ms": 2405.1241874694824,
+          "client_first_text_ms": 2406.6085419617593,
+          "client_total_ms": 2850.4881667904556,
+          "deltas": {
+            "queries": 0.0,
+            "hits": 0.0,
+            "cached": 0.0,
+            "prefill": 1033.0,
+            "prefill_n": 1.0,
+            "prompt": 1033.0,
+            "prompt_n": 1.0,
+            "ttft_s": 2.4051241874694824,
+            "ttft_n": 1.0
+          },
+          "warnings": [],
+          "text": " The answer is \"blue\". Each record states that a red box contains three blue",
+          "finish_reason": "length",
+          "usage": {
+            "prompt_tokens": 1033,
+            "total_tokens": 1049,
+            "completion_tokens": 16,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "idle_fraction": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "label": "02-unrelated",
+          "tokens": 1032,
+          "prefix_hits": 0,
+          "computed": 1032,
+          "usage_cached": 0,
+          "server_ttft_ms": 2369.3935871124268,
+          "client_first_text_ms": 2371.1521672084928,
+          "client_total_ms": 2811.159917153418,
+          "deltas": {
+            "queries": 0.0,
+            "hits": 0.0,
+            "cached": 0.0,
+            "prefill": 1032.0,
+            "prefill_n": 1.0,
+            "prompt": 1032.0,
+            "prompt_n": 1.0,
+            "ttft_s": 2.3693935871124268,
+            "ttft_n": 1.0
+          },
+          "warnings": [],
+          "text": " The birds are flying in the valley. (Record 0)\nThe birds are",
+          "finish_reason": "length",
+          "usage": {
+            "prompt_tokens": 1032,
+            "total_tokens": 1048,
+            "completion_tokens": 16,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "idle_fraction": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "label": "03-cold",
+          "tokens": 1033,
+          "prefix_hits": 0,
+          "computed": 1033,
+          "usage_cached": 0,
+          "server_ttft_ms": 2398.4639644622803,
+          "client_first_text_ms": 2400.100457947701,
+          "client_total_ms": 2843.3995409868658,
+          "deltas": {
+            "queries": 0.0,
+            "hits": 0.0,
+            "cached": 0.0,
+            "prefill": 1033.0,
+            "prefill_n": 1.0,
+            "prompt": 1033.0,
+            "prompt_n": 1.0,
+            "ttft_s": 2.3984639644622803,
+            "ttft_n": 1.0
+          },
+          "warnings": [],
+          "text": " Red\n\nExplanation for a 7-year-old:\n\nImagine you have a big box",
+          "finish_reason": "length",
+          "usage": {
+            "prompt_tokens": 1033,
+            "total_tokens": 1049,
+            "completion_tokens": 16,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "idle_fraction": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "label": "03-warm",
+          "tokens": 1032,
+          "prefix_hits": 0,
+          "computed": 1032,
+          "usage_cached": 0,
+          "server_ttft_ms": 2455.272436141968,
+          "client_first_text_ms": 2456.9153329357505,
+          "client_total_ms": 2896.988374646753,
+          "deltas": {
+            "queries": 0.0,
+            "hits": 0.0,
+            "cached": 0.0,
+            "prefill": 1032.0,
+            "prefill_n": 1.0,
+            "prompt": 1032.0,
+            "prompt_n": 1.0,
+            "ttft_s": 2.4552724361419678,
+            "ttft_n": 1.0
+          },
+          "warnings": [],
+          "text": " Blue\n\nWhat is a plausible reason why the answer \"Blue\" might be incorrect",
+          "finish_reason": "length",
+          "usage": {
+            "prompt_tokens": 1032,
+            "total_tokens": 1048,
+            "completion_tokens": 16,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "idle_fraction": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "label": "03-early-change",
+          "tokens": 1033,
+          "prefix_hits": 0,
+          "computed": 1033,
+          "usage_cached": 0,
+          "server_ttft_ms": 2413.433074951172,
+          "client_first_text_ms": 2415.0022086687386,
+          "client_total_ms": 2851.1152085848153,
+          "deltas": {
+            "queries": 0.0,
+            "hits": 0.0,
+            "cached": 0.0,
+            "prefill": 1033.0,
+            "prefill_n": 1.0,
+            "prompt": 1033.0,
+            "prompt_n": 1.0,
+            "ttft_s": 2.413433074951172,
+            "ttft_n": 1.0
+          },
+          "warnings": [],
+          "text": " Red\n\nStudent's response: The answer is B. Red.\nTeacher's response",
+          "finish_reason": "length",
+          "usage": {
+            "prompt_tokens": 1033,
+            "total_tokens": 1049,
+            "completion_tokens": 16,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "idle_fraction": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "label": "03-unrelated",
+          "tokens": 1032,
+          "prefix_hits": 0,
+          "computed": 1032,
+          "usage_cached": 0,
+          "server_ttft_ms": 2408.0255031585693,
+          "client_first_text_ms": 2409.6775837242603,
+          "client_total_ms": 2847.4382497370243,
+          "deltas": {
+            "queries": 0.0,
+            "hits": 0.0,
+            "cached": 0.0,
+            "prefill": 1032.0,
+            "prefill_n": 1.0,
+            "prompt": 1032.0,
+            "prompt_n": 1.0,
+            "ttft_s": 2.4080255031585693,
+            "ttft_n": 1.0
+          },
+          "warnings": [],
+          "text": " The birds are flying in the valley. (Record 0)\nThe birds are",
+          "finish_reason": "length",
+          "usage": {
+            "prompt_tokens": 1032,
+            "total_tokens": 1048,
+            "completion_tokens": 16,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "idle_fraction": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "label": "04-cold",
+          "tokens": 1033,
+          "prefix_hits": 0,
+          "computed": 1033,
+          "usage_cached": 0,
+          "server_ttft_ms": 2453.2084465026855,
+          "client_first_text_ms": 2454.807917121798,
+          "client_total_ms": 2888.678583316505,
+          "deltas": {
+            "queries": 0.0,
+            "hits": 0.0,
+            "cached": 0.0,
+            "prefill": 1033.0,
+            "prefill_n": 1.0,
+            "prompt": 1033.0,
+            "prompt_n": 1.0,
+            "ttft_s": 2.4532084465026855,
+            "ttft_n": 1.0
+          },
+          "warnings": [],
+          "text": " Red\n\nExplanation for a 7-year-old:\n\nImagine you have a big box",
+          "finish_reason": "length",
+          "usage": {
+            "prompt_tokens": 1033,
+            "total_tokens": 1049,
+            "completion_tokens": 16,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "idle_fraction": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "label": "04-warm",
+          "tokens": 1032,
+          "prefix_hits": 0,
+          "computed": 1032,
+          "usage_cached": 0,
+          "server_ttft_ms": 2422.6722717285156,
+          "client_first_text_ms": 2424.324540887028,
+          "client_total_ms": 2861.9654159992933,
+          "deltas": {
+            "queries": 0.0,
+            "hits": 0.0,
+            "cached": 0.0,
+            "prefill": 1032.0,
+            "prefill_n": 1.0,
+            "prompt": 1032.0,
+            "prompt_n": 1.0,
+            "ttft_s": 2.4226722717285156,
+            "ttft_n": 1.0
+          },
+          "warnings": [],
+          "text": " Blue\nSolution: The record shows that a red box contains three blue tokens,",
+          "finish_reason": "length",
+          "usage": {
+            "prompt_tokens": 1032,
+            "total_tokens": 1048,
+            "completion_tokens": 16,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "idle_fraction": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "label": "04-early-change",
+          "tokens": 1033,
+          "prefix_hits": 0,
+          "computed": 1033,
+          "usage_cached": 0,
+          "server_ttft_ms": 2549.5212078094482,
+          "client_first_text_ms": 2551.3216657564044,
+          "client_total_ms": 3028.76270795241,
+          "deltas": {
+            "queries": 0.0,
+            "hits": 0.0,
+            "cached": 0.0,
+            "prefill": 1033.0,
+            "prefill_n": 1.0,
+            "prompt": 1033.0,
+            "prompt_n": 1.0,
+            "ttft_s": 2.5495212078094482,
+            "ttft_n": 1.0
+          },
+          "warnings": [],
+          "text": " The answer is \"blue\". Each record shows that a red box contains three blue",
+          "finish_reason": "length",
+          "usage": {
+            "prompt_tokens": 1033,
+            "total_tokens": 1049,
+            "completion_tokens": 16,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "idle_fraction": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "label": "04-unrelated",
+          "tokens": 1032,
+          "prefix_hits": 0,
+          "computed": 1032,
+          "usage_cached": 0,
+          "server_ttft_ms": 2495.789051055908,
+          "client_first_text_ms": 2497.618875000626,
+          "client_total_ms": 2961.835667025298,
+          "deltas": {
+            "queries": 0.0,
+            "hits": 0.0,
+            "cached": 0.0,
+            "prefill": 1032.0,
+            "prefill_n": 1.0,
+            "prompt": 1032.0,
+            "prompt_n": 1.0,
+            "ttft_s": 2.495789051055908,
+            "ttft_n": 1.0
+          },
+          "warnings": [],
+          "text": " The birds are flying in the valley. (Record 0)\nThe birds are",
+          "finish_reason": "length",
+          "usage": {
+            "prompt_tokens": 1032,
+            "total_tokens": 1048,
+            "completion_tokens": 16,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "idle_fraction": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "label": "05-cold",
+          "tokens": 1033,
+          "prefix_hits": 0,
+          "computed": 1033,
+          "usage_cached": 0,
+          "server_ttft_ms": 2482.3873043060303,
+          "client_first_text_ms": 2484.4768745824695,
+          "client_total_ms": 2924.3818749673665,
+          "deltas": {
+            "queries": 0.0,
+            "hits": 0.0,
+            "cached": 0.0,
+            "prefill": 1033.0,
+            "prefill_n": 1.0,
+            "prompt": 1033.0,
+            "prompt_n": 1.0,
+            "ttft_s": 2.4823873043060303,
+            "ttft_n": 1.0
+          },
+          "warnings": [],
+          "text": " Red\n\nExplanation for a 7-year-old:\n\nImagine you have a big box",
+          "finish_reason": "length",
+          "usage": {
+            "prompt_tokens": 1033,
+            "total_tokens": 1049,
+            "completion_tokens": 16,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "idle_fraction": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "label": "05-warm",
+          "tokens": 1032,
+          "prefix_hits": 0,
+          "computed": 1032,
+          "usage_cached": 0,
+          "server_ttft_ms": 2457.211971282959,
+          "client_first_text_ms": 2459.028707817197,
+          "client_total_ms": 2900.8224168792367,
+          "deltas": {
+            "queries": 0.0,
+            "hits": 0.0,
+            "cached": 0.0,
+            "prefill": 1032.0,
+            "prefill_n": 1.0,
+            "prompt": 1032.0,
+            "prompt_n": 1.0,
+            "ttft_s": 2.457211971282959,
+            "ttft_n": 1.0
+          },
+          "warnings": [],
+          "text": " Blue\n\nWhat is a step-by-step explanation of how we arrive at this answer",
+          "finish_reason": "length",
+          "usage": {
+            "prompt_tokens": 1032,
+            "total_tokens": 1048,
+            "completion_tokens": 16,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "idle_fraction": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "label": "05-early-change",
+          "tokens": 1033,
+          "prefix_hits": 0,
+          "computed": 1033,
+          "usage_cached": 0,
+          "server_ttft_ms": 2466.3891792297363,
+          "client_first_text_ms": 2468.5442498885095,
+          "client_total_ms": 2908.1603749655187,
+          "deltas": {
+            "queries": 0.0,
+            "hits": 0.0,
+            "cached": 0.0,
+            "prefill": 1033.0,
+            "prefill_n": 1.0,
+            "prompt": 1033.0,
+            "prompt_n": 1.0,
+            "ttft_s": 2.4663891792297363,
+            "ttft_n": 1.0
+          },
+          "warnings": [],
+          "text": " The answer is \"blue\". Each record states that a red box contains three blue",
+          "finish_reason": "length",
+          "usage": {
+            "prompt_tokens": 1033,
+            "total_tokens": 1049,
+            "completion_tokens": 16,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "idle_fraction": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "label": "05-unrelated",
+          "tokens": 1032,
+          "prefix_hits": 0,
+          "computed": 1032,
+          "usage_cached": 0,
+          "server_ttft_ms": 2473.3779430389404,
+          "client_first_text_ms": 2475.3532079048455,
+          "client_total_ms": 2927.5741251185536,
+          "deltas": {
+            "queries": 0.0,
+            "hits": 0.0,
+            "cached": 0.0,
+            "prefill": 1032.0,
+            "prefill_n": 1.0,
+            "prompt": 1032.0,
+            "prompt_n": 1.0,
+            "ttft_s": 2.4733779430389404,
+            "ttft_n": 1.0
+          },
+          "warnings": [],
+          "text": " The birds are flying in the valley. (Record 0)\nThe birds are",
+          "finish_reason": "length",
+          "usage": {
+            "prompt_tokens": 1032,
+            "total_tokens": 1048,
+            "completion_tokens": 16,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "idle_fraction": [
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "medians": {
+        "cold": {
+          "prefix_hits": 0,
+          "computed": 1033,
+          "server_ttft_ms": 2398.4639644622803,
+          "client_first_text_ms": 2400.100457947701
+        },
+        "warm": {
+          "prefix_hits": 0,
+          "computed": 1032,
+          "server_ttft_ms": 2422.6722717285156,
+          "client_first_text_ms": 2424.324540887028
+        },
+        "early-change": {
+          "prefix_hits": 0,
+          "computed": 1033,
+          "server_ttft_ms": 2413.433074951172,
+          "client_first_text_ms": 2415.0022086687386
+        },
+        "unrelated": {
+          "prefix_hits": 0,
+          "computed": 1032,
+          "server_ttft_ms": 2408.0255031585693,
+          "client_first_text_ms": 2409.6775837242603
+        }
+      },
+      "image": "sha256:b7ab9181b53ef5c88629acc750b1a701658b92aa10c4d916cca53d7282308710"
+    }
+  }
+}
+</code></pre></div>
+            <h2 id="uses">Where this file is used</h2><ul><li><a href="../../../../chapters/kv-cache.html">What survives when a reader leaves?</a></li><li><a href="../../../05/09.html">Reverse the order and read both answers</a></li><li><a href="../../../05/26.html">Run the inventory with caching enabled first</a></li></ul><p><a href="../../../../inside-inference-code.zip">Download all chapters’ code and data (ZIP)</a></p></article></main>
+<footer class="wide"><a class="brand" href="../../../../index.html"><img width="32" height="32" alt="" src="../../../../theme/mark.svg">Inside Inference</a><span>Written by <a href="https://github.com/sharanharsoor">Sharan Harsoor</a></span><a href="https://github.com/sharanharsoor/inside-inference/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="#main">Back to top ↑</a></footer>
+<dialog aria-label="Search"><form method="dialog"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg><input type="search" placeholder="Search chapters, notes and labs" aria-label="Search chapters, notes and labs" autocomplete="off"><button aria-label="Close search">Esc</button></form><div id="matches" aria-live="polite"></div></dialog>
+</body></html>

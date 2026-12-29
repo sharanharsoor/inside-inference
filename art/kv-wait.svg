@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="315" viewBox="0 0 600 315" role="img" aria-labelledby="title desc">
+<title id="title">The first token and the last</title>
+<desc id="desc">The second question to the same inventory. The wait for the first text shrinks while generation still takes time.</desc>
+<rect width="600" height="315" fill="#fffefa"/>
+<text x="21" y="33" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">READER B   /   CLIENT CLOCK</text>
+<text x="577" y="33" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="end">MEDIANS IN MS</text>
+<path d="M16 50 H584" fill="none" stroke="#c6cdc7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"/>
+<text x="24" y="90" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="start">Reuse off</text>
+<text x="576" y="90" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" text-anchor="end">First 2,424     Finish 2,862</text>
+<rect x="24" y="103" width="460.6216627685353" height="34" rx="2" fill="#a8361b" stroke="#a8361b" stroke-width="0"/>
+<rect x="484.6216627685353" y="103" width="83.15176627133042" height="34" rx="2" fill="#09665e" stroke="#09665e" stroke-width="0"/>
+<path d="M24 142 h552" fill="none" stroke="#c6cdc7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+<text x="24" y="184" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="start">Reuse on</text>
+<text x="576" y="184" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" text-anchor="end">First 38     Finish 480</text>
+<rect x="24" y="197" width="7.204166785813868" height="34" rx="2" fill="#a8361b" stroke="#a8361b" stroke-width="0"/>
+<rect x="31.204166785813868" y="197" width="83.94897447433323" height="34" rx="2" fill="#09665e" stroke="#09665e" stroke-width="0"/>
+<path d="M24 236 h552" fill="none" stroke="#c6cdc7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+<rect x="24" y="257" width="18" height="18" rx="2" fill="#a8361b" stroke="#a8361b" stroke-width="1.5"/>
+<text x="54" y="273" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" text-anchor="start">Until first text</text>
+<rect x="277" y="257" width="18" height="18" rx="2" fill="#09665e" stroke="#09665e" stroke-width="1.5"/>
+<text x="307" y="273" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" text-anchor="start">Until the stream ends</text>
+<text x="300" y="301" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16" text-anchor="middle">The bars connect two median timestamps in each run.</text>
+</svg>

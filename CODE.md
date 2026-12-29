@@ -16,6 +16,18 @@ python3 -B tools/slot_probe.py read examples/engine
 python3 -B tools/inspect_engine.py chunks
 python3 -B tools/inspect_engine.py cancel
 python3 -B tools/prompt_positions.py read examples/engine/positions.json
+python3 -B tools/inspect_kv.py geometry
+python3 -B tools/inspect_kv.py toy
+python3 -B tools/kv_boundary.py read examples/kv/boundaries.json
+python3 -B tools/inspect_kv.py prefix
+python3 -B tools/kv_inventory.py read examples/kv/replication.json
+python3 -B tools/inspect_kv.py pressure
+python3 -B tools/inspect_kv.py preempt
+python3 -B tools/kv_pauses.py read examples/kv/pauses.json
+python3 -B tools/inspect_kv.py transfer
+python3 -B tools/inspect_kv.py handoff
+python3 -B tools/inspect_kv.py cost
+python3 -B tools/inspect_kv.py repeat
 ```
 
 ## Find the matching files

@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>roundtrip.json · Inside Inference</title><meta name="description" content="roundtrip.json · Code and data from Inside Inference"><meta name="author" content="Sharan Harsoor">
+<link rel="canonical" href="https://sharanharsoor.github.io/inside-inference/code/files/examples/kv/roundtrip.json.html"><meta property="og:title" content="roundtrip.json · Inside Inference"><meta property="og:type" content="article"><meta property="og:description" content="roundtrip.json · Code and data from Inside Inference">
+<link rel="icon" href="../../../../theme/mark.svg"><link rel="preload" href="../../../../theme/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../theme/reader.css"><link rel="stylesheet" href="../../../../theme/code.css">
+<script defer src="../../../../theme/read.js"></script></head><body data-root="../../../../">
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast wide"><a class="brand" href="../../../../index.html"><img width="32" height="32" alt="" src="../../../../theme/mark.svg">Inside Inference</a><nav aria-label="Main"><a  href="../../../../index.html#chapters">Chapters</a><a  href="../../../../field-notes.html">Field notes</a><a  href="../../../../laboratory.html">Labs</a><a  href="../../../../about.html">About</a></nav>
+<div class="actions"><button data-search title="Search (⌘ K or Ctrl K)" aria-label="Search articles and labs" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg></button><a href="https://github.com/sharanharsoor/inside-inference" aria-label="GitHub repository" title="GitHub"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.45 11.45 0 0 0-3.62 22.31c.57.1.78-.25.78-.55v-2.12c-3.19.69-3.86-1.34-3.86-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.25.73-1.54-2.54-.28-5.22-1.27-5.22-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.15 1.17a11.2 11.2 0 0 1 5.73 0c2.18-1.48 3.14-1.17 3.14-1.17.63 1.58.24 2.74.12 3.03.73.8 1.18 1.82 1.18 3.07 0 4.4-2.68 5.37-5.23 5.65.41.35.78 1.06.78 2.14v3.11c0 .3.2.66.79.55A11.45 11.45 0 0 0 12 .8Z"/></svg></a></div></header>
+<main id="main"><article class="source-page"><nav><a href="#uses">Jump to examples using this file ↓</a></nav><div class="eyebrow">Complete file</div><h1>roundtrip.json</h1>
+            <p>examples/kv/roundtrip.json · <a href="https://github.com/sharanharsoor/inside-inference/blob/main/examples/kv/roundtrip.json">GitHub ↗</a></p><div class="snippet"><div><span>roundtrip.json</span><a href="../../../../examples/kv/roundtrip.json" download="roundtrip.json">Download</a><button type="button" data-copy hidden>Copy</button></div><pre tabindex="0"><code>{
+  "observed_at_utc": "2026-12-29T19:03:49.505707+00:00",
+  "scope": "Two CPU processes on one host using a temporary local file",
+  "writer_exited_before_reader_launch": true,
+  "temporary_bundle_removed": true,
+  "manifest_bytes": 1358,
+  "writer": {
+    "writer_pid": 166,
+    "identity": {
+      "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+      "recorded_revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+      "weights_sha256": "5af571cbf074e6d21a03528d2330792e532ca608f24ac70a143f6b369968ab8c",
+      "config_sha256": "8eb740e8bbe4cff95ea7b4588d17a2432deb16e8075bc5828ff7ba9be94d982a",
+      "prefix_ids": [
+        1,
+        9690,
+        198,
+        2683,
+        359,
+        253,
+        5356,
+        5646,
+        11173,
+        3365,
+        3511,
+        308,
+        34519,
+        28,
+        7018,
+        411,
+        407,
+        19712,
+        8182,
+        2,
+        198,
+        1,
+        4093,
+        198,
+        36971,
+        638,
+        253,
+        15345,
+        3252,
+        18819,
+        21750,
+        30,
+        2,
+        198,
+        1,
+        520,
+        9531
+      ],
+      "first_position": 0,
+      "layout": "batch, KV head, position, head dimension",
+      "tensor_shape": [
+        1,
+        3,
+        37,
+        64
+      ],
+      "layers": 30,
+      "dtype": "torch.float32",
+      "device": "cpu",
+      "attention": "eager",
+      "torch": "2.12.1",
+      "transformers": "5.17.0",
+      "safetensors": "0.8.0"
+    },
+    "kv_file_sha256": "85309ea0591001012949661d52077bc9a36d00ac078a88cbf1c974acd62d9e26",
+    "cached_positions": 37,
+    "tensor_count": 60,
+    "tensor_payload_bytes": 1704960,
+    "safetensors_file_bytes": 1709792,
+    "header_and_length_bytes": 4832
+  },
+  "reader": {
+    "reader_pid": 184,
+    "rejected_controls": [
+      "file_missing",
+      "mismatch_prefix_ids",
+      "mismatch_weights_sha256",
+      "file_digest_mismatch",
+      "incomplete_tensor_set",
+      "wrong_shape",
+      "wrong_dtype"
+    ],
+    "restored_ids": [
+      49,
+      15345,
+      3252,
+      28,
+      597,
+      1343,
+      347,
+      253,
+      15345,
+      4141,
+      355,
+      15345
+    ],
+    "reference_ids": [
+      49,
+      15345,
+      3252,
+      28,
+      597,
+      1343,
+      347,
+      253,
+      15345,
+      4141,
+      355,
+      15345
+    ],
+    "decoded_text": "A hash table, also known as a hash map or hash",
+    "reader_fresh_positions": 12,
+    "reference_positions": 522,
+    "all_greedy_ids_equal": true,
+    "all_step_logits_close": true,
+    "max_abs_logit_difference": 8.296966552734375e-05,
+    "atol": 0.0001,
+    "rtol": 0.0001,
+    "trace": [
+      {
+        "step": 1,
+        "cached_before": 37,
+        "new_input_positions": 1,
+        "cached_after": 38,
+        "reference_positions": 38,
+        "input_id": 198,
+        "selected_id": 49,
+        "max_abs_logit_difference": 7.915496826171875e-05
+      },
+      {
+        "step": 2,
+        "cached_before": 38,
+        "new_input_positions": 1,
+        "cached_after": 39,
+        "reference_positions": 39,
+        "input_id": 49,
+        "selected_id": 15345,
+        "max_abs_logit_difference": 4.38690185546875e-05
+      },
+      {
+        "step": 3,
+        "cached_before": 39,
+        "new_input_positions": 1,
+        "cached_after": 40,
+        "reference_positions": 40,
+        "input_id": 15345,
+        "selected_id": 3252,
+        "max_abs_logit_difference": 5.5789947509765625e-05
+      },
+      {
+        "step": 4,
+        "cached_before": 40,
+        "new_input_positions": 1,
+        "cached_after": 41,
+        "reference_positions": 41,
+        "input_id": 3252,
+        "selected_id": 28,
+        "max_abs_logit_difference": 6.389617919921875e-05
+      },
+      {
+        "step": 5,
+        "cached_before": 41,
+        "new_input_positions": 1,
+        "cached_after": 42,
+        "reference_positions": 42,
+        "input_id": 28,
+        "selected_id": 597,
+        "max_abs_logit_difference": 3.600120544433594e-05
+      },
+      {
+        "step": 6,
+        "cached_before": 42,
+        "new_input_positions": 1,
+        "cached_after": 43,
+        "reference_positions": 43,
+        "input_id": 597,
+        "selected_id": 1343,
+        "max_abs_logit_difference": 8.296966552734375e-05
+      },
+      {
+        "step": 7,
+        "cached_before": 43,
+        "new_input_positions": 1,
+        "cached_after": 44,
+        "reference_positions": 44,
+        "input_id": 1343,
+        "selected_id": 347,
+        "max_abs_logit_difference": 4.9591064453125e-05
+      },
+      {
+        "step": 8,
+        "cached_before": 44,
+        "new_input_positions": 1,
+        "cached_after": 45,
+        "reference_positions": 45,
+        "input_id": 347,
+        "selected_id": 253,
+        "max_abs_logit_difference": 5.435943603515625e-05
+      },
+      {
+        "step": 9,
+        "cached_before": 45,
+        "new_input_positions": 1,
+        "cached_after": 46,
+        "reference_positions": 46,
+        "input_id": 253,
+        "selected_id": 15345,
+        "max_abs_logit_difference": 6.198883056640625e-05
+      },
+      {
+        "step": 10,
+        "cached_before": 46,
+        "new_input_positions": 1,
+        "cached_after": 47,
+        "reference_positions": 47,
+        "input_id": 15345,
+        "selected_id": 4141,
+        "max_abs_logit_difference": 4.9591064453125e-05
+      },
+      {
+        "step": 11,
+        "cached_before": 47,
+        "new_input_positions": 1,
+        "cached_after": 48,
+        "reference_positions": 48,
+        "input_id": 4141,
+        "selected_id": 355,
+        "max_abs_logit_difference": 5.626678466796875e-05
+      },
+      {
+        "step": 12,
+        "cached_before": 48,
+        "new_input_positions": 1,
+        "cached_after": 49,
+        "reference_positions": 49,
+        "input_id": 355,
+        "selected_id": 15345,
+        "max_abs_logit_difference": 5.054473876953125e-05
+      }
+    ]
+  }
+}
+</code></pre></div>
+            <h2 id="uses">Where this file is used</h2><ul><li><a href="../../../../chapters/kv-cache.html">What survives when a reader leaves?</a></li><li><a href="../../../05/17.html">Check the handoff and the seven rejected inputs</a></li><li><a href="../../../05/28.html">Move real KV tensors between two CPU processes</a></li></ul><p><a href="../../../../inside-inference-code.zip">Download all chapters’ code and data (ZIP)</a></p></article></main>
+<footer class="wide"><a class="brand" href="../../../../index.html"><img width="32" height="32" alt="" src="../../../../theme/mark.svg">Inside Inference</a><span>Written by <a href="https://github.com/sharanharsoor">Sharan Harsoor</a></span><a href="https://github.com/sharanharsoor/inside-inference/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="#main">Back to top ↑</a></footer>
+<dialog aria-label="Search"><form method="dialog"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg><input type="search" placeholder="Search chapters, notes and labs" aria-label="Search chapters, notes and labs" autocomplete="off"><button aria-label="Close search">Esc</button></form><div id="matches" aria-live="polite"></div></dialog>
+</body></html>

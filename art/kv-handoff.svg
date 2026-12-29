@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="320" viewBox="0 0 600 320" role="img" aria-labelledby="title desc">
+<title id="title">Carry the first 37 positions to a second process</title>
+<desc id="desc">The writer exits. A second process reads a file, appends the last input and selects the first token.</desc>
+<rect width="600" height="320" fill="#fffefa"/>
+<text x="23" y="32" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">SMOLLM2   /   38 PROMPT POSITIONS</text>
+<path d="M16 48 H584" fill="none" stroke="#c6cdc7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"/>
+<rect x="24" y="69" width="206" height="69" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="127.0" y="100.5" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">Writer</text>
+<text x="127.0" y="124.5" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">Positions 1 to 37</text>
+<path d="M237 103 H315" fill="none" stroke="#495956" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M305 97 L315 103 l-10 6" fill="none" stroke="#495956" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<rect x="322" y="69" width="254" height="69" rx="7" fill="#f5ebd6" stroke="#1c302f" stroke-width="1.5"/>
+<text x="449.0" y="100.5" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">Tensor file</text>
+<text x="449.0" y="124.5" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">30 pairs of K and V</text>
+<path d="M449 140 V205 m-6 -10 l6 10 l6 -10" fill="none" stroke="#495956" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<text x="25" y="178" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="19" text-anchor="start">The writer exits.</text>
+<text x="25" y="204" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="19" text-anchor="start">The files stay.</text>
+<rect x="322" y="213" width="254" height="72" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="449.0" y="246.0" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">Reader</text>
+<text x="449.0" y="270.0" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">Restore 37, process #38</text>
+<path d="M315 249 H236" fill="none" stroke="#495956" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M246 243 L236 249 l10 6" fill="none" stroke="#495956" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<rect x="24" y="213" width="206" height="72" rx="7" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="127.0" y="246.0" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">Predict “A”</text>
+<text x="127.0" y="270.0" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">Next input is A</text>
+</svg>

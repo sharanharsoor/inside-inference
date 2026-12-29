@@ -18,6 +18,7 @@ from bs4 import BeautifulSoup as Soup
 from illustrate import front, timing
 from markdown_it import MarkdownIt
 from engine_figures import draw_engine_figures
+from kv_figures import draw_kv_figures
 from opening_figures import draw_opening_figures
 from pygments import highlight
 from pygments.formatters import HtmlFormatter
@@ -104,6 +105,7 @@ draw_opening_figures(Path("art"))
 draw_routing_figures(Path("art"))
 draw_token_figures(Path("art"))
 draw_engine_figures(Path("art"))
+draw_kv_figures(Path("art"))
 shutil.copytree("art", out / "art")
 shutil.copytree("lab", out / "lab")
 shutil.copytree("examples", out / "examples")
@@ -274,10 +276,12 @@ def process(p):
         elif el.name == "img":
             el["loading"] = "lazy"
             # Reserve the space before a lazy-loaded plate comes into view.
-            if p in chapters[:5] and el["src"].startswith("../art/"):
+            if p in chapters[:6] and el["src"].startswith("../art/"):
                 plate = ElementTree.parse(out / "art" / Path(el["src"]).name).getroot()
-                for dimension in ("width", "height"):
-                    el[dimension] = plate.attrib[dimension]
+                for dimension, value in zip(
+                    ("width", "height"), plate.attrib["viewBox"].split()[2:]
+                ):
+                    el[dimension] = plate.attrib.get(dimension, value)
             if el["alt"] == "Diagram":
                 el["alt"] = current + ". The text version is under Diagram source."
             if el.parent.name == "p":
@@ -468,7 +472,7 @@ def article(p):
         comp = " · " + ref(
             other, "Run the lab" if p in chapters else "Read the chapter"
         )
-        if p in chapters[2:5]:
+        if p in chapters[2:6]:
             comp = ' · <a href="#run-the-experiments-yourself">Run the lab</a>'
         comp += f' · <a href="{rel(BUNDLE)}" download>Code &amp; data (ZIP)</a>'
         seealso = (

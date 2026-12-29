@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>kv_inventory.py · Inside Inference</title><meta name="description" content="kv_inventory.py · Code and data from Inside Inference"><meta name="author" content="Sharan Harsoor">
+<link rel="canonical" href="https://sharanharsoor.github.io/inside-inference/code/files/tools/kv_inventory.py.html"><meta property="og:title" content="kv_inventory.py · Inside Inference"><meta property="og:type" content="article"><meta property="og:description" content="kv_inventory.py · Code and data from Inside Inference">
+<link rel="icon" href="../../../theme/mark.svg"><link rel="preload" href="../../../theme/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../theme/reader.css"><link rel="stylesheet" href="../../../theme/code.css">
+<script defer src="../../../theme/read.js"></script></head><body data-root="../../../">
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast wide"><a class="brand" href="../../../index.html"><img width="32" height="32" alt="" src="../../../theme/mark.svg">Inside Inference</a><nav aria-label="Main"><a  href="../../../index.html#chapters">Chapters</a><a  href="../../../field-notes.html">Field notes</a><a  href="../../../laboratory.html">Labs</a><a  href="../../../about.html">About</a></nav>
+<div class="actions"><button data-search title="Search (⌘ K or Ctrl K)" aria-label="Search articles and labs" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg></button><a href="https://github.com/sharanharsoor/inside-inference" aria-label="GitHub repository" title="GitHub"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.45 11.45 0 0 0-3.62 22.31c.57.1.78-.25.78-.55v-2.12c-3.19.69-3.86-1.34-3.86-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.25.73-1.54-2.54-.28-5.22-1.27-5.22-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.15 1.17a11.2 11.2 0 0 1 5.73 0c2.18-1.48 3.14-1.17 3.14-1.17.63 1.58.24 2.74.12 3.03.73.8 1.18 1.82 1.18 3.07 0 4.4-2.68 5.37-5.23 5.65.41.35.78 1.06.78 2.14v3.11c0 .3.2.66.79.55A11.45 11.45 0 0 0 12 .8Z"/></svg></a></div></header>
+<main id="main"><article class="source-page"><nav><a href="#uses">Jump to examples using this file ↓</a></nav><div class="eyebrow">Complete file</div><h1>kv_inventory.py</h1>
+            <p>tools/kv_inventory.py · <a href="https://github.com/sharanharsoor/inside-inference/blob/main/tools/kv_inventory.py">GitHub ↗</a></p><div class="snippet"><div><span>kv_inventory.py</span><a href="../../../tools/kv_inventory.py" download="kv_inventory.py">Download</a><button type="button" data-copy hidden>Copy</button></div><pre tabindex="0"><code>"""Replay Chapter 5's inventory questions or repeat the matched CPU experiment."""
+
+import argparse
+import json
+import os
+from pathlib import Path
+from statistics import median
+from textwrap import fill, indent
+
+from slot_probe import WEIGHT, check_weights, server
+
+# slot_probe puts the archived lab programs on the import path.
+# isort: split
+import prefix_compare as probe
+
+
+def idle_gauge(folder, label):
+    values = []
+    for sample in ("before", "after"):
+        path = folder / (label + "." + sample + ".prom")
+        readings = [
+            float(line.split()[-1])
+            for line in path.read_text().splitlines()
+            if line.startswith("vllm:kv_cache_usage_perc{") and 'engine="0"' in line
+        ]
+        probe.require(len(readings) == 1, "Expected one usage gauge for engine 0")
+        values.append(readings[0])
+    return values
+
+
+def run(model, folder):
+    model = model.resolve()
+    check_weights(model)
+    folder = folder.resolve()
+    folder.mkdir(parents=True, exist_ok=False)
+    os.environ.update(
+        PHASE54_BLOCK="32", PHASE54_BYTES="268435456", PHASE54_MODEL_ROOT="/model"
+    )
+    data = {
+        "weight_sha256": WEIGHT,
+        "block_size": 32,
+        "order": ["on", "off"],
+        "runs": {},
+    }
+    for mode in data["order"]:
+        with server(model, 4, folder / (mode + ".log"), reuse=mode == "on") as image:
+            probe.PORT = int(os.environ["BATCH_PORT"])
+            probe.run(folder, mode)
+        summary = json.loads((folder / mode / "summary.json").read_text())
+        summary["image"] = image
+        for row in summary["rows"]:
+            reply = json.loads(
+                (folder / mode / (row["label"] + ".response.json")).read_text()
+            )
+            row["idle_fraction"] = idle_gauge(folder / mode, row["label"])
+            for k in ("text", "finish_reason", "usage"):
+                row[k] = reply[k]
+        data["runs"][mode] = summary
+    print("The following comparison displays OFF first. The servers ran ON first.")
+    probe.compare(folder)
+    probe.save(folder / "replication.json", data)
+    read(folder / "replication.json")
+
+
+def read(path):
+    data = json.loads(path.read_text())
+    a, b = [data["runs"][mode] for mode in ("on", "off")]
+    probe.require(
+        data["order"] == ["on", "off"]
+        and a["mode"] == "on"
+        and b["mode"] == "off"
+        and a["image"] == b["image"]
+        and a["version"] == b["version"]
+        and data["weight_sha256"] == WEIGHT,
+        "Mismatched build or weights",
+    )
+    print(
+        f"CPU v{a['version']}   launch order {' then '.join(data['order'])}   {data['block_size']} positions/block"
+    )
+    print("APC   case           hits  fresh   TTFT ms    first text    finish")
+    for run in (a, b):
+        rows = run["rows"]
+        probe.require(
+            [r["label"] for r in rows]
+            == [f"{i:02d}-{c}" for i in range(1, 6) for c in probe.CASES],
+            "Missing request or sequence change",
+        )
+        for r in rows:
+            d = r["deltas"]
+            probe.require(
+                not r["warnings"]
+                and d["prompt_n"] == d["prefill_n"] == d["ttft_n"] == 1
+                and d["hits"] == d["cached"] == r["usage_cached"] == r["prefix_hits"]
+                and r["computed"] == d["prefill"]
+                and r["computed"] + r["prefix_hits"]
+                == r["usage"]["prompt_tokens"]
+                == r["tokens"]
+                and r["usage"]["completion_tokens"] == 16
+                and r["usage"]["prompt_tokens_details"]["cached_tokens"]
+                == r["prefix_hits"]
+                and len(r["idle_fraction"]) == 2
+                and all(0 &lt;= v &lt;= 1 for v in r["idle_fraction"]),
+                "Counter disagreement for " + r["label"],
+            )
+        for case in probe.CASES:
+            group = [r for r in rows if r["label"][3:] == case]
+            counts = {(r["prefix_hits"], r["computed"]) for r in group}
+            probe.require(
+                len(counts) == 1, "Counts vary across trials, inspect " + str(path)
+            )
+            hits, fresh = counts.pop()
+            ttft, first, end = [
+                median(r[key] for r in group)
+                for key in ("server_ttft_ms", "client_first_text_ms", "client_total_ms")
+            ]
+            print(
+                f"{run['mode']:5} {case:13} {hits:5} {fresh:6} {ttft:9.2f} {first:13.2f} {end:9.2f}"
+            )
+    print("Five trials per row. Median times in ms. 16 outputs per request.")
+    first, second = a["rows"][:2]
+    print(
+        f"After cold, KV usage {first['idle_fraction'][1]:.1%}. Before warm, {second['idle_fraction'][0]:.1%}."
+    )
+    for r in (first, second):
+        print(r["label"], "(" + r["finish_reason"] + ")")
+        print(indent(fill(r["text"].strip(), width=58), "  "))
+
+
+if __name__ == "__main__":
+    cli = argparse.ArgumentParser(description=__doc__)
+    commands = cli.add_subparsers(dest="action", required=True)
+    commands.add_parser("read").add_argument("path", type=Path)
+    live = commands.add_parser("run")
+    live.add_argument("--model", required=True, type=Path)
+    live.add_argument("--out", required=True, type=Path)
+    args = cli.parse_args()
+    if args.action == "run":
+        run(args.model, args.out)
+    else:
+        read(args.path)
+</code></pre></div>
+            <h2 id="uses">Where this file is used</h2><ul><li><a href="../../05/09.html">Reverse the order and read both answers</a></li><li><a href="../../05/26.html">Run the inventory with caching enabled first</a></li></ul><p><a href="../../../inside-inference-code.zip">Download all chapters’ code and data (ZIP)</a></p></article></main>
+<footer class="wide"><a class="brand" href="../../../index.html"><img width="32" height="32" alt="" src="../../../theme/mark.svg">Inside Inference</a><span>Written by <a href="https://github.com/sharanharsoor">Sharan Harsoor</a></span><a href="https://github.com/sharanharsoor/inside-inference/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="#main">Back to top ↑</a></footer>
+<dialog aria-label="Search"><form method="dialog"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg><input type="search" placeholder="Search chapters, notes and labs" aria-label="Search chapters, notes and labs" autocomplete="off"><button aria-label="Close search">Esc</button></form><div id="matches" aria-live="polite"></div></dialog>
+</body></html>

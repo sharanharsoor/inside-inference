@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="336" viewBox="0 0 600 336" role="img" aria-labelledby="title desc">
+<title id="title">A continuous story in scattered pages</title>
+<desc id="desc">Illustrative block table. The kernel can visit physical blocks 12, 3 and 27 in logical order.</desc>
+<rect width="600" height="336" fill="#fffefa"/>
+<text x="22" y="31" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">IN THE REQUEST</text>
+<text x="300" y="31" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="middle">BLOCK TABLE</text>
+<text x="578" y="31" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="end">IN THE POOL</text>
+<path d="M16 48 H584" fill="none" stroke="#c6cdc7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"/>
+<rect x="22" y="70" width="167" height="51" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="105" y="102" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">Slots 1 to 16</text>
+<path d="M194 95 H249" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M239 89 L249 95 l-10 6" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<rect x="255" y="70" width="90" height="51" rx="7" fill="#fffefa" stroke="#09665e" stroke-width="1.5"/>
+<text x="300" y="102" fill="#09665e" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="21" text-anchor="middle">12</text>
+<path d="M350 95 C401 95 402 169 445 169" fill="none" stroke="#fffefa" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"/>
+<path d="M350 95 C401 95 402 169 445 169" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M444 169 H454" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M444 163 L454 169 l-10 6" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<rect x="460" y="144" width="118" height="51" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="519" y="175" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">Block 12</text>
+<rect x="22" y="144" width="167" height="51" rx="7" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="105" y="176" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">Slots 17 to 32</text>
+<path d="M194 169 H249" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M239 163 L249 169 l-10 6" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<rect x="255" y="144" width="90" height="51" rx="7" fill="#fffefa" stroke="#a8361b" stroke-width="1.5"/>
+<text x="300" y="176" fill="#a8361b" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="21" text-anchor="middle">3</text>
+<path d="M350 169 C401 169 402 95 445 95" fill="none" stroke="#fffefa" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"/>
+<path d="M350 169 C401 169 402 95 445 95" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M444 95 H454" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M444 89 L454 95 l-10 6" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<rect x="460" y="70" width="118" height="51" rx="7" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="519" y="101" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">Block 3</text>
+<rect x="22" y="218" width="167" height="51" rx="7" fill="#f5ebd6" stroke="#1c302f" stroke-width="1.5"/>
+<text x="105" y="250" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">Slots 33 to 48</text>
+<path d="M194 243 H249" fill="none" stroke="#1c302f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M239 237 L249 243 l-10 6" fill="none" stroke="#1c302f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<rect x="255" y="218" width="90" height="51" rx="7" fill="#fffefa" stroke="#1c302f" stroke-width="1.5"/>
+<text x="300" y="250" fill="#1c302f" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="21" text-anchor="middle">27</text>
+<path d="M350 243 C401 243 402 243 445 243" fill="none" stroke="#fffefa" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"/>
+<path d="M350 243 C401 243 402 243 445 243" fill="none" stroke="#1c302f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M444 243 H454" fill="none" stroke="#1c302f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M444 237 L454 243 l-10 6" fill="none" stroke="#1c302f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<rect x="460" y="218" width="118" height="51" rx="7" fill="#f5ebd6" stroke="#1c302f" stroke-width="1.5"/>
+<text x="519" y="249" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">Block 27</text>
+<text x="300" y="312" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" text-anchor="middle">Read in sequence order, even when the addresses jump.</text>
+</svg>

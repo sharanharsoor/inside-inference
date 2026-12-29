@@ -48,6 +48,16 @@ Follow [the missing position](../chapters/03.md#find-the-missing-position), [thr
 
 [Divide a long prompt](../art/engine-chunks.svg), [measure the pauses](../art/engine-gaps.svg) and [close the connection](../art/engine-cancel.svg). The [repeated question](../art/engine-prefix.svg) leads into Chapter 5. The [drawing program](../tools/engine_figures.py) regenerates the ten illustrations.
 
+## What stays in memory when the reader leaves?
+
+[Chapter 5](../chapters/05.md) opens with [a block going idle](../art/kv-idle.svg). Look inside [one position](../art/kv-position.svg), [fill a fifth block](../art/kv-fifth.svg) and [follow the block table](../art/kv-pages.svg). The [original block sketch](../art/sketches/kv-pages.mmd) uses the same three addresses.
+
+[Change one word](../art/kv-chain.svg), [move the edit](../art/kv-edit.svg) and [save the last position for the prediction](../art/kv-last.svg). Then give [the same inventory](../art/kv-inventory.svg) to two people. Compare [the server clock](../art/prefix.svg) with [the wait at the client](../art/kv-wait.svg). The two plots use different runs.
+
+What happens if we [fill the pool](../art/kv-room.svg) while both readers are still there? Follow [the pause](../art/kv-interruption.svg), [move a prefix across processes](../art/kv-handoff.svg) and [time the restore](../art/kv-cost.svg). The [figure source](../tools/kv_figures.py) reads the original measurements and the repeat runs.
+
+## Try a change yourself
+
 Five small diagrams let you change a single assumption. Each opens on its own page. The measurements are saved, so the diagrams need no running model.
 
 | Open the figure | What to try | Kind of evidence |

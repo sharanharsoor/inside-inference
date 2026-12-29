@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="346" viewBox="0 0 600 346" role="img" aria-labelledby="title desc">
+<title id="title">Inside one position</title>
+<desc id="desc">Each group of seven query heads uses a key and a value. There are 256 stored numbers per position in each of 24 layers.</desc>
+<rect width="600" height="346" fill="#fffefa"/>
+<text x="22" y="30" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">QWEN   /   ONE POSITION IN ONE LAYER</text>
+<rect x="24" y="55" width="267" height="180" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="158" y="84" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">Queries 1 to 7</text>
+<circle cx="55" cy="111" r="10" fill="#fffefa" stroke="#09665e" stroke-width="2"/>
+<path d="M55 123 L157 149" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"/>
+<circle cx="89" cy="111" r="10" fill="#fffefa" stroke="#09665e" stroke-width="2"/>
+<path d="M89 123 L157 149" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"/>
+<circle cx="123" cy="111" r="10" fill="#fffefa" stroke="#09665e" stroke-width="2"/>
+<path d="M123 123 L157 149" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"/>
+<circle cx="157" cy="111" r="10" fill="#fffefa" stroke="#09665e" stroke-width="2"/>
+<path d="M157 123 L157 149" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"/>
+<circle cx="191" cy="111" r="10" fill="#fffefa" stroke="#09665e" stroke-width="2"/>
+<path d="M191 123 L157 149" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"/>
+<circle cx="225" cy="111" r="10" fill="#fffefa" stroke="#09665e" stroke-width="2"/>
+<path d="M225 123 L157 149" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"/>
+<circle cx="259" cy="111" r="10" fill="#fffefa" stroke="#09665e" stroke-width="2"/>
+<path d="M259 123 L157 149" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"/>
+<path d="M157 149 L95 165" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"/>
+<rect x="37" y="165" width="116" height="56" rx="7" fill="#fffefa" stroke="#09665e" stroke-width="1.5"/>
+<text x="95" y="188" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">Key</text>
+<text x="95" y="209" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16" text-anchor="middle">64 numbers</text>
+<path d="M157 149 L219 165" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"/>
+<rect x="161" y="165" width="116" height="56" rx="7" fill="#fffefa" stroke="#09665e" stroke-width="1.5"/>
+<text x="219" y="188" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">Value</text>
+<text x="219" y="209" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16" text-anchor="middle">64 numbers</text>
+<rect x="309" y="55" width="267" height="180" rx="7" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="443" y="84" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">Queries 8 to 14</text>
+<circle cx="340" cy="111" r="10" fill="#fffefa" stroke="#a8361b" stroke-width="2"/>
+<path d="M340 123 L442 149" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"/>
+<circle cx="374" cy="111" r="10" fill="#fffefa" stroke="#a8361b" stroke-width="2"/>
+<path d="M374 123 L442 149" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"/>
+<circle cx="408" cy="111" r="10" fill="#fffefa" stroke="#a8361b" stroke-width="2"/>
+<path d="M408 123 L442 149" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"/>
+<circle cx="442" cy="111" r="10" fill="#fffefa" stroke="#a8361b" stroke-width="2"/>
+<path d="M442 123 L442 149" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"/>
+<circle cx="476" cy="111" r="10" fill="#fffefa" stroke="#a8361b" stroke-width="2"/>
+<path d="M476 123 L442 149" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"/>
+<circle cx="510" cy="111" r="10" fill="#fffefa" stroke="#a8361b" stroke-width="2"/>
+<path d="M510 123 L442 149" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"/>
+<circle cx="544" cy="111" r="10" fill="#fffefa" stroke="#a8361b" stroke-width="2"/>
+<path d="M544 123 L442 149" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"/>
+<path d="M442 149 L380 165" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"/>
+<rect x="322" y="165" width="116" height="56" rx="7" fill="#fffefa" stroke="#a8361b" stroke-width="1.5"/>
+<text x="380" y="188" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">Key</text>
+<text x="380" y="209" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16" text-anchor="middle">64 numbers</text>
+<path d="M442 149 L504 165" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"/>
+<rect x="446" y="165" width="116" height="56" rx="7" fill="#fffefa" stroke="#a8361b" stroke-width="1.5"/>
+<text x="504" y="188" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">Value</text>
+<text x="504" y="209" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16" text-anchor="middle">64 numbers</text>
+<text x="300" y="271" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">2 groups  ×  (64 + 64)  =  256 numbers</text>
+<text x="300" y="306" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="22" text-anchor="middle">256  ×  24 layers  ×  2 bytes  =  12 KiB</text>
+<text x="300" y="333" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">The next position supplies new queries.</text>
+</svg>

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="324" viewBox="0 0 600 324" role="img" aria-labelledby="title desc">
+<title id="title">Why the first token matters</title>
+<desc id="desc">An early change alters the identity of every child. Changing the question leaves all three complete groups available.</desc>
+<rect width="600" height="324" fill="#fffefa"/>
+<text x="22" y="29" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">TOY CACHE   /   FOUR WORDS PER GROUP</text>
+<path d="M16 47 H584" fill="none" stroke="#c6cdc7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"/>
+<text x="23" y="70" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17" text-anchor="start">Original record</text>
+<rect x="22" y="80" width="134" height="40" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="89" y="106" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" text-anchor="middle">alpha … delta</text>
+<path d="M158 100 H172" fill="none" stroke="#495956" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M162 94 L172 100 l-10 6" fill="none" stroke="#495956" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<rect x="175" y="80" width="134" height="40" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="242" y="106" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" text-anchor="middle">one … four</text>
+<path d="M311 100 H325" fill="none" stroke="#495956" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M315 94 L325 100 l-10 6" fill="none" stroke="#495956" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<rect x="328" y="80" width="134" height="40" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="395" y="106" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" text-anchor="middle">red … white</text>
+<path d="M464 100 H478" fill="none" stroke="#495956" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M468 94 L478 100 l-10 6" fill="none" stroke="#495956" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<rect x="481" y="80" width="97" height="40" rx="7" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="529" y="106" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" text-anchor="middle">Q A</text>
+<text x="23" y="154" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17" text-anchor="start">Change only the question</text>
+<rect x="22" y="164" width="134" height="40" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="89" y="190" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" text-anchor="middle">alpha … delta</text>
+<path d="M158 184 H172" fill="none" stroke="#495956" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M162 178 L172 184 l-10 6" fill="none" stroke="#495956" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<rect x="175" y="164" width="134" height="40" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="242" y="190" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" text-anchor="middle">one … four</text>
+<path d="M311 184 H325" fill="none" stroke="#495956" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M315 178 L325 184 l-10 6" fill="none" stroke="#495956" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<rect x="328" y="164" width="134" height="40" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="395" y="190" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" text-anchor="middle">red … white</text>
+<path d="M464 184 H478" fill="none" stroke="#495956" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M468 178 L478 184 l-10 6" fill="none" stroke="#495956" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<rect x="481" y="164" width="97" height="40" rx="7" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="529" y="190" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" text-anchor="middle">Q B</text>
+<text x="23" y="238" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17" text-anchor="start">Change word one</text>
+<rect x="22" y="248" width="134" height="40" rx="7" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="89" y="274" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" text-anchor="middle">new … delta</text>
+<path d="M158 268 H172" fill="none" stroke="#495956" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M162 262 L172 268 l-10 6" fill="none" stroke="#495956" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<rect x="175" y="248" width="134" height="40" rx="7" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="242" y="274" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" text-anchor="middle">one … four</text>
+<path d="M311 268 H325" fill="none" stroke="#495956" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M315 262 L325 268 l-10 6" fill="none" stroke="#495956" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<rect x="328" y="248" width="134" height="40" rx="7" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="395" y="274" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" text-anchor="middle">red … white</text>
+<path d="M464 268 H478" fill="none" stroke="#495956" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M468 262 L478 268 l-10 6" fill="none" stroke="#495956" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<rect x="481" y="248" width="97" height="40" rx="7" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="529" y="274" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" text-anchor="middle">Q C</text>
+<text x="300" y="311" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">Each group’s identity depends on what came before it.</text>
+</svg>

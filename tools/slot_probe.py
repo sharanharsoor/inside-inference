@@ -25,7 +25,7 @@ def docker(*args):
 
 
 @contextmanager
-def server(model, slots, log, *, reuse=False):
+def server(model, slots, log, *, reuse=False, pool_bytes=268435456):
     """Ask Docker for an unused loopback port. Stop only the container we start."""
     cmd = [
         "run",
@@ -62,7 +62,7 @@ def server(model, slots, log, *, reuse=False):
         "--max-num-batched-tokens",
         "512",
         "--kv-cache-memory-bytes",
-        "268435456",
+        str(pool_bytes),
         "--block-size",
         "32",
         "--dtype",

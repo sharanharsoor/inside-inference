@@ -11,6 +11,24 @@ from reader_code import MAP, TITLES
 MARKDOWN = MarkdownIt("commonmark", {"html": False}).enable(["table", "strikethrough"])
 TOKEN_VIEWS = ("pieces", "first", "steps", "heads", "timing", "sampling")
 READERS = {
+    5: [
+        *(
+            ("inspect_kv.py", name)
+            for name in (
+                "geometry",
+                "toy",
+                "prefix",
+                "pressure",
+                "preempt",
+                "transfer",
+                "cost",
+                "repeat",
+            )
+        ),
+        ("kv_boundary.py", "read", "examples/kv/boundaries.json"),
+        ("kv_inventory.py", "read", "examples/kv/replication.json"),
+        ("kv_pauses.py", "read", "examples/kv/pauses.json"),
+    ],
     4: [
         *(
             ("inspect_engine.py", name)

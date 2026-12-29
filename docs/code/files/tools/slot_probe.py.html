@@ -36,7 +36,7 @@ def docker(*args):
 
 
 @contextmanager
-def server(model, slots, log, *, reuse=False):
+def server(model, slots, log, *, reuse=False, pool_bytes=268435456):
     """Ask Docker for an unused loopback port. Stop only the container we start."""
     cmd = [
         "run",
@@ -73,7 +73,7 @@ def server(model, slots, log, *, reuse=False):
         "--max-num-batched-tokens",
         "512",
         "--kv-cache-memory-bytes",
-        "268435456",
+        str(pool_bytes),
         "--block-size",
         "32",
         "--dtype",
@@ -230,7 +230,7 @@ if __name__ == "__main__":
     else:
         run(args.model, args.out)
 </code></pre></div>
-            <h2 id="uses">Where this file is used</h2><ul><li><a href="../../../chapters/vllm.html">The moment vLLM lets someone else in</a></li><li><a href="../../04/05.html">Compare two replies to the queue question</a></li><li><a href="../../04/07.html">Compare one slot with four</a></li><li><a href="../../04/15.html">Count submitted, cached and scheduled positions</a></li><li><a href="../../04/17.html">Prepare a CPU client in a new directory</a></li><li><a href="../../04/19.html">Run three pairs on each CPU server</a></li><li><a href="../../04/20.html">Ask A, B and B again on two fresh servers</a></li></ul><p><a href="../../../inside-inference-code.zip">Download all chapters’ code and data (ZIP)</a></p></article></main>
+            <h2 id="uses">Where this file is used</h2><ul><li><a href="../../../chapters/vllm.html">The moment vLLM lets someone else in</a></li><li><a href="../../04/05.html">Compare two replies to the queue question</a></li><li><a href="../../04/07.html">Compare one slot with four</a></li><li><a href="../../04/15.html">Count submitted, cached and scheduled positions</a></li><li><a href="../../04/17.html">Prepare a CPU client in a new directory</a></li><li><a href="../../04/19.html">Run three pairs on each CPU server</a></li><li><a href="../../04/20.html">Ask A, B and B again on two fresh servers</a></li><li><a href="../../05/05.html">Move one edit and check the iteration log</a></li><li><a href="../../05/09.html">Reverse the order and read both answers</a></li><li><a href="../../05/15.html">Add context and decode positions in the repeat</a></li><li><a href="../../05/23.html">Prepare the CPU workspace</a></li><li><a href="../../05/25.html">Run the one-position edit and eviction tests</a></li><li><a href="../../05/26.html">Run the inventory with caching enabled first</a></li><li><a href="../../05/27.html">Compare two simultaneous readers in two pools</a></li></ul><p><a href="../../../inside-inference-code.zip">Download all chapters’ code and data (ZIP)</a></p></article></main>
 <footer class="wide"><a class="brand" href="../../../index.html"><img width="32" height="32" alt="" src="../../../theme/mark.svg">Inside Inference</a><span>Written by <a href="https://github.com/sharanharsoor">Sharan Harsoor</a></span><a href="https://github.com/sharanharsoor/inside-inference/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="#main">Back to top ↑</a></footer>
 <dialog aria-label="Search"><form method="dialog"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg><input type="search" placeholder="Search chapters, notes and labs" aria-label="Search chapters, notes and labs" autocomplete="off"><button aria-label="Close search">Esc</button></form><div id="matches" aria-live="polite"></div></dialog>
 </body></html>

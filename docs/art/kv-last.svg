@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="304" viewBox="0 0 600 304" role="img" aria-labelledby="title desc">
+<title id="title">The final input has work to do</title>
+<desc id="desc">To predict the next token on a repeat, vLLM must process the final input. Appending one ID puts that input just beyond block three.</desc>
+<rect width="600" height="304" fill="#fffefa"/>
+<text x="22" y="31" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">WHERE DO WE GET THE FIRST PREDICTION?</text>
+<path d="M16 47 H584" fill="none" stroke="#c6cdc7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"/>
+<text x="24" y="77" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="start">96 inputs</text>
+<text x="575" y="77" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" text-anchor="end">64 reused, 32 fresh</text>
+<rect x="24" y="91" width="121" height="46" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="84" y="120" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="middle">1 to 32</text>
+<rect x="152" y="91" width="121" height="46" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="212" y="120" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="middle">33 to 64</text>
+<rect x="280" y="91" width="121" height="46" rx="7" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="340" y="120" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="middle">65 to 96</text>
+<path d="M410 114 H482" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M472 108 L482 114 l-10 6" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<text x="536" y="120" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="middle">scores</text>
+<text x="24" y="190" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="start">97 inputs</text>
+<text x="575" y="190" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" text-anchor="end">96 reused, 1 fresh</text>
+<rect x="24" y="204" width="121" height="46" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="84" y="233" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="middle">1 to 32</text>
+<rect x="152" y="204" width="121" height="46" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="212" y="233" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="middle">33 to 64</text>
+<rect x="280" y="204" width="121" height="46" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="340" y="233" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="middle">65 to 96</text>
+<rect x="408" y="204" width="42" height="46" rx="7" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="429" y="233" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="middle">97</text>
+<path d="M458 227 H482" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M472 221 L482 227 l-10 6" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<text x="536" y="233" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="middle">scores</text>
+<text x="300" y="285" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">Green holds saved K and V. Rust shows the forward pass.</text>
+</svg>

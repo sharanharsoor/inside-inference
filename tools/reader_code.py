@@ -6,16 +6,24 @@ from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 import example_engine
+import example_kv
 import example_later
 import example_opening
 import example_tokens
 
-MAP = example_opening.MAP | example_later.MAP | example_tokens.MAP | example_engine.MAP
+MAP = (
+    example_opening.MAP
+    | example_later.MAP
+    | example_tokens.MAP
+    | example_engine.MAP
+    | example_kv.MAP
+)
 TITLES = (
     example_opening.TITLES
     | example_later.TITLES
     | example_tokens.TITLES
     | example_engine.TITLES
+    | example_kv.TITLES
 )
 BUNDLE = "inside-inference-code.zip"
 EXT = {"bash": "sh", "python": "py", "yaml": "yaml", "json": "json", "go": "go"}

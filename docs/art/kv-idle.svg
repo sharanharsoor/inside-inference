@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="342" viewBox="0 0 600 342" role="img" aria-labelledby="title desc">
+<title id="title">When the counter reaches zero</title>
+<desc id="desc">The last reader departs. In this example the pool can give an idle block to the next matching request or overwrite it.</desc>
+<rect width="600" height="342" fill="#fffefa"/>
+<text x="24" y="33" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">ONE BLOCK IN THE POOL</text>
+<text x="574" y="33" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="end">A POSSIBLE HISTORY</text>
+<path d="M16 50 H584" fill="none" stroke="#c6cdc7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"/>
+<rect x="24" y="68" width="158" height="58" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="103.0" y="94.0" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">Block 12</text>
+<text x="103.0" y="118.0" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">1 reader</text>
+<rect x="199" y="77" width="12" height="40" rx="2" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<rect x="216" y="77" width="12" height="40" rx="2" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<rect x="233" y="77" width="12" height="40" rx="2" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<rect x="250" y="77" width="12" height="40" rx="2" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="292" y="91" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="start">A is reading</text>
+<text x="292" y="116" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="start">The engine must keep it.</text>
+<path d="M102 127 V143 m-6 -10 l6 10 l6 -10" fill="none" stroke="#495956" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<rect x="24" y="146" width="158" height="58" rx="7" fill="#f5ebd6" stroke="#1c302f" stroke-width="1.5"/>
+<text x="103.0" y="172.0" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">Block 12</text>
+<text x="103.0" y="196.0" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">0 readers</text>
+<rect x="199" y="155" width="12" height="40" rx="2" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<rect x="216" y="155" width="12" height="40" rx="2" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<rect x="233" y="155" width="12" height="40" rx="2" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<rect x="250" y="155" width="12" height="40" rx="2" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="292" y="169" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="start">A disconnects</text>
+<text x="292" y="194" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="start">Space is available again.</text>
+<path d="M102 205 V221 m-6 -10 l6 10 l6 -10" fill="none" stroke="#495956" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<rect x="24" y="224" width="158" height="58" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="103.0" y="250.0" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">Block 12</text>
+<text x="103.0" y="274.0" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">1 reader</text>
+<rect x="199" y="233" width="12" height="40" rx="2" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<rect x="216" y="233" width="12" height="40" rx="2" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<rect x="233" y="233" width="12" height="40" rx="2" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<rect x="250" y="233" width="12" height="40" rx="2" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="292" y="247" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="start">B arrives in time</text>
+<text x="292" y="272" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="start">The same prefix gets a hit.</text>
+<text x="300" y="322" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">An unrelated allocation could have taken the space first.</text>
+</svg>

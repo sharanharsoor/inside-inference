@@ -5,14 +5,6 @@ _ASSETS = f"{_BOOK}/assets"
 _RUNS = "lab/inference-results"
 
 MAP = {
-    5: {
-        1: (
-            "Calculation",
-            f"{_ASSETS}/engine-labs/kv_footprint.py",
-            f"{_RUNS}/phase05/geometry.json",
-            f"{_BOOK}/phase-05-kv-cache.md#predict-when-the-fifth-block-becomes-necessary",
-        ),
-    },
     6: {
         2: (
             "Code excerpt",
@@ -70,7 +62,6 @@ MAP = {
 }
 
 TITLES = {
-    5: {1: "Calculate bytes per KV block"},
     6: {2: "Pin one branch and evict another"},
     7: {
         1: "Check guesses against target predictions",

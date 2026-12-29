@@ -17,7 +17,7 @@ Inside Inference follows that question through a gateway, a model, a busy infere
 | 02 | [The invoice that changed its total](chapters/02.md) | Where a classifier's score becomes a routing decision |
 | 03 | [The missing fiftieth token](chapters/03.md) | Tokenization, attention, prefill, sampling and decode |
 | 04 | [The moment vLLM lets someone else in](chapters/04.md) | A scheduler admitting a second request into a running batch |
-| 05 | [What fits in a token?](chapters/05.md) | KV blocks, prefix reuse and time to first text |
+| 05 | [What survives when a reader leaves?](chapters/05.md) | KV blocks, prefix reuse, preemption and moving state |
 | 06 | [The branch SGLang lets go](chapters/06.md) | Radix trees, shared prefixes and eviction |
 | 07 | [When guessing costs more than thinking](chapters/07.md) | Draft tokens, verification and the price of rejection |
 | 08 | [The replica that forgot the prompt](chapters/08.md) | The llm-d picker, cache locality and scaling |
