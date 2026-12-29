@@ -444,12 +444,62 @@ def transfer_cost(out):
     p.write(out, "kv-cost")
 
 
+def birds(out):
+    """Read the five unrelated visits in each server run, excluding warm-up."""
+    p = Plate(
+        314,
+        "Faster, then slower, with zero hits",
+        "For the same unrelated question, enabling caching coincides with a shorter wait in two comparisons and a longer one in the third. All thirty visits computed every position.",
+    )
+    p.label(23, 30, "BIRD QUESTION   /   CHANGE IN MEDIAN SERVER TTFT")
+    p.rule(47)
+    p.text(296, 79, "Faster with reuse on", 16, TEAL, "middle", bold=True)
+    p.text(485, 79, "Slower with reuse on", 16, RUST, "middle", bold=True)
+    p.path("M382 96 V261", SOFT, 1.8)
+    for i, (label, pair) in enumerate(
+        [
+            ("Off first", {k: load(RUN, k) for k in ("on", "off")}),
+            ("On first", load(EX, "replication")["runs"]),
+            ("On first again", load(EX, "recheck")["runs"]),
+        ]
+    ):
+        times = {}
+        for key, run in pair.items():
+            rows = [r for r in run["rows"] if r["label"].endswith("-unrelated")]
+            if len(rows) != 5 or any(
+                r["prefix_hits"] != 0 or r["computed"] != 1032 for r in rows
+            ):
+                raise ValueError("Bird controls must show five complete misses")
+            times[key] = median(r["server_ttft_ms"] for r in rows)
+        change = times["on"] - times["off"]
+        y = 122 + 54 * i
+        p.text(23, y + 6, label, 18, INK, "start", bold=True)
+        point = 382 + 0.92 * change
+        color = RUST if change > 0 else TEAL
+        p.path(f"M382 {y} H{point}", color, 5)
+        p.circle(point, y, 6, color)
+        p.text(
+            min(382, point) - 14,
+            y + 6,
+            f"{change:+.0f} ms",
+            17,
+            color,
+            "end",
+            MONO,
+            True,
+        )
+    p.text(382, 280, "0", 16, SOFT)
+    p.text(300, 304, "All 30 visits computed the whole prompt.", 17, INK)
+    p.write(out, "kv-birds")
+
+
 def draw_kv_figures(folder):
     for draw in (
         opening,
         geometry,
         prefix,
         inventory,
+        birds,
         pressure,
         handoff,
         transfer_cost,

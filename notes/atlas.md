@@ -52,7 +52,7 @@ Follow [the missing position](../chapters/03.md#find-the-missing-position), [thr
 
 [Chapter 5](../chapters/05.md) opens with [a block going idle](../art/kv-idle.svg). Look inside [one position](../art/kv-position.svg), [fill a fifth block](../art/kv-fifth.svg) and [follow the block table](../art/kv-pages.svg). The [original block sketch](../art/sketches/kv-pages.mmd) uses the same three addresses.
 
-[Change one word](../art/kv-chain.svg), [move the edit](../art/kv-edit.svg) and [save the last position for the prediction](../art/kv-last.svg). Then give [the same inventory](../art/kv-inventory.svg) to two people. Compare [the server clock](../art/prefix.svg) with [the wait at the client](../art/kv-wait.svg). The two plots use different runs.
+[Change one word](../art/kv-chain.svg), [move the edit](../art/kv-edit.svg) and [save the last position for the prediction](../art/kv-last.svg). Then give [the same inventory](../art/kv-inventory.svg) to two people. Compare [the server clock](../art/prefix.svg) with [the wait at the client](../art/kv-wait.svg). The two plots use different runs. The [bird question](../art/kv-birds.svg) shows why the direction of a timing change can fool us.
 
 What happens if we [fill the pool](../art/kv-room.svg) while both readers are still there? Follow [the pause](../art/kv-interruption.svg), [move a prefix across processes](../art/kv-handoff.svg) and [time the restore](../art/kv-cost.svg). The [figure source](../tools/kv_figures.py) reads the original measurements and the repeat runs.
 

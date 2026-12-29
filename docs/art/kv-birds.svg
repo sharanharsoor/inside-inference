@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="314" viewBox="0 0 600 314" role="img" aria-labelledby="title desc">
+<title id="title">Faster, then slower, with zero hits</title>
+<desc id="desc">For the same unrelated question, enabling caching coincides with a shorter wait in two comparisons and a longer one in the third. All thirty visits computed every position.</desc>
+<rect width="600" height="314" fill="#fffefa"/>
+<text x="23" y="30" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">BIRD QUESTION   /   CHANGE IN MEDIAN SERVER TTFT</text>
+<path d="M16 47 H584" fill="none" stroke="#c6cdc7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"/>
+<text x="296" y="79" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="middle">Faster with reuse on</text>
+<text x="485" y="79" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="middle">Slower with reuse on</text>
+<path d="M382 96 V261" fill="none" stroke="#495956" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/>
+<text x="23" y="128" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="start">Off first</text>
+<path d="M382 122 H242.39189338684082" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+<circle cx="242.39189338684082" cy="122" r="6" fill="#09665e" stroke="none" stroke-width="2"/>
+<text x="228.39189338684082" y="128" fill="#09665e" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="17" text-anchor="end">-152 ms</text>
+<text x="23" y="182" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="start">On first</text>
+<path d="M382 176 H355.34386825561523" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+<circle cx="355.34386825561523" cy="176" r="6" fill="#09665e" stroke="none" stroke-width="2"/>
+<text x="341.34386825561523" y="182" fill="#09665e" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="17" text-anchor="end">-29 ms</text>
+<text x="23" y="236" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="start">On first again</text>
+<path d="M382 230 H557.8969974517822" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+<circle cx="557.8969974517822" cy="230" r="6" fill="#a8361b" stroke="none" stroke-width="2"/>
+<text x="368" y="236" fill="#a8361b" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="17" text-anchor="end">+191 ms</text>
+<text x="382" y="280" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16" text-anchor="middle">0</text>
+<text x="300" y="304" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">All 30 visits computed the whole prompt.</text>
+</svg>

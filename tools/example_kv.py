@@ -11,7 +11,12 @@ START = "chapters/05.md#run-the-experiments-yourself"
 PROBE = SRC + "prefix_compare.py"
 LIVE_CPU = ["tools/slot_probe.py", PROBE, SRC + "continuous_batching.py"]
 BOUNDARY = ["tools/kv_boundary.py", EX + "boundaries.json", *LIVE_CPU]
-INVENTORY = ["tools/kv_inventory.py", EX + "replication.json", *LIVE_CPU]
+INVENTORY = [
+    "tools/kv_inventory.py",
+    EX + "replication.json",
+    EX + "recheck.json",
+    *LIVE_CPU,
+]
 PAUSES = [
     "tools/kv_pauses.py",
     EX + "pauses.json",
