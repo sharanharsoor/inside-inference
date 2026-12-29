@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="334" viewBox="0 0 600 334" role="img" aria-labelledby="title desc">
+<title id="title">One request, three names</title>
+<desc id="desc">The client supplied auto. Semantic Router selected gemini-lab. Envoy contacted Google and the response identified Gemini Flash-Lite.</desc>
+<rect width="600" height="334" fill="#fffefa"/>
+<path d="M38 43 V283" fill="none" stroke="#c6cdc7" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+<circle cx="38" cy="38" r="14" fill="#1c302f" stroke="none" stroke-width="2"/>
+<text x="38" y="44" fill="#fffefa" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17" text-anchor="middle">1</text>
+<text x="68" y="45" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="20" text-anchor="start">Client</text>
+<text x="206" y="45" fill="#1c302f" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="21" text-anchor="start">auto</text>
+<text x="206" y="71" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="start">The application delegates the choice.</text>
+<circle cx="38" cy="118" r="14" fill="#a8361b" stroke="none" stroke-width="2"/>
+<text x="38" y="124" fill="#fffefa" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17" text-anchor="middle">2</text>
+<text x="68" y="125" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="20" text-anchor="start">Router</text>
+<text x="206" y="125" fill="#a8361b" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="21" text-anchor="start">gemini-lab</text>
+<text x="206" y="151" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="start">The rule names a local destination.</text>
+<circle cx="38" cy="198" r="14" fill="#a8361b" stroke="none" stroke-width="2"/>
+<text x="38" y="204" fill="#fffefa" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17" text-anchor="middle">3</text>
+<text x="68" y="205" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="20" text-anchor="start">Envoy</text>
+<text x="206" y="205" fill="#a8361b" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="21" text-anchor="start">Google · 443</text>
+<text x="206" y="231" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="start">The access log identifies the upstream.</text>
+<circle cx="38" cy="278" r="14" fill="#09665e" stroke="none" stroke-width="2"/>
+<text x="38" y="284" fill="#fffefa" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17" text-anchor="middle">4</text>
+<text x="68" y="285" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="20" text-anchor="start">Response</text>
+<text x="206" y="285" fill="#09665e" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="21" text-anchor="start">gemini-2.5-flash-lite</text>
+<text x="206" y="311" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="start">The body reports the provider model.</text>
+<path d="M177 105 h8 V185 h-8" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+</svg>

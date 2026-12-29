@@ -1,0 +1,15 @@
+sequenceDiagram
+    participant C as Client
+    participant G as Gateway
+    participant S as Redis
+    participant B as Handler
+    C->>G: Read the first ID
+    G->>S: Fetch stored turn
+    S-->>G: Original record
+    G-->>C: Noted.
+    C->>G: New question with first ID
+    G->>S: Fetch history
+    S-->>G: Original record
+    G->>B: User, assistant, user
+    B-->>G: ORD-42
+    G-->>C: ORD-42

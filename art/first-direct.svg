@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="287" viewBox="0 0 600 287" role="img" aria-labelledby="title desc">
+<title id="title">One sentence, two paths</title>
+<desc id="desc">The direct check addresses Gemini by name. The second addresses a gateway using auto.</desc>
+<rect width="600" height="287" fill="#fffefa"/>
+<text x="16" y="28" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">DIRECT REQUEST</text>
+<rect x="16" y="48" width="116" height="60" rx="7" fill="#fffefa" stroke="#1c302f" stroke-width="1.5"/>
+<text x="74.0" y="85.0" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">App</text>
+<rect x="441" y="48" width="143" height="60" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="512.5" y="85.0" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">Gemini</text>
+<text x="286" y="65" fill="#09665e" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="18" text-anchor="middle">gemini-2.5-flash-lite</text>
+<path d="M145 80 H428" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M418 74 L428 80 l-10 6" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M16 138 H584" fill="none" stroke="#c6cdc7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"/>
+<text x="16" y="169" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">ROUTED REQUEST</text>
+<rect x="16" y="188" width="116" height="75" rx="7" fill="#fffefa" stroke="#1c302f" stroke-width="1.5"/>
+<text x="74.0" y="232.5" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">App</text>
+<rect x="230" y="188" width="151" height="75" rx="7" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="305.5" y="222.5" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">Gateway</text>
+<text x="305.5" y="246.5" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">picks a route</text>
+<rect x="441" y="188" width="143" height="75" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="512.5" y="222.5" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">Gemini</text>
+<text x="512.5" y="246.5" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">generates</text>
+<path d="M144 226 H218" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M208 220 L218 226 l-10 6" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<text x="181" y="212" fill="#a8361b" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="19" text-anchor="middle">auto</text>
+<path d="M392 226 H430" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M420 220 L430 226 l-10 6" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+</svg>

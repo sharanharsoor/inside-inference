@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="476" viewBox="0 0 600 476" role="img" aria-labelledby="title desc">
+<title id="title">The second lab, seen from the network</title>
+<desc id="desc">The app reaches Envoy at 9199. Management uses 8380. Envoy and Router talk inside Docker. The backend runs on the Mac.</desc>
+<rect width="600" height="476" fill="#fffefa"/>
+<rect x="234" y="14" width="351" height="448" rx="10" fill="#f5f6f1" stroke="#c6cdc7" stroke-width="1.5"/>
+<path d="M190 53 V444" fill="none" stroke="#c6cdc7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" stroke-dasharray="5 7"/>
+<text x="16" y="39" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">ON THE MAC</text>
+<text x="253" y="39" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">INSIDE DOCKER</text>
+<rect x="16" y="64" width="157" height="64" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="94.5" y="93.0" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">Operator</text>
+<text x="94.5" y="117.0" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">8380</text>
+<path d="M185 96 H247" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M237 90 L247 96 l-10 6" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<rect x="260" y="64" width="146" height="64" rx="7" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="333.0" y="93.0" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">Router</text>
+<text x="333.0" y="117.0" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">8080</text>
+<path d="M414 97 H457" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M447 91 L457 97 l-10 6" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<rect x="467" y="64" width="104" height="64" rx="7" fill="#fffefa" stroke="#1c302f" stroke-width="1.5"/>
+<text x="519.0" y="93.0" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">Redis</text>
+<text x="519.0" y="117.0" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">6379</text>
+<rect x="16" y="239" width="157" height="64" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="94.5" y="268.0" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">Chat app</text>
+<text x="94.5" y="292.0" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">9199</text>
+<path d="M185 271 H247" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M237 265 L247 271 l-10 6" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<rect x="260" y="239" width="146" height="64" rx="7" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="333.0" y="268.0" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">Envoy</text>
+<text x="333.0" y="292.0" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">8899</text>
+<path d="M333 226 V141 m-6 10 l6 -10 l6 10" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<text x="355" y="180" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="19" text-anchor="start">Policy</text>
+<text x="355" y="205" fill="#a8361b" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="20" text-anchor="start">50051</text>
+<rect x="16" y="381" width="157" height="64" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="94.5" y="410.0" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">Handler</text>
+<text x="94.5" y="434.0" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">18002</text>
+<path d="M333 316 V413 H186 m10 -6 l-10 6 l10 6" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<rect x="83" y="332" width="389" height="36" rx="5" fill="#fffefa" stroke="#c6cdc7" stroke-width="1.5"/>
+<text x="277" y="356" fill="#09665e" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="18" text-anchor="middle">host.docker.internal:18002</text>
+</svg>

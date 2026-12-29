@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="472" viewBox="0 0 600 472" role="img" aria-labelledby="title desc">
+<title id="title">Look up a reply or continue the conversation</title>
+<desc id="desc">The saved response GET ends with a read. A new question with A adds a backend call after history lookup.</desc>
+<rect width="600" height="472" fill="#fffefa"/>
+<text x="18" y="33" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">GET  /  Read A</text>
+<text x="580" y="33" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17" text-anchor="end">0 backend calls</text>
+<rect x="18" y="59" width="126" height="54" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="81.0" y="93.0" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">Envoy</text>
+<rect x="229" y="59" width="142" height="54" rx="7" fill="#fffefa" stroke="#1c302f" stroke-width="1.5"/>
+<text x="300.0" y="93.0" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">Router</text>
+<rect x="456" y="59" width="126" height="54" rx="7" fill="#fffefa" stroke="#1c302f" stroke-width="1.5"/>
+<text x="519.0" y="93.0" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">Redis</text>
+<path d="M154 75 H219" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M209 69 L219 75 l-10 6" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M219 98 H154" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" stroke-dasharray="7 6"/>
+<path d="M164 92 L154 98 l10 6" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M381 75 H446" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M436 69 L446 75 l-10 6" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M446 98 H381" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" stroke-dasharray="7 6"/>
+<path d="M391 92 L381 98 l10 6" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<text x="300" y="147" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="20" text-anchor="middle">Return the stored acknowledgment</text>
+<text x="300" y="183" fill="#09665e" font-family="Georgia, Times New Roman, serif" font-weight="400" font-size="26" text-anchor="middle">“Noted.”</text>
+<text x="18" y="238" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">POST  /  Ask with A</text>
+<text x="580" y="238" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17" text-anchor="end">1 backend call</text>
+<rect x="18" y="264" width="126" height="54" rx="7" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="81.0" y="298.0" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">Envoy</text>
+<rect x="229" y="264" width="142" height="54" rx="7" fill="#fffefa" stroke="#1c302f" stroke-width="1.5"/>
+<text x="300.0" y="298.0" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">Router</text>
+<rect x="456" y="264" width="126" height="54" rx="7" fill="#fffefa" stroke="#1c302f" stroke-width="1.5"/>
+<text x="519.0" y="298.0" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">Redis</text>
+<path d="M154 280 H219" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M209 274 L219 280 l-10 6" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M219 303 H154" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" stroke-dasharray="7 6"/>
+<path d="M164 297 L154 303 l10 6" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M381 280 H446" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M436 274 L446 280 l-10 6" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M446 303 H381" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" stroke-dasharray="7 6"/>
+<path d="M391 297 L381 303 l10 6" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<text x="300" y="352" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="20" text-anchor="middle">Prepare the conversation for a new answer</text>
+<rect x="18" y="379" width="126" height="65" rx="7" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="81.0" y="418.5" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">Envoy</text>
+<rect x="424" y="379" width="158" height="65" rx="7" fill="#fffefa" stroke="#1c302f" stroke-width="1.5"/>
+<text x="503.0" y="418.5" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">Backend</text>
+<path d="M155 400 H412" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M402 394 L412 400 l-10 6" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<text x="284" y="390" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" text-anchor="middle">Three messages</text>
+<path d="M412 422 H155" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" stroke-dasharray="7 6"/>
+<path d="M165 416 L155 422 l10 6" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<text x="284" y="450" fill="#a8361b" font-family="Georgia, Times New Roman, serif" font-weight="400" font-size="22" text-anchor="middle">“ORD-42”</text>
+<path d="M16 206 H584" fill="none" stroke="#c6cdc7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"/>
+</svg>

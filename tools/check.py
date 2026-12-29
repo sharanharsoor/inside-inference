@@ -1,7 +1,7 @@
 """Check the rendered reader, including its project-relative path and local ZIP."""
 
 from pathlib import Path
-import hashlib, os, json, subprocess, zipfile
+import hashlib, os, json, subprocess, sys, zipfile
 from urllib.parse import unquote, urlsplit
 import xml.etree.ElementTree as xml
 from bs4 import BeautifulSoup
@@ -81,6 +81,31 @@ with zipfile.ZipFile(root / "inference-lab.zip") as z:
         digest, name = line.split("  ", 1)
         if hashlib.sha256(z.read(name)).hexdigest() != digest:
             fail("Checksum mismatch", name)
+# Check that readers of the opening chapters can reproduce the printed
+# transcripts from the archived data, without a live account or daemon.
+for chapter, commands in [
+    ("the-request", ["outage"]),
+    ("semantic-router", ["chat", "ports", "memory", "restart"]),
+]:
+    page = root / "chapters" / f"{chapter}.html"
+    soup = BeautifulSoup(page.read_text(), "html.parser")
+    for image in soup.select("figure img"):
+        if not (image.get("width") and image.get("height")):
+            fail("Missing diagram dimensions", chapter, image.get("src"))
+    snippets = [code.get_text().strip() for code in soup.select("pre code")]
+    for command in commands:
+        invocation = f"python3 -B tools/first_requests.py {command}"
+        if invocation not in snippets:
+            fail("Missing offline command", chapter, command)
+            continue
+        answer = subprocess.check_output(
+            [sys.executable, "-B", "tools/first_requests.py", command], text=True
+        ).strip()
+        # The memory example pauses for discussion twice in the middle.
+        start = snippets.index(invocation) + 1
+        count = 3 if command == "memory" else 1
+        if answer != "\n\n".join(snippets[start : start + count]):
+            fail("Offline transcript differs", chapter, command)
 subprocess.run(["node", "--check", "theme/read.js"], check=True)
 for err in errors[:30]:
     print(err)

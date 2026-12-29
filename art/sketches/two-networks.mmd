@@ -1,0 +1,6 @@
+flowchart TD
+    A[Chat client on Mac] -->|9199 to 8899| E[Envoy]
+    E <-->|50051| R[Semantic Router]
+    E -->|18002| B[Test backend on Mac]
+    O[Operator on Mac] -->|8380 to 8080| R
+    R -->|6379| D[Redis]

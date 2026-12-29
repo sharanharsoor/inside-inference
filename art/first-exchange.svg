@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="477" viewBox="0 0 600 477" role="img" aria-labelledby="title desc">
+<title id="title">Who opens the connection to Google?</title>
+<desc id="desc">The numbered messages show the order of a routed chat. Dashed segments are replies. Response processing can involve the router again.</desc>
+<rect width="600" height="477" fill="#fffefa"/>
+<text x="48" y="31" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">App</text>
+<path d="M48 48 V425" fill="none" stroke="#c6cdc7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" stroke-dasharray="4 6"/>
+<text x="203" y="31" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">Envoy</text>
+<path d="M203 48 V425" fill="none" stroke="#c6cdc7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" stroke-dasharray="4 6"/>
+<text x="384" y="31" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">Router</text>
+<path d="M384 48 V425" fill="none" stroke="#c6cdc7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" stroke-dasharray="4 6"/>
+<text x="545" y="31" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">Google</text>
+<path d="M545 48 V425" fill="none" stroke="#c6cdc7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" stroke-dasharray="4 6"/>
+<path d="M51 92 H199" fill="none" stroke="#1c302f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M189 86 L199 92 l-10 6" fill="none" stroke="#1c302f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<circle cx="48" cy="92" r="4.5" fill="#1c302f" stroke="none" stroke-width="2"/>
+<circle cx="48" cy="70" r="14" fill="#1c302f" stroke="none" stroke-width="2"/>
+<text x="48" y="76" fill="#fffefa" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17" text-anchor="middle">1</text>
+<rect x="71.5" y="54" width="108" height="27" rx="7" fill="#fffefa" stroke="none" stroke-width="1.5"/>
+<text x="125.5" y="75" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="middle">Chat · 8899</text>
+<path d="M206 150 H380" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M370 144 L380 150 l-10 6" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<circle cx="203" cy="150" r="4.5" fill="#a8361b" stroke="none" stroke-width="2"/>
+<circle cx="203" cy="128" r="14" fill="#a8361b" stroke="none" stroke-width="2"/>
+<text x="203" y="134" fill="#fffefa" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17" text-anchor="middle">2</text>
+<rect x="239.5" y="112" width="108" height="27" rx="7" fill="#fffefa" stroke="none" stroke-width="1.5"/>
+<text x="293.5" y="133" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="middle">Ask · 50051</text>
+<path d="M381 208 H207" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" stroke-dasharray="7 6"/>
+<path d="M217 202 L207 208 l10 6" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<circle cx="384" cy="208" r="4.5" fill="#a8361b" stroke="none" stroke-width="2"/>
+<circle cx="384" cy="186" r="14" fill="#a8361b" stroke="none" stroke-width="2"/>
+<text x="384" y="192" fill="#fffefa" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17" text-anchor="middle">3</text>
+<rect x="239.5" y="170" width="108" height="27" rx="7" fill="#fffefa" stroke="none" stroke-width="1.5"/>
+<text x="293.5" y="191" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="middle">gemini-lab</text>
+<path d="M206 266 H541" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M531 260 L541 266 l-10 6" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<circle cx="203" cy="266" r="4.5" fill="#09665e" stroke="none" stroke-width="2"/>
+<circle cx="203" cy="244" r="14" fill="#09665e" stroke="none" stroke-width="2"/>
+<text x="203" y="250" fill="#fffefa" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17" text-anchor="middle">4</text>
+<rect x="320.0" y="228" width="108" height="27" rx="7" fill="#fffefa" stroke="none" stroke-width="1.5"/>
+<text x="374.0" y="249" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="middle">Request · 443</text>
+<path d="M542 320 H207" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" stroke-dasharray="7 6"/>
+<path d="M217 314 L207 320 l10 6" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<circle cx="545" cy="320" r="4.5" fill="#09665e" stroke="none" stroke-width="2"/>
+<rect x="320.0" y="282" width="108" height="27" rx="7" fill="#fffefa" stroke="none" stroke-width="1.5"/>
+<text x="374.0" y="303" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="middle">Answer</text>
+<rect x="196" y="342" width="196" height="32" rx="4" fill="#f5ebd6" stroke="none" stroke-width="1.5"/>
+<text x="294" y="364" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17" text-anchor="middle">Check response</text>
+<path d="M203 320 V341 M203 375 V416" fill="none" stroke="#1c302f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<path d="M200 416 H52" fill="none" stroke="#1c302f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" stroke-dasharray="7 6"/>
+<path d="M62 410 L52 416 l10 6" fill="none" stroke="#1c302f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<circle cx="203" cy="416" r="4.5" fill="#1c302f" stroke="none" stroke-width="2"/>
+<circle cx="203" cy="394" r="14" fill="#1c302f" stroke="none" stroke-width="2"/>
+<text x="203" y="400" fill="#fffefa" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17" text-anchor="middle">5</text>
+<rect x="71.5" y="378" width="108" height="27" rx="7" fill="#fffefa" stroke="none" stroke-width="1.5"/>
+<text x="125.5" y="399" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="middle">Reply</text>
+<text x="300" y="461" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">Time runs down the page. Dashed arrows carry replies.</text>
+</svg>

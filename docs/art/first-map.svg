@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="485" viewBox="0 0 600 485" role="img" aria-labelledby="title desc">
+<title id="title">Every connection in the first stack</title>
+<desc id="desc">The operator and metrics collector reach the router. Envoy sends requests to Google and consults the router. The router can reach Redis on a separate network.</desc>
+<rect width="600" height="485" fill="#fffefa"/>
+<text x="18" y="30" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">MAC</text>
+<text x="252" y="30" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">DOCKER</text>
+<rect x="235" y="46" width="349" height="300" rx="9" fill="#f4f7f4" stroke="#c6cdc7" stroke-width="1.5"/>
+<rect x="17" y="68" width="144" height="57" rx="7" fill="#fffefa" stroke="#1c302f" stroke-width="1.5"/>
+<text x="89.0" y="103.5" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">Operator</text>
+<rect x="17" y="155" width="144" height="57" rx="7" fill="#fffefa" stroke="#1c302f" stroke-width="1.5"/>
+<text x="89.0" y="190.5" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">Metrics</text>
+<rect x="17" y="260" width="144" height="64" rx="7" fill="#fffefa" stroke="#1c302f" stroke-width="1.5"/>
+<text x="89.0" y="299.0" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">Chat app</text>
+<rect x="257" y="69" width="141" height="143" rx="7" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="327.5" y="137.5" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">Router</text>
+<text x="327.5" y="161.5" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">policy</text>
+<rect x="454" y="109" width="114" height="64" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="511.0" y="138.0" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">Redis</text>
+<text x="511.0" y="162.0" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">records</text>
+<rect x="257" y="260" width="141" height="64" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="327.5" y="289.0" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">Envoy</text>
+<text x="327.5" y="313.0" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">proxy</text>
+<path d="M170 104 H247" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M237 98 L247 104 l-10 6" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<text x="209" y="94" fill="#a8361b" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="19" text-anchor="middle">8080</text>
+<path d="M170 191 H247" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M237 185 L247 191 l-10 6" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<text x="209" y="181" fill="#a8361b" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="19" text-anchor="middle">9190</text>
+<path d="M170 300 H247" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M237 294 L247 300 l-10 6" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<text x="209" y="290" fill="#09665e" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="19" text-anchor="middle">8899</text>
+<path d="M404 143 H448" fill="none" stroke="#1c302f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M438 137 L448 143 l-10 6" fill="none" stroke="#1c302f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<text x="426" y="129" fill="#1c302f" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="17" text-anchor="middle">6379</text>
+<path d="M328 252 V220 m-6 10 l6 -10 l6 10" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<text x="346" y="242" fill="#a8361b" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="19" text-anchor="start">50051</text>
+<path d="M327 331 V393 m-6 -10 l6 10 l6 -10" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<text x="346" y="369" fill="#09665e" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="20" text-anchor="start">443</text>
+<text x="17" y="421" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">PROVIDER</text>
+<rect x="235" y="401" width="349" height="66" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="409.5" y="431.0" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">Gemini</text>
+<text x="409.5" y="455.0" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">generates the answer</text>
+</svg>

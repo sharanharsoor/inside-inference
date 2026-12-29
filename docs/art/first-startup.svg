@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="325" viewBox="0 0 600 325" role="img" aria-labelledby="title desc">
+<title id="title">Starting a service and using it</title>
+<desc id="desc">The CLI prepares the configuration and invokes Docker. When running, the router has its own health API.</desc>
+<rect width="600" height="325" fill="#fffefa"/>
+<text x="16" y="28" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">BEFORE THE ROUTER IS LISTENING</text>
+<rect x="16" y="48" width="169" height="78" rx="7" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="100.5" y="84.0" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">vllm-sr</text>
+<text x="100.5" y="108.0" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">local CLI</text>
+<path d="M197 87 H235" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M225 81 L235 87 l-10 6" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<rect x="247" y="48" width="131" height="78" rx="7" fill="#fffefa" stroke="#1c302f" stroke-width="1.5"/>
+<text x="312.5" y="84.0" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">Docker</text>
+<text x="312.5" y="108.0" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">runtime</text>
+<path d="M390 87 H428" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M418 81 L428 87 l-10 6" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<rect x="440" y="48" width="144" height="78" rx="7" fill="#fffefa" stroke="#1c302f" stroke-width="1.5"/>
+<text x="512.0" y="84.0" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">Services</text>
+<text x="512.0" y="108.0" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">start up</text>
+<path d="M16 155 H584" fill="none" stroke="#c6cdc7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"/>
+<text x="16" y="186" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">AFTER STARTUP</text>
+<rect x="16" y="205" width="169" height="45" rx="7" fill="#fffefa" stroke="#1c302f" stroke-width="1.5"/>
+<text x="100.5" y="234.5" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">Operator</text>
+<rect x="440" y="205" width="144" height="45" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="512.0" y="234.5" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">Router</text>
+<path d="M197 236 H428" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M418 230 L428 236 l-10 6" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<text x="313" y="224" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" text-anchor="middle">health · 8080</text>
+<rect x="16" y="265" width="169" height="45" rx="7" fill="#fffefa" stroke="#1c302f" stroke-width="1.5"/>
+<text x="100.5" y="294.5" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">Chat app</text>
+<rect x="440" y="265" width="144" height="45" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="512.0" y="294.5" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">Envoy</text>
+<path d="M197 296 H428" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M418 290 L428 296 l-10 6" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<text x="313" y="284" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" text-anchor="middle">chat · 8899</text>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="316" viewBox="0 0 600 316" role="img" aria-labelledby="title desc">
+<title id="title">A reference can outlive a branch</title>
+<desc id="desc">A was saved. The follow-up used A without saving its own result. Its new ID was absent when read.</desc>
+<rect width="600" height="316" fill="#fffefa"/>
+<rect x="20" y="23" width="214" height="85" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="127.0" y="62.5" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">First turn A</text>
+<text x="127.0" y="86.5" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">store = true</text>
+<rect x="366" y="23" width="214" height="85" rx="7" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="473.0" y="62.5" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">New turn</text>
+<text x="473.0" y="86.5" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">store = false</text>
+<path d="M246 72 H354" fill="none" stroke="#1c302f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M344 66 L354 72 l-10 6" fill="none" stroke="#1c302f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<text x="300" y="54" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="19" text-anchor="middle">Use A</text>
+<path d="M127 120 V162 m-6 -10 l6 10 l6 -10" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<text x="127" y="197" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">Read A again</text>
+<text x="127" y="237" fill="#09665e" font-family="Georgia, Times New Roman, serif" font-weight="400" font-size="25" text-anchor="middle">200 · Noted.</text>
+<text x="127" y="279" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" text-anchor="middle">Original is still there</text>
+<path d="M473 120 V162 m-6 -10 l6 10 l6 -10" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<text x="473" y="197" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">Read new ID</text>
+<text x="473" y="237" fill="#a8361b" font-family="Georgia, Times New Roman, serif" font-weight="400" font-size="25" text-anchor="middle">404 · Missing</text>
+<text x="473" y="279" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" text-anchor="middle">No saved child</text>
+<path d="M300 136 V286" fill="none" stroke="#c6cdc7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" stroke-dasharray="5 6"/>
+</svg>

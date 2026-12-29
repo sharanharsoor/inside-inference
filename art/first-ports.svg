@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="399" viewBox="0 0 600 399" role="img" aria-labelledby="title desc">
+<title id="title">Read the destination from the caller&#x27;s side</title>
+<desc id="desc">Docker maps a port on the Mac to a container listener. Envoy calls a different destination using an automatically selected source port.</desc>
+<rect width="600" height="399" fill="#fffefa"/>
+<text x="16" y="27" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">A  /  ONE PUBLISHED DESTINATION</text>
+<rect x="16" y="47" width="260" height="98" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="146" y="79" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">On the Mac</text>
+<text x="146" y="117" fill="#09665e" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="21" text-anchor="middle">127.0.0.1:8899</text>
+<path d="M288 96 H312" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M302 90 L312 96 l-10 6" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<rect x="324" y="47" width="260" height="98" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="454" y="79" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">Inside Envoy</text>
+<text x="454" y="117" fill="#09665e" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="21" text-anchor="middle">8899/tcp</text>
+<text x="300" y="175" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="19" text-anchor="middle">Both numbers describe where a chat is headed.</text>
+<path d="M16 201 H584" fill="none" stroke="#c6cdc7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"/>
+<text x="16" y="232" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">B  /  A NEW CONNECTION INSIDE DOCKER</text>
+<rect x="16" y="255" width="185" height="84" rx="7" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="108.5" y="294.0" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">Envoy</text>
+<text x="108.5" y="318.0" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">temporary port</text>
+<rect x="399" y="255" width="185" height="84" rx="7" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="491.5" y="294.0" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">Router</text>
+<text x="491.5" y="318.0" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">listens on 50051</text>
+<path d="M213 283 H387" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M377 277 L387 283 l-10 6" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<text x="300" y="272" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" text-anchor="middle">Ask</text>
+<path d="M387 313 H213" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" stroke-dasharray="7 6"/>
+<path d="M223 307 L213 313 l10 6" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<text x="300" y="338" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" text-anchor="middle">Decision</text>
+<text x="300" y="379" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="19" text-anchor="middle">The reply comes back on the same connection.</text>
+</svg>

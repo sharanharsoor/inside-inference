@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="394" viewBox="0 0 600 394" role="img" aria-labelledby="title desc">
+<title id="title">Which address answered at each checkpoint?</title>
+<desc id="desc">Management answers on 8380 initially and after planning. It moves to 8381 and returns to 8380. The first saved ID can still be read.</desc>
+<rect width="600" height="394" fill="#fffefa"/>
+<text x="19" y="31" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">MANAGEMENT ON THE MAC</text>
+<text x="581" y="31" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="end">HTTP 200 at each dot</text>
+<text x="20" y="116" fill="#1c302f" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="21" text-anchor="start">8380</text>
+<path d="M91 109 H565" fill="none" stroke="#c6cdc7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" stroke-dasharray="4 6"/>
+<text x="20" y="219" fill="#1c302f" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="21" text-anchor="start">8381</text>
+<path d="M91 212 H565" fill="none" stroke="#c6cdc7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" stroke-dasharray="4 6"/>
+<path d="M129 109 H263 H330 V212 H397 H464 V109 H531" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+<text x="129" y="74" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="middle">Base</text>
+<circle cx="129" cy="109" r="9" fill="#09665e" stroke="#fffefa" stroke-width="2"/>
+<text x="263" y="74" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="middle">Plan</text>
+<circle cx="263" cy="109" r="9" fill="#09665e" stroke="#fffefa" stroke-width="2"/>
+<text x="397" y="74" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="middle">Move</text>
+<circle cx="397" cy="212" r="9" fill="#09665e" stroke="#fffefa" stroke-width="2"/>
+<text x="531" y="74" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="middle">Restore</text>
+<circle cx="531" cy="109" r="9" fill="#09665e" stroke="#fffefa" stroke-width="2"/>
+<text x="19" y="267" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">CHAT PORT AT EACH CHECKPOINT</text>
+<text x="129" y="305" fill="#a8361b" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="20" text-anchor="middle">9199</text>
+<text x="263" y="305" fill="#a8361b" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="20" text-anchor="middle">9199</text>
+<text x="397" y="305" fill="#a8361b" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="20" text-anchor="middle">9199</text>
+<text x="531" y="305" fill="#a8361b" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="20" text-anchor="middle">9199</text>
+<path d="M16 329 H584" fill="none" stroke="#c6cdc7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"/>
+<rect x="22" y="346" width="48" height="32" rx="3" fill="#e1f1eb" stroke="#09665e" stroke-width="2"/>
+<path d="M23 376 l17 -15 m12 0 l17 15" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+<path d="M22 348 l24 18 l24 -18" fill="#e1f1eb" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<text x="88" y="370" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="20" text-anchor="start">GET the original ID</text>
+<path d="M278 362 H349" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M339 356 L349 362 l-10 6" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<text x="371" y="370" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="start">200 OK · Noted.</text>
+</svg>

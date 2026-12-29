@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="310" viewBox="0 0 600 310" role="img" aria-labelledby="title desc">
+<title id="title">What is missing from the last question?</title>
+<desc id="desc">A customer gives order ORD-42. The assistant says Noted. The next question asks which order it was.</desc>
+<rect width="600" height="310" fill="#fffefa"/>
+<text x="22" y="28" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">CUSTOMER</text>
+<rect x="22" y="39" width="495" height="79" rx="14" fill="#e1f1eb" stroke="none" stroke-width="1.5"/>
+<text x="41" y="71" fill="#09665e" font-family="Georgia, Times New Roman, serif" font-weight="400" font-size="24" text-anchor="start">My order number is ORD-42.</text>
+<text x="41" y="101" fill="#09665e" font-family="Georgia, Times New Roman, serif" font-weight="400" font-size="24" text-anchor="start">Just say “Noted.”</text>
+<path d="M25 91 L12 122 L55 115" fill="#e1f1eb" stroke="#e1f1eb" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+<text x="577" y="144" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="end">ASSISTANT</text>
+<rect x="409" y="156" width="168" height="52" rx="14" fill="#fbe9df" stroke="none" stroke-width="1.5"/>
+<path d="M575 180 L588 211 L550 207" fill="#fbe9df" stroke="#fbe9df" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+<text x="493" y="190" fill="#a8361b" font-family="Georgia, Times New Roman, serif" font-weight="400" font-size="25" text-anchor="middle">Noted.</text>
+<text x="22" y="223" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">CUSTOMER</text>
+<rect x="22" y="235" width="495" height="56" rx="14" fill="#e1f1eb" stroke="none" stroke-width="1.5"/>
+<path d="M25 259 L12 295 L55 290" fill="#e1f1eb" stroke="#e1f1eb" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+<text x="41" y="270" fill="#09665e" font-family="Georgia, Times New Roman, serif" font-weight="400" font-size="24" text-anchor="start">Which order number did I mention?</text>
+</svg>

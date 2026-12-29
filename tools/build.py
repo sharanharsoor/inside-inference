@@ -1,6 +1,7 @@
 """Build a publication of ordinary HTML documents with project-relative links."""
 
 from pathlib import Path
+from xml.etree import ElementTree
 import html, json, os, posixpath, re, shutil, subprocess, zipfile
 from urllib.parse import urlsplit, unquote
 from hashlib import sha256
@@ -13,6 +14,7 @@ from pygments.formatters import HtmlFormatter
 from pygments.util import ClassNotFound
 from illustrate import front, timing
 from trials import draw
+from opening_figures import draw_opening_figures
 
 os.chdir(Path(__file__).resolve().parents[1])
 out = Path("docs")
@@ -86,6 +88,7 @@ shutil.copytree("theme", out / "theme")
 Path("art/front.svg").write_text(front())
 Path("art/prefix.svg").write_text(timing())
 Path("art/individual-trials.svg").write_text(draw())
+draw_opening_figures(Path("art"))
 shutil.copytree("art", out / "art")
 shutil.copytree("lab", out / "lab")
 fonts = out / "theme/fonts"
@@ -146,7 +149,12 @@ def meta(p):
 
 pages = chapters + notes + sorted(Path("lab").rglob("*.md")) + [Path("about.md")]
 info = {p: meta(p) for p in pages}
+# Keep earlier figure URLs usable for readers who saved the original sketches.
 diagrams = {}
+for sketch in sorted(Path("art/sketches").glob("*.mmd")):
+    source = sketch.read_text().rstrip("\n")
+    name = sha256(source.encode()).hexdigest()[:14] + ".svg"
+    diagrams[str(out / "figures" / name)] = source
 index = []
 md = MarkdownIt("commonmark", {"html": False}).enable(["table", "strikethrough"])
 hl = HtmlFormatter(nowrap=True, style="friendly")
@@ -219,6 +227,11 @@ def process(p):
             el.wrap(soup.new_tag("div", attrs={"class": "table", "tabindex": "0"}))
         elif el.name == "img":
             el["loading"] = "lazy"
+            # Reserve the space before a lazy-loaded plate comes into view.
+            if p in chapters[:2] and el["src"].startswith("../art/"):
+                plate = ElementTree.parse(out / "art" / Path(el["src"]).name).getroot()
+                for dimension in ("width", "height"):
+                    el[dimension] = plate.attrib[dimension]
             if el["alt"] == "Diagram":
                 el["alt"] = current + ". The text version is under Diagram source."
             if el.parent.name == "p":
