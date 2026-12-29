@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="423" viewBox="0 0 600 423" role="img" aria-labelledby="title desc">
+<title id="title">The same destination for two different reasons</title>
+<desc id="desc">Computer science routes to A. The derivative has a math route. The emperor question falls through. Both of the latter go to B.</desc>
+<rect width="600" height="423" fill="#fffefa"/>
+<rect x="74" y="17" width="452" height="66" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="300.0" y="47.0" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">Vela Domain</text>
+<text x="300.0" y="71.0" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">Evidence about the subject</text>
+<path d="M300 83 V112 m-6 -10 l6 10 l6 -10" fill="none" stroke="#1c302f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<rect x="74" y="113" width="452" height="58" rx="7" fill="#f5ebd6" stroke="#1c302f" stroke-width="1.5"/>
+<text x="300.0" y="149.0" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">Which configured rule wins?</text>
+<path d="M300 171 V191 H104 M300 191 H496" fill="none" stroke="#1c302f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<path d="M104 191 V217 m-6 -10 l6 10 l6 -10" fill="none" stroke="#1c302f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<rect x="16" y="218" width="176" height="66" rx="7" fill="#fffefa" stroke="#1c302f" stroke-width="1.5"/>
+<text x="104.0" y="248.0" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">CS rule</text>
+<text x="104.0" y="272.0" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">Hash table</text>
+<text x="104" y="311" fill="#495956" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="18" text-anchor="middle">1.0000</text>
+<path d="M104 319 V333" fill="none" stroke="#1c302f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<path d="M300 191 V217 m-6 -10 l6 10 l6 -10" fill="none" stroke="#1c302f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<rect x="212" y="218" width="176" height="66" rx="7" fill="#fffefa" stroke="#1c302f" stroke-width="1.5"/>
+<text x="300.0" y="248.0" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">Math rule</text>
+<text x="300.0" y="272.0" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">Derivative</text>
+<text x="300" y="311" fill="#495956" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="18" text-anchor="middle">0.9990</text>
+<path d="M300 319 V333" fill="none" stroke="#1c302f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<path d="M496 191 V217 m-6 -10 l6 10 l6 -10" fill="none" stroke="#1c302f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<rect x="408" y="218" width="176" height="66" rx="7" fill="#fffefa" stroke="#1c302f" stroke-width="1.5"/>
+<text x="496.0" y="248.0" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">Fallback</text>
+<text x="496.0" y="272.0" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">Emperor</text>
+<text x="496" y="311" fill="#495956" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="18" text-anchor="middle">0.0000</text>
+<path d="M496 319 V333" fill="none" stroke="#1c302f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<path d="M104 333 V353 m-6 -10 l6 10 l6 -10" fill="none" stroke="#1c302f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M300 333 H496" fill="none" stroke="#1c302f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<path d="M398 333 V353 m-6 -10 l6 10 l6 -10" fill="none" stroke="#1c302f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<rect x="16" y="354" width="176" height="54" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="104.0" y="388.0" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">Fixture A</text>
+<rect x="213" y="354" width="371" height="54" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="398.5" y="388.0" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">Fixture B</text>
+</svg>

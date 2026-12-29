@@ -1,0 +1,139 @@
+{
+  "mode": "off",
+  "utc": "2026-12-29T16:25:16.824146+00:00",
+  "options": {
+    "model": "auto",
+    "stream": false,
+    "temperature": 0,
+    "max_tokens": 32
+  },
+  "rows": [
+    {
+      "utc": "2026-12-29T16:25:16.824268+00:00",
+      "completed_utc": "2026-12-29T16:25:16.834977+00:00",
+      "prompt": "What is the total on invoice number 17?",
+      "expected": "17.40",
+      "correct": true,
+      "calls": 1,
+      "received_by_backend": [
+        {
+          "utc": "2026-12-29T16:25:16.833798+00:00",
+          "backend": "ledger",
+          "prompt": "What is the total on invoice number 17?",
+          "answer": "17.40"
+        }
+      ],
+      "status": 200,
+      "route": "billing-route",
+      "model": "fixture-a",
+      "source": "upstream",
+      "actual": "17.40"
+    },
+    {
+      "utc": "2026-12-29T16:25:16.834983+00:00",
+      "completed_utc": "2026-12-29T16:25:16.838678+00:00",
+      "prompt": "What is the total on invoice number 18?",
+      "expected": "96.10",
+      "correct": true,
+      "calls": 1,
+      "received_by_backend": [
+        {
+          "utc": "2026-12-29T16:25:16.837645+00:00",
+          "backend": "ledger",
+          "prompt": "What is the total on invoice number 18?",
+          "answer": "96.10"
+        }
+      ],
+      "status": 200,
+      "route": "billing-route",
+      "model": "fixture-a",
+      "source": "upstream",
+      "actual": "96.10"
+    },
+    {
+      "utc": "2026-12-29T16:25:16.838683+00:00",
+      "completed_utc": "2026-12-29T16:25:16.842713+00:00",
+      "prompt": "What is the total on invoice number 18?",
+      "expected": "96.10",
+      "correct": true,
+      "calls": 1,
+      "received_by_backend": [
+        {
+          "utc": "2026-12-29T16:25:16.841723+00:00",
+          "backend": "ledger",
+          "prompt": "What is the total on invoice number 18?",
+          "answer": "96.10"
+        }
+      ],
+      "status": 200,
+      "route": "billing-route",
+      "model": "fixture-a",
+      "source": "upstream",
+      "actual": "96.10"
+    },
+    {
+      "utc": "2026-12-29T16:25:16.842722+00:00",
+      "completed_utc": "2026-12-29T16:25:16.845924+00:00",
+      "prompt": "What is the total on invoice number 18?",
+      "expected": "93.10",
+      "correct": true,
+      "calls": 1,
+      "received_by_backend": [
+        {
+          "utc": "2026-12-29T16:25:16.844803+00:00",
+          "backend": "ledger",
+          "prompt": "What is the total on invoice number 18?",
+          "answer": "93.10"
+        }
+      ],
+      "status": 200,
+      "route": "billing-route",
+      "model": "fixture-a",
+      "source": "upstream",
+      "actual": "93.10"
+    },
+    {
+      "utc": "2026-12-29T16:25:16.845929+00:00",
+      "completed_utc": "2026-12-29T16:25:16.849501+00:00",
+      "prompt": "What is the shop's return window?",
+      "expected": "30 days",
+      "correct": true,
+      "calls": 1,
+      "received_by_backend": [
+        {
+          "utc": "2026-12-29T16:25:16.848353+00:00",
+          "backend": "shop",
+          "prompt": "What is the shop's return window?",
+          "answer": "30 days"
+        }
+      ],
+      "status": 200,
+      "route": "fallback-route",
+      "model": "fixture-b",
+      "source": "upstream",
+      "actual": "30 days"
+    },
+    {
+      "utc": "2026-12-29T16:25:16.849508+00:00",
+      "completed_utc": "2026-12-29T16:25:16.853179+00:00",
+      "prompt": "What is the shop's return window?",
+      "expected": "30 days",
+      "correct": true,
+      "calls": 1,
+      "received_by_backend": [
+        {
+          "utc": "2026-12-29T16:25:16.852156+00:00",
+          "backend": "shop",
+          "prompt": "What is the shop's return window?",
+          "answer": "30 days"
+        }
+      ],
+      "status": 200,
+      "route": "fallback-route",
+      "model": "fixture-b",
+      "source": "upstream",
+      "actual": "30 days"
+    }
+  ],
+  "update_utc": "2026-12-29T16:25:16.842720+00:00"
+}

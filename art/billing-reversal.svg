@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="378" viewBox="0 0 600 378" role="img" aria-labelledby="title desc">
+<title id="title">The price follows the first question</title>
+<desc id="desc">Two independent runs. Starting with 17 makes each reply 17.40. Starting with 18 makes each 96.10. The two middle totals in each run are wrong.</desc>
+<rect width="600" height="378" fill="#fffefa"/>
+<text x="23" y="30" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">FRESH CACHE   /   ASK ABOUT 17 FIRST</text>
+<rect x="23" y="44" width="127" height="109" rx="3" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="86" y="71" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" text-anchor="middle">Invoice 17</text>
+<text x="86" y="107" fill="#09665e" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="26" text-anchor="middle">17.40</text>
+<text x="86" y="139" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">Ledger</text>
+<rect x="165" y="44" width="127" height="109" rx="3" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="228" y="71" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" text-anchor="middle">Invoice 18</text>
+<text x="228" y="107" fill="#a8361b" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="26" text-anchor="middle">17.40</text>
+<text x="228" y="139" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">Cached</text>
+<path d="M189 99 h79" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<rect x="307" y="44" width="127" height="109" rx="3" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="370" y="71" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" text-anchor="middle">Invoice 18</text>
+<text x="370" y="107" fill="#a8361b" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="26" text-anchor="middle">17.40</text>
+<text x="370" y="139" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">Cached</text>
+<path d="M331 99 h79" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<rect x="449" y="44" width="127" height="109" rx="3" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="512" y="71" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" text-anchor="middle">Invoice 17</text>
+<text x="512" y="107" fill="#09665e" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="26" text-anchor="middle">17.40</text>
+<text x="512" y="139" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">Cached</text>
+<text x="23" y="192" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">FRESH CACHE   /   ASK ABOUT 18 FIRST</text>
+<rect x="23" y="206" width="127" height="109" rx="3" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="86" y="233" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" text-anchor="middle">Invoice 18</text>
+<text x="86" y="269" fill="#09665e" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="26" text-anchor="middle">96.10</text>
+<text x="86" y="301" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">Ledger</text>
+<rect x="165" y="206" width="127" height="109" rx="3" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="228" y="233" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" text-anchor="middle">Invoice 17</text>
+<text x="228" y="269" fill="#a8361b" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="26" text-anchor="middle">96.10</text>
+<text x="228" y="301" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">Cached</text>
+<path d="M189 261 h79" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<rect x="307" y="206" width="127" height="109" rx="3" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="370" y="233" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" text-anchor="middle">Invoice 17</text>
+<text x="370" y="269" fill="#a8361b" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="26" text-anchor="middle">96.10</text>
+<text x="370" y="301" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">Cached</text>
+<path d="M331 261 h79" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<rect x="449" y="206" width="127" height="109" rx="3" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="512" y="233" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" text-anchor="middle">Invoice 18</text>
+<text x="512" y="269" fill="#09665e" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="26" text-anchor="middle">96.10</text>
+<text x="512" y="301" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">Cached</text>
+<text x="300" y="356" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="19" text-anchor="middle">A crossed-out total disagrees with the ledger.</text>
+</svg>

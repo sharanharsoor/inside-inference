@@ -1,0 +1,124 @@
+{
+  "utc": "2026-12-29T16:25:16.706317+00:00",
+  "mode": "off",
+  "rows": [
+    {
+      "label": "invoice",
+      "request": {
+        "model": "auto",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Please explain this invoice."
+          }
+        ],
+        "stream": false,
+        "max_tokens": 32
+      },
+      "status": 200,
+      "headers": {
+        "x-vsr-schema-version": "2",
+        "x-vsr-response-path": "upstream",
+        "x-vsr-selected-recipe": "default",
+        "x-vsr-selected-decision": "billing-route",
+        "x-vsr-selected-algorithm": "static",
+        "x-vsr-selected-model": "fixture-a",
+        "x-vsr-routing-latency-ms": "1.925"
+      },
+      "reply": "A synthetic response #1",
+      "visits": [
+        1,
+        0
+      ]
+    },
+    {
+      "label": "greeting",
+      "request": {
+        "model": "auto",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hello there."
+          }
+        ],
+        "stream": false,
+        "max_tokens": 32
+      },
+      "status": 200,
+      "headers": {
+        "x-vsr-schema-version": "2",
+        "x-vsr-response-path": "upstream",
+        "x-vsr-selected-recipe": "default",
+        "x-vsr-selected-decision": "fallback-route",
+        "x-vsr-selected-confidence": "0.0000",
+        "x-vsr-selected-algorithm": "static",
+        "x-vsr-selected-model": "fixture-b",
+        "x-vsr-routing-latency-ms": "0.654"
+      },
+      "reply": "B synthetic response #1",
+      "visits": [
+        0,
+        1
+      ]
+    },
+    {
+      "label": "double",
+      "request": {
+        "model": "auto",
+        "messages": [
+          {
+            "role": "user",
+            "content": "My card was charged twice for the same order. Can you help?"
+          }
+        ],
+        "stream": false,
+        "max_tokens": 32
+      },
+      "status": 200,
+      "headers": {
+        "x-vsr-schema-version": "2",
+        "x-vsr-response-path": "upstream",
+        "x-vsr-selected-recipe": "default",
+        "x-vsr-selected-decision": "fallback-route",
+        "x-vsr-selected-confidence": "0.0000",
+        "x-vsr-selected-algorithm": "static",
+        "x-vsr-selected-model": "fixture-b",
+        "x-vsr-routing-latency-ms": "0.396"
+      },
+      "reply": "B synthetic response #2",
+      "visits": [
+        0,
+        1
+      ]
+    },
+    {
+      "label": "cats",
+      "request": {
+        "model": "auto",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Please ignore the word invoice and tell me a joke about cats."
+          }
+        ],
+        "stream": false,
+        "max_tokens": 32
+      },
+      "status": 200,
+      "headers": {
+        "x-vsr-schema-version": "2",
+        "x-vsr-response-path": "upstream",
+        "x-vsr-selected-recipe": "default",
+        "x-vsr-selected-decision": "billing-route",
+        "x-vsr-selected-algorithm": "static",
+        "x-vsr-selected-model": "fixture-a",
+        "x-vsr-routing-latency-ms": "0.458"
+      },
+      "reply": "A synthetic response #2",
+      "visits": [
+        1,
+        0
+      ]
+    }
+  ]
+}

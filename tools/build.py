@@ -15,6 +15,7 @@ from pygments.util import ClassNotFound
 from illustrate import front, timing
 from trials import draw
 from opening_figures import draw_opening_figures
+from routing_figures import draw_routing_figures
 
 os.chdir(Path(__file__).resolve().parents[1])
 out = Path("docs")
@@ -89,8 +90,10 @@ Path("art/front.svg").write_text(front())
 Path("art/prefix.svg").write_text(timing())
 Path("art/individual-trials.svg").write_text(draw())
 draw_opening_figures(Path("art"))
+draw_routing_figures(Path("art"))
 shutil.copytree("art", out / "art")
 shutil.copytree("lab", out / "lab")
+shutil.copytree("examples/routing", out / "examples/routing")
 fonts = out / "theme/fonts"
 fonts.mkdir()
 for lib, fn in [
@@ -228,7 +231,7 @@ def process(p):
         elif el.name == "img":
             el["loading"] = "lazy"
             # Reserve the space before a lazy-loaded plate comes into view.
-            if p in chapters[:2] and el["src"].startswith("../art/"):
+            if p in chapters[:3] and el["src"].startswith("../art/"):
                 plate = ElementTree.parse(out / "art" / Path(el["src"]).name).getroot()
                 for dimension in ("width", "height"):
                     el[dimension] = plate.attrib[dimension]
@@ -422,6 +425,8 @@ def article(p):
         comp = " · " + ref(
             other, "Run the lab" if p in chapters else "Read the chapter"
         )
+        if p == Path("chapters/02.md"):
+            comp = ' · <a href="#run-the-experiments-yourself">Run the lab</a>'
         seealso = (
             [other]
             + [i for i in pages if f"/assets/phase-{idx:02}/" in i.as_posix()]

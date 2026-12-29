@@ -1,0 +1,126 @@
+{
+  "utc": "2026-12-29T16:26:41.617344+00:00",
+  "mode": "math",
+  "rows": [
+    {
+      "label": "hash",
+      "request": {
+        "model": "auto",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Explain how a hash table handles collisions and why lookup is often O(1)."
+          }
+        ],
+        "stream": false,
+        "max_tokens": 32
+      },
+      "status": 200,
+      "headers": {
+        "x-vsr-schema-version": "2",
+        "x-vsr-response-path": "upstream",
+        "x-vsr-selected-recipe": "default",
+        "x-vsr-selected-decision": "computer-science-route",
+        "x-vsr-selected-confidence": "1.0000",
+        "x-vsr-selected-algorithm": "static",
+        "x-vsr-selected-model": "fixture-a",
+        "x-vsr-routing-latency-ms": "65.115"
+      },
+      "reply": "A synthetic response #1",
+      "visits": [
+        1,
+        0
+      ]
+    },
+    {
+      "label": "derivative",
+      "request": {
+        "model": "auto",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Find the derivative of x squared with respect to x."
+          }
+        ],
+        "stream": false,
+        "max_tokens": 32
+      },
+      "status": 200,
+      "headers": {
+        "x-vsr-schema-version": "2",
+        "x-vsr-response-path": "upstream",
+        "x-vsr-selected-recipe": "default",
+        "x-vsr-selected-decision": "math-route",
+        "x-vsr-selected-confidence": "0.9990",
+        "x-vsr-selected-algorithm": "static",
+        "x-vsr-selected-model": "fixture-b",
+        "x-vsr-routing-latency-ms": "42.685"
+      },
+      "reply": "B synthetic response #1",
+      "visits": [
+        0,
+        1
+      ]
+    },
+    {
+      "label": "rome",
+      "request": {
+        "model": "auto",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Who was the first emperor of the Roman Empire?"
+          }
+        ],
+        "stream": false,
+        "max_tokens": 32
+      },
+      "status": 200,
+      "headers": {
+        "x-vsr-schema-version": "2",
+        "x-vsr-response-path": "upstream",
+        "x-vsr-selected-recipe": "default",
+        "x-vsr-selected-decision": "fallback-route",
+        "x-vsr-selected-confidence": "0.0000",
+        "x-vsr-selected-algorithm": "static",
+        "x-vsr-selected-model": "fixture-b",
+        "x-vsr-routing-latency-ms": "38.967"
+      },
+      "reply": "B synthetic response #2",
+      "visits": [
+        0,
+        1
+      ]
+    },
+    {
+      "label": "mixed",
+      "request": {
+        "model": "auto",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Write a Python function that computes the derivative of x squared."
+          }
+        ],
+        "stream": false,
+        "max_tokens": 32
+      },
+      "status": 200,
+      "headers": {
+        "x-vsr-schema-version": "2",
+        "x-vsr-response-path": "upstream",
+        "x-vsr-selected-recipe": "default",
+        "x-vsr-selected-decision": "computer-science-route",
+        "x-vsr-selected-confidence": "0.8392",
+        "x-vsr-selected-algorithm": "static",
+        "x-vsr-selected-model": "fixture-a",
+        "x-vsr-routing-latency-ms": "41.548"
+      },
+      "reply": "A synthetic response #2",
+      "visits": [
+        1,
+        0
+      ]
+    }
+  ]
+}

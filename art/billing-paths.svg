@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="420" viewBox="0 0 600 420" role="img" aria-labelledby="title desc">
+<title id="title">Two decisions on the way to the ledger</title>
+<desc id="desc">Envoy asks Semantic Router for a route. On a miss, Envoy calls A and the reply can be stored. A hit supplies the stored answer without visiting A.</desc>
+<rect width="600" height="420" fill="#fffefa"/>
+<text x="26" y="31" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">ONE REQUEST</text>
+<rect x="25" y="51" width="154" height="70" rx="7" fill="#fffefa" stroke="#1c302f" stroke-width="1.5"/>
+<text x="102.0" y="83.0" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">Envoy</text>
+<text x="102.0" y="107.0" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">port 9199</text>
+<path d="M180 86 H254" fill="none" stroke="#1c302f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M244 80 L254 86 l-10 6" fill="none" stroke="#1c302f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<text x="217" y="74" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">gRPC</text>
+<rect x="255" y="51" width="318" height="70" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="414.0" y="83.0" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">Semantic Router</text>
+<text x="414.0" y="107.0" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">‘invoice’ selects billing</text>
+<path d="M414 121 V154 m-6 -10 l6 10 l6 -10" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<rect x="255" y="155" width="318" height="65" rx="7" fill="#f5ebd6" stroke="#1c302f" stroke-width="1.5"/>
+<text x="414.0" y="184.5" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">May we reuse a reply?</text>
+<text x="414.0" y="208.5" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">Apply the billing cache policy</text>
+<path d="M414 221 V241 H149 V259 M414 241 H451 V259" fill="none" stroke="#1c302f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<path d="M149 259 V285 m-6 -10 l6 10 l6 -10" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<text x="163" y="277" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">MISS</text>
+<rect x="24" y="286" width="250" height="68" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="149.0" y="317.0" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">Envoy calls A</text>
+<text x="149.0" y="341.0" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">Read the ledger</text>
+<path d="M149 355 V382 m-6 -10 l6 10 l6 -10" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<text x="149" y="404" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" text-anchor="middle">Envoy returns the total</text>
+<path d="M451 259 V285 m-6 -10 l6 10 l6 -10" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<text x="465" y="277" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">HIT</text>
+<rect x="326" y="286" width="250" height="68" rx="7" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="451.0" y="317.0" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">Router replies</text>
+<text x="451.0" y="341.0" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">Skip the ledger</text>
+<path d="M451 355 V382 m-6 -10 l6 10 l6 -10" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<text x="451" y="404" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" text-anchor="middle">Envoy returns the total</text>
+</svg>

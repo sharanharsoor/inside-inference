@@ -5,6 +5,7 @@ import hashlib, os, json, subprocess, sys, zipfile
 from urllib.parse import unquote, urlsplit
 import xml.etree.ElementTree as xml
 from bs4 import BeautifulSoup
+from check_routing import check_routing
 
 os.chdir(Path(__file__).resolve().parents[1])
 root = Path("docs").resolve()
@@ -85,6 +86,7 @@ with zipfile.ZipFile(root / "inference-lab.zip") as z:
 # transcripts from the archived data, without a live account or daemon.
 for chapter, commands in [
     ("the-request", ["outage"]),
+    ("model-selection", []),
     ("semantic-router", ["chat", "ports", "memory", "restart"]),
 ]:
     page = root / "chapters" / f"{chapter}.html"
@@ -106,6 +108,11 @@ for chapter, commands in [
         count = 3 if command == "memory" else 1
         if answer != "\n\n".join(snippets[start : start + count]):
             fail("Offline transcript differs", chapter, command)
+check_routing(
+    Path("chapters/02.md").read_text(encoding="utf-8"),
+    BeautifulSoup((root / "chapters/model-selection.html").read_text(), "html.parser"),
+    fail,
+)
 subprocess.run(["node", "--check", "theme/read.js"], check=True)
 for err in errors[:30]:
     print(err)

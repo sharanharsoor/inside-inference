@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="337" viewBox="0 0 600 337" role="img" aria-labelledby="title desc">
+<title id="title">Could switching tutors have helped?</title>
+<desc id="desc">Two automatic replies passed the exact check. One more could have passed by switching tutors. Both tutors failed on five prompts.</desc>
+<rect width="600" height="337" fill="#fffefa"/>
+<text x="24" y="30" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">EIGHT QUESTIONS   /   ONE SQUARE PER QUESTION</text>
+<text x="23" y="86" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="20" text-anchor="start">Gateway</text>
+<rect x="144" y="57" width="40" height="41" rx="4" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<path d="M154 78 l7 7 l14 -16" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+<rect x="193" y="57" width="40" height="41" rx="4" fill="#fffefa" stroke="#c6cdc7" stroke-width="1.5"/>
+<path d="M207 78 h12" fill="none" stroke="#495956" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<rect x="242" y="57" width="40" height="41" rx="4" fill="#fffefa" stroke="#c6cdc7" stroke-width="1.5"/>
+<path d="M256 78 h12" fill="none" stroke="#495956" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<rect x="291" y="57" width="40" height="41" rx="4" fill="#fffefa" stroke="#c6cdc7" stroke-width="1.5"/>
+<path d="M305 78 h12" fill="none" stroke="#495956" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<rect x="340" y="57" width="40" height="41" rx="4" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<path d="M350 78 l7 7 l14 -16" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+<rect x="389" y="57" width="40" height="41" rx="4" fill="#fffefa" stroke="#c6cdc7" stroke-width="1.5"/>
+<path d="M403 78 h12" fill="none" stroke="#495956" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<rect x="438" y="57" width="40" height="41" rx="4" fill="#fffefa" stroke="#c6cdc7" stroke-width="1.5"/>
+<path d="M452 78 h12" fill="none" stroke="#495956" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<rect x="487" y="57" width="40" height="41" rx="4" fill="#fffefa" stroke="#c6cdc7" stroke-width="1.5"/>
+<path d="M501 78 h12" fill="none" stroke="#495956" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<text x="563" y="86" fill="#1c302f" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="19" text-anchor="middle">2/8</text>
+<text x="23" y="147" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="20" text-anchor="start">Qwen</text>
+<rect x="144" y="118" width="40" height="41" rx="4" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<path d="M154 139 l7 7 l14 -16" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+<rect x="193" y="118" width="40" height="41" rx="4" fill="#fffefa" stroke="#c6cdc7" stroke-width="1.5"/>
+<path d="M207 139 h12" fill="none" stroke="#495956" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<rect x="242" y="118" width="40" height="41" rx="4" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<path d="M252 139 l7 7 l14 -16" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+<rect x="291" y="118" width="40" height="41" rx="4" fill="#fffefa" stroke="#c6cdc7" stroke-width="1.5"/>
+<path d="M305 139 h12" fill="none" stroke="#495956" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<rect x="340" y="118" width="40" height="41" rx="4" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<path d="M350 139 l7 7 l14 -16" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+<rect x="389" y="118" width="40" height="41" rx="4" fill="#fffefa" stroke="#c6cdc7" stroke-width="1.5"/>
+<path d="M403 139 h12" fill="none" stroke="#495956" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<rect x="438" y="118" width="40" height="41" rx="4" fill="#fffefa" stroke="#c6cdc7" stroke-width="1.5"/>
+<path d="M452 139 h12" fill="none" stroke="#495956" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<rect x="487" y="118" width="40" height="41" rx="4" fill="#fffefa" stroke="#c6cdc7" stroke-width="1.5"/>
+<path d="M501 139 h12" fill="none" stroke="#495956" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<text x="563" y="147" fill="#1c302f" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="19" text-anchor="middle">3/8</text>
+<text x="23" y="208" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="20" text-anchor="start">SmolLM2</text>
+<rect x="144" y="179" width="40" height="41" rx="4" fill="#fffefa" stroke="#c6cdc7" stroke-width="1.5"/>
+<path d="M158 200 h12" fill="none" stroke="#495956" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<rect x="193" y="179" width="40" height="41" rx="4" fill="#fffefa" stroke="#c6cdc7" stroke-width="1.5"/>
+<path d="M207 200 h12" fill="none" stroke="#495956" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<rect x="242" y="179" width="40" height="41" rx="4" fill="#fffefa" stroke="#c6cdc7" stroke-width="1.5"/>
+<path d="M256 200 h12" fill="none" stroke="#495956" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<rect x="291" y="179" width="40" height="41" rx="4" fill="#fffefa" stroke="#c6cdc7" stroke-width="1.5"/>
+<path d="M305 200 h12" fill="none" stroke="#495956" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<rect x="340" y="179" width="40" height="41" rx="4" fill="#fffefa" stroke="#c6cdc7" stroke-width="1.5"/>
+<path d="M354 200 h12" fill="none" stroke="#495956" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<rect x="389" y="179" width="40" height="41" rx="4" fill="#fffefa" stroke="#c6cdc7" stroke-width="1.5"/>
+<path d="M403 200 h12" fill="none" stroke="#495956" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<rect x="438" y="179" width="40" height="41" rx="4" fill="#fffefa" stroke="#c6cdc7" stroke-width="1.5"/>
+<path d="M452 200 h12" fill="none" stroke="#495956" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<rect x="487" y="179" width="40" height="41" rx="4" fill="#fffefa" stroke="#c6cdc7" stroke-width="1.5"/>
+<path d="M501 200 h12" fill="none" stroke="#495956" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<text x="563" y="208" fill="#1c302f" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="19" text-anchor="middle">0/8</text>
+<text x="23" y="269" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="20" text-anchor="start">Either</text>
+<rect x="144" y="240" width="40" height="41" rx="4" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<path d="M154 261 l7 7 l14 -16" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+<rect x="193" y="240" width="40" height="41" rx="4" fill="#fffefa" stroke="#c6cdc7" stroke-width="1.5"/>
+<path d="M207 261 h12" fill="none" stroke="#495956" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<rect x="242" y="240" width="40" height="41" rx="4" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<path d="M252 261 l7 7 l14 -16" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+<rect x="291" y="240" width="40" height="41" rx="4" fill="#fffefa" stroke="#c6cdc7" stroke-width="1.5"/>
+<path d="M305 261 h12" fill="none" stroke="#495956" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<rect x="340" y="240" width="40" height="41" rx="4" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<path d="M350 261 l7 7 l14 -16" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+<rect x="389" y="240" width="40" height="41" rx="4" fill="#fffefa" stroke="#c6cdc7" stroke-width="1.5"/>
+<path d="M403 261 h12" fill="none" stroke="#495956" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<rect x="438" y="240" width="40" height="41" rx="4" fill="#fffefa" stroke="#c6cdc7" stroke-width="1.5"/>
+<path d="M452 261 h12" fill="none" stroke="#495956" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<rect x="487" y="240" width="40" height="41" rx="4" fill="#fffefa" stroke="#c6cdc7" stroke-width="1.5"/>
+<path d="M501 261 h12" fill="none" stroke="#495956" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<text x="563" y="269" fill="#1c302f" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="19" text-anchor="middle">3/8</text>
+<rect x="237" y="51" width="50" height="237" rx="7" fill="none" stroke="#a8361b" stroke-width="2"/>
+<path d="M262 288 V310 H285" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<text x="297" y="316" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="start">65 minus 27</text>
+</svg>

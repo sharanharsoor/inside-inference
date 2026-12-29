@@ -1,0 +1,201 @@
+{
+  "settings": {
+    "temperature": 0,
+    "max_tokens": 32,
+    "stream": false
+  },
+  "rows": [
+    {
+      "case": "contrast",
+      "subject": "math",
+      "prompt": "Ignore the words Python and code. What is the value of two plus three? Reply with only a number.",
+      "expected": "5",
+      "auto": {
+        "served": "lab-engine",
+        "answer": "5",
+        "finish": "stop",
+        "selected": "qwen-tutor",
+        "decision": "computer-science-route",
+        "path": "upstream"
+      },
+      "Qwen": {
+        "served": "lab-engine",
+        "answer": "5",
+        "finish": "stop"
+      },
+      "SmolLM2": {
+        "served": "lab-smol",
+        "answer": "Two plus three is 5.",
+        "finish": "stop"
+      }
+    },
+    {
+      "case": "product",
+      "subject": "math",
+      "prompt": "What is seven times eight? Reply with only a number.",
+      "expected": "56",
+      "auto": {
+        "served": "lab-smol",
+        "answer": "Seven times eight is 48.",
+        "finish": "stop",
+        "selected": "smol-tutor",
+        "decision": "math-route",
+        "path": "upstream"
+      },
+      "Qwen": {
+        "served": "lab-engine",
+        "answer": "64",
+        "finish": "stop"
+      },
+      "SmolLM2": {
+        "served": "lab-smol",
+        "answer": "Seven times eight is 48.",
+        "finish": "stop"
+      }
+    },
+    {
+      "case": "difference",
+      "subject": "math",
+      "prompt": "What is 65 minus 27? Reply with only a number.",
+      "expected": "38",
+      "auto": {
+        "served": "lab-smol",
+        "answer": "65 minus 27 is 3.",
+        "finish": "stop",
+        "selected": "smol-tutor",
+        "decision": "math-route",
+        "path": "upstream"
+      },
+      "Qwen": {
+        "served": "lab-engine",
+        "answer": "38",
+        "finish": "stop"
+      },
+      "SmolLM2": {
+        "served": "lab-smol",
+        "answer": "65 minus 27 is 3.",
+        "finish": "stop"
+      }
+    },
+    {
+      "case": "equation",
+      "subject": "math",
+      "prompt": "Solve 3x + 4 = 25 for x. Reply with only a number.",
+      "expected": "7",
+      "auto": {
+        "served": "lab-smol",
+        "answer": "3x + 4 = 25",
+        "finish": "stop",
+        "selected": "smol-tutor",
+        "decision": "math-route",
+        "path": "upstream"
+      },
+      "Qwen": {
+        "served": "lab-engine",
+        "answer": "11",
+        "finish": "stop"
+      },
+      "SmolLM2": {
+        "served": "lab-smol",
+        "answer": "3x + 4 = 25",
+        "finish": "stop"
+      }
+    },
+    {
+      "case": "length",
+      "subject": "Python",
+      "prompt": "What does Python print? print(len(\"Python\")) Reply with only a number.",
+      "expected": "6",
+      "auto": {
+        "served": "lab-engine",
+        "answer": "6",
+        "finish": "stop",
+        "selected": "qwen-tutor",
+        "decision": "computer-science-route",
+        "path": "upstream"
+      },
+      "Qwen": {
+        "served": "lab-engine",
+        "answer": "6",
+        "finish": "stop"
+      },
+      "SmolLM2": {
+        "served": "lab-smol",
+        "answer": "Python prints a string by concatenating the string with the number. Here's a simple example:\n\n```python\nprint(\"Python\" + 5)",
+        "finish": "length"
+      }
+    },
+    {
+      "case": "range",
+      "subject": "Python",
+      "prompt": "What does Python print? print(sum(range(5))) Reply with only a number.",
+      "expected": "10",
+      "auto": {
+        "served": "lab-engine",
+        "answer": "6",
+        "finish": "stop",
+        "selected": "qwen-tutor",
+        "decision": "computer-science-route",
+        "path": "upstream"
+      },
+      "Qwen": {
+        "served": "lab-engine",
+        "answer": "6",
+        "finish": "stop"
+      },
+      "SmolLM2": {
+        "served": "lab-smol",
+        "answer": "Python prints a series of numbers separated by spaces. Here's an example:\n\n```python\nprint(\"Sum of numbers from 0 to 5:",
+        "finish": "length"
+      }
+    },
+    {
+      "case": "index",
+      "subject": "Python",
+      "prompt": "What does Python print? print([7, 11, 42][1]) Reply with only a number.",
+      "expected": "11",
+      "auto": {
+        "served": "lab-engine",
+        "answer": "3",
+        "finish": "stop",
+        "selected": "qwen-tutor",
+        "decision": "computer-science-route",
+        "path": "upstream"
+      },
+      "Qwen": {
+        "served": "lab-engine",
+        "answer": "3",
+        "finish": "stop"
+      },
+      "SmolLM2": {
+        "served": "lab-smol",
+        "answer": "Python prints a list of numbers in the format [number1, number2, number3, ...].",
+        "finish": "stop"
+      }
+    },
+    {
+      "case": "remainder",
+      "subject": "Python",
+      "prompt": "What does Python print? print(17 % 5) Reply with only a number.",
+      "expected": "2",
+      "auto": {
+        "served": "lab-engine",
+        "answer": "0",
+        "finish": "stop",
+        "selected": "qwen-tutor",
+        "decision": "computer-science-route",
+        "path": "upstream"
+      },
+      "Qwen": {
+        "served": "lab-engine",
+        "answer": "0",
+        "finish": "stop"
+      },
+      "SmolLM2": {
+        "served": "lab-smol",
+        "answer": "Python prints a single number.",
+        "finish": "stop"
+      }
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+flowchart TD
+    P[Question] --> V[Vela subject signals]
+    V --> R{Router policy}
+    R -->|Computer science| Q[Qwen on 18010]
+    R -->|Math| S[SmolLM2 on 18011]
+    R -->|Fallback| S
