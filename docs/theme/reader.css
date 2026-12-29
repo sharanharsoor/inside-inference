@@ -341,39 +341,43 @@ h3 {
   border-top: 1px solid;
 }
 .reading {
-  width: min(702px, 100% - 2 * var(--gut));
+  width: min(clamp(820px, 58vw, 896px), 100% - 2 * var(--gut));
   margin: auto;
-  padding-top: clamp(44px, 5.2vw, 78px);
+  padding-top: clamp(44px, 4.2vw, 62px);
 }
 .intro {
   margin-bottom: 38px;
 }
 .intro h1 {
-  font-size: clamp(44px, 5.2vw, 70px);
+  font-size: clamp(44px, min(5.2vw, max(66px, 4.68vw)), 73px);
   line-height: 1.03;
   letter-spacing: -0.045em;
   margin: 22px 0 17px;
   font-weight: 505;
-  text-wrap: pretty;
+  text-wrap: balance;
 }
 .lede {
-  font: 400 clamp(23px, 2.4vw, 27px)/1.37 var(--body);
+  font: 400 clamp(23px, 2.4vw, 29px)/1.38 var(--body);
   color: #45473e;
   letter-spacing: -0.013em;
   text-wrap: pretty;
 }
 .by,
 .feedback {
-  font-size: 15px;
+  font-size: 16px;
   color: var(--soft);
   padding: 20px 0;
   border-bottom: 1px solid var(--rule);
 }
+.by {
+  text-wrap: balance;
+}
 .by a {
+  white-space: nowrap;
   margin-left: 5px;
 }
 .toc {
-  font-size: 15px;
+  font-size: 16px;
   border-bottom: 1px solid var(--rule);
   padding: 13px 0;
 }
@@ -405,7 +409,7 @@ h3 {
   margin-top: 12px;
 }
 .prose {
-  font: 400 21.5px/1.59 var(--body);
+  font: 400 23px/1.58 var(--body);
   letter-spacing: -0.006em;
   overflow-wrap: anywhere;
 }
@@ -441,11 +445,11 @@ h3 {
   letter-spacing: -0.03em;
 }
 .prose h2 {
-  font-size: 37px;
+  font-size: 39px;
   line-height: 1.15;
 }
 .prose h3 {
-  font-size: 29px;
+  font-size: 31px;
   line-height: 1.2;
 }
 .prose h4 {
@@ -495,8 +499,11 @@ figure img {
   margin: auto;
   height: auto;
   cursor: zoom-in;
-  max-height: 630px;
+  max-height: 780px;
   object-fit: contain;
+}
+figure img[src$=".svg"] {
+  width: 100%;
 }
 figure a:has(img) {
   display: block;
@@ -505,7 +512,7 @@ figure a:has(img) {
   border: 1px solid var(--rule);
 }
 figcaption {
-  font: 14.5px/1.55 var(--sans);
+  font: 15.5px/1.55 var(--sans);
   color: var(--soft);
   padding: 12px 0 0;
   letter-spacing: 0;
@@ -523,7 +530,7 @@ figcaption pre {
 .prose table {
   border-collapse: collapse;
   width: 100%;
-  font: 15.5px/1.55 var(--sans);
+  font: 16.5px/1.55 var(--sans);
   letter-spacing: -0.008em;
   overflow-wrap: normal;
 }
@@ -554,7 +561,7 @@ code {
 pre {
   white-space: pre;
   overflow: auto;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.65;
   background: #f4f3ec;
   padding: 18px 20px;
@@ -816,7 +823,7 @@ dialog button {
     font-size: 49px;
   }
   .prose {
-    font-size: 20px;
+    font-size: 20.5px;
     line-height: 1.55;
   }
   .prose h2 {
