@@ -1,0 +1,384 @@
+[
+  {
+    "reuse": false,
+    "image_id": "sha256:b7ab9181b53ef5c88629acc750b1a701658b92aa10c4d916cca53d7282308710",
+    "rows": [
+      {
+        "prompt": "Count from one to a thousand in words.",
+        "ids": [
+          151644,
+          8948,
+          198,
+          2610,
+          525,
+          1207,
+          16948,
+          11,
+          3465,
+          553,
+          54364,
+          14817,
+          13,
+          1446,
+          525,
+          264,
+          10950,
+          17847,
+          13,
+          151645,
+          198,
+          151644,
+          872,
+          198,
+          2507,
+          504,
+          825,
+          311,
+          264,
+          16183,
+          304,
+          4244,
+          13,
+          151645,
+          198,
+          151644,
+          77091,
+          198
+        ],
+        "usage": {
+          "prompt_tokens": 38,
+          "total_tokens": 39,
+          "completion_tokens": 1,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "created_cache_tokens": 0,
+            "multimodal_tokens": null
+          },
+          "completion_tokens_details": null
+        },
+        "steps": [
+          {
+            "step": 0,
+            "prefills": 1,
+            "prompt_positions": 38,
+            "decodes": 0,
+            "decode_positions": 0
+          }
+        ]
+      },
+      {
+        "prompt": "List the months of the year.",
+        "ids": [
+          151644,
+          8948,
+          198,
+          2610,
+          525,
+          1207,
+          16948,
+          11,
+          3465,
+          553,
+          54364,
+          14817,
+          13,
+          1446,
+          525,
+          264,
+          10950,
+          17847,
+          13,
+          151645,
+          198,
+          151644,
+          872,
+          198,
+          852,
+          279,
+          3951,
+          315,
+          279,
+          1042,
+          13,
+          151645,
+          198,
+          151644,
+          77091,
+          198
+        ],
+        "usage": {
+          "prompt_tokens": 36,
+          "total_tokens": 37,
+          "completion_tokens": 1,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "created_cache_tokens": 0,
+            "multimodal_tokens": null
+          },
+          "completion_tokens_details": null
+        },
+        "steps": [
+          {
+            "step": 1,
+            "prefills": 1,
+            "prompt_positions": 36,
+            "decodes": 0,
+            "decode_positions": 0
+          }
+        ]
+      },
+      {
+        "prompt": "List the months of the year.",
+        "ids": [
+          151644,
+          8948,
+          198,
+          2610,
+          525,
+          1207,
+          16948,
+          11,
+          3465,
+          553,
+          54364,
+          14817,
+          13,
+          1446,
+          525,
+          264,
+          10950,
+          17847,
+          13,
+          151645,
+          198,
+          151644,
+          872,
+          198,
+          852,
+          279,
+          3951,
+          315,
+          279,
+          1042,
+          13,
+          151645,
+          198,
+          151644,
+          77091,
+          198
+        ],
+        "usage": {
+          "prompt_tokens": 36,
+          "total_tokens": 37,
+          "completion_tokens": 1,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "created_cache_tokens": 0,
+            "multimodal_tokens": null
+          },
+          "completion_tokens_details": null
+        },
+        "steps": [
+          {
+            "step": 2,
+            "prefills": 1,
+            "prompt_positions": 36,
+            "decodes": 0,
+            "decode_positions": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "reuse": true,
+    "image_id": "sha256:b7ab9181b53ef5c88629acc750b1a701658b92aa10c4d916cca53d7282308710",
+    "rows": [
+      {
+        "prompt": "Count from one to a thousand in words.",
+        "ids": [
+          151644,
+          8948,
+          198,
+          2610,
+          525,
+          1207,
+          16948,
+          11,
+          3465,
+          553,
+          54364,
+          14817,
+          13,
+          1446,
+          525,
+          264,
+          10950,
+          17847,
+          13,
+          151645,
+          198,
+          151644,
+          872,
+          198,
+          2507,
+          504,
+          825,
+          311,
+          264,
+          16183,
+          304,
+          4244,
+          13,
+          151645,
+          198,
+          151644,
+          77091,
+          198
+        ],
+        "usage": {
+          "prompt_tokens": 38,
+          "total_tokens": 39,
+          "completion_tokens": 1,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "created_cache_tokens": 32,
+            "multimodal_tokens": null
+          },
+          "completion_tokens_details": null
+        },
+        "steps": [
+          {
+            "step": 0,
+            "prefills": 1,
+            "prompt_positions": 38,
+            "decodes": 0,
+            "decode_positions": 0
+          }
+        ]
+      },
+      {
+        "prompt": "List the months of the year.",
+        "ids": [
+          151644,
+          8948,
+          198,
+          2610,
+          525,
+          1207,
+          16948,
+          11,
+          3465,
+          553,
+          54364,
+          14817,
+          13,
+          1446,
+          525,
+          264,
+          10950,
+          17847,
+          13,
+          151645,
+          198,
+          151644,
+          872,
+          198,
+          852,
+          279,
+          3951,
+          315,
+          279,
+          1042,
+          13,
+          151645,
+          198,
+          151644,
+          77091,
+          198
+        ],
+        "usage": {
+          "prompt_tokens": 36,
+          "total_tokens": 37,
+          "completion_tokens": 1,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "created_cache_tokens": 32,
+            "multimodal_tokens": null
+          },
+          "completion_tokens_details": null
+        },
+        "steps": [
+          {
+            "step": 1,
+            "prefills": 1,
+            "prompt_positions": 36,
+            "decodes": 0,
+            "decode_positions": 0
+          }
+        ]
+      },
+      {
+        "prompt": "List the months of the year.",
+        "ids": [
+          151644,
+          8948,
+          198,
+          2610,
+          525,
+          1207,
+          16948,
+          11,
+          3465,
+          553,
+          54364,
+          14817,
+          13,
+          1446,
+          525,
+          264,
+          10950,
+          17847,
+          13,
+          151645,
+          198,
+          151644,
+          872,
+          198,
+          852,
+          279,
+          3951,
+          315,
+          279,
+          1042,
+          13,
+          151645,
+          198,
+          151644,
+          77091,
+          198
+        ],
+        "usage": {
+          "prompt_tokens": 36,
+          "total_tokens": 37,
+          "completion_tokens": 1,
+          "prompt_tokens_details": {
+            "cached_tokens": 32,
+            "created_cache_tokens": 0,
+            "multimodal_tokens": null
+          },
+          "completion_tokens_details": null
+        },
+        "steps": [
+          {
+            "step": 2,
+            "prefills": 1,
+            "prompt_positions": 4,
+            "decodes": 0,
+            "decode_positions": 0
+          }
+        ]
+      }
+    ]
+  }
+]

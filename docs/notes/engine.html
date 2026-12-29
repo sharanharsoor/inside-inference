@@ -76,6 +76,14 @@
 </ol>
 <p>One chat call can keep that loop busy for many iterations. In the recorded offline call it produced 57 tokens from a 37-token prompt. A batch can also return work for several conversations at once. You cannot derive the count of IPC messages from the number of generated tokens.</p>
 <h2 id="is-the-scheduler-just-a-long-set-of-rules">Is the scheduler just a long set of rules?<a aria-label="Link to Is the scheduler just a long set of rules?" class="anchor" href="#is-the-scheduler-just-a-long-set-of-rules">#</a></h2>
+<figure><a href="../figures/b44e0da6d86479.svg"><img alt="Is the scheduler just a long set of rules?. The text version is under Diagram source." loading="lazy" src="../figures/b44e0da6d86479.svg"/></a><figcaption><a href="../figures/b44e0da6d86479.svg">Open full size ↗</a><details><summary>Diagram source</summary><pre>flowchart LR
+    I[Input IDs] --&gt; W[Waiting requests]
+    W --&gt; S[Scheduler]
+    S --&gt; P[Positions and cache slots]
+    P --&gt; M[Model worker]
+    M --&gt; U[Update each request]
+    U --&gt; S
+    U --&gt; O[Stream results]</pre></details></figcaption></figure><p>Trace the loop twice for <a href="../chapters/vllm.html#the-line-i-nearly-missed">the late arrival in Chapter 4</a>. At step 5 the work order includes one position for A and twenty for B. At step 6 it includes one for each. Those two work orders come from the same scheduler, running the same code. What changed was where the two readers had got to.</p>
 <p>In the <a href="https://github.com/vllm-project/vllm/blob/v0.35.0/vllm/v1/core/sched/scheduler.py#L735-L826">scheduling code</a>, find the available token budget and follow one subtraction. A decision depends on changing state. How many positions does this request still need? How much capacity is left for this iteration? Are the required blocks available? A configuration sets the limits. Every iteration has to apply them to the requests that actually exist.</p>
 <p>There is no need for a second language model to vote on which prompt gets the next 512 positions. The difficult work is keeping the bookkeeping cheap and correct as arrivals, interruptions, cache hits and completions alter the answer. That is why <a href="../chapters/vllm.html">one mixed step in a trace</a> teaches more about continuous batching than an attractive average throughput number.</p>
 <h2 id="what-changes-when-the-second-machine-arrives">What changes when the second machine arrives?<a aria-label="Link to What changes when the second machine arrives?" class="anchor" href="#what-changes-when-the-second-machine-arrives">#</a></h2>

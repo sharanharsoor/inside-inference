@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>slot_probe.py · Inside Inference</title><meta name="description" content="slot_probe.py · Code and data from Inside Inference"><meta name="author" content="Sharan Harsoor">
+<link rel="canonical" href="https://sharanharsoor.github.io/inside-inference/code/files/tools/slot_probe.py.html"><meta property="og:title" content="slot_probe.py · Inside Inference"><meta property="og:type" content="article"><meta property="og:description" content="slot_probe.py · Code and data from Inside Inference">
+<link rel="icon" href="../../../theme/mark.svg"><link rel="preload" href="../../../theme/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../theme/reader.css"><link rel="stylesheet" href="../../../theme/code.css">
+<script defer src="../../../theme/read.js"></script></head><body data-root="../../../">
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast wide"><a class="brand" href="../../../index.html"><img width="32" height="32" alt="" src="../../../theme/mark.svg">Inside Inference</a><nav aria-label="Main"><a  href="../../../index.html#chapters">Chapters</a><a  href="../../../field-notes.html">Field notes</a><a  href="../../../laboratory.html">Labs</a><a  href="../../../about.html">About</a></nav>
+<div class="actions"><button data-search title="Search (⌘ K or Ctrl K)" aria-label="Search articles and labs" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg></button><a href="https://github.com/sharanharsoor/inside-inference" aria-label="GitHub repository" title="GitHub"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.45 11.45 0 0 0-3.62 22.31c.57.1.78-.25.78-.55v-2.12c-3.19.69-3.86-1.34-3.86-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.25.73-1.54-2.54-.28-5.22-1.27-5.22-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.15 1.17a11.2 11.2 0 0 1 5.73 0c2.18-1.48 3.14-1.17 3.14-1.17.63 1.58.24 2.74.12 3.03.73.8 1.18 1.82 1.18 3.07 0 4.4-2.68 5.37-5.23 5.65.41.35.78 1.06.78 2.14v3.11c0 .3.2.66.79.55A11.45 11.45 0 0 0 12 .8Z"/></svg></a></div></header>
+<main id="main"><article class="source-page"><nav><a href="#uses">Jump to examples using this file ↓</a></nav><div class="eyebrow">Complete file</div><h1>slot_probe.py</h1>
+            <p>tools/slot_probe.py · <a href="https://github.com/sharanharsoor/inside-inference/blob/main/tools/slot_probe.py">GitHub ↗</a></p><div class="snippet"><div><span>slot_probe.py</span><a href="../../../tools/slot_probe.py" download="slot_probe.py">Download</a><button type="button" data-copy hidden>Copy</button></div><pre tabindex="0"><code>"""Chapter 4. Replay two saved runs, or change one scheduling limit on a private CPU server."""
+
+import argparse
+import hashlib
+import json
+import os
+import subprocess
+import sys
+import time
+from contextlib import closing, contextmanager
+from http.client import HTTPException
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "lab/inference-learning-workbook/assets/engine-labs"))
+import continuous_batching as batching
+
+IMAGE = "vllm/vllm-openai-cpu:v0.35.0"
+WEIGHT = "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe"
+QUESTION = "Explain a queue in two sentences."
+
+
+def docker(*args):
+    return subprocess.check_output(["docker", *args], text=True).strip()
+
+
+@contextmanager
+def server(model, slots, log, *, reuse=False):
+    """Ask Docker for an unused loopback port. Stop only the container we start."""
+    cmd = [
+        "run",
+        "-d",
+        "--rm",
+        "-p",
+        "127.0.0.1::8000",
+        "--shm-size",
+        "1g",
+        "--memory",
+        "7g",
+        "-e",
+        "HF_HUB_OFFLINE=1",
+        "-e",
+        "VLLM_NO_USAGE_STATS=1",
+        "-e",
+        "OMP_NUM_THREADS=6",
+        "-e",
+        "VLLM_CPU_OMP_THREADS_BIND=0-5",
+        "-v",
+        f"{model}:/model:ro",
+        IMAGE,
+        "/model",
+        "--host",
+        "0.0.0.0",
+        "--port",
+        "8000",
+        "--served-model-name",
+        batching.MODEL,
+        "--max-model-len",
+        "2048",
+        "--max-num-seqs",
+        str(slots),
+        "--max-num-batched-tokens",
+        "512",
+        "--kv-cache-memory-bytes",
+        "268435456",
+        "--block-size",
+        "32",
+        "--dtype",
+        "bfloat16",
+        "--enable-chunked-prefill",
+        "--enable-logging-iteration-details",
+        "--enable-prompt-tokens-details",
+        "--enable-per-request-metrics",
+        "--enforce-eager",
+        "--enable-prefix-caching" if reuse else "--disable-prefix-caching",
+    ]
+    cid = docker(*cmd)
+    print(f"Starting {cid[:12]} with {slots} slot(s). Log in {log}", flush=True)
+    tail = None
+    try:
+        with log.open("xb") as handle:
+            tail = subprocess.Popen(
+                ["docker", "logs", "-f", cid], stdout=handle, stderr=subprocess.STDOUT
+            )
+        port = docker("port", cid, "8000/tcp").split(":")[-1]
+        os.environ["BATCH_PORT"] = str(int(port))
+        print(f"Local API at http://127.0.0.1:{port}", flush=True)
+        for _ in range(240):
+            if tail.poll() is not None:
+                raise RuntimeError(f"Container stopped before readiness. Check {log}")
+            try:
+                batching.check_server()
+                break
+            except (OSError, HTTPException, RuntimeError):
+                time.sleep(1)
+        else:
+            raise TimeoutError(f"Startup timed out. Check {log}")
+        yield docker("inspect", "--format", "{{.Image}}", cid)
+    finally:
+        subprocess.run(
+            ["docker", "stop", "-t", "15", cid], stdout=subprocess.DEVNULL, check=False
+        )
+        if tail is not None:
+            tail.wait(timeout=20)
+
+
+def warmup():
+    with closing(batching.local_connection()) as conn:
+        data = {
+            "model": batching.MODEL,
+            "messages": [{"role": "user", "content": QUESTION}],
+            "temperature": 0,
+            "stream": False,
+            "max_tokens": 96,
+        }
+        conn.request(
+            "POST",
+            "/v1/chat/completions",
+            json.dumps(data),
+            {"Content-Type": "application/json"},
+        )
+        reply = conn.getresponse()
+        body = json.loads(reply.read())
+        if reply.status != 200:
+            raise RuntimeError(f"HTTP {reply.status} during warm-up")
+        choice = body["choices"][0]
+        return {
+            "status": reply.status,
+            "model": body["model"],
+            "question": QUESTION,
+            "answer": choice["message"]["content"],
+            "finish": choice["finish_reason"],
+            "usage": body["usage"],
+        }
+
+
+def collect(log, offset, tokens):
+    for _ in range(50):
+        rows = batching.read_steps(log, offset)
+        # Each of these short prompts completes in one prefill and emits one token.
+        if sum(r["prefills"] + r["decode_positions"] for r in rows) == tokens:
+            return rows
+        time.sleep(0.1)
+    raise RuntimeError(f"Incomplete iteration trace. See {log}")
+
+
+def check_weights(model):
+    digest = hashlib.sha256()
+    with (model / "model.safetensors").open("rb") as weights:
+        for part in iter(lambda: weights.read(1024 * 1024), b""):
+            digest.update(part)
+    if digest.hexdigest() != WEIGHT:
+        raise ValueError("Expected the pinned BF16 Qwen2.5-0.5B-Instruct weights")
+
+
+def run(model, folder):
+    check_weights(model)
+    folder.mkdir(parents=True, exist_ok=False)
+    for slots in (1, 4):
+        log = folder / f"server-{slots}.log"
+        with server(model.resolve(), slots, log) as image_id:
+            intro = warmup()
+            collect(log, 0, intro["usage"]["completion_tokens"])
+            trials = []
+            for _ in range(3):
+                offset = log.stat().st_size
+                clients = batching.stagger()
+                rows = collect(log, offset, 280)
+                trials.append({"client_ms": clients, "engine_steps": rows})
+            result = {
+                "slots": slots,
+                "image": IMAGE,
+                "image_id": image_id,
+                "weights": WEIGHT,
+                "warmup": intro,
+                "trials": trials,
+            }
+            with (folder / f"slots-{slots}.json").open("x") as out:
+                json.dump(result, out, indent=2)
+                out.write("\n")
+    read(folder)
+
+
+def read(folder):
+    print("slots  trial  steps  mixed  dual  B first ms  B ends before A")
+    for slots in (1, 4):
+        result = json.loads((folder / f"slots-{slots}.json").read_text())
+        if result["slots"] != slots or len(result["trials"]) != 3:
+            raise ValueError("Wrong run or missing trials")
+        for i, trial in enumerate(result["trials"], 1):
+            a, b = trial["client_ms"]
+            rows = trial["engine_steps"]
+            if (a["completion_tokens"], b["completion_tokens"]) != (256, 24) or not (
+                a["first_text"] &lt;= b["sent"] &lt; a["finished"]
+                and sum(r["prefills"] for r in rows) == 2
+                and sum(r["decode_positions"] for r in rows) == 278
+                and all(r["step"] == rows[0]["step"] + j for j, r in enumerate(rows))
+            ):
+                raise ValueError("Check the trial's lengths, overlaps and step numbers")
+            mixed = sum(bool(r["prefills"] and r["decodes"]) for r in rows)
+            dual = sum(r["decodes"] == 2 for r in rows)
+            first = b["first_text"] - b["sent"]
+            earlier = "yes" if b["finished"] &lt; a["finished"] else "no"
+            print(
+                f"{slots:5}  {i:5}  {len(rows):5}  {mixed:5}  {dual:4}  {first:10.1f}  {earlier}"
+            )
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest="action", required=True)
+    commands.add_parser("read").add_argument("folder", type=Path)
+    live = commands.add_parser("run")
+    live.add_argument("--model", type=Path, required=True)
+    live.add_argument("--out", type=Path, required=True)
+    args = parser.parse_args()
+    if args.action == "read":
+        read(args.folder)
+    else:
+        run(args.model, args.out)
+</code></pre></div>
+            <h2 id="uses">Where this file is used</h2><ul><li><a href="../../../chapters/vllm.html">The moment vLLM lets someone else in</a></li><li><a href="../../04/05.html">Compare two replies to the queue question</a></li><li><a href="../../04/07.html">Compare one slot with four</a></li><li><a href="../../04/15.html">Count submitted, cached and scheduled positions</a></li><li><a href="../../04/17.html">Prepare a CPU client in a new directory</a></li><li><a href="../../04/19.html">Run three pairs on each CPU server</a></li><li><a href="../../04/20.html">Ask A, B and B again on two fresh servers</a></li></ul><p><a href="../../../inside-inference-code.zip">Download all chapters’ code and data (ZIP)</a></p></article></main>
+<footer class="wide"><a class="brand" href="../../../index.html"><img width="32" height="32" alt="" src="../../../theme/mark.svg">Inside Inference</a><span>Written by <a href="https://github.com/sharanharsoor">Sharan Harsoor</a></span><a href="https://github.com/sharanharsoor/inside-inference/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="#main">Back to top ↑</a></footer>
+<dialog aria-label="Search"><form method="dialog"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg><input type="search" placeholder="Search chapters, notes and labs" aria-label="Search chapters, notes and labs" autocomplete="off"><button aria-label="Close search">Esc</button></form><div id="matches" aria-live="polite"></div></dialog>
+</body></html>

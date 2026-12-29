@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="452" viewBox="0 0 600 452" role="img" aria-labelledby="title desc">
+<title id="title">Two doors into the same engine design</title>
+<desc id="desc">The API server receives HTTP. An offline caller invokes LLM.chat. In these separate runs a frontend talks to EngineCore over ZeroMQ. Single-device Metal execution uses a worker, a runner and MLX.</desc>
+<rect width="600" height="452" fill="#fffefa"/>
+<text x="24" y="31" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">TWO SEPARATE LAUNCHES  /  APPLE SILICON</text>
+<rect x="24" y="49" width="264" height="64" rx="7" fill="#fffefa" stroke="#1c302f" stroke-width="1.5"/>
+<text x="156.0" y="78.0" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">HTTP client</text>
+<text x="156.0" y="102.0" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">POST to port 8010</text>
+<rect x="312" y="49" width="264" height="64" rx="7" fill="#fffefa" stroke="#1c302f" stroke-width="1.5"/>
+<text x="444.0" y="78.0" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">Python application</text>
+<text x="444.0" y="102.0" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">llm.chat(messages)</text>
+<path d="M156 114 V142 m-6 -10 l6 10 l6 -10" fill="none" stroke="#1c302f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M444 114 V142 m-6 -10 l6 10 l6 -10" fill="none" stroke="#1c302f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<rect x="24" y="145" width="264" height="64" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="156.0" y="174.0" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">vLLM API server</text>
+<text x="156.0" y="198.0" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">AsyncMPClient</text>
+<rect x="312" y="145" width="264" height="64" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="444.0" y="174.0" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">Offline frontend</text>
+<text x="444.0" y="198.0" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">SyncMPClient</text>
+<path d="M156 211 V264 m-6 -10 l6 10 l6 -10" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M174 264 V213 l-6 9 m6 -9 l6 9" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<path d="M444 211 V264 m-6 -10 l6 10 l6 -10" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M462 264 V213 l-6 9 m6 -9 l6 9" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<text x="306" y="245" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">ZeroMQ</text>
+<rect x="24" y="268" width="552" height="156" rx="7" fill="#f5ebd6" stroke="#1c302f" stroke-width="1.5"/>
+<text x="42" y="296" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">ENGINECORE PROCESS</text>
+<text x="43" y="325" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="start">Scheduler and KV cache manager</text>
+<path d="M43 341 H555" fill="none" stroke="#c6cdc7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<text x="43" y="372" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="19" text-anchor="start">Metal worker</text>
+<path d="M167 366 H200" fill="none" stroke="#1c302f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M190 360 L200 366 l-10 6" fill="none" stroke="#1c302f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<text x="217" y="372" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="19" text-anchor="start">Model runner</text>
+<path d="M341 366 H374" fill="none" stroke="#1c302f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M364 360 L374 366 l-10 6" fill="none" stroke="#1c302f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<text x="391" y="372" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="19" text-anchor="start">MLX on GPU</text>
+<text x="43" y="403" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="start">One local execution path in each run</text>
+</svg>

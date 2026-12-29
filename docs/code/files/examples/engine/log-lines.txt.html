@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>log-lines.txt · Inside Inference</title><meta name="description" content="log-lines.txt · Code and data from Inside Inference"><meta name="author" content="Sharan Harsoor">
+<link rel="canonical" href="https://sharanharsoor.github.io/inside-inference/code/files/examples/engine/log-lines.txt.html"><meta property="og:title" content="log-lines.txt · Inside Inference"><meta property="og:type" content="article"><meta property="og:description" content="log-lines.txt · Code and data from Inside Inference">
+<link rel="icon" href="../../../../theme/mark.svg"><link rel="preload" href="../../../../theme/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../theme/reader.css"><link rel="stylesheet" href="../../../../theme/code.css">
+<script defer src="../../../../theme/read.js"></script></head><body data-root="../../../../">
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast wide"><a class="brand" href="../../../../index.html"><img width="32" height="32" alt="" src="../../../../theme/mark.svg">Inside Inference</a><nav aria-label="Main"><a  href="../../../../index.html#chapters">Chapters</a><a  href="../../../../field-notes.html">Field notes</a><a  href="../../../../laboratory.html">Labs</a><a  href="../../../../about.html">About</a></nav>
+<div class="actions"><button data-search title="Search (⌘ K or Ctrl K)" aria-label="Search articles and labs" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg></button><a href="https://github.com/sharanharsoor/inside-inference" aria-label="GitHub repository" title="GitHub"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.45 11.45 0 0 0-3.62 22.31c.57.1.78-.25.78-.55v-2.12c-3.19.69-3.86-1.34-3.86-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.25.73-1.54-2.54-.28-5.22-1.27-5.22-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.15 1.17a11.2 11.2 0 0 1 5.73 0c2.18-1.48 3.14-1.17 3.14-1.17.63 1.58.24 2.74.12 3.03.73.8 1.18 1.82 1.18 3.07 0 4.4-2.68 5.37-5.23 5.65.41.35.78 1.06.78 2.14v3.11c0 .3.2.66.79.55A11.45 11.45 0 0 0 12 .8Z"/></svg></a></div></header>
+<main id="main"><article class="source-page"><nav><a href="#uses">Jump to examples using this file ↓</a></nav><div class="eyebrow">Complete file</div><h1>log-lines.txt</h1>
+            <p>examples/engine/log-lines.txt · <a href="https://github.com/sharanharsoor/inside-inference/blob/main/examples/engine/log-lines.txt">GitHub ↗</a></p><div class="snippet"><div><span>log-lines.txt</span><a href="../../../../examples/engine/log-lines.txt" download="log-lines.txt">Download</a><button type="button" data-copy hidden>Copy</button></div><pre tabindex="0"><code>Selected lines from the isolated Metal pair.
+
+(EngineCore pid=31789) INFO 12-29 12:57:16 [interface.py:816] Setting kv cache block size to 16 for METAL_ATTN backend(s).
+(APIServer pid=31769) INFO 12-29 13:00:45 [loggers.py:209] Engine 000: Iteration(0): 1 context requests, 38 context tokens, 0 generation requests, 0 generation tokens, CPU KV cache usage: 0.2%
+(APIServer pid=31769) INFO 12-29 13:00:45 [loggers.py:209] Engine 000: Iteration(5): 1 context requests, 20 context tokens, 1 generation requests, 1 generation tokens, CPU KV cache usage: 0.4%
+(APIServer pid=31769) INFO 12-29 13:00:45 [loggers.py:209] Engine 000: Iteration(6): 0 context requests, 0 context tokens, 2 generation requests, 2 generation tokens, CPU KV cache usage: 0.4%
+(APIServer pid=31769) INFO 12-29 13:00:45 [loggers.py:209] Engine 000: Iteration(28): 0 context requests, 0 context tokens, 2 generation requests, 2 generation tokens, CPU KV cache usage: 0.4%
+(APIServer pid=31769) INFO 12-29 13:00:45 [loggers.py:209] Engine 000: Iteration(29): 0 context requests, 0 context tokens, 1 generation requests, 1 generation tokens, CPU KV cache usage: 0.4%
+(APIServer pid=31769) INFO 12-29 13:00:46 [loggers.py:209] Engine 000: Iteration(255): 0 context requests, 0 context tokens, 1 generation requests, 1 generation tokens, CPU KV cache usage: 0.0%
+(APIServer pid=31769) INFO 12-29 13:00:47 [loggers.py:347] Engine 000: Avg prompt throughput: 5.8 tokens/s, Avg generation throughput: 28.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, Finished: 2 reqs, CPU KV cache usage: 0.0%, Prefix cache hit rate: 21.6%
+
+Separate CPU startup attempt with --block-size 16.
+
+(Worker pid=74) ERROR 12-29 18:38:53 [multiproc_executor.py:1235] ValueError: No common block size for 16 (CPU_ATTN: [MultipleOf(32)]).
+
+CPU shutdown on the repeat run with reuse enabled. Object names omitted.
+
+resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown
+resource_tracker: There appear to be 2 leaked shared_memory objects to clean up at shutdown
+</code></pre></div>
+            <h2 id="uses">Where this file is used</h2><ul><li><a href="../../../04/01.html">Find the first mixed step</a></li><li><a href="../../../04/15.html">Count submitted, cached and scheduled positions</a></li></ul><p><a href="../../../../inside-inference-code.zip">Download all chapters’ code and data (ZIP)</a></p></article></main>
+<footer class="wide"><a class="brand" href="../../../../index.html"><img width="32" height="32" alt="" src="../../../../theme/mark.svg">Inside Inference</a><span>Written by <a href="https://github.com/sharanharsoor">Sharan Harsoor</a></span><a href="https://github.com/sharanharsoor/inside-inference/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="#main">Back to top ↑</a></footer>
+<dialog aria-label="Search"><form method="dialog"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg><input type="search" placeholder="Search chapters, notes and labs" aria-label="Search chapters, notes and labs" autocomplete="off"><button aria-label="Close search">Esc</button></form><div id="matches" aria-live="polite"></div></dialog>
+</body></html>

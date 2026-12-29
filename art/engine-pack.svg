@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="342" viewBox="0 0 600 342" role="img" aria-labelledby="title desc">
+<title id="title">Two sequences in a single work plan</title>
+<desc id="desc">In the simplified Metal packing plan for step five, one position belongs to A and twenty belong to B. Boundaries at 0, 1, and 21 separate each sequence. Past keys and values are addressed by sequence.</desc>
+<rect width="600" height="342" fill="#fffefa"/>
+<text x="23" y="30" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">STEP 5  /  RECONSTRUCTED MODEL INPUT</text>
+<text x="44" y="73" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">A</text>
+<text x="320" y="73" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">B has 20 fresh prompt positions</text>
+<rect x="32.0" y="87" width="22" height="37" rx="3" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<rect x="57.6" y="87" width="22" height="37" rx="3" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<rect x="83.2" y="87" width="22" height="37" rx="3" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<rect x="108.80000000000001" y="87" width="22" height="37" rx="3" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<rect x="134.4" y="87" width="22" height="37" rx="3" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<rect x="160.0" y="87" width="22" height="37" rx="3" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<rect x="185.60000000000002" y="87" width="22" height="37" rx="3" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<rect x="211.20000000000002" y="87" width="22" height="37" rx="3" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<rect x="236.8" y="87" width="22" height="37" rx="3" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<rect x="262.4" y="87" width="22" height="37" rx="3" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<rect x="288.0" y="87" width="22" height="37" rx="3" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<rect x="313.6" y="87" width="22" height="37" rx="3" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<rect x="339.20000000000005" y="87" width="22" height="37" rx="3" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<rect x="364.8" y="87" width="22" height="37" rx="3" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<rect x="390.40000000000003" y="87" width="22" height="37" rx="3" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<rect x="416.0" y="87" width="22" height="37" rx="3" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<rect x="441.6" y="87" width="22" height="37" rx="3" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<rect x="467.20000000000005" y="87" width="22" height="37" rx="3" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<rect x="492.8" y="87" width="22" height="37" rx="3" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<rect x="518.4000000000001" y="87" width="22" height="37" rx="3" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<rect x="544.0" y="87" width="22" height="37" rx="3" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<path d="M31 129 v10" fill="none" stroke="#1c302f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<text x="31" y="160" fill="#1c302f" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="17" text-anchor="middle">0</text>
+<path d="M56 129 v10" fill="none" stroke="#1c302f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<text x="56" y="160" fill="#1c302f" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="17" text-anchor="middle">1</text>
+<path d="M568 129 v10" fill="none" stroke="#1c302f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<text x="568" y="160" fill="#1c302f" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="17" text-anchor="middle">21</text>
+<text x="300" y="159" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">Boundaries in the packed input</text>
+<path d="M26 180 H574" fill="none" stroke="#c6cdc7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<rect x="24" y="201" width="256" height="65" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="152.0" y="230.5" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">A’s history</text>
+<text x="152.0" y="254.5" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">A’s block references</text>
+<rect x="320" y="201" width="256" height="65" rx="7" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="448.0" y="230.5" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">B’s history</text>
+<text x="448.0" y="254.5" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">B’s block references</text>
+<path d="M152 269 V292 m-6 -10 l6 10 l6 -10" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<text x="152" y="321" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="20" text-anchor="middle">A’s token 6</text>
+<path d="M448 269 V292 m-6 -10 l6 10 l6 -10" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<text x="448" y="321" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="20" text-anchor="middle">B’s token 1</text>
+</svg>

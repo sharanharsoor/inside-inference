@@ -11,6 +11,21 @@ from reader_code import MAP, TITLES
 MARKDOWN = MarkdownIt("commonmark", {"html": False}).enable(["table", "strikethrough"])
 TOKEN_VIEWS = ("pieces", "first", "steps", "heads", "timing", "sampling")
 READERS = {
+    4: [
+        *(
+            ("inspect_engine.py", name)
+            for name in (
+                "batching",
+                "offline",
+                "served",
+                "concurrency",
+                "chunks",
+                "cancel",
+            )
+        ),
+        ("slot_probe.py", "read", "examples/engine"),
+        ("prompt_positions.py", "read", "examples/engine/positions.json"),
+    ],
     0: [("first_requests.py", "outage")],
     1: [("first_requests.py", name) for name in ("chat", "ports", "memory", "restart")],
     3: [

@@ -61,6 +61,19 @@ One chat call can keep that loop busy for many iterations. In the recorded offli
 
 ## Is the scheduler just a long set of rules?
 
+```mermaid
+flowchart LR
+    I[Input IDs] --> W[Waiting requests]
+    W --> S[Scheduler]
+    S --> P[Positions and cache slots]
+    P --> M[Model worker]
+    M --> U[Update each request]
+    U --> S
+    U --> O[Stream results]
+```
+
+Trace the loop twice for [the late arrival in Chapter 4](../chapters/04.md#the-line-i-nearly-missed). At step 5 the work order includes one position for A and twenty for B. At step 6 it includes one for each. Those two work orders come from the same scheduler, running the same code. What changed was where the two readers had got to.
+
 In the [scheduling code](https://github.com/vllm-project/vllm/blob/v0.35.0/vllm/v1/core/sched/scheduler.py#L735-L826), find the available token budget and follow one subtraction. A decision depends on changing state. How many positions does this request still need? How much capacity is left for this iteration? Are the required blocks available? A configuration sets the limits. Every iteration has to apply them to the requests that actually exist.
 
 There is no need for a second language model to vote on which prompt gets the next 512 positions. The difficult work is keeping the bookkeeping cheap and correct as arrivals, interruptions, cache hits and completions alter the answer. That is why [one mixed step in a trace](../chapters/04.md) teaches more about continuous batching than an attractive average throughput number.

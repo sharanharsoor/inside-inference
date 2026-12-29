@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="321" viewBox="0 0 600 321" role="img" aria-labelledby="title desc">
+<title id="title">When can B begin?</title>
+<desc id="desc">In a fixed batch, B waits for A to finish. In the second schedule B enters at the next step, finishes and leaves while A keeps working.</desc>
+<rect width="600" height="321" fill="#fffefa"/>
+<text x="26" y="32" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">SAME TWO ARRIVALS  /  ILLUSTRATION</text>
+<text x="26" y="68" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="start">Freeze the batch until A finishes</text>
+<rect x="68" y="80" width="56" height="35" rx="4" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="96" y="104" fill="#09665e" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="19" text-anchor="middle">A1</text>
+<rect x="131" y="80" width="56" height="35" rx="4" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="159" y="104" fill="#09665e" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="19" text-anchor="middle">A2</text>
+<rect x="194" y="80" width="56" height="35" rx="4" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="222" y="104" fill="#09665e" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="19" text-anchor="middle">A3</text>
+<rect x="257" y="80" width="56" height="35" rx="4" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="285" y="104" fill="#09665e" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="19" text-anchor="middle">A4</text>
+<rect x="320" y="80" width="56" height="35" rx="4" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="348" y="104" fill="#09665e" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="19" text-anchor="middle">A5</text>
+<rect x="383" y="80" width="56" height="35" rx="4" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="411" y="104" fill="#09665e" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="19" text-anchor="middle">A6</text>
+<rect x="446" y="122" width="56" height="35" rx="4" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="474" y="146" fill="#a8361b" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="19" text-anchor="middle">B1</text>
+<rect x="509" y="122" width="56" height="35" rx="4" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="537" y="146" fill="#a8361b" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="19" text-anchor="middle">B2</text>
+<path d="M198 140 H438" fill="none" stroke="#495956" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" stroke-dasharray="7 6"/>
+<path d="M428 134 L438 140 l-10 6" fill="none" stroke="#495956" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<rect x="234" y="124" width="166" height="31" rx="7" fill="#fffefa" stroke="#fffefa" stroke-width="1.5"/>
+<text x="317" y="146" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="19" text-anchor="middle">B is waiting</text>
+<text x="26" y="208" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="start">Reconsider membership after each step</text>
+<rect x="68" y="220" width="56" height="35" rx="4" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="96" y="244" fill="#09665e" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="19" text-anchor="middle">A1</text>
+<rect x="131" y="220" width="56" height="35" rx="4" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="159" y="244" fill="#09665e" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="19" text-anchor="middle">A2</text>
+<rect x="194" y="220" width="56" height="35" rx="4" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="222" y="244" fill="#09665e" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="19" text-anchor="middle">A3</text>
+<rect x="194" y="262" width="56" height="35" rx="4" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="222" y="286" fill="#a8361b" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="19" text-anchor="middle">B1</text>
+<rect x="257" y="220" width="56" height="35" rx="4" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="285" y="244" fill="#09665e" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="19" text-anchor="middle">A4</text>
+<rect x="257" y="262" width="56" height="35" rx="4" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="285" y="286" fill="#a8361b" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="19" text-anchor="middle">B2</text>
+<rect x="320" y="220" width="56" height="35" rx="4" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="348" y="244" fill="#09665e" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="19" text-anchor="middle">A5</text>
+<rect x="383" y="220" width="56" height="35" rx="4" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="411" y="244" fill="#09665e" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="19" text-anchor="middle">A6</text>
+<text x="411" y="286" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="19" text-anchor="middle">B has left</text>
+</svg>

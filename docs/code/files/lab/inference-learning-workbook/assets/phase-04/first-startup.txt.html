@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>first-startup.txt · Inside Inference</title><meta name="description" content="first-startup.txt · Code and data from Inside Inference"><meta name="author" content="Sharan Harsoor">
+<link rel="canonical" href="https://sharanharsoor.github.io/inside-inference/code/files/lab/inference-learning-workbook/assets/phase-04/first-startup.txt.html"><meta property="og:title" content="first-startup.txt · Inside Inference"><meta property="og:type" content="article"><meta property="og:description" content="first-startup.txt · Code and data from Inside Inference">
+<link rel="icon" href="../../../../../../theme/mark.svg"><link rel="preload" href="../../../../../../theme/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../../../theme/reader.css"><link rel="stylesheet" href="../../../../../../theme/code.css">
+<script defer src="../../../../../../theme/read.js"></script></head><body data-root="../../../../../../">
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast wide"><a class="brand" href="../../../../../../index.html"><img width="32" height="32" alt="" src="../../../../../../theme/mark.svg">Inside Inference</a><nav aria-label="Main"><a  href="../../../../../../index.html#chapters">Chapters</a><a  href="../../../../../../field-notes.html">Field notes</a><a  href="../../../../../../laboratory.html">Labs</a><a  href="../../../../../../about.html">About</a></nav>
+<div class="actions"><button data-search title="Search (⌘ K or Ctrl K)" aria-label="Search articles and labs" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg></button><a href="https://github.com/sharanharsoor/inside-inference" aria-label="GitHub repository" title="GitHub"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.45 11.45 0 0 0-3.62 22.31c.57.1.78-.25.78-.55v-2.12c-3.19.69-3.86-1.34-3.86-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.25.73-1.54-2.54-.28-5.22-1.27-5.22-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.15 1.17a11.2 11.2 0 0 1 5.73 0c2.18-1.48 3.14-1.17 3.14-1.17.63 1.58.24 2.74.12 3.03.73.8 1.18 1.82 1.18 3.07 0 4.4-2.68 5.37-5.23 5.65.41.35.78 1.06.78 2.14v3.11c0 .3.2.66.79.55A11.45 11.45 0 0 0 12 .8Z"/></svg></a></div></header>
+<main id="main"><article class="source-page"><nav><a href="../../../../../04/23.html">← Start vLLM with the Metal plugin</a></nav><div class="eyebrow">Complete file</div><h1>first-startup.txt</h1>
+            <p>lab/inference-learning-workbook/assets/phase-04/first-startup.txt · <a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/assets/phase-04/first-startup.txt">GitHub ↗</a></p><div class="snippet"><div><span>first-startup.txt</span><a href="../../../../../../lab/inference-learning-workbook/assets/phase-04/first-startup.txt" download="first-startup.txt">Download</a><button type="button" data-copy hidden>Copy</button></div><pre tabindex="0"><code>24 December 2026, local clock, selected lines from vllm-metal-server.log
+The lab directory has been replaced with [ENGINE_LAB].
+
+W1224 21:59:53.166000 66221 torch/_library/triton.py:54] Triton not available, find_triton_kernels = []
+(APIServer pid=66221) INFO 12-24 21:59:57 [model.py:2434] Using max model len 2048
+(APIServer pid=66221) INFO 12-24 21:59:57 [scheduler.py:394] Chunked prefill is enabled with max_num_batched_tokens=512.
+(APIServer pid=66221) INFO 12-24 21:59:57 [kernel.py:601] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['native'], rotary_embedding=['native'], rotary_embedding_query_only=['native'])
+W1224 22:00:03.167000 66278 torch/_library/triton.py:54] Triton not available, find_triton_kernels = []
+(EngineCore pid=66278) INFO 12-24 22:00:03 [worker.py:143] MLX device set to: Device(gpu, 0)
+(EngineCore pid=66278) INFO 12-24 22:00:03 [worker.py:151] PyTorch device set to: mps
+[W1224 22:00:08.668666000 ProcessGroupGloo.cpp:612] Warning: Unable to resolve hostname to a (local) address. Using the loopback address as fallback. Manually set the network interface to bind to with GLOO_SOCKET_IFNAME. (function operator())
+(EngineCore pid=66278) INFO 12-24 22:01:08 [parallel_state.py:2461] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank N/A, EPLB rank N/A
+(EngineCore pid=66278) INFO 12-24 22:01:08 [model_lifecycle.py:507] MLX-LM model loaded in 0.09s: [ENGINE_LAB]/models/qwen05-mlx
+(EngineCore pid=66278) INFO 12-24 22:01:09 [interface.py:816] Setting kv cache block size to 16 for METAL_ATTN backend(s).
+(EngineCore pid=66278) INFO 12-24 22:01:09 [cache_policy.py:1008] Paged attention: using --kv-cache-memory-bytes=268435456 (0.27GB), overriding --gpu-memory-utilization. Weights, activations and the offload host pool need additional memory.
+(EngineCore pid=66278) INFO 12-24 22:01:10 [kv_cache_utils.py:1218] CPU KV cache size: 21,840 tokens, Maximum concurrency for 2,048 tokens per request: 10.66x
+(EngineCore pid=66278) INFO 12-24 22:01:10 [__init__.py:311] Native paged-attention Metal kernels loaded
+(EngineCore pid=66278) INFO 12-24 22:01:10 [sdpa.py:65] Shared attention cache: 1365 blocks, 0.25 GiB across 24 Metal regions
+(EngineCore pid=66278) INFO 12-24 22:01:10 [cache_policy.py:665] KV cache config received: 1365 grouped blocks (MLX layout initialized from vLLM config)
+(EngineCore pid=66278) INFO 12-24 22:01:10 [model_runner.py:1450] Model warm-up complete
+(EngineCore pid=66278) INFO 12-24 22:01:10 [__init__.py:335] Paged-attention Metal kernel warm-up complete
+(APIServer pid=66221) INFO 12-24 22:01:11 [entry.py:135] Supported tasks: ['generate']
+(APIServer pid=66221) INFO 12-24 22:01:11 [entry.py:139] Starting vLLM server on http://127.0.0.1:8010
+INFO:     Started server process [66221]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+</code></pre></div>
+            <h2 id="uses">Where this file is used</h2><ul><li><a href="../../../../../04/23.html">Start vLLM with the Metal plugin</a></li></ul><p><a href="../../../../../../inside-inference-code.zip">Download all chapters’ code and data (ZIP)</a></p></article></main>
+<footer class="wide"><a class="brand" href="../../../../../../index.html"><img width="32" height="32" alt="" src="../../../../../../theme/mark.svg">Inside Inference</a><span>Written by <a href="https://github.com/sharanharsoor">Sharan Harsoor</a></span><a href="https://github.com/sharanharsoor/inside-inference/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="#main">Back to top ↑</a></footer>
+<dialog aria-label="Search"><form method="dialog"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg><input type="search" placeholder="Search chapters, notes and labs" aria-label="Search chapters, notes and labs" autocomplete="off"><button aria-label="Close search">Esc</button></form><div id="matches" aria-live="polite"></div></dialog>
+</body></html>

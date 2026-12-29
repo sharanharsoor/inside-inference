@@ -5,12 +5,18 @@ from html import escape
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
+import example_engine
 import example_later
 import example_opening
 import example_tokens
 
-MAP = example_opening.MAP | example_later.MAP | example_tokens.MAP
-TITLES = example_opening.TITLES | example_later.TITLES | example_tokens.TITLES
+MAP = example_opening.MAP | example_later.MAP | example_tokens.MAP | example_engine.MAP
+TITLES = (
+    example_opening.TITLES
+    | example_later.TITLES
+    | example_tokens.TITLES
+    | example_engine.TITLES
+)
 BUNDLE = "inside-inference-code.zip"
 EXT = {"bash": "sh", "python": "py", "yaml": "yaml", "json": "json", "go": "go"}
 HINT = {
@@ -201,7 +207,7 @@ class SourceLibrary:
         if here in self.entries:
             ch, _, name, label, title, back, resources = self.entries[here]
             hint = HINT[label]
-            if label == "Offline check" and ch in (4, 9):
+            if label == "Offline check" and ch == 9:
                 hint = "Run this Python example from the lab folder inside the unpacked book. It reads saved data from inference-results/."
             if ch == 0 and name.endswith("01.sh"):
                 hint = "This command asks the local router for its health. If you have no listener on port 8080 yet, use both setup links below before trying it."

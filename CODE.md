@@ -11,6 +11,11 @@ python3 -B tools/inspect_routing.py invoices
 python3 -B tools/inspect_tokens.py steps
 python3 -B tools/attention_probe.py read examples/tokens/attention.json
 python3 -B tools/prefix_probe.py read examples/tokens/invoices.json
+python3 -B tools/inspect_engine.py batching
+python3 -B tools/slot_probe.py read examples/engine
+python3 -B tools/inspect_engine.py chunks
+python3 -B tools/inspect_engine.py cancel
+python3 -B tools/prompt_positions.py read examples/engine/positions.json
 ```
 
 ## Find the matching files

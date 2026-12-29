@@ -1,0 +1,13 @@
+{
+  "observed_at_utc": "2026-12-28T18:02:45.886844+00:00",
+  "model_directory": "qwen05-mlx",
+  "interface": "LLM.chat",
+  "engine_client": "SyncMPClient",
+  "question": "Explain a queue in two sentences.",
+  "answer": "A queue is a data structure that stores and organizes items in a specific order, allowing them to be accessed and processed in a sequential manner. It is a fundamental data structure in computer science and is used in various applications such as file systems, database management, and messaging systems.",
+  "prompt_tokens": 37,
+  "completion_tokens": 57,
+  "finish_reason": "stop",
+  "engine_init_seconds": 71.2188,
+  "chat_call_seconds": 0.2848
+}

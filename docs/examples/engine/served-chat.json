@@ -1,0 +1,11 @@
+{
+  "model": "lab-engine",
+  "usage": {
+    "prompt_tokens": 37,
+    "total_tokens": 94,
+    "completion_tokens": 57,
+    "completion_tokens_details": null
+  },
+  "answer": "A queue is a data structure that stores and organizes items in a specific order, allowing them to be accessed and processed in a sequential manner. It is a fundamental data structure in computer science and is used in various applications such as file systems, database management, and messaging systems.",
+  "finish": "stop"
+}

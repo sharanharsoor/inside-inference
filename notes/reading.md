@@ -36,6 +36,8 @@ If a package advertises faster attention, ask whether it changes the work, reord
 
 [Continuous batching from first principles](https://huggingface.co/blog/continuous_batching) explains why a batch can change between steps. [The follow-up on asynchronicity](https://huggingface.co/blog/continuous_async) asks which CPU work can overlap the device. Go back to [the step at which a request joined](../chapters/04.md). A mixed batch proves co-scheduling. To establish hardware overlap you would need a timeline with host and device events.
 
+Take the [three gaps in a long prompt](../chapters/04.md#measure-the-silence-between-words) into the literature. [Orca](https://www.usenix.org/conference/osdi22/presentation/yu) gives us the iteration as a scheduling boundary. [Sarathi-Serve](https://arxiv.org/abs/2403.02310) asks how much reading to let into an iteration. Follow that question into the 2026 preprints [P-PAS](https://arxiv.org/html/2608.15171v1) and [VelServe](https://arxiv.org/html/2611.18392v1). Try drawing an arrival pattern where a large budget helps the newcomer and hurts the reader already watching an answer. Which paper's measurement would reveal the pause?
+
 For a second implementation, read the [SGLang authors’ introduction](https://www.lmsys.org/blog/2024-01-17-sglang/) before opening [the radix tree implementation](https://github.com/sgl-project/sglang/blob/v1.0.1/python/sglang/srt/mem_cache/radix_cache.py#L406-L450). Sketch an edge holding five IDs. Change the fourth ID and predict where the split goes. [Try the local tree exercise](../lab/inference-learning-workbook/assets/phase-06/radix-lab.html) and then [read the measured result](../chapters/06.md).
 
 ## My decoder is getting faster. What stayed the same?

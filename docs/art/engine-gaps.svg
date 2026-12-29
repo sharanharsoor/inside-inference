@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="333" viewBox="0 0 600 333" role="img" aria-labelledby="title desc">
+<title id="title">Which reader noticed the budget change?</title>
+<desc id="desc">Three measurements for each budget. Across budgets the longest gaps in stream A are separated by about a second. B’s first-text ranges overlap.</desc>
+<rect width="600" height="333" fill="#fffefa"/>
+<text x="24" y="31" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">CPU  /  SECONDS  /  THREE RUNS PER SETTING</text>
+<path d="M110.0 68 V307" fill="none" stroke="#c6cdc7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2" stroke-dasharray="4 6"/>
+<text x="110.0" y="58" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16" text-anchor="middle">0</text>
+<path d="M223.0 68 V307" fill="none" stroke="#c6cdc7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2" stroke-dasharray="4 6"/>
+<text x="223.0" y="58" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16" text-anchor="middle">1</text>
+<path d="M336.0 68 V307" fill="none" stroke="#c6cdc7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2" stroke-dasharray="4 6"/>
+<text x="336.0" y="58" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16" text-anchor="middle">2</text>
+<path d="M449.0 68 V307" fill="none" stroke="#c6cdc7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2" stroke-dasharray="4 6"/>
+<text x="449.0" y="58" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16" text-anchor="middle">3</text>
+<path d="M562.0 68 V307" fill="none" stroke="#c6cdc7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2" stroke-dasharray="4 6"/>
+<text x="562.0" y="58" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16" text-anchor="middle">4</text>
+<text x="24" y="97" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="start">A’s longest pause</text>
+<text x="24" y="134" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" text-anchor="start">512</text>
+<path d="M110 144 H562" fill="none" stroke="#c6cdc7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+<path d="M256.49726799999996 128 H263.910068" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<circle cx="256.49726799999996" cy="118" r="4" fill="#09665e" stroke="none" stroke-width="2"/>
+<circle cx="260.513175" cy="128" r="4" fill="#09665e" stroke="none" stroke-width="2"/>
+<circle cx="263.910068" cy="138" r="4" fill="#09665e" stroke="none" stroke-width="2"/>
+<text x="280.513175" y="134" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17" text-anchor="start">1.332 s</text>
+<text x="24" y="178" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" text-anchor="start">1,024</text>
+<path d="M110 188 H562" fill="none" stroke="#c6cdc7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+<path d="M379.274141 172 H392.855159" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<circle cx="379.274141" cy="162" r="4" fill="#09665e" stroke="none" stroke-width="2"/>
+<circle cx="379.955418" cy="172" r="4" fill="#09665e" stroke="none" stroke-width="2"/>
+<circle cx="392.855159" cy="182" r="4" fill="#09665e" stroke="none" stroke-width="2"/>
+<text x="359.955418" y="178" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17" text-anchor="end">2.389 s</text>
+<text x="24" y="225" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="start">B’s wait for first text</text>
+<text x="24" y="262" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" text-anchor="start">512</text>
+<path d="M110 272 H562" fill="none" stroke="#c6cdc7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+<path d="M503.059087 256 H518.589694" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<circle cx="503.059087" cy="246" r="4" fill="#a8361b" stroke="none" stroke-width="2"/>
+<circle cx="510.761845" cy="256" r="4" fill="#a8361b" stroke="none" stroke-width="2"/>
+<circle cx="518.589694" cy="266" r="4" fill="#a8361b" stroke="none" stroke-width="2"/>
+<text x="490.761845" y="262" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17" text-anchor="end">3.547 s</text>
+<text x="24" y="306" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" text-anchor="start">1,024</text>
+<path d="M110 316 H562" fill="none" stroke="#c6cdc7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+<path d="M496.856969 300 H512.650753" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<circle cx="496.856969" cy="290" r="4" fill="#a8361b" stroke="none" stroke-width="2"/>
+<circle cx="506.923913" cy="300" r="4" fill="#a8361b" stroke="none" stroke-width="2"/>
+<circle cx="512.650753" cy="310" r="4" fill="#a8361b" stroke="none" stroke-width="2"/>
+<text x="486.923913" y="306" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17" text-anchor="end">3.513 s</text>
+</svg>

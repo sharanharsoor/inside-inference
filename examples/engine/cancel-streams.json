@@ -1,0 +1,150 @@
+{
+  "failure": {
+    "status": 404,
+    "error": {
+      "message": "The model `does-not-exist` does not exist. Valid aliases: lab-engine.",
+      "type": "NotFoundError",
+      "param": "model",
+      "code": 404
+    }
+  },
+  "success": {
+    "status": 200,
+    "model": "lab-engine",
+    "finish_reason": "length",
+    "text": "2 + 2 is a simple arithmetic problem that can be solved by following the basic rules of addition. Here's how you can solve it step by step:\n\n",
+    "usage": {
+      "prompt_tokens": 37,
+      "completion_tokens": 32,
+      "total_tokens": 69
+    }
+  },
+  "control": {
+    "fragments": 1024,
+    "finish_reason": "length",
+    "completion_tokens": 1024,
+    "during": {
+      "running": 1.0,
+      "waiting": 0.0,
+      "kv_fraction": 0.003665689149560114,
+      "generated": 1920.0,
+      "finished_stop": 0.0,
+      "finished_length": 23.0,
+      "finished_abort": 0.0,
+      "finished_error": 0.0,
+      "finished_repetition": 0.0
+    },
+    "closed_early": false,
+    "samples": [
+      {
+        "metrics": {
+          "running": 0.0,
+          "waiting": 0.0,
+          "kv_fraction": 0.0,
+          "generated": 2912.0,
+          "finished_stop": 0.0,
+          "finished_length": 24.0,
+          "finished_abort": 0.0,
+          "finished_error": 0.0,
+          "finished_repetition": 0.0
+        },
+        "elapsed_s": 0.4158,
+        "iterations": 1024,
+        "prefills": 1,
+        "decode_positions": 1023,
+        "first": 1824,
+        "last": 2847,
+        "contiguous": true
+      }
+    ]
+  },
+  "disconnect": {
+    "fragments": 32,
+    "finish_reason": null,
+    "completion_tokens": null,
+    "during": {
+      "running": 1.0,
+      "waiting": 0.0,
+      "kv_fraction": 0.003665689149560114,
+      "generated": 2944.0,
+      "finished_stop": 0.0,
+      "finished_length": 24.0,
+      "finished_abort": 0.0,
+      "finished_error": 0.0,
+      "finished_repetition": 0.0
+    },
+    "closed_early": true,
+    "samples": [
+      {
+        "metrics": {
+          "running": 0.0,
+          "waiting": 0.0,
+          "kv_fraction": 0.0,
+          "generated": 2945.0,
+          "finished_stop": 0.0,
+          "finished_length": 24.0,
+          "finished_abort": 0.0,
+          "finished_error": 0.0,
+          "finished_repetition": 0.0
+        },
+        "elapsed_s": 0.2654,
+        "iterations": 36,
+        "prefills": 1,
+        "decode_positions": 35,
+        "first": 2848,
+        "last": 2883,
+        "contiguous": true
+      },
+      {
+        "metrics": {
+          "running": 0.0,
+          "waiting": 0.0,
+          "kv_fraction": 0.0,
+          "generated": 2945.0,
+          "finished_stop": 0.0,
+          "finished_length": 24.0,
+          "finished_abort": 0.0,
+          "finished_error": 0.0,
+          "finished_repetition": 0.0
+        },
+        "elapsed_s": 1.2653,
+        "iterations": 36,
+        "prefills": 1,
+        "decode_positions": 35,
+        "first": 2848,
+        "last": 2883,
+        "contiguous": true
+      },
+      {
+        "metrics": {
+          "running": 0.0,
+          "waiting": 0.0,
+          "kv_fraction": 0.0,
+          "generated": 2945.0,
+          "finished_stop": 0.0,
+          "finished_length": 24.0,
+          "finished_abort": 0.0,
+          "finished_error": 0.0,
+          "finished_repetition": 0.0
+        },
+        "elapsed_s": 4.0145,
+        "iterations": 36,
+        "prefills": 1,
+        "decode_positions": 35,
+        "first": 2848,
+        "last": 2883,
+        "contiguous": true
+      }
+    ]
+  },
+  "recovery": {
+    "model": "lab-engine",
+    "finish_reason": "length",
+    "text": "2 + 2 is a simple arithmetic problem that can be solved by following the basic rules of addition. Here's how you can solve it step by step:\n\n",
+    "usage": {
+      "prompt_tokens": 37,
+      "completion_tokens": 32,
+      "total_tokens": 69
+    }
+  }
+}

@@ -44,6 +44,10 @@ Follow [the missing position](../chapters/03.md#find-the-missing-position), [thr
 
 ## What happens when someone else arrives?
 
+[Chapter 4](../chapters/04.md) starts with [a late arrival](../art/engine-join.svg). Follow the [two ways into vLLM](../art/engine-processes.svg), [find step five](../art/engine-steps.svg) and [separate the two attention histories](../art/engine-pack.svg). Now [change the slot limit](../art/engine-slots.svg) and [compare two stopwatches](../art/engine-clocks.svg).
+
+[Divide a long prompt](../art/engine-chunks.svg), [measure the pauses](../art/engine-gaps.svg) and [close the connection](../art/engine-cancel.svg). The [repeated question](../art/engine-prefix.svg) leads into Chapter 5. The [drawing program](../tools/engine_figures.py) regenerates the ten illustrations.
+
 Five small diagrams let you change a single assumption. Each opens on its own page. The measurements are saved, so the diagrams need no running model.
 
 | Open the figure | What to try | Kind of evidence |

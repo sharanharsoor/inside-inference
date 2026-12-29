@@ -5,14 +5,6 @@ _ASSETS = f"{_BOOK}/assets"
 _RUNS = "lab/inference-results"
 
 MAP = {
-    4: {
-        1: (
-            "Offline check",
-            f"{_RUNS}/phase04/batching.json",
-            f"{_BOOK}/check_results.py",
-            f"{_ASSETS}/engine-labs/continuous_batching.py",
-        ),
-    },
     5: {
         1: (
             "Calculation",
@@ -78,7 +70,6 @@ MAP = {
 }
 
 TITLES = {
-    4: {1: "Find the first mixed batch"},
     5: {1: "Calculate bytes per KV block"},
     6: {2: "Pin one branch and evict another"},
     7: {

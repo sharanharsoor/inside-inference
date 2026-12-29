@@ -17,6 +17,7 @@ from xml.etree import ElementTree
 from bs4 import BeautifulSoup as Soup
 from illustrate import front, timing
 from markdown_it import MarkdownIt
+from engine_figures import draw_engine_figures
 from opening_figures import draw_opening_figures
 from pygments import highlight
 from pygments.formatters import HtmlFormatter
@@ -82,7 +83,7 @@ navnotes = {
     1: ["ports", "pools"],
     2: ["pools", "decisions"],
     3: ["heads", "kernels"],
-    4: ["engine", "benchmarks"],
+    4: ["engine", "benchmarks", "atlas"],
     5: ["tenfold", "heads", "disaggregation"],
     6: ["benchmarks", "disaggregation"],
     7: ["kernels", "tenfold"],
@@ -102,6 +103,7 @@ Path("art/individual-trials.svg").write_text(draw())
 draw_opening_figures(Path("art"))
 draw_routing_figures(Path("art"))
 draw_token_figures(Path("art"))
+draw_engine_figures(Path("art"))
 shutil.copytree("art", out / "art")
 shutil.copytree("lab", out / "lab")
 shutil.copytree("examples", out / "examples")
@@ -272,7 +274,7 @@ def process(p):
         elif el.name == "img":
             el["loading"] = "lazy"
             # Reserve the space before a lazy-loaded plate comes into view.
-            if p in chapters[:4] and el["src"].startswith("../art/"):
+            if p in chapters[:5] and el["src"].startswith("../art/"):
                 plate = ElementTree.parse(out / "art" / Path(el["src"]).name).getroot()
                 for dimension in ("width", "height"):
                     el[dimension] = plate.attrib[dimension]
@@ -466,7 +468,7 @@ def article(p):
         comp = " · " + ref(
             other, "Run the lab" if p in chapters else "Read the chapter"
         )
-        if p in chapters[2:4]:
+        if p in chapters[2:5]:
             comp = ' · <a href="#run-the-experiments-yourself">Run the lab</a>'
         comp += f' · <a href="{rel(BUNDLE)}" download>Code &amp; data (ZIP)</a>'
         seealso = (

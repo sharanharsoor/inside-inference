@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="331" viewBox="0 0 600 331" role="img" aria-labelledby="title desc">
+<title id="title">The client leaves and the counters settle</title>
+<desc id="desc">The full run took 1,024 iterations. The disconnected run had stopped at 36 by the first sample. At each of three checks the running and waiting queues were empty and the active KV gauge was back at zero.</desc>
+<rect width="600" height="331" fill="#fffefa"/>
+<text x="24" y="31" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">METAL  /  ENGINE ITERATIONS</text>
+<text x="24" y="83" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" text-anchor="start">Full reply</text>
+<rect x="126" y="68" width="361" height="18" rx="2" fill="#f5ebd6" stroke="#f5ebd6" stroke-width="1.5"/>
+<rect x="126" y="68" width="361.0" height="18" rx="2" fill="#09665e" stroke="#09665e" stroke-width="1.5"/>
+<text x="569" y="83" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="20" text-anchor="end">1,024</text>
+<text x="24" y="129" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" text-anchor="start">Cut short</text>
+<rect x="126" y="114" width="361" height="18" rx="2" fill="#f5ebd6" stroke="#f5ebd6" stroke-width="1.5"/>
+<rect x="126" y="114" width="12.69140625" height="18" rx="2" fill="#a8361b" stroke="#a8361b" stroke-width="1.5"/>
+<text x="569" y="129" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="20" text-anchor="end">36</text>
+<path d="M24 160 H576" fill="none" stroke="#c6cdc7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<text x="24" y="191" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">THREE CHECKS AFTER CLOSING THE STREAM</text>
+<rect x="26" y="208" width="174" height="96" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="113" y="237" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">0.2654 s</text>
+<text x="113" y="263" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" text-anchor="middle">36 steps</text>
+<text x="113" y="287" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">0% active KV</text>
+<rect x="213" y="208" width="174" height="96" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="300" y="237" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">1.2653 s</text>
+<text x="300" y="263" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" text-anchor="middle">36 steps</text>
+<text x="300" y="287" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">0% active KV</text>
+<rect x="400" y="208" width="174" height="96" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="487" y="237" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">4.0145 s</text>
+<text x="487" y="263" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" text-anchor="middle">36 steps</text>
+<text x="487" y="287" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">0% active KV</text>
+</svg>

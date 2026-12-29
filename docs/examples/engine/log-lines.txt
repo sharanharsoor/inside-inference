@@ -1,0 +1,19 @@
+Selected lines from the isolated Metal pair.
+
+(EngineCore pid=31789) INFO 12-29 12:57:16 [interface.py:816] Setting kv cache block size to 16 for METAL_ATTN backend(s).
+(APIServer pid=31769) INFO 12-29 13:00:45 [loggers.py:209] Engine 000: Iteration(0): 1 context requests, 38 context tokens, 0 generation requests, 0 generation tokens, CPU KV cache usage: 0.2%
+(APIServer pid=31769) INFO 12-29 13:00:45 [loggers.py:209] Engine 000: Iteration(5): 1 context requests, 20 context tokens, 1 generation requests, 1 generation tokens, CPU KV cache usage: 0.4%
+(APIServer pid=31769) INFO 12-29 13:00:45 [loggers.py:209] Engine 000: Iteration(6): 0 context requests, 0 context tokens, 2 generation requests, 2 generation tokens, CPU KV cache usage: 0.4%
+(APIServer pid=31769) INFO 12-29 13:00:45 [loggers.py:209] Engine 000: Iteration(28): 0 context requests, 0 context tokens, 2 generation requests, 2 generation tokens, CPU KV cache usage: 0.4%
+(APIServer pid=31769) INFO 12-29 13:00:45 [loggers.py:209] Engine 000: Iteration(29): 0 context requests, 0 context tokens, 1 generation requests, 1 generation tokens, CPU KV cache usage: 0.4%
+(APIServer pid=31769) INFO 12-29 13:00:46 [loggers.py:209] Engine 000: Iteration(255): 0 context requests, 0 context tokens, 1 generation requests, 1 generation tokens, CPU KV cache usage: 0.0%
+(APIServer pid=31769) INFO 12-29 13:00:47 [loggers.py:347] Engine 000: Avg prompt throughput: 5.8 tokens/s, Avg generation throughput: 28.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, Finished: 2 reqs, CPU KV cache usage: 0.0%, Prefix cache hit rate: 21.6%
+
+Separate CPU startup attempt with --block-size 16.
+
+(Worker pid=74) ERROR 12-29 18:38:53 [multiproc_executor.py:1235] ValueError: No common block size for 16 (CPU_ATTN: [MultipleOf(32)]).
+
+CPU shutdown on the repeat run with reuse enabled. Object names omitted.
+
+resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown
+resource_tracker: There appear to be 2 leaked shared_memory objects to clean up at shutdown

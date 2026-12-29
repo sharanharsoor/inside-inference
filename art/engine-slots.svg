@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="382" viewBox="0 0 600 382" role="img" aria-labelledby="title desc">
+<title id="title">Same two questions, different finish order</title>
+<desc id="desc">In trial one B waited over seven seconds for first text with one slot and 130 milliseconds with four. Both measurements share the same scale. Dashes span the wait for text, colored bars span delivery.</desc>
+<rect width="600" height="382" fill="#fffefa"/>
+<text x="24" y="31" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">CPU  /  TRIAL ONE  /  SECONDS FROM START</text>
+<path d="M56.0 74 V319" fill="none" stroke="#c6cdc7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1" stroke-dasharray="3 6"/>
+<text x="56.0" y="63" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">0</text>
+<path d="M174.0 74 V319" fill="none" stroke="#c6cdc7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1" stroke-dasharray="3 6"/>
+<text x="174.0" y="63" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">2</text>
+<path d="M292.0 74 V319" fill="none" stroke="#c6cdc7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1" stroke-dasharray="3 6"/>
+<text x="292.0" y="63" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">4</text>
+<path d="M410.0 74 V319" fill="none" stroke="#c6cdc7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1" stroke-dasharray="3 6"/>
+<text x="410.0" y="63" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">6</text>
+<path d="M528.0 74 V319" fill="none" stroke="#c6cdc7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1" stroke-dasharray="3 6"/>
+<text x="528.0" y="63" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">8</text>
+<text x="67" y="100" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="20" text-anchor="start">1 slot</text>
+<text x="548" y="100" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="end">B waits 7.531 s</text>
+<text x="25" y="135" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">A</text>
+<path d="M56.003658 129 H62.593191" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" stroke-dasharray="4 6"/>
+<circle cx="56.003658" cy="129" r="4" fill="#fffefa" stroke="#09665e" stroke-width="2"/>
+<rect x="62.593191" y="121" width="438.19831" height="16" rx="3" fill="#09665e" stroke="#09665e" stroke-width="1.5"/>
+<text x="25" y="174" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">B</text>
+<path d="M62.616083 168 H506.95534899999996" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" stroke-dasharray="4 6"/>
+<circle cx="62.616083" cy="168" r="4" fill="#fffefa" stroke="#a8361b" stroke-width="2"/>
+<rect x="506.95534899999996" y="160" width="39.595136000000025" height="16" rx="3" fill="#a8361b" stroke="#a8361b" stroke-width="1.5"/>
+<text x="67" y="231" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="20" text-anchor="start">4 slots</text>
+<text x="548" y="231" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="end">B waits 0.130 s</text>
+<text x="25" y="266" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">A</text>
+<path d="M56.002714 260 H62.571538000000004" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" stroke-dasharray="4 6"/>
+<circle cx="56.002714" cy="260" r="4" fill="#fffefa" stroke="#09665e" stroke-width="2"/>
+<rect x="62.571538000000004" y="252" width="443.70873299999994" height="16" rx="3" fill="#09665e" stroke="#09665e" stroke-width="1.5"/>
+<text x="25" y="305" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">B</text>
+<path d="M62.587763 299 H70.257173" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" stroke-dasharray="4 6"/>
+<circle cx="62.587763" cy="299" r="4" fill="#fffefa" stroke="#a8361b" stroke-width="2"/>
+<rect x="70.257173" y="291" width="39.187681999999995" height="16" rx="3" fill="#a8361b" stroke="#a8361b" stroke-width="1.5"/>
+<path d="M36 351 H84" fill="none" stroke="#495956" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" stroke-dasharray="4 6"/>
+<text x="96" y="357" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" text-anchor="start">Waiting for text</text>
+<rect x="310" y="343" width="44" height="16" rx="3" fill="#1c302f" stroke="#1c302f" stroke-width="1.5"/>
+<text x="368" y="357" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" text-anchor="start">Receiving the reply</text>
+</svg>
