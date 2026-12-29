@@ -65,6 +65,31 @@ In the [scheduling code](https://github.com/vllm-project/vllm/blob/v0.35.0/vllm/
 
 There is no need for a second language model to vote on which prompt gets the next 512 positions. The difficult work is keeping the bookkeeping cheap and correct as arrivals, interruptions, cache hits and completions alter the answer. That is why [one mixed step in a trace](../chapters/04.md) teaches more about continuous batching than an attractive average throughput number.
 
+## What changes when the second machine arrives?
+
+A second machine could give the service another copy of the model. Or it could hold the half that no longer fits on the first. A request takes quite different trips in those two designs.
+
+Consider two independent replicas. A client opens one HTTP stream. A gateway selects a serving endpoint. The API process there prepares the request and passes it to its engine. The scheduler assigns work to the worker. Output travels back through that endpoint to the waiting client. The second replica can serve someone else. If the client sends a follow-up to the other replica, that process may have no local KV for the original prefix. [The replica experiment](../chapters/08.md) measures this effect.
+
+Now suppose the operator uses both devices to hold **one** replica. In this example we split the layers into two successive pipeline stages.
+
+```mermaid
+flowchart TD
+  C["Client"] -->|HTTP| S["One serving endpoint"]
+  S --> E["Engine schedules a step"]
+  E --> P["Stage 1 · earlier layers and their KV"]
+  P -->|hidden activations| Q["Stage 2 · later layers and their KV"]
+  Q --> R["Produce the next token"]
+  R -->|stream output| S
+  R -->|continue the same request| E
+```
+
+**Pipeline parallelism** sends the hidden activations across the stage boundary. Each stage can keep the KV for its own layers. **Tensor parallelism** partitions operations inside a layer. For one example, split a matrix product into partial contributions and sum them across devices. [The local split experiment](../chapters/07.md) shows what the sum must recover. Actual interconnect costs need a multi-device run.
+
+The diagram shows dependencies, with worker placement and sampling simplified. A pipeline stage can work on another microbatch while a later stage processes the previous one. One sequence still needs its next token before it can advance through the ordinary autoregressive loop. Compare the [vLLM deployment guide](https://docs.vllm.ai/en/latest/serving/parallelism_scaling/) with [prefill and decode disaggregation](disaggregation.md). They split work at different boundaries.
+
+A practical debugging question follows. If one link slows down, will the symptom be a longer wait to reach a free replica, a pause between groups of layers, repeated stalls inside a layer or a delay handing off the prompt state? Draw the boundary and decide which two timestamps would bracket it before collecting a trace.
+
 ## The missing kernel that did not stop the server
 
 On this Mac the [installed distributions](../lab/inference-learning-workbook/assets/phase-04/installed-runtime.json) included a core wheel marked `+cpu`, the Metal plugin and MLX. [Apple develops MLX](https://developer.apple.com/videos/play/wwdc2025/298/). The [vLLM Metal project](https://github.com/vllm-project/vllm-metal) integrates this hardware path. The core scheduler can manage the logical blocks while the platform supplies [cache specifications](https://github.com/vllm-project/vllm-metal/blob/v0.35.0/vllm_metal/v1/cache_policy.py#L488-L527) and a physical layout.

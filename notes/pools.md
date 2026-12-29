@@ -42,6 +42,38 @@ for call in calls:
 
 The two direct engine checks in the client file have no gateway records. They establish what each server calls itself. During the isolated gateway trials exactly one completion counter advanced per request. On a shared server you'd need request-level evidence as well, since someone else's answer can increment the same counter.
 
+## Could the same gateway call Ollama?
+
+Imagine replacing one tutor. You can keep the syllabus and change the person teaching it. You still need to learn the new tutor's name, where to find them and which kinds of question they accept.
+
+An application sees a model alias. The gateway binds that alias to a backend with an address, model name and API contract. The engine behind it could be vLLM, Ollama or a hosted service. [Ollama documents a subset of the OpenAI API](https://docs.ollama.com/api/openai-compatibility), including a local chat completions endpoint. That gives us a candidate for a substitution experiment.
+
+Here is an optional probe for a **running local Ollama installation**. The recorded two-tutor experiment used vLLM for both tutors. This substitution remains an exercise. Pick an installed local model if you want the input to stay on your machine.
+
+```sh
+curl --fail --silent --show-error --max-time 5 \
+  http://127.0.0.1:11434/v1/models
+```
+
+A connection failure means the client did not establish a session at that address. A list of model IDs answers the narrower question of what this endpoint advertises. Next, with an ID from that list, try a direct request.
+
+```python
+import json
+from urllib.request import Request, urlopen
+
+model = input("Local model ID from the list above: ").strip()
+payload = {"model": model, "stream": False, "max_tokens": 32,
+           "messages": [{"role": "user", "content": "What is a queue?"}]}
+request = Request("http://127.0.0.1:11434/v1/chat/completions",
+                  data=json.dumps(payload).encode(),
+                  headers={"Content-Type": "application/json"})
+with urlopen(request, timeout=120) as response:
+    result = json.load(response)
+print(result["model"], result["choices"][0]["message"]["content"])
+```
+
+The next check belongs at the proxy. Inside a separate container, loopback points back to that container. Verify the backend is reachable from the proxy's network before editing the [provider mapping](../lab/inference-learning-workbook/assets/phase-02/two-real.yaml). Keep management private. Change one alias in a copy, validate it, inspect the generated upstream destination and repeat the same short request through the gateway. Correlate the request ID and the access log. Repeat separately for streaming and tools if the client needs them. A successful plain-text reply leaves those features untested.
+
 ## Two models in the building, one on the shortlist
 
 Read the [actual configuration](../lab/inference-learning-workbook/assets/phase-02/two-real.yaml). Near the top, `providers.models` lists two tutors. Farther down, each decision has a list called `modelRefs`. Every list has length **one**. A computer science match makes Qwen the sole candidate. A math match and the fallback each leave SmolLM2 alone.

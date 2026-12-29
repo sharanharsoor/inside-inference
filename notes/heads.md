@@ -85,6 +85,30 @@ At step two, read the **one** in the middle alongside [the measured attention sh
 
 This is stronger evidence than getting the same text twice. We can see what went in, the shape of the computation that used the stored vectors, and what the reference produced. The [paired result](../lab/inference-results/phase03/kv-decode-comparison.json) reports close logits and identical greedy choices at every step. The two paths processed 522 and 49 fresh input positions respectively. Dividing those numbers does not give a speedup.
 
+## Can a query choose which old positions to read?
+
+In full causal attention the weights change with the query, while the visible history includes every earlier position. What people sometimes call *dynamic attention* can mean a second choice. Could a query also choose a smaller set of positions to score in detail?
+
+Imagine a report with an invoice at the start, an error log in the middle and the question at the end. A fixed recent window can reach the log while missing the invoice. A content-dependent rule might choose the invoice for a question about the amount and the log for a question about an exception.
+
+[Mixture of Block Attention, or MoBA](https://arxiv.org/html/2502.13189v1), gives one precise version of this idea. A query scores earlier blocks using the mean key of each block. The highest scoring blocks join the current block, which needs its own causal mask. Here is a deliberately tiny calculation of **just the routing step**. The two coordinates are invented for the example. They have no assigned meanings in a real model.
+
+```python
+blocks = {"invoice": [(4, 0), (2, 0)], "log": [(0, 1), (0, 3)]}
+means = {name: [sum(col) / len(keys) for col in zip(*keys)]
+         for name, keys in blocks.items()}
+for q in [(1, 0), (0, 1)]:
+    score = {name: sum(a*b for a, b in zip(q, key))
+             for name, key in means.items()}
+    print(q, score, max(score, key=score.get))
+```
+
+The first query gives the earlier blocks scores of 3 and 0. The second gives them 0 and 2. We kept the stored keys identical and changed which block won. Ordinary attention over the chosen positions would come next. We did not run a MoBA checkpoint.
+
+Try one change. Replace the first block's keys with `[(4, 0), (-4, 0)]`. The mean hides a strong individual match. The first query now gives both blocks zero, and Python will break the tie by iteration order. What should a real evaluation measure before relying on that shortcut?
+
+**Choosing a block to read and freeing its storage are separate decisions.** The next query may want a block the current query skipped. Compare this example with [the allocation experiment](../chapters/05.md), where the block identifies a place to store KV, and [the eviction trace](../chapters/06.md), where losing a branch forces a later request to redo work.
+
 ## Why one token can still take longer
 
 Picture the last row of a very large spreadsheet. The model writes one new row. To compute it, full attention still reads across a growing range of previous positions. For a fixed architecture, much of the work on the current token, including applying the dense feed-forward layers, stays similar. The attention component grows with the visible context. Eventually memory traffic can dominate.
