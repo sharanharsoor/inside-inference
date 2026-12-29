@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="302" viewBox="0 0 600 302" role="img" aria-labelledby="title desc">
+<title id="title">The protected path</title>
+<desc id="desc">A protects the three shared slots and two of its own. Only slots 106 and 107 can be evicted.</desc>
+<rect width="600" height="302" fill="#fffefa"/>
+<text x="32" y="34" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">A IS STILL READING</text>
+<path d="M46 150 H92 M277 150 H294 Q315 150 315 128 V98 Q315 81 332 81 H361" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+<path d="M294 150 Q315 150 315 172 V202 Q315 219 332 219 H361" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" stroke-dasharray="5 5"/>
+<circle cx="46" cy="150" r="9" fill="#1c302f" stroke="none" stroke-width="2"/>
+<text x="46" y="186" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16" text-anchor="middle">Root</text>
+<rect x="90" y="103" width="188" height="94" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="184.0" y="137" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">Shared</text>
+<text x="184.0" y="171" fill="#1c302f" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="21" text-anchor="middle">101 102 103</text>
+<rect x="360" y="34" width="208" height="94" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="464.0" y="68" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">A  ·  held</text>
+<text x="464.0" y="102" fill="#1c302f" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="21" text-anchor="middle">104 105</text>
+<rect x="360" y="172" width="208" height="94" rx="7" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="464.0" y="206" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">B  ·  available</text>
+<text x="464.0" y="240" fill="#1c302f" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="21" text-anchor="middle">106 107</text>
+<text x="32" y="270" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="start">7 indexed   /   5 protected</text>
+</svg>

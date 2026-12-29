@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="292" viewBox="0 0 600 292" role="img" aria-labelledby="title desc">
+<title id="title">A repeat of all 1,033 positions</title>
+<desc id="desc">The common 1,024 positions fit either page size. Of the remaining nine, SGLang can reuse eight more.</desc>
+<rect width="600" height="292" fill="#fffefa"/>
+<text x="30" y="33" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">ZOOM IN   /   LAST NINE POSITIONS</text>
+<text x="32" y="86" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="start">SGLang</text>
+<text x="32" y="108" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16" text-anchor="start">page 1</text>
+<rect x="127" y="62" width="138" height="55" rx="0" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="196" y="96" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="20" text-anchor="middle">1,024</text>
+<rect x="279" y="62" width="29" height="55" rx="2" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="293" y="96" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="middle">R</text>
+<rect x="312" y="62" width="29" height="55" rx="2" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="326" y="96" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="middle">R</text>
+<rect x="345" y="62" width="29" height="55" rx="2" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="359" y="96" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="middle">R</text>
+<rect x="378" y="62" width="29" height="55" rx="2" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="392" y="96" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="middle">R</text>
+<rect x="411" y="62" width="29" height="55" rx="2" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="425" y="96" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="middle">R</text>
+<rect x="444" y="62" width="29" height="55" rx="2" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="458" y="96" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="middle">R</text>
+<rect x="477" y="62" width="29" height="55" rx="2" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="491" y="96" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="middle">R</text>
+<rect x="510" y="62" width="29" height="55" rx="2" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="524" y="96" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="middle">R</text>
+<rect x="543" y="62" width="29" height="55" rx="2" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="557" y="96" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="middle">F</text>
+<text x="568" y="142" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="end">1,032 reused   /   1 fresh</text>
+<text x="32" y="187" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="start">vLLM</text>
+<text x="32" y="209" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16" text-anchor="start">page 32</text>
+<rect x="127" y="163" width="138" height="55" rx="0" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="196" y="197" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="20" text-anchor="middle">1,024</text>
+<rect x="279" y="163" width="29" height="55" rx="2" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="293" y="197" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="middle">F</text>
+<rect x="312" y="163" width="29" height="55" rx="2" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="326" y="197" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="middle">F</text>
+<rect x="345" y="163" width="29" height="55" rx="2" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="359" y="197" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="middle">F</text>
+<rect x="378" y="163" width="29" height="55" rx="2" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="392" y="197" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="middle">F</text>
+<rect x="411" y="163" width="29" height="55" rx="2" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="425" y="197" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="middle">F</text>
+<rect x="444" y="163" width="29" height="55" rx="2" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="458" y="197" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="middle">F</text>
+<rect x="477" y="163" width="29" height="55" rx="2" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="491" y="197" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="middle">F</text>
+<rect x="510" y="163" width="29" height="55" rx="2" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="524" y="197" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="middle">F</text>
+<rect x="543" y="163" width="29" height="55" rx="2" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="557" y="197" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="middle">F</text>
+<text x="568" y="243" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="end">1,024 reused   /   9 fresh</text>
+<text x="32" y="271" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17" text-anchor="start">R   reused</text>
+<text x="164" y="271" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17" text-anchor="start">F   fresh</text>
+</svg>

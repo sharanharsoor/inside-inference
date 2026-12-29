@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="412" viewBox="0 0 600 412" role="img" aria-labelledby="title desc">
+<title id="title">Inside the local SGLang service</title>
+<desc id="desc">HTTP enters at port 18017. The scheduler asks for a matching path, then sends work to the model. Detokenization returns text to the front end.</desc>
+<rect width="600" height="412" fill="#fffefa"/>
+<text x="30" y="33" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">ONLINE RUN   /   PORT 18017</text>
+<rect x="30" y="57" width="158" height="68" rx="7" fill="#fffefa" stroke="#1c302f" stroke-width="1.5"/>
+<text x="109.0" y="88.0" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">Client</text>
+<text x="109.0" y="112.0" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">text or IDs</text>
+<path d="M189 92 H244" fill="none" stroke="#1c302f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M234 86 L244 92 l-10 6" fill="none" stroke="#1c302f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<rect x="246" y="57" width="324" height="68" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="408.0" y="88.0" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">HTTP + tokenizer manager</text>
+<text x="408.0" y="112.0" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">dispatch and return</text>
+<path d="M481 126 V185 m-6 -10 l6 10 l6 -10" fill="none" stroke="#1c302f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<text x="472" y="161" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="end">request</text>
+<rect x="348" y="187" width="222" height="65" rx="7" fill="#fffefa" stroke="#1c302f" stroke-width="1.5"/>
+<text x="459.0" y="216.5" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">Scheduler</text>
+<text x="459.0" y="240.5" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">which work next?</text>
+<rect x="30" y="187" width="219" height="65" rx="7" fill="#f5ebd6" stroke="#1c302f" stroke-width="1.5"/>
+<text x="139.5" y="216.5" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">Prefix index</text>
+<text x="139.5" y="240.5" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">which slots?</text>
+<path d="M346 208 H251" fill="none" stroke="#1c302f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M261 202 L251 208 l10 6" fill="none" stroke="#1c302f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M251 230 H346" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M336 224 L346 230 l-10 6" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M459 253 V309 m-6 -10 l6 10 l6 -10" fill="none" stroke="#1c302f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<rect x="348" y="310" width="222" height="72" rx="7" fill="#f5ebd6" stroke="#1c302f" stroke-width="1.5"/>
+<text x="459.0" y="343.0" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">Model runner</text>
+<text x="459.0" y="367.0" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">weights + KV pool</text>
+<rect x="30" y="310" width="219" height="72" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="139.5" y="343.0" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">Detokenizer</text>
+<text x="139.5" y="367.0" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">IDs to text</text>
+<path d="M346 349 H251" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M261 343 L251 349 l10 6" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<text x="298" y="338" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16" text-anchor="middle">IDs</text>
+<path d="M301 242 V185" fill="none" stroke="#fffefa" stroke-linecap="round" stroke-linejoin="round" stroke-width="10"/>
+<path d="M140 309 V281 H282 Q301 281 301 262 V126 m-6 11 l6 -11 l6 11" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<text x="212" y="274" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">text</text>
+<path d="M245 109 H190" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M200 103 L190 109 l10 6" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+</svg>

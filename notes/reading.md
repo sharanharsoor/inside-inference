@@ -40,6 +40,14 @@ Take the [three gaps in a long prompt](../chapters/04.md#measure-the-silence-bet
 
 For a second implementation, read the [SGLang authors’ introduction](https://www.lmsys.org/blog/2024-01-17-sglang/) before opening [the radix tree implementation](https://github.com/sgl-project/sglang/blob/v1.0.1/python/sglang/srt/mem_cache/radix_cache.py#L406-L450). Sketch an edge holding five IDs. Change the fourth ID and predict where the split goes. [Try the local tree exercise](../lab/inference-learning-workbook/assets/phase-06/radix-lab.html) and then [read the measured result](../chapters/06.md).
 
+## Which branch would you keep?
+
+Start with [the unified tree](https://www.sglang.io/blog/unified-radix-cache). Which components must be ready before a hybrid model can use a match? Then look at [the measured 65 and 66 cases](../chapters/06.md#change-a-question-in-the-past). A lookup changes where the tree divides. What does that mean for [a page lifetime counter](https://github.com/sgl-project/sglang/issues/58150)?
+
+Read [When Fancy Eviction Fails](https://arxiv.org/html/2609.28870v3) alongside [RR-Evict](https://arxiv.org/html/2609.32278v2). One way to compare the preprints is to draw two histories. Can you keep the same total number of slots while changing which reader has to recompute the longest suffix?
+
+For a check beyond latency, [OrderBench](https://arxiv.org/html/2607.18261v1) separates an order that parses from an order that matches what the customer asked for. Compare [the Rome experiment](../chapters/06.md#when-the-next-reader-is-a-program), where our own constraint ruled out the right answer.
+
 ## Can I reuse the first half of this page?
 
 After [the one-position edit](../chapters/05.md#move-one-edit-by-one-place), follow [the hash builder](https://github.com/vllm-project/vllm/blob/v0.35.0/vllm/v1/core/kv_cache_utils.py#L747-L777) into [the block lookup](https://github.com/vllm-project/vllm/blob/v0.35.0/vllm/v1/core/single_type_kv_cache_manager.py#L904-L957). How much of a 96-position prompt can the second caller skip? Read [the limit for the last position](https://github.com/vllm-project/vllm/blob/v0.35.0/vllm/v1/core/kv_cache_manager.py#L340-L356) before making your prediction.

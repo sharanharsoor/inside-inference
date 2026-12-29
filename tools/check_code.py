@@ -11,6 +11,24 @@ from reader_code import MAP, TITLES
 MARKDOWN = MarkdownIt("commonmark", {"html": False}).enable(["table", "strikethrough"])
 TOKEN_VIEWS = ("pieces", "first", "steps", "heads", "timing", "sampling")
 READERS = {
+    6: [
+        *(
+            ("inspect_sglang.py", name)
+            for name in (
+                "radix",
+                "requests",
+                "pressure",
+                "capacity",
+                "prefix",
+                "attention",
+                "comparison",
+                "streams",
+                "schema",
+            )
+        ),
+        ("sglang_cuts.py", "read", "examples/sglang/cuts.json"),
+        ("sglang_cuts.py", "fork", "examples/sglang/cuts.json"),
+    ],
     5: [
         *(
             ("inspect_kv.py", name)

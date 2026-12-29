@@ -132,7 +132,7 @@ for chapter, slug in enumerate(slugs):
         fail("Missing chapter", slug)
         continue
     soup = chapter_pages[page]
-    if chapter <= 5:
+    if chapter <= 6:
         for image in soup.select("figure img"):
             if not (image.get("width") and image.get("height")):
                 fail("Missing diagram dimensions", slug, image.get("src"))

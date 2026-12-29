@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="309" viewBox="0 0 600 309" role="img" aria-labelledby="title desc">
+<title id="title">A divider in B</title>
+<desc id="desc">The same 96 positions can be reclaimed as one long leaf or as a shorter ending. The earlier visit changes where that ending begins.</desc>
+<rect width="600" height="309" fill="#fffefa"/>
+<text x="32" y="37" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">B   /   NO EXTRA VISIT</text>
+<rect x="32" y="54" width="536.0" height="46" rx="0" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="300.0" y="83.0" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="middle">Release 96</text>
+<text x="32" y="133" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="19" text-anchor="start">B returns  ·  0 reused, 96 fresh</text>
+<text x="32" y="176" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">B   /   RETURN TO THE FIRST 64</text>
+<rect x="32" y="193" width="357.3333333333333" height="46" rx="0" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="210.66666666666666" y="222.0" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="middle">Keep 64</text>
+<rect x="389.3333333333333" y="193" width="178.66666666666666" height="46" rx="0" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="478.66666666666663" y="222.0" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="middle">Release 32</text>
+<text x="32" y="272" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="19" text-anchor="start">B returns  ·  64 reused, 32 fresh</text>
+<path d="M32 154 H568" fill="none" stroke="#c6cdc7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+</svg>

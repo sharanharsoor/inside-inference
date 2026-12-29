@@ -1,0 +1,21 @@
+{
+  "started_utc": "2026-12-29T19:33:36.609023+00:00",
+  "question": "Return only JSON with exactly city and country, giving the capital of France and its country.",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "city": {
+        "type": "string"
+      },
+      "country": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "city",
+      "country"
+    ],
+    "additionalProperties": false
+  },
+  "threads": 2
+}

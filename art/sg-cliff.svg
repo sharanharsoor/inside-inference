@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="418" viewBox="0 0 600 418" role="img" aria-labelledby="title desc">
+<title id="title">One step from 65 to 66</title>
+<desc id="desc">At 65 the segments released in order are 31 and 1. At 66 the first two segments release 30 and 1. A further 65 must go.</desc>
+<rect width="600" height="418" fill="#fffefa"/>
+<text x="32" y="35" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">RELEASE FROM THE END   /   TARGET 32</text>
+<text x="32" y="76" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="20" text-anchor="start">Earlier visit to 65</text>
+<text x="568" y="76" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="20" text-anchor="end">64 survive</text>
+<rect x="32" y="92" width="257" height="53" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="160.5" y="125" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="23" text-anchor="middle">64</text>
+<rect x="299" y="92" width="62" height="53" rx="7" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="330.0" y="125" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="23" text-anchor="middle">1</text>
+<rect x="371" y="92" width="197" height="53" rx="7" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="469.5" y="125" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="23" text-anchor="middle">31</text>
+<path d="M540 161 H403" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M413 155 L403 161 l10 6" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M351 161 H310" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M320 155 L310 161 l10 6" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<text x="32" y="196" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="19" text-anchor="start">31 + 1 = 32 released</text>
+<text x="32" y="245" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="20" text-anchor="start">Earlier visit to 66</text>
+<text x="568" y="245" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="20" text-anchor="end">0 survive</text>
+<rect x="32" y="261" width="257" height="53" rx="7" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="160.5" y="294" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="23" text-anchor="middle">65</text>
+<rect x="299" y="261" width="62" height="53" rx="7" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="330.0" y="294" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="23" text-anchor="middle">1</text>
+<rect x="371" y="261" width="197" height="53" rx="7" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="469.5" y="294" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="23" text-anchor="middle">30</text>
+<path d="M540 330 H403" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M413 324 L403 330 l10 6" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M351 330 H310" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M320 324 L310 330 l10 6" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M270 330 H52" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M62 324 L52 330 l10 6" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<text x="32" y="365" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="19" text-anchor="start">30 + 1 + 65 = 96 released</text>
+<path d="M32 218 H568" fill="none" stroke="#c6cdc7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<text x="32" y="397" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16" text-anchor="start">Segments shown separately so the single slot is visible.</text>
+</svg>

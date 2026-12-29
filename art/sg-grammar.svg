@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="349" viewBox="0 0 600 349" role="img" aria-labelledby="title desc">
+<title id="title">Would the application accept this?</title>
+<desc id="desc">A fenced answer fails JSON parsing. A plain Paris object passes. An object constrained to Rome parses and gives the wrong answer.</desc>
+<rect width="600" height="349" fill="#fffefa"/>
+<text x="30" y="32" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">THE CAPITAL OF FRANCE</text>
+<text x="418" y="73" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17" text-anchor="middle">Parses</text>
+<text x="523" y="73" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17" text-anchor="middle">Correct</text>
+<path d="M30 88 H570" fill="none" stroke="#c6cdc7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<text x="31" y="119" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="start">Plain answer</text>
+<text x="31" y="146" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" text-anchor="start">Markdown wraps the object</text>
+<text x="418" y="131" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17" text-anchor="middle">No</text>
+<text x="523" y="131" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17" text-anchor="middle">Unscored</text>
+<path d="M30 170 H570" fill="none" stroke="#c6cdc7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<text x="31" y="201" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="start">Two string fields</text>
+<text x="31" y="228" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" text-anchor="start">Paris, France</text>
+<text x="418" y="213" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17" text-anchor="middle">Yes</text>
+<text x="523" y="213" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17" text-anchor="middle">Yes</text>
+<path d="M30 252 H570" fill="none" stroke="#c6cdc7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<text x="31" y="283" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="start">Forced values</text>
+<text x="31" y="310" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" text-anchor="start">Rome, Italy</text>
+<text x="418" y="295" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17" text-anchor="middle">Yes</text>
+<text x="523" y="295" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17" text-anchor="middle">No</text>
+</svg>

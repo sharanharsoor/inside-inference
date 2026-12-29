@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="330" viewBox="0 0 600 330" role="img" aria-labelledby="title desc">
+<title id="title">Who can still reach the report?</title>
+<desc id="desc">Two readers each ask about 128 positions. C removes the right ending and the right reader still gets the first 64.</desc>
+<rect width="600" height="330" fill="#fffefa"/>
+<text x="30" y="32" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">THE TWO INVESTIGATORS   /   C ARRIVES</text>
+<path d="M222 149 H268 Q285 149 285 130 V99 Q285 81 304 81 H335" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+<path d="M267 149 Q285 149 285 168 V192 Q285 212 304 212 H335" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" stroke-dasharray="5 6"/>
+<rect x="30" y="110" width="195" height="78" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="127.5" y="146.0" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">Bug report</text>
+<text x="127.5" y="170.0" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">64 shared</text>
+<rect x="337" y="47" width="232" height="72" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="453.0" y="80.0" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">Network</text>
+<text x="453.0" y="104.0" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">64 private positions</text>
+<rect x="337" y="176" width="232" height="72" rx="7" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="453.0" y="209.0" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">Worker</text>
+<text x="453.0" y="233.0" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">64 released</text>
+<text x="30" y="240" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17" text-anchor="start">Before C</text>
+<text x="30" y="267" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="20" text-anchor="start">64 + 64 + 64 = 192</text>
+<text x="30" y="305" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="20" text-anchor="start">Worker returns  ·  64 reused   +   64 fresh</text>
+</svg>

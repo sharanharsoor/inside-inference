@@ -74,6 +74,12 @@ The [figure gallery](../lab/inference-learning-workbook/assets/visuals/index.htm
 
 [Chapter five](../chapters/05.md) explains that comparison. The [plotting script](../tools/trials.py) reads both JSON files. Follow with [the radix tree](../lab/inference-learning-workbook/assets/phase-06/radix-lab.html) and [the speculative verifier](../lab/inference-learning-workbook/assets/phase-07/replay.html). The first remembers earlier computation. The second checks a guess about the future.
 
+## Can a single position change the next eviction?
+
+![The first two releases total 32 in one run and 31 in the next. Being one position short brings another 65 into play.](../art/sg-cliff.svg)
+
+Start with [the five-slot split](../art/sg-split.svg) and the [original tree sketch](../art/sketches/sg-radix.mmd). In [Chapter 6](../chapters/06.md#change-a-question-in-the-past), draw the rightmost segment first. Stop as soon as 32 positions have been released. Then [check both investigators](../art/sg-fork.svg) and see why each of two identical totals can hide different events. The [drawing program](../tools/sglang_figures.py) reads the [paired runs](../examples/sglang/cuts.json) and the original lab data. [The causal mask](../art/sg-mask.svg) and [the 144 replies](../art/sg-deadlines.svg) follow the reader's wait all the way to an answer.
+
 ## Which server answered?
 
 ![Changing only the assignment of ten requests changes how many times a replica can reuse work.](../lab/inference-learning-workbook/assets/phase-08/routes.svg)

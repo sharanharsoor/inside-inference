@@ -28,6 +28,17 @@ python3 -B tools/inspect_kv.py transfer
 python3 -B tools/inspect_kv.py handoff
 python3 -B tools/inspect_kv.py cost
 python3 -B tools/inspect_kv.py repeat
+python3 -B tools/inspect_sglang.py radix
+python3 -B tools/inspect_sglang.py requests
+python3 -B tools/inspect_sglang.py pressure
+python3 -B tools/inspect_sglang.py capacity
+python3 -B tools/sglang_cuts.py read examples/sglang/cuts.json
+python3 -B tools/sglang_cuts.py fork examples/sglang/cuts.json
+python3 -B tools/inspect_sglang.py prefix
+python3 -B tools/inspect_sglang.py attention
+python3 -B tools/inspect_sglang.py comparison
+python3 -B tools/inspect_sglang.py streams
+python3 -B tools/inspect_sglang.py schema
 ```
 
 ## Find the matching files

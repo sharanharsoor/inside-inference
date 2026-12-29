@@ -26,6 +26,7 @@ from pygments.lexers import get_lexer_by_name
 from pygments.util import ClassNotFound
 from reader_code import BUNDLE, SourceLibrary, full_page
 from routing_figures import draw_routing_figures
+from sglang_figures import draw_sglang_figures
 from token_figures import draw_token_figures
 from trials import draw
 
@@ -86,7 +87,7 @@ navnotes = {
     3: ["heads", "kernels"],
     4: ["engine", "benchmarks", "atlas"],
     5: ["tenfold", "heads", "disaggregation"],
-    6: ["benchmarks", "disaggregation"],
+    6: ["benchmarks", "disaggregation", "atlas", "reading"],
     7: ["kernels", "tenfold"],
     8: ["disaggregation", "benchmarks"],
     9: ["pools", "reading"],
@@ -106,6 +107,7 @@ draw_routing_figures(Path("art"))
 draw_token_figures(Path("art"))
 draw_engine_figures(Path("art"))
 draw_kv_figures(Path("art"))
+draw_sglang_figures(Path("art"))
 shutil.copytree("art", out / "art")
 shutil.copytree("lab", out / "lab")
 shutil.copytree("examples", out / "examples")
@@ -276,7 +278,7 @@ def process(p):
         elif el.name == "img":
             el["loading"] = "lazy"
             # Reserve the space before a lazy-loaded plate comes into view.
-            if p in chapters[:6] and el["src"].startswith("../art/"):
+            if p in chapters[:7] and el["src"].startswith("../art/"):
                 plate = ElementTree.parse(out / "art" / Path(el["src"]).name).getroot()
                 for dimension, value in zip(
                     ("width", "height"), plate.attrib["viewBox"].split()[2:]
@@ -472,7 +474,7 @@ def article(p):
         comp = " · " + ref(
             other, "Run the lab" if p in chapters else "Read the chapter"
         )
-        if p in chapters[2:6]:
+        if p in chapters[2:7]:
             comp = ' · <a href="#run-the-experiments-yourself">Run the lab</a>'
         comp += f' · <a href="{rel(BUNDLE)}" download>Code &amp; data (ZIP)</a>'
         seealso = (

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="325" viewBox="0 0 600 325" role="img" aria-labelledby="title desc">
+<title id="title">How can 64 be both the start and the finish?</title>
+<desc id="desc">A and B occupy 96 positions each. C needs 96. Returning B as one piece restores the starting free count after C.</desc>
+<rect width="600" height="325" fill="#fffefa"/>
+<text x="32" y="34" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">BEFORE C   /   256 POSITIONS</text>
+<rect x="32" y="52" width="201.0" height="46" rx="0" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="132.5" y="81.0" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="middle">A   96</text>
+<rect x="233.0" y="52" width="201.0" height="46" rx="0" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="333.5" y="81.0" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="middle">B   96</text>
+<rect x="434.0" y="52" width="134.0" height="46" rx="0" fill="#fffefa" stroke="#495956" stroke-width="1.5"/>
+<text x="501.0" y="81.0" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="middle">64 free</text>
+<path d="M367 112 v10 h67 v-10 M434 122 H568 V112" fill="none" stroke="#1c302f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<text x="399" y="148" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17" text-anchor="middle">32 short</text>
+<text x="502" y="148" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">64 free</text>
+<text x="32" y="147" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="start">C needs 96</text>
+<text x="32" y="202" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">AFTER C   /   B HAS LEFT</text>
+<rect x="32" y="220" width="201.0" height="46" rx="0" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="132.5" y="249.0" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="middle">A   96</text>
+<rect x="233.0" y="220" width="201.0" height="46" rx="0" fill="#f5ebd6" stroke="#1c302f" stroke-width="1.5"/>
+<text x="333.5" y="249.0" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="middle">C   96</text>
+<rect x="434.0" y="220" width="134.0" height="46" rx="0" fill="#fffefa" stroke="#495956" stroke-width="1.5"/>
+<text x="501.0" y="249.0" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="middle">64 free</text>
+<text x="300" y="302" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="19" text-anchor="middle">64 free + 96 returned − 96 allocated = 64 free</text>
+</svg>

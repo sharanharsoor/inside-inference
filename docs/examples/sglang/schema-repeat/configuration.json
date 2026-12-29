@@ -1,0 +1,10 @@
+{
+  "version": "1.0.1",
+  "device": "cpu",
+  "dtype": "bfloat16",
+  "grammar_backend": "llguidance",
+  "context_length": 192,
+  "max_total_tokens": 512,
+  "chunked_prefill_size": 128,
+  "max_running_requests": 1
+}

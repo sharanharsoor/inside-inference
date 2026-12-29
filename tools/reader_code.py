@@ -9,6 +9,7 @@ import example_engine
 import example_kv
 import example_later
 import example_opening
+import example_sglang
 import example_tokens
 
 MAP = (
@@ -17,6 +18,7 @@ MAP = (
     | example_tokens.MAP
     | example_engine.MAP
     | example_kv.MAP
+    | example_sglang.MAP
 )
 TITLES = (
     example_opening.TITLES
@@ -24,6 +26,7 @@ TITLES = (
     | example_tokens.TITLES
     | example_engine.TITLES
     | example_kv.TITLES
+    | example_sglang.TITLES
 )
 BUNDLE = "inside-inference-code.zip"
 EXT = {"bash": "sh", "python": "py", "yaml": "yaml", "json": "json", "go": "go"}
@@ -231,7 +234,12 @@ class SourceLibrary:
                         a(path(file) + ("#" + anchor if anchor else ""), caption)
                     )
                 else:
-                    items.append(a(full_page(file), Path(file).name))
+                    caption = Path(file).name
+                    if ch == 6 and file.startswith("lab/inference-results/phase06/"):
+                        caption = file.split("phase06/", 1)[1]
+                    if ch == 6 and file.startswith("examples/sglang/schema-repeat/"):
+                        caption = "schema-repeat/" + caption
+                    items.append(a(full_page(file), caption))
             home = a(back, f"← Chapter {ch} · Return to the example")
             pair = [file for file, row in self.entries.items() if row[0] == ch]
             pos = pair.index(here)

@@ -5,13 +5,6 @@ _ASSETS = f"{_BOOK}/assets"
 _RUNS = "lab/inference-results"
 
 MAP = {
-    6: {
-        2: (
-            "Code excerpt",
-            f"{_ASSETS}/phase-06/radix_walk.py",
-            f"{_RUNS}/phase06/radix.json",
-        ),
-    },
     7: {
         1: (
             "Code excerpt",
@@ -62,7 +55,6 @@ MAP = {
 }
 
 TITLES = {
-    6: {2: "Pin one branch and evict another"},
     7: {
         1: "Check guesses against target predictions",
         3: "Check the cache length after cropping",

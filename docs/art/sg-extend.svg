@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="316" viewBox="0 0 600 316" role="img" aria-labelledby="title desc">
+<title id="title">Inside the native PyTorch extension</title>
+<desc id="desc">Actual queries occupy only the last eight rows of the array given to scaled dot product attention. The rows at the top are discarded.</desc>
+<rect width="600" height="316" fill="#fffefa"/>
+<text x="32" y="34" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">ROWS PER HEAD   /   SYNTHETIC PROBE</text>
+<rect x="32" y="158" width="115" height="66" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="89.5" y="188.0" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">Input Q</text>
+<text x="89.5" y="212.0" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">8 rows</text>
+<rect x="454" y="158" width="115" height="66" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="511.5" y="188.0" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">Return</text>
+<text x="511.5" y="212.0" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">8 rows</text>
+<text x="300" y="78" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">SDPA accepts 1,032</text>
+<rect x="187" y="95" width="226" height="70" rx="0" fill="#fffefa" stroke="#c6cdc7" stroke-width="1.5"/>
+<text x="300" y="122" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" text-anchor="middle">1,024 placeholder</text>
+<text x="300" y="148" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" text-anchor="middle">rows at the top</text>
+<rect x="187" y="165" width="226" height="54" rx="0" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="300" y="198" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="20" text-anchor="middle">8 real queries</text>
+<path d="M148 191 H184" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M174 185 L184 191 l-10 6" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M414 191 H451" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M441 185 L451 191 l-10 6" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M32 250 H568" fill="none" stroke="#c6cdc7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<text x="300" y="285" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="19" text-anchor="middle">Each head gets 1,032 keys and 1,032 values.</text>
+</svg>

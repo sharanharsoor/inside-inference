@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The branch SGLang lets go · Inside Inference</title><meta name="description" content="A cache has 64 empty slots. A new prompt needs 96. The engine frees 96 more, although it was only 32 short. To predict which question will be slow when someone asks it again, draw the tree."><meta name="author" content="Sharan Harsoor">
-<link rel="canonical" href="https://sharanharsoor.github.io/inside-inference/chapters/sglang.html"><meta property="og:title" content="The branch SGLang lets go · Inside Inference"><meta property="og:type" content="article"><meta property="og:description" content="A cache has 64 empty slots. A new prompt needs 96. The engine frees 96 more, although it was only 32 short. To predict which question will be slow when someone asks it again, draw the tree.">
+<title>The branch SGLang lets go · Inside Inference</title><meta name="description" content="A request needs 96 slots. There are 64 free. SGLang gives back another 96. I could explain the missing 32 with subtraction. To explain the other 64, I had to go back and change a question someone had "><meta name="author" content="Sharan Harsoor">
+<link rel="canonical" href="https://sharanharsoor.github.io/inside-inference/chapters/sglang.html"><meta property="og:title" content="The branch SGLang lets go · Inside Inference"><meta property="og:type" content="article"><meta property="og:description" content="A request needs 96 slots. There are 64 free. SGLang gives back another 96. I could explain the missing 32 with subtraction. To explain the other 64, I had to go back and change a question someone had ">
 <link rel="icon" href="../theme/mark.svg"><link rel="preload" href="../theme/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../theme/reader.css"><link rel="stylesheet" href="../theme/code.css">
 <script defer src="../theme/read.js"></script></head><body data-root="../">
@@ -9,113 +9,366 @@
 <header class="mast wide"><a class="brand" href="../index.html"><img width="32" height="32" alt="" src="../theme/mark.svg">Inside Inference</a><nav aria-label="Main"><a aria-current="page" href="../index.html#chapters">Chapters</a><a  href="../field-notes.html">Field notes</a><a  href="../laboratory.html">Labs</a><a  href="../about.html">About</a></nav>
 <div class="actions"><button data-search title="Search (⌘ K or Ctrl K)" aria-label="Search articles and labs" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg></button><a href="https://github.com/sharanharsoor/inside-inference" aria-label="GitHub repository" title="GitHub"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.45 11.45 0 0 0-3.62 22.31c.57.1.78-.25.78-.55v-2.12c-3.19.69-3.86-1.34-3.86-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.25.73-1.54-2.54-.28-5.22-1.27-5.22-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.15 1.17a11.2 11.2 0 0 1 5.73 0c2.18-1.48 3.14-1.17 3.14-1.17.63 1.58.24 2.74.12 3.03.73.8 1.18 1.82 1.18 3.07 0 4.4-2.68 5.37-5.23 5.65.41.35.78 1.06.78 2.14v3.11c0 .3.2.66.79.55A11.45 11.45 0 0 0 12 .8Z"/></svg></a></div></header>
 <main id="main"><article class="reading">
-    <header class="intro"><div class="eyebrow">Chapter 06 &nbsp; / &nbsp; SGLang</div><h1>The branch SGLang lets go</h1><div class="lede"><p>A cache has 64 empty slots. A new prompt needs 96. The engine frees 96 more, although it was only 32 short. To predict which question will be slow when someone asks it again, draw the tree.</p></div>
-    <div class="by">Sharan Harsoor &nbsp; · &nbsp; 7 min read · <a href="../labs/sglang.html">Run the lab</a> · <a href="../inside-inference-code.zip" download>Code &amp; data (ZIP)</a></div><details class="toc"><summary>In this article</summary><a href="#how-a-conversation-branches">How a conversation branches</a><a href="#watch-a-lookup-change-the-tree">Watch a lookup change the tree</a><a href="#find-the-missing-document-on-a-live-server">Find the missing document on a live server</a><a href="#eight-fresh-positions-nearly-two-seconds">Eight fresh positions, nearly two seconds</a><a href="#decide-what-counts-as-success">Decide what counts as success</a></details></header>
+    <header class="intro"><div class="eyebrow">Chapter 06 &nbsp; / &nbsp; SGLang</div><h1>The branch SGLang lets go</h1><div class="lede"><p>A request needs 96 slots. There are 64 free. SGLang gives back another 96. I could explain the missing 32 with subtraction. To explain the other 64, I had to go back and change a question someone had asked earlier.</p></div>
+    <div class="by">Sharan Harsoor &nbsp; · &nbsp; 35 min read · <a href="#run-the-experiments-yourself">Run the lab</a> · <a href="../inside-inference-code.zip" download>Code &amp; data (ZIP)</a></div><details class="toc"><summary>In this article</summary><a href="#back-to-the-bug-report">Back to the bug report</a><a href="#a-lookup-that-changes-the-answer-to-a-later-question">A lookup that changes the answer to a later question</a><a href="#who-answers-when-i-call-sglang">Who answers when I call SGLang?</a><a href="#why-give-away-96-when-you-only-need-32">Why give away 96 when you only need 32?</a><a href="#change-a-question-in-the-past">Change a question in the past</a><a href="#whose-wait-are-we-trying-to-shorten">Whose wait are we trying to shorten?</a><a href="#eight-fresh-positions-and-a-very-long-second">Eight fresh positions and a very long second</a><a href="#which-row-does-the-first-new-word-belong-to">Which row does the first new word belong to?</a><a href="#would-you-pick-an-engine-by-its-hit-count">Would you pick an engine by its hit count?</a><a href="#when-the-next-reader-is-a-program">When the next reader is a program</a><a href="#run-the-experiments-yourself">Run the experiments yourself</a><a href="#the-first-word-we-havent-seen">The first word we haven&#x27;t seen</a></details></header>
     <div class="prose">
-<h2 id="how-a-conversation-branches">How a conversation branches<a aria-label="Link to How a conversation branches" class="anchor" href="#how-a-conversation-branches">#</a></h2>
-<p>Imagine asking a model to read a bug report and suggest three possible causes. You pursue the first cause for a few turns, return to the original report and investigate the second. Each conversation has its own ending. Both have the same beginning. A server that stores only your most recent conversation will do needless work every time you go back.</p>
-<p>The <a href="https://arxiv.org/abs/2312.07104">SGLang paper</a> treats this pattern as a feature of programs that call language models repeatedly. Its runtime uses <strong>RadixAttention</strong> to find saved keys and values along common paths. The <a href="https://www.lmsys.org/blog/2024-01-17-sglang/">designers' illustrated account</a> follows several conversations as the index changes.</p>
-<p>A radix tree is a compact way to store sequences with shared beginnings. Think of a dictionary in which “bookcase” and “bookmark” share one entry for “book”, followed by two endings. You can follow four letters in a single hop. In SGLang the letters are token IDs. The tree also carries references to the memory slots where the corresponding keys and values live.</p>
-<p>That gives us two sets of numbers to keep straight. A <strong>token ID</strong> tells the model what appeared in the text. A <strong>slot ID</strong> tells the runtime where it put the state for that occurrence. The same word in two different contexts can have the same token ID and need different slots.</p>
-<h2 id="watch-a-lookup-change-the-tree">Watch a lookup change the tree<a aria-label="Link to Watch a lookup change the tree" class="anchor" href="#watch-a-lookup-change-the-tree">#</a></h2>
-<p>We used the <a href="https://github.com/sgl-project/sglang/blob/v1.0.1/python/sglang/srt/mem_cache/radix_cache.py#L406-L450">simulation constructor</a> in SGLang 1.0.1. The tree code was real. A small recorder stood in for the memory allocator, so we could watch what the tree gave back without loading any model weights.</p>
-<p>Insert A, a sequence of five IDs, and let it occupy slots 101 through 105. Now look up B. It begins with the same three IDs and then takes a different turn. The lookup splits the existing edge after ID 30. Inserting B's two new positions produces this tree.</p>
-<figure><a href="../figures/69e2d53fcc2ef9.svg"><img alt="Watch a lookup change the tree. The text version is under Diagram source." loading="lazy" src="../figures/69e2d53fcc2ef9.svg"/></a><figcaption><a href="../figures/69e2d53fcc2ef9.svg">Open full size ↗</a><details><summary>Diagram source</summary><pre>flowchart TD
-    R[Root] --&gt; S["IDs 10 20 30 · slots 101 102 103"]
-    S --&gt; A["A · IDs 40 50 · slots 104 105"]
-    S --&gt; B["B · IDs 60 70 · slots 106 107"]</pre></details></figcaption></figure><p>Seven slots now support two five-position paths. Changing the first token gave zero matches. So did requesting the same IDs under a different cache namespace, a label that keeps otherwise identical entries separate.</p>
-<p>Pin A, meaning that a running request needs its path to remain available. Five slots become protected, including the three shared ones. Ask the tree to free one. The <a href="../labs/sglang.html#63-open-the-tree-before-loading-weights">tree exercise</a> records which slots leave and how much of each path still matches.</p>
-<a class="view-code" href="../code/06/02.html" id="example-02">View code <span>Pin one branch and evict another</span></a>
-<p>The <a href="https://github.com/sgl-project/sglang/blob/v1.0.1/python/sglang/srt/mem_cache/radix_cache.py#L642-L691">eviction loop</a> removes eligible leaves, the ends of branches. Only B's private ending qualifies. It holds two slots, so both go. The <a href="../code/files/lab/inference-results/phase06/radix.json.html">recorded events</a> identify them as 106 and 107. B can still use the shared beginning.</p>
-<p>Try the <a href="../lab/inference-learning-workbook/assets/phase-06/radix-lab.html">interactive replay</a> with larger pages. Three common tokens yield three usable positions on one-token pages, two on two-token pages and zero on four-token pages. The memory layout limits how finely the index can share work.</p>
-<h2 id="find-the-missing-document-on-a-live-server">Find the missing document on a live server<a aria-label="Link to Find the missing document on a live server" class="anchor" href="#find-the-missing-document-on-a-live-server">#</a></h2>
-<p>Would a working server behave like that tiny tree? We used an adapted macOS CPU build of SGLang with Qwen2.5-0.5B-Instruct, eager PyTorch execution and one-token pages. The <a href="../code/files/lab/inference-learning-workbook/assets/phase-06/darwin-single-cpu.patch.html">local adaptation</a> matters when interpreting these measurements. The pressure test used a dedicated instance with two CPU threads, one active request and a deliberately cramped 256-slot pool.</p>
-<p>The <a href="../code/files/lab/inference-learning-workbook/assets/phase-06/radix_pressure.py.html">pressure driver</a> gives A, B and C separate 96-position prompts. Let A and B finish. Touch A again, then introduce C. The <a href="../code/files/lab/inference-results/phase06/pressure/pressure-summary.json.html">pressure trace</a> puts the scheduler's inventory next to the work reported for each request.</p>
-<div class="table" tabindex="0"><table>
-<thead>
-<tr>
-<th>Request</th>
-<th>Free at selection</th>
-<th>Evictable</th>
-<th>Reused</th>
-<th>Fresh</th>
-<th>Reclaimed</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>A</td>
-<td>256</td>
-<td>0</td>
-<td>0</td>
-<td>96</td>
-<td>None observed</td>
-</tr>
-<tr>
-<td>B</td>
-<td>160</td>
-<td>96</td>
-<td>0</td>
-<td>96</td>
-<td>None observed</td>
-</tr>
-<tr>
-<td>A again</td>
-<td>64</td>
-<td>97</td>
-<td>95</td>
-<td>1</td>
-<td>None observed</td>
-</tr>
-<tr>
-<td>C</td>
-<td>64</td>
-<td>192</td>
-<td>0</td>
-<td>96</td>
-<td>96</td>
-</tr>
-<tr>
-<td>A again</td>
-<td>64</td>
-<td>97</td>
-<td>95</td>
-<td>1</td>
-<td>None observed</td>
-</tr>
-<tr>
-<td>B again</td>
-<td>64</td>
-<td>192</td>
-<td>0</td>
-<td>96</td>
-<td>96</td>
-</tr>
-<tr>
-<td>B once more</td>
-<td>64</td>
-<td>97</td>
-<td>95</td>
-<td>1</td>
-<td>None observed</td>
-</tr>
-</tbody>
-</table></div>
-<p>Look closely at the third row. Where are the missing 95 slots? Subtract the free and evictable counts from 256. The remainder is precisely the part of A protected while it runs. SGLang's <a href="https://github.com/sgl-project/sglang/blob/v1.0.1/python/sglang/srt/managers/req.py#L1233-L1255">prefix length calculation</a> leaves a final input position to compute the scores that start the answer. Hence 95 hits even for an exact repeat.</p>
-<p>By the time C arrives, all 192 occupied slots are eligible again. B is older under the least-recently-used policy. Its entire 96-position leaf can leave together. The counter tells us the amount reclaimed. We infer the victim from the next two requests. A still gets 95. B gets zero.</p>
-<p>Reverse the extra touch and B survives while A misses. The <a href="../code/files/lab/inference-learning-workbook/assets/phase-06/check_pressure.py.html">trace checker</a> verifies both orders. Double the pool to 512 and both survive in either order. These controls let us separate the effect of recent access from the fact that A happened to arrive first.</p>
-<h2 id="eight-fresh-positions-nearly-two-seconds">Eight fresh positions, nearly two seconds<a aria-label="Link to Eight fresh positions, nearly two seconds" class="anchor" href="#eight-fresh-positions-nearly-two-seconds">#</a></h2>
-<p>Return to the inventory of red boxes and blue tokens. On a <a href="../code/files/lab/inference-learning-workbook/assets/phase-06/engine_lab.py.html">six-thread server</a> with 4,096 slots, the first question took three prefill batches of 512, 512 and nine positions. The next question shared the first 1,024 positions. It took a single batch with eight fresh positions. The <a href="../code/files/lab/inference-learning-workbook/assets/phase-06/scheduler_trace.py.html">log reader</a> reconstructed the <a href="../code/files/lab/inference-results/phase06/mac3-online/scheduler-trace.json.html">batch counts</a>. They agreed with response usage and the cache counter increase.</p>
-<p>Across five trials the median server time to first token was <a href="../code/files/lab/inference-results/phase06/mac3-online/prefix-summary.json.html">1,871 milliseconds with reuse</a> and <a href="../code/files/lab/inference-results/phase06/mac3-control/prefix-summary.json.html">7,888 without</a> for that same second question. A substantial saving. Still, why would eight new positions take nearly two seconds?</p>
-<p>Open the <a href="https://github.com/sgl-project/sglang/blob/v1.0.1/python/sglang/srt/layers/attention/torch_native_backend.py#L103-L171">native PyTorch attention routine</a>. Each new query must see its prefix and only the new positions up to itself. Picture a square grid with queries down the side and keys across the top. A triangular mask hides all cells to the right of each row's diagonal. Put the eight queries in the first eight rows and the first query sees just one key. It needs 1,025.</p>
-<p>This routine puts the eight queries at the <strong>bottom</strong> of a 1,032-row array. It calls PyTorch's scaled dot product attention with that full shape, then keeps the last eight output rows.</p>
-<p>A <a href="../code/files/lab/inference-learning-workbook/assets/phase-06/attention_shape.py.html">separate probe</a> passed synthetic floating-point arrays through the actual extension routine. It <a href="../code/files/lab/inference-results/phase06/attention-shape.json.html">recorded 1,032 query rows</a> going into attention and eight coming back to the caller. The returned values agreed with a direct masked calculation to within a millionth. That is a plausible source of extra work. Only profiling the live request could tell us how much time it explains.</p>
-<h2 id="decide-what-counts-as-success">Decide what counts as success<a aria-label="Link to Decide what counts as success" class="anchor" href="#decide-what-counts-as-success">#</a></h2>
-<p>An application often has a narrower definition of success than the engine does. The <a href="../code/files/lab/inference-learning-workbook/assets/phase-06/schema_timing.py.html">schema test</a> asked for the capital of France and its country as JSON. In <a href="../code/files/lab/inference-results/phase06/schema/summary.json.html">six timed pairs</a>, every plain response surrounded the object with Markdown fences. A human saw the correct answer. A JSON parser failed on every raw reply.</p>
-<p>With a <a href="https://docs.sglang.io/docs/advanced_features/structured_outputs">schema constraint</a>, the decoder could choose only continuations that fit the requested structure. All six raw objects parsed and contained the expected values. Then we deliberately restricted the permitted strings to Rome and Italy. The <a href="../code/files/lab/inference-results/phase06/schema/events.jsonl.html">last test</a> produced a perfectly valid wrong answer.</p>
-<p>A similar trap awaits anyone comparing cache counters. When the <a href="../code/files/lab/inference-learning-workbook/assets/phase-06/probes.py.html">same test client</a> repeated a 1,033-position prompt, <a href="../code/files/lab/inference-results/phase06/comparison.json.html">two CPU services</a> reported 1,032 reusable positions in SGLang and 1,024 in vLLM. The latter used 32-position blocks. The two systems differed in operating environment, kernels and memory configuration. Their hit counts explain page boundaries. They cannot rank the engines.</p>
-<p>For a change to this code, keep three tests close together. Check the slots the index returns, the arrays the model actually processes and the answer the application can use. Next we'll apply those tests to a tempting shortcut. What if the engine could guess several words ahead and check them all at once?</p>
-</div><section class="related"><h2>Keep exploring</h2><p><a href="../labs/sglang.html">Trace a radix cache</a> <span class="arrow" aria-hidden="true">→</span></p><p><a href="../notes/benchmarks.html">One benchmark, three winners</a> <span class="arrow" aria-hidden="true">→</span></p><p><a href="../notes/disaggregation.html">The price of moving a prompt</a> <span class="arrow" aria-hidden="true">→</span></p><p><a href="../notes/reading.html">Where to look when the diagram ends</a> <span class="arrow" aria-hidden="true">→</span></p></section>
+<h2 id="back-to-the-bug-report">Back to the bug report<a aria-label="Link to Back to the bug report" class="anchor" href="#back-to-the-bug-report">#</a></h2>
+<p>At the end of <a href="kv-cache.html#a-shelf-full-of-beginnings">Chapter 5</a> we put away the inventory and picked up a bug report. Here's mine.</p>
+<blockquote>
+<p>After an update the queue stopped draining. Logs show retries.</p>
+</blockquote>
+<p>Two people are looking at the incident. One suspects the network. A second suspects the worker. Both paste the same report into a chat and add their own question.</p>
+<p>The first person leaves. An hour later the second person asks for help. If you used the word “session” to decide what could be reused, you'd probably start the second person from scratch. But picture the model reading the report. At the end of that paragraph, how could it possibly know which question comes next?</p>
+<p>For the causal model we used in Chapter 5, it can't. Give it the same model, the same token history at the same positions and a cache that permits sharing. Up to the point where the two readers part company, either could use the other's keys and values.</p>
+<figure><a href="../art/sg-report.svg"><img alt="Two readers start with one report. Their questions can diverge even if the work of reading the report is shared." height="303" loading="lazy" src="../art/sg-report.svg" width="600"/></a><figcaption>Two readers start with one report. Their questions can diverge even if the work of reading the report is shared.</figcaption></figure>
+<p>Now there's a third reader with an unrelated emergency. We need space. If we discard the report, we hurt both investigators. If we discard the network question, we hurt just one. Can the server tell where the report ends?</p>
+<p>That's why we're going to look inside <strong>SGLang</strong>. The <a href="https://arxiv.org/abs/2312.07104">original paper</a> describes a language for writing programs that make multiple model calls and a runtime that executes them. We'll use the runtime. We can reach it with the same sort of HTTP client we used with vLLM. Our old client can keep posting completions while we change the server behind the port.</p>
+<p>The part we'll open first is <strong>RadixAttention</strong>. It lets different requests find and reuse the work of a common beginning. We still have all the <a href="attention.html">attention arithmetic from Chapter 3</a>. The new question comes a little earlier. <em>Which pieces of that arithmetic have we already done, and where did we put them?</em></p>
+<p>You can check every result here without starting a server. <a href="../inside-inference-code.zip">Download the code and measurements</a>, unpack them and open a terminal in the directory containing <code>tools</code>, <code>lab</code> and <code>examples</code>. The short checks use Python 3.9 or later and its standard library. <strong>View code</strong> opens the command. <strong>Source</strong> beside a result leads to its program and data. For a fresh run, <a href="#run-the-experiments-yourself">the live experiments</a> are at the end.</p>
+<h2 id="a-lookup-that-changes-the-answer-to-a-later-question">A lookup that changes the answer to a later question<a aria-label="Link to A lookup that changes the answer to a later question" class="anchor" href="#a-lookup-that-changes-the-answer-to-a-later-question">#</a></h2>
+<p>Suppose I give you a long page of numbers and tell you to remember where you put it. You put the page in a drawer and write “10 20 30 40 50” on the front.</p>
+<p>Somebody asks whether you have “10 20 30 60 70”.</p>
+<p>You have the first three. You could put a divider after 30. Now you can point to those three numbers in one go, and keep the two endings separately.</p>
+<p>That's a <strong>radix tree</strong>. A path starts at the root, which represents an empty history. Each step along the path can stand for a whole run of IDs. A place where the path divides is a branch point. An end with nothing below it is a <strong>leaf</strong>. If the first person had been the only reader, there would have been no reason to put a divider anywhere inside their five IDs.</p>
+<figure><a href="../art/sg-split.svg"><img alt="One stored path before and after a lookup. The first three entries acquire their own edge. All five original slot numbers stay the same." height="326" loading="lazy" src="../art/sg-split.svg" width="600"/></a><figcaption>One stored path before and after a lookup. The first three entries acquire their own edge. All five original slot numbers stay the same.</figcaption></figure>
+<p>There are two kinds of numbers in this drawing. Try reading one column aloud.</p>
+<ul>
+<li><strong>30 is a token ID.</strong> It identifies a vocabulary entry. Two sentences can contain that same entry.</li>
+<li><strong>103 is a slot ID.</strong> In our little exercise it tells us where to find the keys and values for the third position of this particular history. The number 103 is an address in the pool. It tells us nothing about which word appeared there.</li>
+</ul>
+<p>The drawing shows something I initially missed in the code. I expected the tree to change when the second reader <strong>added</strong> the new ending. The split can happen while we're still <strong>looking</strong>. In the <a href="https://github.com/sgl-project/sglang/blob/48602b700b00aab999a28a1925c8012bec4c604a/python/sglang/srt/mem_cache/radix_cache.py#L741-L790">lookup loop</a>, a partial match divides an existing edge. At this instant nobody has paid to compute 60 or 70. Count the original slot numbers. There are still five.</p>
+<p>Now give B its two new slots, 106 and 107. How many slots do two five-position conversations occupy?</p>
+<figure><a href="../art/sg-pin.svg"><img alt="Both paths lead through slots 101, 102 and 103. While A is reading, just the two slots on the lower branch can be taken back." height="302" loading="lazy" src="../art/sg-pin.svg" width="600"/></a><figcaption>Both paths lead through slots 101, 102 and 103. While A is reading, just the two slots on the lower branch can be taken back.</figcaption></figure>
+<p>Seven. The tree holds an index into the KV pool. Splitting the index can copy little lists of slot numbers without copying a model's worth of keys and values.</p>
+<h3 id="ask-for-just-one-slot">Ask for just one slot<a aria-label="Link to Ask for just one slot" class="anchor" href="#ask-for-just-one-slot">#</a></h3>
+<p>Let's put a finger on A and tell the engine that A is in use. That's called <strong>pinning</strong> the path. Start at A's end and walk up to the root. Everything we touch has to stay. If a second reader pins B, the common part has two readers. Letting one of them go still leaves a reader who needs it.</p>
+<p>We used SGLang 1.0.1's <a href="https://github.com/sgl-project/sglang/blob/48602b700b00aab999a28a1925c8012bec4c604a/python/sglang/srt/mem_cache/radix_cache.py#L406-L450">simulation constructor</a>. It runs the project's Python tree with made-up slot numbers. A recorder stands in for the allocator, the part that hands out space and takes it back. We can see exactly what comes back without loading a model.</p>
+<a class="view-code" href="../code/06/01.html" id="example-01">View code <span>Split an edge, pin A and reclaim one slot</span></a>
+<div class="snippet" id="example-02"><div><span>Offline output</span><a aria-label="Source for this result. Split an edge, pin A and reclaim one slot" href="../code/06/01.html">Source</a></div><pre tabindex="0"><code>Simulated slots. A [10, 20, 30, 40, 50] and B [10, 20, 30, 60, 70]
+action                 indexed  protected  evictable
+insert A                     5          0          5
+look up B                    5          0          5
+insert B tail                7          0          7
+negative controls            7          0          7
+pin A                        7          5          2
+request one slot             5          5          0
+look up both again           5          5          0
+release A                    5          0          5
+evict remaining slots        0          0          0
+One requested slot freed [106, 107]. A kept 5, B kept 3.
+Hits by page size   1 -&gt; 3   2 -&gt; 2   4 -&gt; 0
+
+Prompt IDs only, unlimited slots
+cache  page  probes  hits per warm prompt  final indexed
+on        1      21                  1024          16562
+on       32      21                  1024          16384
+off       1      21                     0              0
+</code></pre></div>
+<p>Read the left side first. Looking up B changes the shape but leaves the count at five. Adding its ending takes us to seven. The two negative controls change the very first ID or ask for the identical sequence under another cache namespace. Both match zero. A namespace is an extra part of the lookup key that can keep otherwise identical histories separate.</p>
+<p>Now read across <code>pin A</code>. Five protected, two available for eviction. Ask for one. The <a href="https://github.com/sgl-project/sglang/blob/48602b700b00aab999a28a1925c8012bec4c604a/python/sglang/srt/mem_cache/radix_cache.py#L642-L670">eviction loop</a> takes the eligible leaf. The recorder gets <strong>both 106 and 107</strong>. We can still follow B to 103, and A all the way to 105. When A lets go, five slots become eligible again. They don't disappear until we ask the tree to free them.</p>
+<p>One more distinction will matter in a moment. A <strong>page</strong> limits the positions we can share. A <strong>leaf</strong> determines what this eviction loop can take in one bite. In the little example the common length is three. With two-position pages only two positions form a complete page. With four-position pages none do. With one-position pages we can share all three and still lose a two-position leaf.</p>
+<p>Try changing the page size in the <a href="../lab/inference-learning-workbook/assets/phase-06/radix-lab.html">tree replay</a>. The last three lines of the output above are a second exercise with the actual inventory prompt IDs and an unlimited supply of simulated slots. Both one and 32 divide 1,024 exactly. The warm lookups agree even though the two trees indexed different numbers of positions overall. We'll meet those same IDs again on the server.</p>
+<h2 id="who-answers-when-i-call-sglang">Who answers when I call SGLang?<a aria-label="Link to Who answers when I call SGLang?" class="anchor" href="#who-answers-when-i-call-sglang">#</a></h2>
+<p>We've been able to “run SGLang” so far without generating a single token. Before we trust the tree to explain a real request, let's put a model behind it.</p>
+<p>We used the same full Qwen2.5-0.5B-Instruct checkpoint as the CPU experiment in Chapter 5. We ran <a href="https://github.com/sgl-project/sglang/releases/tag/v1.0.1">SGLang 1.0.1</a> with BF16 weights on an Apple M4 Pro <strong>CPU</strong>, using a <a href="../code/files/lab/inference-learning-workbook/assets/phase-06/darwin-single-cpu.patch.html">compatibility patch</a> for this setup. The patch touches platform checks, imports, process handling and CPU setup. The tree and the attention routine we'll read stayed at the pinned revision. This matters if you're reading with a GPU server in mind.</p>
+<p>The first question went straight to <code>Engine.generate</code> from Python. We supplied “The capital of France is” and stopped at 16 generated tokens. Then we started a service on the laptop and asked over HTTP, “Explain a queue in two sentences.”</p>
+<a class="view-code" href="../code/06/03.html" id="example-03">View code <span>Read both Qwen answers and their usage</span></a>
+<div class="snippet" id="example-04"><div><span>Offline output</span><a aria-label="Source for this result. Read both Qwen answers and their usage" href="../code/06/03.html">Source</a></div><pre tabindex="0"><code>SGLang 1.0.1 CPU, bfloat16, torch_native
+Qwen/Qwen2.5-0.5B-Instruct on Darwin arm64
+Offline completion, 5 in, 16 out, finish length
+Paris. It is the largest city in Europe and the second largest city in the
+HTTP chat, 37 in, 29 out
+A queue is a linear data structure that allows elements to be added
+and removed from the end of the list, typically in an ordered manner.
+</code></pre></div>
+<p>The first answer begins sensibly and wanders into an unreliable claim before the limit cuts it off. The second ought to explain that in an ordinary queue the first item in is the first out. It doesn't. Keep these two answers in mind. When we judge the service later we'll need a stricter test than “some text arrived”.</p>
+<figure><a href="../art/sg-service.svg"><img alt="Follow the HTTP request across the top and the generated IDs back along the bottom. The tree gives the scheduler slot numbers. The model runner uses the tensors at those slots." height="412" loading="lazy" src="../art/sg-service.svg" width="600"/></a><figcaption>Follow the HTTP request across the top and the generated IDs back along the bottom. The tree gives the scheduler slot numbers. The model runner uses the tensors at those slots.</figcaption></figure>
+<p>If you followed <a href="vllm.html">the two processes in Chapter 4</a>, try following the message instead of counting processes. Here's the short walk through this revision.</p>
+<ol>
+<li><strong>Get the prompt into the engine.</strong> The <a href="https://github.com/sgl-project/sglang/blob/48602b700b00aab999a28a1925c8012bec4c604a/python/sglang/srt/entrypoints/http_server.py#L1963-L1982">HTTP handler</a> accepts a completion. The <a href="https://github.com/sgl-project/sglang/blob/48602b700b00aab999a28a1925c8012bec4c604a/python/sglang/srt/entrypoints/openai/serving_completions.py#L95-L120">request adapter</a> can take text or a list of IDs. For the cache tests we send IDs. We want the boundary to stay exactly where we put it, even if a tokenizer would have joined two pieces of text differently.</li>
+<li><strong>Pick the next work.</strong> The <a href="https://github.com/sgl-project/sglang/blob/48602b700b00aab999a28a1925c8012bec4c604a/python/sglang/srt/managers/tokenizer_manager.py#L1392-L1407">tokenizer manager</a> hands the request to the <a href="https://github.com/sgl-project/sglang/blob/48602b700b00aab999a28a1925c8012bec4c604a/python/sglang/srt/managers/scheduler.py#L2453-L2479">scheduler loop</a>. In our run the queue followed arrival order. That decides who gets considered first. Least recently used, or <strong>LRU</strong>, answers a separate question about which idle cache entry to sacrifice.</li>
+<li><strong>Find a beginning and protect it.</strong> The scheduler <a href="https://github.com/sgl-project/sglang/blob/48602b700b00aab999a28a1925c8012bec4c604a/python/sglang/srt/managers/scheduler.py#L5610-L5643">checks the request for a reusable prefix</a>. The engine <a href="https://github.com/sgl-project/sglang/blob/48602b700b00aab999a28a1925c8012bec4c604a/python/sglang/srt/managers/scheduler_components/prefill_admission.py#L1615-L1625">pins the match</a> and arranges the <a href="https://github.com/sgl-project/sglang/blob/48602b700b00aab999a28a1925c8012bec4c604a/python/sglang/srt/mem_cache/allocation.py#L379-L398">slot indices for the request</a>. The <a href="https://github.com/sgl-project/sglang/blob/48602b700b00aab999a28a1925c8012bec4c604a/python/sglang/srt/managers/tp_worker.py#L747-L752">worker</a> can now run the model with the old keys and values and the fresh input.</li>
+<li><strong>Get the answer back.</strong> Generated IDs make their way to the <a href="https://github.com/sgl-project/sglang/blob/48602b700b00aab999a28a1925c8012bec4c604a/python/sglang/srt/managers/detokenizer_manager.py#L153-L172">detokenizer</a>, which turns them back into text. The same manager that accepted our request can return the text to the client. In the <a href="https://github.com/sgl-project/sglang/blob/48602b700b00aab999a28a1925c8012bec4c604a/python/sglang/srt/entrypoints/engine.py#L266-L285">ordinary single-engine arrangement</a> the HTTP service shares a process with the tokenizer manager. The scheduler and detokenizer run in separate processes and exchange messages over ZeroMQ. The offline route skips HTTP.</li>
+</ol>
+<p>There's a trap here for anyone reading the source alongside the experiment. The little exercise called <code>RadixCache</code>. The server startup log identified <strong><code>UnifiedRadixCache</code></strong> with the Python <code>UnifiedTreeCore</code> and one full-attention component. So from here on we'll follow the <a href="https://github.com/sgl-project/sglang/blob/48602b700b00aab999a28a1925c8012bec4c604a/python/sglang/srt/mem_cache/unified_radix_cache.py#L855-L868">live lookup</a> into the <a href="https://github.com/sgl-project/sglang/blob/48602b700b00aab999a28a1925c8012bec4c604a/python/sglang/srt/mem_cache/unified_cache/unified_tree_core.py#L1086-L1110">unified tree</a>. We have a prediction from the first tree. We still need to test it on the second.</p>
+<p>When looking at a live log, search for <code>Tree cache initialized</code>. You can check <a href="../code/files/examples/sglang/cuts.json.html">these startup fields</a> under <code>startup</code>. That's an important step on another platform because <a href="https://github.com/sgl-project/sglang/blob/48602b700b00aab999a28a1925c8012bec4c604a/python/sglang/srt/mem_cache/unified_cache/tree_core_registry.py#L65-L80">the tree core can change</a>.</p>
+<p>Why “unified”? If you've saved a long prefix for a hybrid model, having all the full-attention keys and values may only solve part of the problem. A recurrent layer may also need a saved state at the exact point where execution resumes. The <a href="https://www.sglang.io/blog/unified-radix-cache">SGLang team's illustrated explanation</a> shows how the components agree on a usable boundary. Our Qwen run lets us study the full-attention case by itself.</p>
+<h2 id="why-give-away-96-when-you-only-need-32">Why give away 96 when you only need 32?<a aria-label="Link to Why give away 96 when you only need 32?" class="anchor" href="#why-give-away-96-when-you-only-need-32">#</a></h2>
+<p>To make memory pressure easy to see we shrank the pool. We can hold <strong>256 token positions</strong>. Each position in this Qwen model needs two tensors, K and V, at each of 24 layers, with two KV heads, 64 numbers per head and two bytes per number. That's <code>2 × 24 × 2 × 64 × 2 = 12,288</code> bytes per position. The whole pool represents 3 MiB of KV payload. We still need memory for the model, temporary calculations and the runtime itself.</p>
+<p>Let's keep the model busy with one reader at a time. Give it three prompts, A, B and C, each 96 positions long. They differ <strong>only at the first token</strong>. All the remaining 95 IDs are identical. If Chapter 5 has sunk in, you already know why sharing those last 95 would be a mistake. The histories have differed since position one.</p>
+<p>Give each request a one-token answer budget. The pass over the prompt produces the first answer token. We stop before feeding that token back. So a cold visit to A leaves 96 computed positions, even though a reader now has 97 tokens of text.</p>
+<p>Ask A, then B. Come back to A. Then bring in C.</p>
+<figure><a href="../art/sg-shortfall.svg"><img alt="An inventory of positions rather than physical addresses. The two earlier prompts account for 192. The new prompt needs 32 more than the available 64." height="325" loading="lazy" src="../art/sg-shortfall.svg" width="600"/></a><figcaption>An inventory of positions rather than physical addresses. The two earlier prompts account for 192. The new prompt needs 32 more than the available 64.</figcaption></figure>
+<p>Here's the experiment. The <a href="../code/files/lab/inference-learning-workbook/assets/phase-06/radix_pressure.py.html">client</a> reads the eviction counter on either side of each call. The scheduler gives us its inventory when it picks the request. The prefill log tells us how much work was fresh. The response tells us how many positions the request reused. With a single reader we can line those observations up in order.</p>
+<a class="view-code" href="../code/06/05.html" id="example-05">View code <span>Rebuild seven visits from the server and client logs</span></a>
+<div class="snippet" id="example-06"><div><span>Offline output</span><a aria-label="Source for this result. Rebuild seven visits from the server and client logs" href="../code/06/05.html">Source</a></div><pre tabindex="0"><code>256 slots. Free and evictable counts come from selection.
+step  key  free  evictable  reused  fresh  shortfall  evicted
+   1  A     256          0       0     96          0   absent
+   2  B     160         96       0     96          0   absent
+   3  A      64         97      95      1          0   absent
+   4  C      64        192       0     96         32       96
+   5  A      64         97      95      1          0        0
+   6  B      64        192       0     96         32       96
+   7  B      64         97      95      1          0        0
+Absent means the eviction counter had yet to appear.
+</code></pre></div>
+<h3 id="look-at-the-third-row-before-the-fourth">Look at the third row before the fourth<a aria-label="Link to Look at the third row before the fourth" class="anchor" href="#look-at-the-third-row-before-the-fourth">#</a></h3>
+<p>The first two requests went as planned. Then I got stuck on the number <strong>97</strong>.</p>
+<p>If A and B occupy 192, why can the engine only evict 97? And if A is busy, shouldn't it be able to evict exactly B's 96?</p>
+<p>Go back to the moment we're trying to answer A again. The engine has the keys and values for A. We want the next token. Where are its scores? In this path the tree kept KV state. To get the scores, SGLang <a href="https://github.com/sgl-project/sglang/blob/48602b700b00aab999a28a1925c8012bec4c604a/python/sglang/srt/managers/req.py#L1233-L1255">leaves the final prompt position out of the lookup</a>. So it looks for 95.</p>
+<p>We have just done the thing that changed the little tree. We stopped partway along a stored edge.</p>
+<figure><a href="../art/sg-ninety-seven.svg"><img alt="Freeze the third visit at selection time. The protected 95, the old final position, B's 96 and the free 64 account for every slot." height="309" loading="lazy" src="../art/sg-ninety-seven.svg" width="600"/></a><figcaption>Freeze the third visit at selection time. The protected 95, the old final position, B's 96 and the free 64 account for every slot.</figcaption></figure>
+<p>The first 95 of A are <a href="https://github.com/sgl-project/sglang/blob/48602b700b00aab999a28a1925c8012bec4c604a/python/sglang/srt/mem_cache/unified_cache/components/full.py#L307-L321">protected</a>. The last position of the old A is outside that protected prefix. Add that one to B's 96 and you get <strong>97 evictable</strong>. Check the arithmetic from the other end. <code>256 − 64 − 97 = 95</code>, exactly the hit count reported to the client.</p>
+<p>Where does the freshly computed last position go? There's room to compute it. When the result is added back to the tree, the <a href="https://github.com/sgl-project/sglang/blob/48602b700b00aab999a28a1925c8012bec4c604a/python/sglang/srt/mem_cache/unified_cache/unified_tree_core.py#L1542-L1573">insertion path can release a duplicate</a>. A repeat doesn't need two permanent copies of the same ending. Look at row four. The 64 free slots are back, and all 192 occupied positions are eligible again.</p>
+<h3 id="let-c-in">Let C in<a aria-label="Link to Let C in" class="anchor" href="#let-c-in">#</a></h3>
+<p>C's first ID is different. There is no prefix to protect. Three decisions explain the rest.</p>
+<ol>
+<li><strong>How much room do we need?</strong> <a href="https://github.com/sgl-project/sglang/blob/48602b700b00aab999a28a1925c8012bec4c604a/python/sglang/srt/mem_cache/unified_radix_cache.py#L1035-L1056">Subtract available space from demand</a>. We need 96. There are 64 free. The target is 32.</li>
+<li><strong>Whose ending should go first?</strong> The <a href="https://github.com/sgl-project/sglang/blob/48602b700b00aab999a28a1925c8012bec4c604a/python/sglang/srt/mem_cache/unified_cache/components/full.py#L188-L227">full-attention component</a> considers eligible leaves. In this setup the <a href="https://github.com/sgl-project/sglang/blob/48602b700b00aab999a28a1925c8012bec4c604a/python/sglang/srt/mem_cache/evict_policy.py#L17-L20">LRU rule</a> favors the oldest access time. A was just visited. Even the <a href="https://github.com/sgl-project/sglang/blob/48602b700b00aab999a28a1925c8012bec4c604a/python/sglang/srt/mem_cache/unified_cache/unified_tree_core.py#L1733-L1739">split of A's path</a> matters for the timestamp on its ending. B is older.</li>
+<li><strong>How much comes back in that step?</strong> The component <a href="https://github.com/sgl-project/sglang/blob/48602b700b00aab999a28a1925c8012bec4c604a/python/sglang/srt/mem_cache/unified_cache/components/full.py#L153-L174">reclaims a node's segment</a>. Nobody has visited part of B. Its ending stretches all the way back to its first position. In this tree that makes one 96-position leaf.</li>
+</ol>
+<p>Now count again. We had 64 free. We got 96 back. We gave 96 to C. There are <strong>64 free again</strong>. Somebody staring at just the before and after gauges could easily conclude that nothing happened.</p>
+<p>The counter tells us how much went. It doesn't carry B's name. That's why we sent three more requests.</p>
+<ul>
+<li>A hits 95. Its beginning survived.</li>
+<li>B hits zero. We have to read it all again, which itself makes another request for space.</li>
+<li>B immediately hits 95. Recomputing B left just one fresh position on the next visit.</li>
+</ul>
+<h3 id="was-there-something-special-about-a">Was there something special about A?<a aria-label="Link to Was there something special about A?" class="anchor" href="#was-there-something-special-about-a">#</a></h3>
+<p>It might be tempting to stop here. But what if the service always kept the first document? Or what if one of our letters had been turned into a different number of tokens?</p>
+<p>We reset the dedicated test instance, touched B instead of A, and reversed the order of the checks. Then we gave the same model twice as many slots and ran both sequences again. Read each number as the hit count for the letter to its left.</p>
+<a class="view-code" href="../code/06/07.html" id="example-07">View code <span>Change recency and capacity across all 28 calls</span></a>
+<div class="snippet" id="example-08"><div><span>Offline output</span><a aria-label="Source for this result. Change recency and capacity across all 28 calls" href="../code/06/07.html">Source</a></div><pre tabindex="0"><code>Reused positions in request order, one reset per sequence
+256 slots   A  0  B  0  A 95  C  0  A 95  B  0  B 95
+256 slots   A  0  B  0  B 95  C  0  B 95  A  0  A 95
+512 slots   A  0  B  0  A 95  C  0  A 95  B 95  B 95
+512 slots   A  0  B  0  B 95  C  0  B 95  A 95  A 95
+
+Both sequences combined
+slots  reused  fresh  eviction passes  positions evicted
+  256     570    774                4                384
+  512     760    584           absent             absent
+Extra reuse at 512 slots = 190 positions
+</code></pre></div>
+<p>With 256 slots, the reader who came back just before C kept the advantage. With 512 slots, all <code>3 × 96 = 288</code> positions fit. Look at the <strong>sixth</strong> request in each sequence. Both went from zero to 95. That's where the extra 190 came from. In the larger run the eviction series never appeared. The survivors and the free-space arithmetic agree with that observation.</p>
+<p>We've checked recency and capacity. There's one explanation left that we haven't earned yet. Did B really have to leave in a piece that large? What if 96 is simply how much the allocator always asks for?</p>
+<h2 id="change-a-question-in-the-past">Change a question in the past<a aria-label="Link to Change a question in the past" class="anchor" href="#change-a-question-in-the-past">#</a></h2>
+<p>For this test I wanted C to arrive at exactly the same scene every time. Same model. Same 256 slots. Same 64 free. Same 96 incoming. A more recently visited than B.</p>
+<p>So we slipped in one extra visit <strong>between B and the return to A</strong>. During that visit we asked for just the first part of B. The full sequence became A, B, part of B, A, C, B. Each trial began with a reset. The last B is our witness. How much can it still use?</p>
+<p>An earlier request for the first 64 positions seems harmless. Every one of those positions already exists. It costs one fresh position to get the scores, and once the call finishes, we still have 64 free slots. What has changed is <strong>where the tree can let go</strong>.</p>
+<figure><a href="../art/sg-divider.svg"><img alt="Reading just the first 64 positions of B creates an ending of length 32. C can now get exactly the space it needs, leaving the first 64 available for B's return." height="309" loading="lazy" src="../art/sg-divider.svg" width="600"/></a><figcaption>Reading just the first 64 positions of B creates an ending of length 32. C can now get exactly the space it needs, leaving the first 64 available for B's return.</figcaption></figure>
+<h3 id="how-can-we-see-the-pieces">How can we see the pieces?<a aria-label="Link to How can we see the pieces?" class="anchor" href="#how-can-we-see-the-pieces">#</a></h3>
+<p>A metric that increases by 96 could mean one release of 96, or a release of one followed by another of 95. They look identical on a dashboard.</p>
+<p>We ran a private loopback server with a <a href="../code/files/tools/sglang_watch.py.html">small observer</a> around <code>FullComponent.evict_component</code>. It calls the original function, records the device and host slot counts it returns and hands the result back unchanged. “Device” here is the engine's local pool on the CPU. The server had no second cache tier attached.</p>
+<p>The <a href="../code/files/tools/sglang_cuts.py.html">driver</a> checks the sum of the pieces against the aggregate eviction counter change for each request. It also runs the same workload without the observer and compares the scheduler counts and client reports. Finally we replay the splits separately in the little Python tree with invented slot numbers. The last column below comes from the <strong>live component</strong>.</p>
+<a class="view-code" href="../code/06/09.html" id="example-09">View code <span>Compare eight cuts with and without the observer</span></a>
+<div class="snippet" id="example-10"><div><span>Offline output</span><a aria-label="Source for this result. Compare eight cuts with and without the observer" href="../code/06/09.html">Source</a></div><pre tabindex="0"><code>Earlier B   C needs   C short   C evicts   B hits next   Live leaves
+     skip        96        32         96             0   96
+       48        96        32         48            48   48
+       63        96        32         33            63   33
+       64        96        32         32            64   32
+       65        96        32         32            64   31 + 1
+       66        96        32         96             0   30 + 1 + 65
+       80        96        32         96             0   16 + 1 + 79
+       96        96        32         96             0   1 + 95
+</code></pre></div>
+<p>Start with <code>skip</code>. We're back to the original mystery, and now we've actually seen the single release of 96. Next jump to 64. The new ending was exactly 32 long. C took that ending and B still had 64 positions on its return.</p>
+<p>Now cover the last three columns and try to predict what happens at <strong>65 and 66</strong>.</p>
+<figure><a href="../art/sg-cliff.svg"><img alt="Work from the right edge toward the beginning. At 65 the first two releases are enough. At 66 they add up to 31, so the engine has to visit another leaf." height="418" loading="lazy" src="../art/sg-cliff.svg" width="600"/></a><figcaption>Work from the right edge toward the beginning. At 65 the first two releases are enough. At 66 they add up to 31, so the engine has to visit another leaf.</figcaption></figure>
+<p>The one-position pieces puzzled me until I drew the earlier visit in two strokes, one for the lookup and one for the finish.</p>
+<p><strong>Visit the first 65.</strong> Look up 64 so we can compute the last position. At completion we insert through 65. We have divided the original B into runs of 64, 1 and 31. When C arrives, the ending of 31 goes first. Its parent now has no child, so it can become a leaf. One more slot gets us to 32. Stop. B can still use its first 64.</p>
+<p><strong>Visit the first 66.</strong> The same operations divide B into 65, 1 and 30. Give up 30. Give up one more. We're at 31. We need <em>one more slot</em>. The next eligible piece of B is 65 long. All 65 go. B comes back to find nothing.</p>
+<p>This is the part I want to remember the next time I see a graph of cache usage. A single token in an <strong>earlier</strong> request changed the cost of a later request by 64 fresh positions. The pool size, C's demand and even the ordering of the readers still agreed. A count of occupied slots had lost the shape of the tree.</p>
+<p>There's a practical problem here for maintainers. Imagine sampling one page and starting a clock when it enters the cache. A lookup splits the node that held the page. Should the clock start over? <a href="https://github.com/sgl-project/sglang/issues/58150">SGLang issue 58150</a> proposes tracking the lives of sampled pages across splits and distinguishing a real reuse from a scheduler checking whether a match exists. That's a proposal. Our observer measures the sizes returned at eviction.</p>
+<h3 id="did-the-two-investigators-keep-their-report">Did the two investigators keep their report?<a aria-label="Link to Did the two investigators keep their report?" class="anchor" href="#did-the-two-investigators-keep-their-report">#</a></h3>
+<p>Let's finally give the server the original example. In the earlier pressure tests A and B disagreed at position one. This time both requests start with the <strong>same 64 positions</strong>. Each has a private ending of 64. I repeated and cut the report and each investigation to those lengths in token IDs to make the split exact. The left question is about the network. The right question is about the worker.</p>
+<p>Do the arithmetic before reading the output. How much space will two 128-position prompts occupy?</p>
+<a class="view-code" href="../code/06/11.html" id="example-11">View code <span>Check how much of the bug report survived</span></a>
+<div class="snippet" id="example-12"><div><span>Offline output</span><a aria-label="Source for this result. Check how much of the bug report survived" href="../code/06/11.html">Source</a></div><pre tabindex="0"><code>Common report 64 positions, private endings 64 each
+request   free   reused   fresh   slots released   live leaves
+left       256        0     128                0   none
+right      128       64      64                0   none
+left        64      127       1                0   none
+C           64        0      96               64   64
+right       32       64      64               64   1 + 63
+</code></pre></div>
+<p>The answer is <code>64 + 64 + 64 = 192</code>. The right reader reused the whole report on the first visit. On the second visit the same 64 positions survived C. Both times it had to do the work for its private ending.</p>
+<figure><a href="../art/sg-fork.svg"><img alt="Two paths of 128 fit into 192 slots. After C takes space, the report remains reachable through the left branch. The right reader can still use it." height="330" loading="lazy" src="../art/sg-fork.svg" width="600"/></a><figcaption>Two paths of 128 fit into 192 slots. After C takes space, the report remains reachable through the left branch. The right reader can still use it.</figcaption></figure>
+<p>Look at the last two rows. Each released 64 positions. Now we can see the difference. C took one segment of 64. Bringing the worker question back released <code>1 + 63</code>. Remember that the left reader had just looked up 127 of 128 positions. That left its private ending divided into 63 and one.</p>
+<p>Why did the last request have to evict anything? C released a 64-position segment and used 96 slots. That left 32 free. Bringing the right ending back requires 64. <strong>The act of checking the cache put it under pressure again.</strong> If we wanted to know what the left reader would have seen immediately after C, we'd need a reset and a second run with the left reader returning first.</p>
+<h2 id="whose-wait-are-we-trying-to-shorten">Whose wait are we trying to shorten?<a aria-label="Link to Whose wait are we trying to shorten?" class="anchor" href="#whose-wait-are-we-trying-to-shorten">#</a></h2>
+<p>Imagine two people who have each spent an hour debugging. One has just left to run a test. If we need 96 slots, is it better to sacrifice one person's last 96 positions or the last 48 from each? Both plans recover the same space. In the first plan one person might have to wait much longer. In the second we may have thrown away useful work for someone who was just about to come back.</p>
+<p>This is a thought experiment. Two recent preprints give us a useful way to argue about it.</p>
+<p><a href="https://arxiv.org/html/2609.28870v3">Liu, Yu and Yang</a> replayed production traces under different capacity limits. Recency held up surprisingly well against more elaborate replacement policies. Someone interacting steadily with an application tends to come back. Look for what changes when they change the unit of eviction, then consider what it costs to miss near the end of a long context.</p>
+<p><a href="https://arxiv.org/html/2609.32278v2">Pan and colleagues</a> ask what happens to the unlucky reader. In an agent that repeatedly appends to a history, a single visit can refresh a long path together. One idle agent can lose piece after piece while others keep nearly everything. Their <strong>RR-Evict</strong> prototype rotates among idle agents and trims their tails in chunks. Figure 2 is a particularly good companion to the 66-position example. The authors measured a modified system on a different workload. We measured the size of the pieces here.</p>
+<p>It's quite possible to do well on average and still make a few people wait a very long time. But even that argument assumes that if we know how many positions survived, we can predict the wait. Let's test that assumption.</p>
+<h2 id="eight-fresh-positions-and-a-very-long-second">Eight fresh positions and a very long second<a aria-label="Link to Eight fresh positions and a very long second" class="anchor" href="#eight-fresh-positions-and-a-very-long-second">#</a></h2>
+<p>Remember the <a href="kv-cache.html#same-document-different-question">red boxes and blue tokens</a>? Let's give the same inventory to SGLang. First ask for the color of the boxes. Then ask for the color of the tokens inside them.</p>
+<p>Here are the beginnings of the two actual answers from <a href="../code/files/lab/inference-results/phase06/mac3-online/prefix.jsonl.html">the first pair</a>.</p>
+<blockquote>
+<p>The boxes are red. The answer is red.</p>
+</blockquote>
+<blockquote>
+<p>The red box contains three blue tokens. Therefore, the answer is blue.</p>
+</blockquote>
+<p>Same report. Different requests. Different answers. We're reusing the work of reading the document, and we still need the model to read each question and generate an answer.</p>
+<p>We switched back to a larger 4,096-position pool with six CPU threads and a prefill chunk size of 512. We ran five rounds. Each round started with a new label, so the previous round couldn't supply a matching prefix. Each had two controls. Change just the first ID while keeping the box question, then try a different document about birds. Finally repeat the plan on a second service with radix reuse disabled. That switch still allows the model to use KV state <em>within</em> a generation.</p>
+<p>Three clocks appear below. <strong>TTFT</strong> is the server's time to its first token, taken from the change in its timing counter. <strong>First</strong> is how long the client waited for the first nonempty piece of text. <strong>Total</strong> runs all the way to the end of the stream. Even a fragment containing only whitespace would start the client's first-text measurement. Keep the clocks separate.</p>
+<a class="view-code" href="../code/06/13.html" id="example-13">View code <span>Match the two clocks with the prefill chunks</span></a>
+<div class="snippet" id="example-14"><div><span>Offline output</span><a aria-label="Source for this result. Match the two clocks with the prefill chunks" href="../code/06/13.html">Source</a></div><pre tabindex="0"><code>Five trials per row. Median times in ms.
+cache  case          prompt  reused  fresh    TTFT   first   total
+on     cold            1033       0   1033    7866    7868    8144
+on     warm            1032    1024      8    1871    1873    2151
+on     early-change    1033       0   1033    7726    7728    7996
+on     unrelated       1032       0   1032    7691    7693    7956
+off    cold            1033       0   1033    8043    8046    8332
+off    warm            1032       0   1032    7888    7890    8168
+off    early-change    1033       0   1033    7972    7974    8251
+off    unrelated       1032       0   1032    7904    7906    8180
+Warm TTFT fell by 6.02 s between medians.
+Batch counts include one warm-up. Chunks below are from trial one.
+on   53 batches. Cold 512 + 512 + 9, warm 8.
+off  63 batches. Cold 512 + 512 + 9, warm 512 + 512 + 8.
+The first cold reply reported zero hits. The counter was absent.
+</code></pre></div>
+<p>Try reading down first. Put a finger on <code>warm</code> in each half. These are the same second question under two settings. The other rows tell us how far we can trust the interpretation.</p>
+<figure><a href="../art/sg-chunks.svg"><img alt="The warm prompt in the first trial required three chunks with sharing off. With sharing on, the entire new question fit in one small prefill. Timings are the medians across five trials." height="305" loading="lazy" src="../art/sg-chunks.svg" width="600"/></a><figcaption>The warm prompt in the first trial required three chunks with sharing off. With sharing on, the entire new question fit in one small prefill. Timings are the medians across five trials.</figcaption></figure>
+<p>With reuse off, “warm” is just the name of the test. The three pieces are 512, 512 and <strong>8</strong>. With reuse on, the first 1,024 positions can come straight from the tree. The only piece left is that <strong>8</strong>. The early edit and the birds gave no hits. The scheduler needed ten fewer prefill batches overall, two saved on each of five warm visits. Earlier chunks of a request <a href="https://github.com/sgl-project/sglang/blob/48602b700b00aab999a28a1925c8012bec4c604a/python/sglang/srt/managers/scheduler_components/prefill_admission.py#L687-L698">don't count as new cross-request hits</a>.</p>
+<p>The median server wait for the second question fell from about 7.89 seconds to 1.87. I'll take the six seconds. But why is there still time to take a sip of coffee? Eight positions are less than one percent of 1,032.</p>
+<p>Think back to a <a href="attention.html">query head</a>. One fresh query can still have a thousand old keys to read. That's part of the answer on any full-attention model. To understand this particular result we also have to open the backend.</p>
+<h2 id="which-row-does-the-first-new-word-belong-to">Which row does the first new word belong to?<a aria-label="Link to Which row does the first new word belong to?" class="anchor" href="#which-row-does-the-first-new-word-belong-to">#</a></h2>
+<p>Shrink the problem until we can draw it. We've saved four positions. We're adding two. The query for position five should see keys 1 through 5. It mustn't see key 6 yet. The next query should see all six.</p>
+<figure><a href="../art/sg-mask.svg"><img alt="Try the two ways to place the same two queries. Starting the causal triangle at the upper left hides the old context. Aligning its last row with the last key gives five and six visible keys." height="298" loading="lazy" src="../art/sg-mask.svg" width="600"/></a><figcaption>Try the two ways to place the same two queries. Starting the causal triangle at the upper left hides the old context. Aligning its last row with the last key gives five and six visible keys.</figcaption></figure>
+<p>The familiar triangular mask from training works beautifully when row one really is position one. In this example row one of the <strong>new queries</strong> is position five. If we just start a triangle in the upper left corner of a two-by-six grid, the first query gets one key. We've accidentally hidden four positions it needs.</p>
+<p>There are several ways to express the right alignment. <a href="https://github.com/pytorch/pytorch/blob/v2.13.0/torch/nn/attention/bias.py#L309-L376">PyTorch illustrates the upper-left and lower-right masks</a>. For this run, read the <a href="https://github.com/sgl-project/sglang/blob/48602b700b00aab999a28a1925c8012bec4c604a/python/sglang/srt/layers/attention/torch_native_backend.py#L103-L172"><code>torch_native</code> extend routine</a>. “Extend” means we're adding fresh positions to a sequence that may already have a prefix.</p>
+<p>It makes room for a full set of query rows, puts the <strong>actual new queries at the bottom</strong>, gathers the keys and values by their slot numbers and calls scaled dot product attention, or <strong>SDPA</strong>, with causal masking. Then it returns just the bottom rows. The leading query rows in that temporary array are placeholders. Their outputs are discarded. This doesn't require reconstructing all the old queries from the original text.</p>
+<p>Let's catch the routine in the act. The <a href="../code/files/lab/inference-learning-workbook/assets/phase-06/attention_shape.py.html">shape probe</a> gives the real function small, synthetic float32 tensors, two heads of width 16. It records the shapes at the PyTorch call and independently computes the result by allowing each fresh query to read exactly its legal keys.</p>
+<a class="view-code" href="../code/06/15.html" id="example-15">View code <span>Count rows at the PyTorch call</span></a>
+<div class="snippet" id="example-16"><div><span>Offline output</span><a aria-label="Source for this result. Count rows at the PyTorch call" href="../code/06/15.html">Source</a></div><pre tabindex="0"><code>Synthetic CPU float32, SGLang 1.0.1, PyTorch 2.13.0
+prefix  input Q  SDPA Q  SDPA K  SDPA V  returned  max abs error
+     0        8       8       8       8         8       1.19e-07
+  1024        8    1032    1032    1032         8       2.46e-07
+  1032        1    1033    1033    1033         1       7.45e-08
+Counts are rows per head. The trace has no kernel timings.
+</code></pre></div>
+<figure><a href="../art/sg-extend.svg"><img alt="Trace the middle row. Eight fresh queries enter the extension routine. The attention call sees 1,032 rows per head. The caller gets eight back." height="316" loading="lazy" src="../art/sg-extend.svg" width="600"/></a><figcaption>Trace the middle row. Eight fresh queries enter the extension routine. The attention call sees 1,032 rows per head. The caller gets eight back.</figcaption></figure>
+<p>In the middle row the first useful query can see 1,025 keys. The last sees 1,032. The largest difference from the independent calculation was about 0.000000246. The bottom row is an extension by one position. The backend also has a <a href="https://github.com/sgl-project/sglang/blob/48602b700b00aab999a28a1925c8012bec4c604a/python/sglang/srt/layers/attention/torch_native_backend.py#L174-L190">separate decode route</a>.</p>
+<p>So we have a reason to investigate where the time went. The server reported eight fresh positions. The probe saw a much larger operation at an internal boundary. A shape alone won't tell us how much time the kernel spent on any row, how much memory it actually touched or how long the rest of the model took. To assign a fraction of the 1.87 seconds to this call, we'd have to profile the live request.</p>
+<h2 id="would-you-pick-an-engine-by-its-hit-count">Would you pick an engine by its hit count?<a aria-label="Link to Would you pick an engine by its hit count?" class="anchor" href="#would-you-pick-an-engine-by-its-hit-count">#</a></h2>
+<p>For the first half of this comparison we sent the shared inventory and the two different questions to both CPU services. For the second half we deliberately changed the test. We primed the service once and repeated <strong>the entire first question</strong>, all 1,033 positions, with one, two or four clients in flight.</p>
+<p>Before you look at the answers, predict the most reusable positions. Keep one position for the next-token scores. How many complete pages fit in the remaining 1,032 if the page size is one? How many if it's 32?</p>
+<a class="view-code" href="../code/06/17.html" id="example-17">View code <span>Compare page boundaries at three concurrency levels</span></a>
+<div class="snippet" id="example-18"><div><span>Offline output</span><a aria-label="Source for this result. Compare page boundaries at three concurrency levels" href="../code/06/17.html">Source</a></div><pre tabindex="0"><code>Shared document, median client first text in ms
+engine  version   cold  warm  early change  unrelated  warm hits
+SGLang  1.0.1     7868  1873          7728       7693       1024
+vLLM    0.35.0    2609    45          2822       2669       1024
+
+Repeated 1,033-token prompt, median of three trials of eight
+engine  in flight  reused  fresh  first ms  full ms  output tokens/s
+SGLang          1    1032      1      1927     2243             7.14
+SGLang          2    1032      1      3718     4211             7.57
+SGLang          4    1032      1      7338     8225             7.78
+vLLM            1    1024      9        59      567            23.78
+vLLM            2    1024      9       116      742            42.30
+vLLM            4    1024      9       177      981            63.75
+</code></pre></div>
+<p>The shared 1,024 positions include a one-token label, the inventory records and the marker <code>Question:</code>. Both engines can stop there. Repeating the <em>whole</em> first prompt gives us a different answer.</p>
+<figure><a href="../art/sg-pages.svg"><img alt="For this repeat SGLang can reach position 1,032. The vLLM configuration can use 32 complete blocks of 32. Both have to process the last prompt position." height="292" loading="lazy" src="../art/sg-pages.svg" width="600"/></a><figcaption>For this repeat SGLang can reach position 1,032. The vLLM configuration can use 32 complete blocks of 32. Both have to process the last prompt position.</figcaption></figure>
+<p>On SGLang we get <code>1,032 × 1</code>, with one fresh position. In this vLLM run we get <code>32 × 32 = 1,024</code>, with nine fresh. That's the direction we predicted. Now read the first-text times for one client. The service with <strong>more hits</strong> kept this reader waiting longer.</p>
+<p>Were we actually batching? In the <a href="../lab/inference-results/phase06/mac3-online/server.log">SGLang log</a>, find <code>#new-seq: 2, #new-token: 2, #cached-token: 2064</code>. That's two requests sharing a step, each bringing one fresh position and 1,032 hits. The 2,064 counts uses by requests. Two requests can point at the very same slots.</p>
+<p>Here are the limits of that comparison. We checked the tokenizer and prompt-plan fingerprints. Both used the same Qwen snapshot. SGLang ran on an adapted macOS CPU path with PyTorch native attention. vLLM 0.35.0 ran in a Linux CPU container with a different execution backend, a different pool and 32-position blocks. Neither row measures the laptop GPU. We can explain the hit boundaries and describe the waits we observed. We can't use these runs to choose the faster project for another machine.</p>
+<h3 id="the-answer-that-arrived-in-under-a-second">The answer that arrived in under a second<a aria-label="Link to The answer that arrived in under a second" class="anchor" href="#the-answer-that-arrived-in-under-a-second">#</a></h3>
+<p>Look at <a href="../code/files/lab/inference-results/phase06/stream-audit.json.html">one four-client vLLM response</a>. Trial one, third item in the group. The first nonempty text fragment arrived in about 154 ms. It finished in 937 ms.</p>
+<blockquote>
+<p>The answer is "blue". Each record shows that a red box contains three blue</p>
+</blockquote>
+<p>The question asked about <strong>the boxes</strong>. A test that searched for the word “red” anywhere in the answer would pass it. And if I had quoted only the throughput number at the bottom of the last table, you'd never even know to ask.</p>
+<p>Let's give the application a vote. For this exercise I chose a deadline <em>after</em> seeing the runs. The first nonempty text fragment must arrive within two seconds and the full reply within four. We require a complete 16-token stream and grade the first standalone “red” or “blue” in the reply. It's a deliberately narrow rule for this one repeated question.</p>
+<p>We ran three groups of eight at each concurrency, rotating the order of the settings. That's 24 replies per row. The earlier table summarized the three groups using medians. The next table pools the individual replies. Sort 24 times from shortest to longest. Our <strong>p95</strong> is the 23rd value. A couple of slow replies can move it substantially. <strong>Tail</strong> here measures the time left after the client first saw text.</p>
+<a class="view-code" href="../code/06/19.html" id="example-19">View code <span>Grade the color and deadlines for 144 replies</span></a>
+<div class="snippet" id="example-20"><div><span>Offline output</span><a aria-label="Source for this result. Grade the color and deadlines for 144 replies" href="../code/06/19.html">Source</a></div><pre tabindex="0"><code>First text by 2000 ms, full by 4000 ms, red before blue
+24 complete streams per row. First and full p95, median tail in ms.
+engine  clients  first  full  tail  on time  red  both  useful/s
+SGLang        1   2417  2778   286       19   24    19     0.344
+SGLang        2   3872  4370   451        0   24     0     0.000
+SGLang        4   8174  8987   722        0   24     0     0.000
+vLLM          1    131  1070   524       24   24    24     1.555
+vLLM          2    153  2162   589       24   24    24     2.372
+vLLM          4    387  1327   783       24   17    17     2.864
+vLLM at four clients, blue first by trial 3 2 2
+17 useful replies / 5.9357 s = 2.864 requests/s
+</code></pre></div>
+<figure><a href="../art/sg-deadlines.svg"><img alt="Each mark is one reply, grouped by outcome. All 144 streams completed. A slow correct answer and a quick wrong answer fail the exercise for different reasons." height="382" loading="lazy" src="../art/sg-deadlines.svg" width="600"/></a><figcaption>Each mark is one reply, grouped by outcome. All 144 streams completed. A slow correct answer and a quick wrong answer fail the exercise for different reasons.</figcaption></figure>
+<p>For SGLang with two clients the color check passed 24 times. The deadline check passed zero times. For vLLM with four clients all 24 arrived on time, but seven named blue first. Those seven are spread over all three trials. To diagnose the change we'd want to compare the first point where the generated IDs and token scores diverged under controlled scheduling. The archived replies alone can't tell us the cause.</p>
+<p><strong>Goodput</strong> asks how many useful answers arrived per second. Take the 17 that qualified and divide by 5.9357 seconds, the sum of the three group wall times. We get 2.864 useful replies per second. Adding individual request durations would count overlapping time repeatedly. If every answer had to be correct, this same configuration would fail acceptance.</p>
+<h2 id="when-the-next-reader-is-a-program">When the next reader is a program<a aria-label="Link to When the next reader is a program" class="anchor" href="#when-the-next-reader-is-a-program">#</a></h2>
+<p>What if we could stop the model from writing anything the application couldn't read?</p>
+<p>We went back to the SGLang chat endpoint. This time the client asked for only a JSON object with two strings, <code>city</code> and <code>country</code>, for the capital of France and its country. The first plain response was perfectly legible to me. It began with a Markdown fence. The very first character made it unusable to the JSON parser.</p>
+<figure><a href="../art/sg-grammar.svg"><img alt="The same question under three contracts. The parser rejects the Markdown wrapper. A correctly shaped object can still describe the wrong country." height="349" loading="lazy" src="../art/sg-grammar.svg" width="600"/></a><figcaption>The same question under three contracts. The parser rejects the Markdown wrapper. A correctly shaped object can still describe the wrong country.</figcaption></figure>
+<p>In <a href="attention.html">Chapter 3</a> we took scores for the next token and chose from them. Imagine crossing out options that would make it impossible to finish a valid object. After a complete key, the decoder needs to stay on a path that permits a colon and a value. After the opening quote of a string, many tokens might still be legal. What is allowed changes at every step.</p>
+<p>That's the idea behind <strong>constrained decoding</strong> here. The <a href="https://github.com/sgl-project/sglang/blob/48602b700b00aab999a28a1925c8012bec4c604a/python/sglang/srt/entrypoints/openai/protocol.py#L1421-L1432">chat request supplies a schema</a>. The <a href="https://github.com/sgl-project/sglang/blob/48602b700b00aab999a28a1925c8012bec4c604a/python/sglang/srt/constrained/grammar_manager.py#L235-L248">grammar manager</a> and <a href="https://github.com/sgl-project/sglang/blob/48602b700b00aab999a28a1925c8012bec4c604a/python/sglang/srt/constrained/llguidance_backend.py#L169-L207">llguidance backend</a> turn that constraint into a mask on the choices. A generation limit can still interrupt an unfinished object. We always parse the raw reply.</p>
+<a class="view-code" href="../code/06/21.html" id="example-21">View code <span>Parse the three contracts and check the facts</span></a>
+<div class="snippet" id="example-22"><div><span>Offline output</span><a aria-label="Source for this result. Parse the three contracts and check the facts" href="../code/06/21.html">Source</a></div><pre tabindex="0"><code>Initial chat run, raw replies
+mode     valid  correct  structured counter increase
+plain       0/3      0/3                            0
+schema      3/3      3/3                            3
+
+First timing run, six pairs, medians in ms
+mode     valid  correct  output tokens  server TTFT  client total
+plain       0/6      0/6             21          586          1257
+schema      6/6      6/6             17          598          1214
+Forced values Rome, Italy passed the schema and failed the answer check.
+
+Fresh environment, six pairs, medians in ms
+mode     valid  correct  output tokens  server TTFT  client total
+plain       0/6      0/6             21          460           861
+schema      6/6      6/6             17          452           786
+Forced values Rome, Italy passed the schema and failed the answer check.
+</code></pre></div>
+<p>The initial plain and constrained replies came from the larger service. For the separate timing test we warmed both modes, alternated which came first, and reset the prefix cache before each call. Every plain reply contained the right values inside Markdown. The program graded the raw string, which explains the zero in the “correct” column.</p>
+<p>I ran the timing test again in a fresh environment. The parsing result held up. The direction of the first-token difference <strong>reversed</strong>. In the first run the schema's median first token came about 12 ms later. In the repeat it came about 7 ms earlier, using the <a href="../code/files/examples/sglang/schema-repeat/summary.json.html">unrounded medians</a>. Across both runs the constrained replies used 17 tokens each. The plain ones used 21. I'd use the schema for the parser. I'd want many more pairs and a closer look at the output lengths before claiming a speed advantage.</p>
+<p>For the last call I wrote a bad contract on purpose. The only permitted city was Rome. The only country was Italy. Read <a href="../code/files/lab/inference-results/phase06/schema/events.jsonl.html">the last response</a>. The model did exactly what the interface required and gave the wrong answer to the question.</p>
+<p><a href="https://arxiv.org/html/2607.18261v1">OrderBench</a> takes this a step further with restaurant orders. Suppose someone asks for two bowls and only one should have avocado. In one reported case the model produced a single order line with quantity two and avocado on both. The order format allowed it. Checking that the order parses is useful. Checking who gets the avocado is a different test.</p>
+<p>We started by asking what SGLang remembers. We've ended up with three checks I now keep together. <strong>What did the index find? What did the model actually compute? Did the result help the person who asked?</strong> None of those measurements can stand in for the other two.</p>
+<h2 id="run-the-experiments-yourself">Run the experiments yourself<a aria-label="Link to Run the experiments yourself" class="anchor" href="#run-the-experiments-yourself">#</a></h2>
+<h3 id="pick-one-prediction-to-test">Pick one prediction to test<a aria-label="Link to Pick one prediction to test" class="anchor" href="#pick-one-prediction-to-test">#</a></h3>
+<p>The fastest place to start is the <a href="#change-a-question-in-the-past">65 and 66 experiment</a>. Open <strong>View code</strong> there, copy the command and run it in the unpacked folder. Open <code>cuts.json</code> beside it. Under <code>trials</code> find <code>length</code> 66. Follow <code>calls</code> to C, then B. Compare the <code>leaves</code> that left during C with the hit count when B came back. The <code>control</code> section holds the counts from the run without the observer. The two sets of readings agree across 52 calls each. There's also a <a href="../labs/sglang.html">longer workbook</a> with the original experiments.</p>
+<p>For a live test, start in the unpacked book folder. The next steps reproduce the Apple Silicon CPU route used here. You'll need Git, <code>uv</code>, Python 3.12, network access for setup and room for the checkout, packages and roughly a gigabyte of weights. Use one terminal and stop if a step fails. The second engine is optional and uses Docker. On another platform use the <a href="https://docs.sglang.io/docs/get-started/install">upstream installation guide</a> in a separate environment. The local patch and the observer target this exact checkout.</p>
+<h3 id="put-the-experiment-in-its-own-directory">Put the experiment in its own directory<a aria-label="Link to Put the experiment in its own directory" class="anchor" href="#put-the-experiment-in-its-own-directory">#</a></h3>
+<p>First pin the source. Keep the printed directory so you can get back to your results. Check that the printed revision matches the 40 characters in the last command before applying any local changes.</p>
+<a class="view-code" href="../code/06/23.html" id="example-23">View code <span>Check out SGLang 1.0.1 in a new directory</span></a>
+<p>Now we can go straight to the code behind C's visit. In order, find where the last prompt position is left out, where a lookup can split an edge, where the engine calculates its shortage and where a newly eligible parent enters the heap. For the last two files open two windows side by side.</p>
+<a class="view-code" href="../code/06/24.html" id="example-24">View code <span>Follow the four source locations in the checkout</span></a>
+<p>Install the <a href="https://github.com/sgl-project/sglang/blob/v1.0.1/python/pyproject_other.toml#L234-L242">Apple dependencies for this revision</a> in a new environment. We use the Python tree, disable optional Rust extension builds and apply the single-CPU adaptation only to this disposable checkout. The final Git check should print nothing. It checks the two tree implementations, the full-attention component and the native attention math.</p>
+<a class="view-code" href="../code/06/25.html" id="example-25">View code <span>Create the Apple Silicon CPU environment</span></a>
+<p>These first two checks need no model. Look for the return of slots 106 and 107, then find the row with eight fresh inputs and 1,032 query rows. Keep the CPU settings in this terminal for the remaining steps.</p>
+<a class="view-code" href="../code/06/26.html" id="example-26">View code <span>Inspect the tree and the attention routine without weights</span></a>
+<h3 id="bring-back-qwen">Bring back Qwen<a aria-label="Link to Bring back Qwen" class="anchor" href="#bring-back-qwen">#</a></h3>
+<p>If you kept the full CPU snapshot from Chapter 5, use <code>export PHASE6_MODEL="/absolute/path/to/qwen05"</code> with your actual directory and skip the download. Exporting it matters because the comparison client reads the environment. The <a href="https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/tree/7ae557604adf67be50417f59c2c2f167def9a775">snapshot</a> has a single <code>model.safetensors</code>. The four-bit MLX download from Chapter 4 uses a different representation.</p>
+<a class="view-code" href="../code/06/27.html" id="example-27">View code <span>Download the pinned CPU checkpoint</span></a>
+<p>Check the weights, then let the tokenizer supply the inventory IDs for the tree. Expect 21 probes in each of three configurations. The offline call that follows is the first one here to load weights and generate text.</p>
+<a class="view-code" href="../code/06/28.html" id="example-28">View code <span>Check Qwen, replay the inventory and generate offline</span></a>
+<h3 id="make-the-server-run-out-of-room">Make the server run out of room<a aria-label="Link to Make the server run out of room" class="anchor" href="#make-the-server-run-out-of-room">#</a></h3>
+<p>Each test below launches its own short-lived service on loopback, checks its identity and stops the child it started. The pressure and schema tests clear their own isolated caches. Keep the ports free. Use a new output directory when repeating a test. For a startup error, open <code>server.log</code> in the affected run directory. On this Mac the offline worker warned about semaphore cleanup and stopped servers could log <code>KeyboardInterrupt</code> on shutdown. Check the driver exit status, completed output file and port release separately. A traceback before the counts finish needs investigation.</p>
+<p>First run the original 28 calls on ports 18024 and 18025 in succession. Find the first prefill with 95 hits. Compare the selection just above it with the next selection.</p>
+<a class="view-code" href="../code/06/29.html" id="example-29">View code <span>Run the pressure tests at 256 and 512 slots</span></a>
+<p>Now run the short visits and the two investigators. The driver starts the ordinary service and then the observed one on port 18264. Each completes 52 calls. Look for the sequence <code>30 + 1 + 65</code> and the shared report's 64 hits. The offline commands can read your own <code>cuts.json</code> afterward.</p>
+<a class="view-code" href="../code/06/30.html" id="example-30">View code <span>Trace the live component and compare against the control</span></a>
+<h3 id="compare-the-two-clocks">Compare the two clocks<a aria-label="Link to Compare the two clocks" class="anchor" href="#compare-the-two-clocks">#</a></h3>
+<p>This is the longer run. The online driver waits for health, verifies the service settings, asks the queue question and collects the inventory, stream and schema trials. The control runs just the opening checks and prefix tests. Both use 18017 in succession. The trace reader aligns the 21 sequential inventory requests with the server log. Check the hit counts and the number of batches before comparing times.</p>
+<a class="view-code" href="../code/06/31.html" id="example-31">View code <span>Collect the online and control traces</span></a>
+<p>The separate grammar experiment uses port 18026. Check the last line even if all six constrained answers passed. That final control is deliberately graded wrong.</p>
+<a class="view-code" href="../code/06/32.html" id="example-32">View code <span>Time the grammar and run the wrong-answer control</span></a>
+<h3 id="optional-second-engine">Optional second engine<a aria-label="Link to Optional second engine" class="anchor" href="#optional-second-engine">#</a></h3>
+<p>For a new comparison use the Chapter 5 Linux CPU container. It needs Docker, a platform supported by the image and at least 7 GiB available to the container. In a <strong>second terminal</strong> in the unpacked folder, set <code>CPU_MODEL</code> to the absolute folder printed by <code>echo "$PHASE6_MODEL"</code> in the first terminal. The command prompts for that path. Leave the container running until the comparison finishes.</p>
+<a class="view-code" href="../code/06/33.html" id="example-33">View code <span>Start the optional vLLM container in a second terminal</span></a>
+<p>Back in the <strong>first terminal</strong>, wait for the service on 18010 to be ready. The client sends the same plan using <code>PHASE6_MODEL</code> for tokenization. This time the output comes from your new results folder. When the audit finishes, use Control-C in the second terminal to stop the container.</p>
+<a class="view-code" href="../code/06/34.html" id="example-34">View code <span>Run the same workload and grade both engines</span></a>
+<h2 id="the-first-word-we-havent-seen">The first word we haven't seen<a aria-label="Link to The first word we haven't seen" class="anchor" href="#the-first-word-we-havent-seen">#</a></h2>
+<p>We spent a chapter figuring out when it's safe to skip work at the beginning of a request. What happens at the other end?</p>
+<p>Imagine the answer starts “The red fox jumps over”. You've just seen that sentence in the prompt. You'd probably bet on “the brown dog”. The model hasn't picked those words yet. Could we let a cheaper method write them in pencil, then ask the model to check all three together?</p>
+<p>In <a href="speculative-decoding.html">Chapter 7</a> we'll try <strong>speculative decoding</strong>. Watch for a comma in an explanation of a hash table. We saved a call to the model. We still kept the reader waiting longer.</p>
+</div><section class="related"><h2>Keep exploring</h2><p><a href="../labs/sglang.html">Trace a radix cache</a> <span class="arrow" aria-hidden="true">→</span></p><p><a href="../notes/atlas.html">A visual index of one request</a> <span class="arrow" aria-hidden="true">→</span></p><p><a href="../notes/benchmarks.html">One benchmark, three winners</a> <span class="arrow" aria-hidden="true">→</span></p><p><a href="../notes/disaggregation.html">The price of moving a prompt</a> <span class="arrow" aria-hidden="true">→</span></p><p><a href="../notes/reading.html">Where to look when the diagram ends</a> <span class="arrow" aria-hidden="true">→</span></p></section>
     <div class="feedback"><a href="https://github.com/sharanharsoor/inside-inference/blob/main/chapters/06.md">Read the Markdown ↗</a><a href="https://github.com/sharanharsoor/inside-inference/edit/main/chapters/06.md">Suggest an edit ↗</a></div>
     <nav class="pagepair" aria-label="Continue reading"><a href="kv-cache.html"><small>← Previous</small>What survives when a reader leaves?</a><a href="speculative-decoding.html"><small>Next →</small>When guessing costs more than thinking</a></nav></article></main>
 <footer class="wide"><a class="brand" href="../index.html"><img width="32" height="32" alt="" src="../theme/mark.svg">Inside Inference</a><span>Written by <a href="https://github.com/sharanharsoor">Sharan Harsoor</a></span><a href="https://github.com/sharanharsoor/inside-inference/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="#main">Back to top ↑</a></footer>
