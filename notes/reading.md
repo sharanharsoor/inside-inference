@@ -2,6 +2,25 @@
 
 You have a trace, a question and a source tree containing thousands of files. Pick the smallest observation you can explain on paper. Then look for the line of code that would have to change to make your prediction wrong.
 
+## Which paper goes with each chapter?
+
+Open the chapter in one tab and the source in another. Start with the question in the middle. Try answering it from the drawing before you read the authors' explanation.
+
+| Chapter | What to look for | Open the source |
+| --- | --- | --- |
+| [0 · The gateway](../chapters/00.md#follow-the-question-with-your-finger) | Can the router act on a reply? | [vLLM Semantic Router, Figure 21](https://arxiv.org/html/2603.04444v4#S12.F21) |
+| [1 · Conversation history](../chapters/01.md#ask-a-new-question-about-a) | Where does a short ID turn back into messages? | [Semantic Router, section 13.3](https://arxiv.org/html/2603.04444v4#S13.SS3) |
+| [2 · Choosing a model](../chapters/02.md#give-the-mailroom-two-doors) | What sits between a signal and an endpoint? | [Semantic Router, section 12.2](https://arxiv.org/html/2603.04444v4#S12.SS2) |
+| [3 · Attention](../chapters/03.md#what-the-model-writes-in-the-margin) | Where do the old keys and values enter the next step? | [Transformer, equation 1](https://arxiv.org/pdf/1706.03762#page=4) · [Incremental attention](https://arxiv.org/pdf/1911.02150#page=4) · [GQA](https://aclanthology.org/2023.emnlp-main.298/) |
+| [4 · Serving requests](../chapters/04.md#leave-the-first-reader-at-the-counter) | When can a second reader join? What might keep them waiting? | [Orca](https://www.usenix.org/conference/osdi22/presentation/yu) · [vLLM, section 3](https://arxiv.org/html/2309.06180v1#S3) |
+| [5 · KV blocks](../chapters/05.md#where-is-block-five) | Where does the eighth token land? | [PagedAttention, Figure 6](https://arxiv.org/html/2309.06180v1#S4.F6) |
+| [6 · Sharing a prefix](../chapters/06.md#a-lookup-that-changes-the-answer-to-a-later-question) | Which branch survives eviction? | [SGLang, Figure 3](https://arxiv.org/html/2312.07104v2#S3.F3) |
+| [7 · Speculation](../chapters/07.md#what-if-the-reader-wants-variety) | What happens to the probability of a rejected guess? | [Leviathan et al.](https://proceedings.mlr.press/v202/leviathan23a.html) · [Chen et al.](https://arxiv.org/abs/2302.01318) |
+| [8 · Replicas](../chapters/08.md#two-copies-of-the-same-tutor) | Which scheduler chooses a server? | [llm-d founding proposal](https://llm-d.ai/docs/0.7/proposals/llm-d) · [Current architecture](https://llm-d.ai/docs/architecture) |
+| [9 · The complete path](../chapters/09.md#who-answered-blue) | Which two decisions sent the question to one engine? | [Workload, Router, Pool](https://arxiv.org/abs/2603.21354) |
+
+The [Semantic Router project](https://vllm-sr.ai/publications/) also hosts a [PDF reader for its technical report](https://vllm-sr.ai/white-paper/). The section links above use revision 4 on arXiv. A paper explains a design. To see which parts ran in our experiments, follow the versioned code and the measurements beside each example.
+
 ## I have an HTTP response. Who produced it?
 
 Begin with the [diagram of the application, proxy, router and storage](../lab/inference-learning-workbook/assets/images/architecture-with-storage.svg). Cover the bottom half. Can a health check travel through the picture without going anywhere near a model?

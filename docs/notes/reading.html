@@ -10,8 +10,72 @@
 <div class="actions"><button data-search title="Search (⌘ K or Ctrl K)" aria-label="Search articles and labs" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg></button><a href="https://github.com/sharanharsoor/inside-inference" aria-label="GitHub repository" title="GitHub"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.45 11.45 0 0 0-3.62 22.31c.57.1.78-.25.78-.55v-2.12c-3.19.69-3.86-1.34-3.86-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.25.73-1.54-2.54-.28-5.22-1.27-5.22-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.15 1.17a11.2 11.2 0 0 1 5.73 0c2.18-1.48 3.14-1.17 3.14-1.17.63 1.58.24 2.74.12 3.03.73.8 1.18 1.82 1.18 3.07 0 4.4-2.68 5.37-5.23 5.65.41.35.78 1.06.78 2.14v3.11c0 .3.2.66.79.55A11.45 11.45 0 0 0 12 .8Z"/></svg></a></div></header>
 <main id="main"><article class="reading">
     <header class="intro"><div class="eyebrow">Field note</div><h1>Where to look when the diagram ends</h1><div class="lede"><p>You have a trace, a question and a source tree containing thousands of files. Pick the smallest observation you can explain on paper. Then look for the line of code that would have to change to make your prediction wrong.</p></div>
-    <div class="by">Sharan Harsoor &nbsp; · &nbsp; 11 min read</div><details class="toc"><summary>In this article</summary><a href="#i-have-an-http-response-who-produced-it">I have an HTTP response. Who produced it?</a><a href="#i-want-to-understand-model-routing">I want to understand model routing</a><a href="#follow-another-branch">Follow another branch</a><a href="#i-need-to-see-the-numbers-move">I need to see the numbers move</a><a href="#can-i-use-the-same-calculation-for-another-model">Can I use the same calculation for another model?</a><a href="#i-want-to-follow-a-running-engine">I want to follow a running engine</a><a href="#which-branch-would-you-keep">Which branch would you keep?</a><a href="#can-i-reuse-the-first-half-of-this-page">Can I reuse the first half of this page?</a><a href="#my-decoder-is-getting-faster-what-stayed-the-same">My decoder is getting faster. What stayed the same?</a><a href="#should-we-buy-another-replica">Should we buy another replica?</a><a href="#i-found-a-difference-does-it-deserve-a-pull-request">I found a difference. Does it deserve a pull request?</a></details></header>
+    <div class="by">Sharan Harsoor &nbsp; · &nbsp; 12 min read</div><details class="toc"><summary>In this article</summary><a href="#which-paper-goes-with-each-chapter">Which paper goes with each chapter?</a><a href="#i-have-an-http-response-who-produced-it">I have an HTTP response. Who produced it?</a><a href="#i-want-to-understand-model-routing">I want to understand model routing</a><a href="#follow-another-branch">Follow another branch</a><a href="#i-need-to-see-the-numbers-move">I need to see the numbers move</a><a href="#can-i-use-the-same-calculation-for-another-model">Can I use the same calculation for another model?</a><a href="#i-want-to-follow-a-running-engine">I want to follow a running engine</a><a href="#which-branch-would-you-keep">Which branch would you keep?</a><a href="#can-i-reuse-the-first-half-of-this-page">Can I reuse the first half of this page?</a><a href="#my-decoder-is-getting-faster-what-stayed-the-same">My decoder is getting faster. What stayed the same?</a><a href="#should-we-buy-another-replica">Should we buy another replica?</a><a href="#i-found-a-difference-does-it-deserve-a-pull-request">I found a difference. Does it deserve a pull request?</a></details></header>
     <div class="prose">
+<h2 id="which-paper-goes-with-each-chapter">Which paper goes with each chapter?<a aria-label="Link to Which paper goes with each chapter?" class="anchor" href="#which-paper-goes-with-each-chapter">#</a></h2>
+<p>Open the chapter in one tab and the source in another. Start with the question in the middle. Try answering it from the drawing before you read the authors' explanation.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Chapter</th>
+<th>What to look for</th>
+<th>Open the source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../chapters/the-request.html#follow-the-question-with-your-finger">0 · The gateway</a></td>
+<td>Can the router act on a reply?</td>
+<td><a href="https://arxiv.org/html/2603.04444v4#S12.F21">vLLM Semantic Router, Figure 21</a></td>
+</tr>
+<tr>
+<td><a href="../chapters/semantic-router.html#ask-a-new-question-about-a">1 · Conversation history</a></td>
+<td>Where does a short ID turn back into messages?</td>
+<td><a href="https://arxiv.org/html/2603.04444v4#S13.SS3">Semantic Router, section 13.3</a></td>
+</tr>
+<tr>
+<td><a href="../chapters/model-selection.html#give-the-mailroom-two-doors">2 · Choosing a model</a></td>
+<td>What sits between a signal and an endpoint?</td>
+<td><a href="https://arxiv.org/html/2603.04444v4#S12.SS2">Semantic Router, section 12.2</a></td>
+</tr>
+<tr>
+<td><a href="../chapters/attention.html#what-the-model-writes-in-the-margin">3 · Attention</a></td>
+<td>Where do the old keys and values enter the next step?</td>
+<td><a href="https://arxiv.org/pdf/1706.03762#page=4">Transformer, equation 1</a> · <a href="https://arxiv.org/pdf/1911.02150#page=4">Incremental attention</a> · <a href="https://aclanthology.org/2023.emnlp-main.298/">GQA</a></td>
+</tr>
+<tr>
+<td><a href="../chapters/vllm.html#leave-the-first-reader-at-the-counter">4 · Serving requests</a></td>
+<td>When can a second reader join? What might keep them waiting?</td>
+<td><a href="https://www.usenix.org/conference/osdi22/presentation/yu">Orca</a> · <a href="https://arxiv.org/html/2309.06180v1#S3">vLLM, section 3</a></td>
+</tr>
+<tr>
+<td><a href="../chapters/kv-cache.html#where-is-block-five">5 · KV blocks</a></td>
+<td>Where does the eighth token land?</td>
+<td><a href="https://arxiv.org/html/2309.06180v1#S4.F6">PagedAttention, Figure 6</a></td>
+</tr>
+<tr>
+<td><a href="../chapters/sglang.html#a-lookup-that-changes-the-answer-to-a-later-question">6 · Sharing a prefix</a></td>
+<td>Which branch survives eviction?</td>
+<td><a href="https://arxiv.org/html/2312.07104v2#S3.F3">SGLang, Figure 3</a></td>
+</tr>
+<tr>
+<td><a href="../chapters/speculative-decoding.html#what-if-the-reader-wants-variety">7 · Speculation</a></td>
+<td>What happens to the probability of a rejected guess?</td>
+<td><a href="https://proceedings.mlr.press/v202/leviathan23a.html">Leviathan et al.</a> · <a href="https://arxiv.org/abs/2302.01318">Chen et al.</a></td>
+</tr>
+<tr>
+<td><a href="../chapters/llm-d.html#two-copies-of-the-same-tutor">8 · Replicas</a></td>
+<td>Which scheduler chooses a server?</td>
+<td><a href="https://llm-d.ai/docs/0.7/proposals/llm-d">llm-d founding proposal</a> · <a href="https://llm-d.ai/docs/architecture">Current architecture</a></td>
+</tr>
+<tr>
+<td><a href="../chapters/integration.html#who-answered-blue">9 · The complete path</a></td>
+<td>Which two decisions sent the question to one engine?</td>
+<td><a href="https://arxiv.org/abs/2603.21354">Workload, Router, Pool</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>The <a href="https://vllm-sr.ai/publications/">Semantic Router project</a> also hosts a <a href="https://vllm-sr.ai/white-paper/">PDF reader for its technical report</a>. The section links above use revision 4 on arXiv. A paper explains a design. To see which parts ran in our experiments, follow the versioned code and the measurements beside each example.</p>
 <h2 id="i-have-an-http-response-who-produced-it">I have an HTTP response. Who produced it?<a aria-label="Link to I have an HTTP response. Who produced it?" class="anchor" href="#i-have-an-http-response-who-produced-it">#</a></h2>
 <p>Begin with the <a href="../lab/inference-learning-workbook/assets/images/architecture-with-storage.svg">diagram of the application, proxy, router and storage</a>. Cover the bottom half. Can a health check travel through the picture without going anywhere near a model?</p>
 <p>Open the <a href="https://www.envoyproxy.io/docs/envoy/latest/configuration/http/http_filters/ext_proc_filter.html">Envoy external processing manual</a> beside <a href="../lab/inference-learning-workbook/assets/images/request-sequence.svg">the request sequence</a>. Mark callbacks where a processor can see the returning response. This extra walk back is the missing piece in <a href="pools.html">two apparently contradictory 502s</a>. A model can answer and the client can still get an error.</p>
