@@ -60,7 +60,8 @@ INSERTIONS = {
     6: ((18, 2),),
     7: ((30, 2),),
     8: ((28, 2),),
-    9: ((22, 6), (26, 1)),
+    # Keep the stream command and its output between the existing 22b and 22c.
+    9: ((22, ("a", "b", "b1", "b2", "c", "d", "e", "f")), (26, 2)),
     "labs/vllm.html": ((2, 1),),
     "labs/llm-d.html": ((24, 1),),
 }
@@ -68,12 +69,17 @@ INSERTIONS = {
 
 def example_id(section, position):
     """Turn the reading position into a stable link, such as 14, 14a or 15."""
-    for after, count in INSERTIONS.get(section, ()):
+    for after, additions in INSERTIONS.get(section, ()):
         if position <= after:
             break
-        if position <= after + count:
-            return f"{after:02}{chr(96 + position - after)}"
-        position -= count
+        suffixes = (
+            "abcdefghijklmnopqrstuvwxyz"[:additions]
+            if isinstance(additions, int)
+            else additions
+        )
+        if position <= after + len(suffixes):
+            return f"{after:02}{suffixes[position - after - 1]}"
+        position -= len(suffixes)
     return f"{position:02}"
 
 

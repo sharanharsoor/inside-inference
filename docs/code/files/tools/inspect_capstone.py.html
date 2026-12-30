@@ -495,6 +495,13 @@ def usage():
         print(f"{name:&lt;24} {d:&gt;7}   {c:&gt;6}   {'yes' if complete else 'no'}")
 
 
+def endings():
+    """Read the five different cuts recorded by the Python SSE decoder."""
+    from stream_endings import replay
+
+    replay()
+
+
 def totals():
     """Identify the stage of rejection in the stored Go probe output."""
     log = (EXTRA / "usage/totals.txt").read_text(encoding="utf-8").splitlines()
@@ -580,6 +587,7 @@ def main():
         fields,
         fixtures,
         usage,
+        endings,
         totals,
         contract,
     )
@@ -597,7 +605,7 @@ def main():
 if __name__ == "__main__":
     main()
 </code></pre></div>
-            <h2 id="uses">Where this file is used</h2><ul><li><a href="../../09/01.html">Compare two chats with the management reply</a></li><li><a href="../../09/03.html">Pair the decision and the error by request ID</a></li><li><a href="../../09/05.html">Follow the adapter through nine routed calls</a></li><li><a href="../../09/07.html">Read the two decisions behind Blue</a></li><li><a href="../../09/09.html">Count completed requests between four snapshots</a></li><li><a href="../../09/11.html">Match both proxies to the same request</a></li><li><a href="../../09/13.html">Compare the two independent launches</a></li><li><a href="../../09/15.html">Locate the last completed hop in the outage</a></li><li><a href="../../09/17.html">Compare six inputs across two revisions</a></li><li><a href="../../09/19.html">Check which fields reach the caller under three policies</a></li><li><a href="../../09/21.html">Read the reply and streaming test results</a></li><li><a href="../../09/22a.html">Read the same event two ways</a></li><li><a href="../../09/22c.html">Check how a reply accounts for every token</a></li><li><a href="../../09/22e.html">Test three deliberate changes to the reply</a></li></ul><p><a href="../../../inside-inference-code.zip">Download all chapters’ code and data (ZIP)</a></p></article></main>
+            <h2 id="uses">Where this file is used</h2><ul><li><a href="../../09/01.html">Compare two chats with the management reply</a></li><li><a href="../../09/03.html">Pair the decision and the error by request ID</a></li><li><a href="../../09/05.html">Follow the adapter through nine routed calls</a></li><li><a href="../../09/07.html">Read the two decisions behind Blue</a></li><li><a href="../../09/09.html">Count completed requests between four snapshots</a></li><li><a href="../../09/11.html">Match both proxies to the same request</a></li><li><a href="../../09/13.html">Compare the two independent launches</a></li><li><a href="../../09/15.html">Locate the last completed hop in the outage</a></li><li><a href="../../09/17.html">Compare six inputs across two revisions</a></li><li><a href="../../09/19.html">Check which fields reach the caller under three policies</a></li><li><a href="../../09/21.html">Read the reply and streaming test results</a></li><li><a href="../../09/22a.html">Read the same event two ways</a></li><li><a href="../../09/22b1.html">Cut one stream at five different places</a></li><li><a href="../../09/22c.html">Check how a reply accounts for every token</a></li><li><a href="../../09/22e.html">Test three deliberate changes to the reply</a></li></ul><p><a href="../../../inside-inference-code.zip">Download all chapters’ code and data (ZIP)</a></p></article></main>
 <footer class="wide"><a class="brand" href="../../../index.html"><img width="32" height="32" alt="" src="../../../theme/mark.svg">Inside Inference</a><span>Written by <a href="https://github.com/sharanharsoor">Sharan Harsoor</a></span><a href="https://github.com/sharanharsoor/inside-inference/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="#main">Back to top ↑</a></footer>
 <dialog aria-label="Search"><form method="dialog"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg><input type="search" placeholder="Search chapters, notes and labs" aria-label="Search chapters, notes and labs" autocomplete="off"><button aria-label="Close search">Esc</button></form><div id="matches" aria-live="polite"></div></dialog>
 </body></html>

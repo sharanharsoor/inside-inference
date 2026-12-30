@@ -484,6 +484,13 @@ def usage():
         print(f"{name:<24} {d:>7}   {c:>6}   {'yes' if complete else 'no'}")
 
 
+def endings():
+    """Read the five different cuts recorded by the Python SSE decoder."""
+    from stream_endings import replay
+
+    replay()
+
+
 def totals():
     """Identify the stage of rejection in the stored Go probe output."""
     log = (EXTRA / "usage/totals.txt").read_text(encoding="utf-8").splitlines()
@@ -569,6 +576,7 @@ def main():
         fields,
         fixtures,
         usage,
+        endings,
         totals,
         contract,
     )

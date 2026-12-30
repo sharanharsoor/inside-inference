@@ -26,6 +26,32 @@ def load(folder, name):
     return json.loads((folder / (name + ".json")).read_text())
 
 
+def breakpoint_figure(out):
+    p = Plate(
+        358,
+        "Which part of a review can travel to the next job?",
+        "The same two pieces of text appear in both rows. Move the save point "
+        "ahead of the folder and date to keep a shared prefix.",
+    )
+    p.label(24, 33, "TWO CODE REVIEWS")
+    p.label(574, 33, "SCHEMATIC", SOFT, "end")
+    p.rule(50)
+    for y, color, x, label, detail in (
+        (91, RUST, 559, "Save after the folder", "A different folder changes the saved prefix."),
+        (235, TEAL, 328, "Save before the folder", "Both jobs can use the same opening."),
+    ):
+        p.label(24, y - 12, label.upper(), color)
+        p.rect(24, y, 299, 53, MINT, TEAL)
+        p.rect(333, y, 221, 53, GOLD, RULE)
+        p.text(174, y + 34, "Tools + instructions", 21, INK, bold=True)
+        p.text(443, y + 34, "Folder + date", 21, INK)
+        p.path(f"M{x} {y - 8} v69", color, 3)
+        p.circle(x, y - 8, 5, color)
+        p.text(24, y + 90, detail, 20, INK, "start")
+    p.rule(197)
+    p.write(out, "kv-breakpoint")
+
+
 def opening(out):
     p = Plate(
         342,
@@ -529,6 +555,7 @@ def draw_kv_figures(folder):
         opening,
         geometry,
         prefix,
+        breakpoint_figure,
         shelf,
         inventory,
         birds,

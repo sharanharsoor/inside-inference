@@ -122,9 +122,11 @@ Use the first column to find the explanation. Use the second when you want the d
 | [Which edits fooled the cache?](../chapters/02.md#was-the-word-not-enough) | [Three stamps](../art/billing-stamps.svg) | [Routing](../tools/routing_figures.py) |
 | [Do later tokens arrive faster?](../chapters/03.md#does-the-thirtieth-token-come-any-faster) | [Two windows of five](../art/token-edges.svg) | [Tokens](../tools/token_figures.py) |
 | [What did the median hide?](../chapters/04.md#the-student-the-median-missed) | [Eight waits](../art/engine-waits.svg) | [Engine](../tools/engine_figures.py) |
+| [Where should a reviewer save the prefix?](../chapters/05.md#what-changed-between-two-code-reviews) | [Move the breakpoint](../art/kv-breakpoint.svg) | [KV memory](../tools/kv_figures.py) |
 | [Can a block be present and unusable?](../chapters/05.md) | [Two stranded blocks](../art/kv-shelf.svg) | [KV memory](../tools/kv_figures.py) |
 | [Is batching the same as overlap?](../chapters/06.md#can-two-readers-share-a-step-with-overlap-turned-off) | [Two timelines](../art/sg-batching.svg) | [SGLang](../tools/sglang_figures.py) |
 | [Who gets the question?](../chapters/07.md#who-gets-a-token-and-who-gets-the-question) | [Tokens and experts](../art/draft-experts.svg) | [Execution](../tools/draft_figures.py) |
+| [Where did the wait go?](benchmarks.md#did-the-queue-get-shorter-or-move) | [Two queues on one clock](../art/dist-admission.svg) | [Distribution](../tools/distributed_figures.py) |
 | [Did discovery reach the picker?](../chapters/08.md#did-the-picker-see-the-new-pod) | [Two separate runs](../art/dist-proof.svg) | [Distribution](../tools/distributed_figures.py) |
 | [Where did five tokens go?](../chapters/09.md#who-counted-the-last-five-tokens) | [Two readers](../art/end-event.svg) and [two totals](../art/end-totals.svg) | [Return path](../tools/capstone_figures.py) |
 

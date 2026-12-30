@@ -493,7 +493,43 @@ def proof(folder):
     p.write(folder, "dist-proof")
 
 
+def admission(folder):
+    # Published stage means from the vLLM-Router AgentX Full replay.
+    # https://vllm.ai/blog/2026-12-28-vllm-router-agent-aware-scheduling
+    # The authors summed unrounded estimates on slightly different populations.
+    previous, gate, engine, combined = 19.58, 5.63, 8.52, 14.14
+    p = Plate(
+        328,
+        "Where did eleven seconds go?",
+        "The new engine queue is shorter, but requests also wait at the gateway. "
+        "Each bar shows mean time spent waiting, excluding model execution.",
+    )
+    p.label(24, 33, "AGENTX FULL")
+    p.label(576, 33, "MEAN QUEUE TIME", SOFT, "end")
+    p.rule(49)
+    x, scale = 24, 28
+    end = x + previous * scale
+    join = x + gate * scale
+    finish = x + combined * scale
+    p.label(x, 79, "vLLM-Router 0.1.15")
+    p.rect(x, 91, end - x, 56, MINT, TEAL)
+    p.text((x + end) / 2, 126, f"Engine   {previous:.2f} s", 21, INK, bold=True)
+    p.path(f"M{end} 147 V247", SOFT, 1.5, "4 5")
+    p.label(x, 179, "EXPERIMENTAL BUILD")
+    p.rect(x, 191, join - x, 56, ROSE, RUST)
+    p.rect(join, 191, finish - join, 56, MINT, TEAL)
+    p.text((x + join) / 2, 214, "Gateway", 17, RUST, bold=True)
+    p.text((x + join) / 2, 236, f"{gate:.2f} s", 18, INK)
+    p.text((join + finish) / 2, 226, f"Engine   {engine:.2f} s", 20, INK, bold=True)
+    p.text((finish + end) / 2, 214, "Reduction", 17, SOFT)
+    p.text((finish + end) / 2, 236, f"≈ {previous - combined:.2f} s", 19, INK)
+    p.path(f"M{x} 256 v8 H{finish} v-8", INK, 1.5)
+    p.text((x + finish) / 2, 294, f"Combined estimate   {combined:.2f} s", 20, INK, bold=True)
+    p.write(folder, "dist-admission")
+
+
 def draw_distributed_figures(folder):
+    admission(folder)
     proof(folder)
     tutors(folder)
     path_and_memory(folder)

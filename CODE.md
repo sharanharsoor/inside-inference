@@ -52,7 +52,9 @@ python3 -B tools/inspect_distributed.py all
 python3 -B tools/inspect_capstone.py all
 ```
 
-For a smaller check, try `python3 -B tools/inspect_draft.py experts`, `python3 -B tools/inspect_distributed.py evidence` or `python3 -B tools/inspect_capstone.py usage`. Chapter 9 also has `totals` and `contract`. Those read the saved rows and make changes only to copies in memory.
+For a smaller check, try `python3 -B tools/inspect_draft.py experts`, `python3 -B tools/inspect_distributed.py evidence` or `python3 -B tools/inspect_capstone.py usage`. Chapter 9 also has `endings`, `totals` and `contract`. Those read the saved rows and make changes only to copies in memory.
+
+To exercise the real Python event decoder with synthetic data, use the [isolated five-cut experiment](chapters/09.md#cut-the-stream-yourself). No API key is needed. The [source](tools/stream_endings.py) also supports `--record` to print fresh JSON without overwriting the book's record.
 
 To compile the two historical Go probes, follow [the receipt experiment](chapters/09.md#run-the-two-receipt-experiments) after preparing the checkout in that chapter. The [replay driver](tools/replay_usage.py) uses the local Git objects and Go toolchain in a temporary directory. The readings check the saved examples. Only the Go run executes the pinned upstream code.
 

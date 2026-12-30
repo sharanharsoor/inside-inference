@@ -82,6 +82,18 @@ Now imagine a support service receiving ten new messages every second. A one-sec
 
 The [MLPerf Inference rules](https://github.com/mlcommons/inference_policies/blob/master/inference_rules.adoc) use Poisson arrivals for Server and Interactive runs and impose workload-specific latency requirements. For example, [MLCommons describes two DeepSeek-R1 scenarios](https://mlcommons.org/2026/03/mlperf-inference-gpt-oss/) using the same dataset with different response-time limits. Changing the target can change the capacity a system can claim. Our groups of 24 are far too small for a comparable tail claim. Even their nearest-rank 95th percentile is just the second slowest observation.
 
+## Did the queue get shorter or move?
+
+The engine dashboard used to say **19.58 seconds** in the queue. Now it says **8.52**. Can we tell a customer we saved them eleven seconds?
+
+Those numbers come from [the vLLM-Router team's replay of AgentX Full](https://vllm.ai/blog/2026-12-28-vllm-router-agent-aware-scheduling). They ran 128 concurrent sessions on 16 NVIDIA H20-3e GPUs, with prefill and decode on the same replicas. Both runs had a prefix cache hit rate near 95%. The experimental gateway could hold work at the door before admitting it to an engine.
+
+![The original engine wait was 19.58 seconds. In the experimental run the gateway wait was 5.63 seconds and the engine wait was 8.52 seconds, with an estimated combined wait of 14.14 seconds.](../art/dist-admission.svg)
+
+The engine saw 11.06 seconds less waiting on average. Now count the 5.63 seconds at the gateway. The authors estimate 14.14 seconds in both queues combined, an improvement of about **5.44 seconds**. If you got 14.15 by adding the two times in the lower bar, your arithmetic is fine. The authors summed the unrounded means. The two stages also measured slightly different sets of requests, which is why they call the sum an estimate.
+
+Here is how to check it for one customer. Follow one request ID. Record its arrival at the gateway, its admission to the engine queue and the start of its first scheduled work on a common clock. Subtract adjacent times. Then keep going until the first text arrives. The customer waited through all those steps. For a 95th percentile, measure the complete interval for each request and sort those intervals. The slowest admissions and the slowest engine waits can belong to different people.
+
 ## Keep the bursts
 
 Production arrivals can be more complicated than either a fixed pool or a single Poisson rate. [BurstGPT](https://arxiv.org/abs/2401.17644) studied 10.31 million traces from regional Azure OpenAI services and found differences in burstiness, conversation timing and response lengths. The [Azure public inference traces](https://github.com/Azure/AzurePublicDataset#azure-llmlmm-inference-traces) offer another starting point for constructing a workload. Token counts alone won't reproduce a shared prefix. Preserve that pattern separately with representative test prompts.

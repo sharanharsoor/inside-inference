@@ -57,6 +57,6 @@ python3 -B lab/inference-learning-workbook/rebuild_traces.py
 python3 -B lab/inference-learning-workbook/validate_workbook.py
 ```
 
-When inserting an example before an existing one, preserve old code links and downloadable command names. In `tools/reader_code.py`, `INSERTIONS` records the preceding original example number and the number of added fences, including output. Count only non-Mermaid fences for worksheets. Check that earlier links still lead to the same command after rebuilding.
+When inserting an example before an existing one, preserve old code links and downloadable command names. In `tools/reader_code.py`, `INSERTIONS` records the preceding original example number and the number of added fences, including output. Supply an explicit tuple of suffixes to insert between existing lettered examples. Count only non-Mermaid fences for worksheets. Check that earlier links still lead to the same command after rebuilding.
 
 Rebuild the site after a lab change. In the pull request, list the checks you ran and any conditions you could not test.

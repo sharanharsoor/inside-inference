@@ -76,6 +76,7 @@ REPLAY = [
     ),
     ("Read the reply and streaming test results", *FIXTURES, SRC + "codec.md"),
     ("Read the same event two ways", USAGE + "stream.go", USAGE + "stream.txt", DRIVER),
+    ("Cut one stream at five different places", "tools/stream_endings.py", USAGE + "endings.json"),
     ("Check how a reply accounts for every token", USAGE + "totals.go", USAGE + "totals.txt", DRIVER),
     ("Test three deliberate changes to the reply", FIELDS, EXTRA + "fields.json"),
 ]
@@ -105,6 +106,7 @@ LIVE = [
         START,
     ),
     ("Recreate the two receipt experiments", "Live lab", DRIVER, USAGE + "totals.go", USAGE + "stream.go", USAGE + "totals.txt", USAGE + "stream.txt", START),
+    ("Repeat the five cuts with the Python decoder", "Live lab", "tools/stream_endings.py", USAGE + "endings.json", START),
     ("Check the Docker context, names and ports", "Setup", POOL, SERVER, START),
     ("Install an isolated router CLI", "Setup", ROUTE, START),
     (

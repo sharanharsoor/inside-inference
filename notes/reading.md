@@ -66,6 +66,10 @@ For a check beyond latency, [OrderBench](https://arxiv.org/html/2607.18261v1) se
 
 ## Can I reuse the first half of this page?
 
+Draw two boxes on [Chip Huyen's platform diagram](https://huyenchip.com/2024/07/25/genai-platform.html) in the section on caching. In one, the application can hand back a completed reply. In the other, the model service can skip reading some of the prompt. Send [the corrected invoice](../chapters/02.md#correct-the-ledger-while-the-cache-is-warm) through each. Which box could return yesterday's total without a new prediction?
+
+Now look at the three parts of a prompt in [Simon Willison's description of his caching experiment](https://simonwillison.net/2025/Oct/16/prompt-caching/). Keep the instructions and document fixed. Change just the question at the end, then change just the first instruction. Predict which edit leaves more work to reuse. You can check the principle with [the edit rows in our lab](../chapters/05.md#move-one-edit-by-one-place) without sending a prompt or entering a key.
+
 After [the one-position edit](../chapters/05.md#move-one-edit-by-one-place), follow [the hash builder](https://github.com/vllm-project/vllm/blob/v0.35.0/vllm/v1/core/kv_cache_utils.py#L747-L777) into [the block lookup](https://github.com/vllm-project/vllm/blob/v0.35.0/vllm/v1/core/single_type_kv_cache_manager.py#L904-L957). How much of a 96-position prompt can the second caller skip? Read [the limit for the last position](https://github.com/vllm-project/vllm/blob/v0.35.0/vllm/v1/core/kv_cache_manager.py#L340-L356) before making your prediction.
 
 [Strata, Figure 2](https://www.usenix.org/system/files/osdi26-xie-zhiqiang.pdf#page=4) measures what a larger page costs in reuse. Follow [the vLLM offloading connector](https://vllm.ai/blog/2026-01-08-kv-offloading-connector) to see what it costs to move many small pages. Compare those systems with [the two-process file experiment](../chapters/05.md#can-the-work-outlive-the-process). Which costs did our timer leave out?

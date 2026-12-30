@@ -26,6 +26,7 @@ READERS = {
             "fields",
             "fixtures",
             "usage",
+            "endings",
             "totals",
             "contract",
         )

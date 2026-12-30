@@ -1,0 +1,50 @@
+{
+  "input": "Synthetic LF-delimited event stream. Counts are illustrative.",
+  "python": "3.13.16",
+  "openai": "3.72.0",
+  "same_events_one_byte_at_a_time": true,
+  "rows": [
+    {
+      "cut": "After text",
+      "bytes": 92,
+      "events": [
+        "{\"choices\":[{\"index\":0,\"delta\":{\"content\":\"ok\"},\"finish_reason\":null}],\"usage\":null}"
+      ]
+    },
+    {
+      "cut": "After stop",
+      "bytes": 172,
+      "events": [
+        "{\"choices\":[{\"index\":0,\"delta\":{\"content\":\"ok\"},\"finish_reason\":null}],\"usage\":null}",
+        "{\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"stop\"}],\"usage\":null}"
+      ]
+    },
+    {
+      "cut": "After one LF",
+      "bytes": 262,
+      "events": [
+        "{\"choices\":[{\"index\":0,\"delta\":{\"content\":\"ok\"},\"finish_reason\":null}],\"usage\":null}",
+        "{\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"stop\"}],\"usage\":null}"
+      ]
+    },
+    {
+      "cut": "After two LFs",
+      "bytes": 263,
+      "events": [
+        "{\"choices\":[{\"index\":0,\"delta\":{\"content\":\"ok\"},\"finish_reason\":null}],\"usage\":null}",
+        "{\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"stop\"}],\"usage\":null}",
+        "{\"choices\":[],\"usage\":{\"prompt_tokens\":12,\"completion_tokens\":8,\"total_tokens\":20}}"
+      ]
+    },
+    {
+      "cut": "After [DONE]",
+      "bytes": 277,
+      "events": [
+        "{\"choices\":[{\"index\":0,\"delta\":{\"content\":\"ok\"},\"finish_reason\":null}],\"usage\":null}",
+        "{\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"stop\"}],\"usage\":null}",
+        "{\"choices\":[],\"usage\":{\"prompt_tokens\":12,\"completion_tokens\":8,\"total_tokens\":20}}",
+        "[DONE]"
+      ]
+    }
+  ]
+}
