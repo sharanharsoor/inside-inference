@@ -5,6 +5,8 @@ SRC = ASSET + "phase-09/"
 P8 = ASSET + "phase-08/"
 DATA = "lab/inference-results/phase09/"
 EXTRA = "examples/capstone/"
+USAGE = EXTRA + "usage/"
+DRIVER = "tools/replay_usage.py"
 START = "chapters/09.md#run-the-experiments-yourself"
 READER = "tools/inspect_capstone.py"
 SINGLE = SRC + "capstone.py"
@@ -73,6 +75,9 @@ REPLAY = [
         EXTRA + "fields.json",
     ),
     ("Read the reply and streaming test results", *FIXTURES, SRC + "codec.md"),
+    ("Read the same event two ways", USAGE + "stream.go", USAGE + "stream.txt", DRIVER),
+    ("Check how a reply accounts for every token", USAGE + "totals.go", USAGE + "totals.txt", DRIVER),
+    ("Test three deliberate changes to the reply", FIELDS, EXTRA + "fields.json"),
 ]
 
 LIVE = [
@@ -99,6 +104,7 @@ LIVE = [
         EXTRA + "fields.json",
         START,
     ),
+    ("Recreate the two receipt experiments", "Live lab", DRIVER, USAGE + "totals.go", USAGE + "stream.go", USAGE + "totals.txt", USAGE + "stream.txt", START),
     ("Check the Docker context, names and ports", "Setup", POOL, SERVER, START),
     ("Install an isolated router CLI", "Setup", ROUTE, START),
     (

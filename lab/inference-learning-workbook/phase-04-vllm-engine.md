@@ -275,12 +275,34 @@ model load and successful chat response.
 
 ## 4.1 Prepare a separate workspace and inventory
 
-Run these yourself. They do not change the Semantic Router stack.
+The scripts travel with the book. The model and installation live in a separate workspace. We need both paths, and a new terminal won't remember the first one's exports.
+
+**Repeat this first block in each new terminal.** Start in the extracted book folder containing `lab`, the lab folder containing `inference-learning-workbook`, or the workbook itself. If you already ran this check in the chapter, keep the values it printed.
+
+```bash
+if [ -f "$PWD/lab/inference-learning-workbook/assets/engine-labs/model_snapshot.py" ]; then
+  export WORKBOOK="$PWD/lab/inference-learning-workbook"
+elif [ -f "$PWD/inference-learning-workbook/assets/engine-labs/model_snapshot.py" ]; then
+  export WORKBOOK="$PWD/inference-learning-workbook"
+elif [ -f "$PWD/assets/engine-labs/model_snapshot.py" ]; then
+  export WORKBOOK="$PWD"
+else
+  unset WORKBOOK SR_BOOK
+  printf '%s\n' 'Open the extracted book or lab folder and run this check again.' >&2
+fi
+if [ -n "${WORKBOOK:-}" ]; then
+  export SR_BOOK="$WORKBOOK"
+  ls "$WORKBOOK/assets/engine-labs/model_snapshot.py"
+fi
+```
+
+Continue once the check prints the path to `model_snapshot.py`. `WORKBOOK` and `SR_BOOK` are two names for that workbook. Keep the directory in place while you work through this chapter.
+
+Now create the workspace for the engine. These commands leave the router stack alone.
 
 ```bash
 export LEARN_ROOT="$HOME/Projects/learning/inference-lab"
 export ENGINE_LAB="$LEARN_ROOT/engine-lab"
-export WORKBOOK=$HOME/inference-learning-workbook
 mkdir -p "$ENGINE_LAB/src" "$ENGINE_LAB/models" "$ENGINE_LAB/evidence"
 uname -m
 sw_vers -productVersion
@@ -344,11 +366,12 @@ The installer fetches its shared helper from upstream main on that branch;
 copying the pinned script does not fully pin that helper or transitive packages.
 We preserve the installer digest and resolved environment as evidence.
 
+If you arrived here from another page, [start at section 4.1](#41-prepare-a-separate-workspace-and-inventory). Section 4.2 supplies the `install.sh` file that the next step copies.
+
 ### A. Prepare the environment and standalone installer
 
 ```bash
 export ENGINE_LAB="$HOME/Projects/learning/inference-lab/engine-lab"
-export WORKBOOK="$HOME/inference-learning-workbook"
 uv --version
 mkdir -p "$ENGINE_LAB/release-installer" "$ENGINE_LAB/evidence"
 cp "$ENGINE_LAB/src/vllm-metal/install.sh" "$ENGINE_LAB/release-installer/install.sh"
@@ -450,7 +473,7 @@ the GPU. It does not download weights, load a model or start a server.
   --output "$ENGINE_LAB/evidence/metal-device-check.json"
 ```
 
-If WORKBOOK is not set in the terminal, set it to the workbook root first.
+If you switched terminals, repeat the workbook check in section 4.1 first.
 The expected matrix product is [[7,10],[15,22]]. Look for the selected class
 vllm_metal.platform.MetalPlatform and the actual operation result. A passing result establishes platform registration and one GPU operation. Actual model generation is tested separately.
 
@@ -476,7 +499,6 @@ the inference runtime. Restore terminal variables without reinstalling:
 
 ```bash
 export ENGINE_LAB="$HOME/Projects/learning/inference-lab/engine-lab"
-export WORKBOOK="$HOME/inference-learning-workbook"
 VLLM_PYTHON="$ENGINE_LAB/.venv-metal313/bin/python"
 export MODEL_DIR="$ENGINE_LAB/models/qwen05-mlx"
 mkdir -p "$ENGINE_LAB/models" "$ENGINE_LAB/evidence"
@@ -484,6 +506,7 @@ mkdir -p "$ENGINE_LAB/models" "$ENGINE_LAB/evidence"
 
 "$VLLM_PYTHON" "$WORKBOOK/assets/engine-labs/model_snapshot.py" \
   --repo mlx-community/Qwen2.5-0.5B-Instruct-4bit \
+  --revision a5339a4131f135d0fdc6a5c8b5bbed2753bbe0f3 \
   --output "$MODEL_DIR" \
   --manifest "$ENGINE_LAB/evidence/qwen05-mlx-model.json"
 ```
@@ -643,7 +666,6 @@ compete for memory. Check the port before starting the script.
 
 ```bash
 export ENGINE_LAB="$HOME/Projects/learning/inference-lab/engine-lab"
-export SR_BOOK="$HOME/inference-learning-workbook"
 export VLLM_PYTHON="$ENGINE_LAB/.venv-metal313/bin/python"
 lsof -nP -iTCP:8010 -sTCP:LISTEN
 ```
@@ -1025,7 +1047,6 @@ Read the schedule, regardless of the quality of the generated text.
 
 ```bash
 export ENGINE_LAB="$HOME/Projects/learning/inference-lab/engine-lab"
-export SR_BOOK="$HOME/inference-learning-workbook"
 "$ENGINE_LAB/.venv-metal313/bin/python" \
   "$SR_BOOK/assets/engine-labs/continuous_batching.py" --lab "$ENGINE_LAB"
 ```
@@ -1117,7 +1138,6 @@ check should report HTTP 200.
 
 ```bash
 export ENGINE_LAB="$HOME/Projects/learning/inference-lab/engine-lab"
-export WORKBOOK="$HOME/inference-learning-workbook"
 curl -fsS --max-time 10 -o /dev/null -w 'Health HTTP %{http_code}\n' http://127.0.0.1:8010/health
 ```
 
@@ -1277,7 +1297,6 @@ bounded and repeatable. The text itself is incidental.
 
 ```bash
 export ENGINE_LAB="$HOME/Projects/learning/inference-lab/engine-lab"
-export WORKBOOK="$HOME/inference-learning-workbook"
 
 phase48_probe() {
   "$ENGINE_LAB/.venv-metal313/bin/python" \
@@ -1391,7 +1410,7 @@ For a replay, use the model setup from [the Phase 5 CPU branch](phase-05-kv-cach
 
 ```bash
 export BUDGET=512
-export TOOLS="$HOME/inference-learning-workbook/assets/engine-labs"
+export TOOLS="$WORKBOOK/assets/engine-labs"
 export CHUNKS="$HOME/Projects/learning/inference-lab/cpu-chunks"
 mkdir -p "$CHUNKS/evidence"
 ```
@@ -1440,7 +1459,6 @@ iteration counts can be attributed to one request at a time.
 
 ```bash
 export ENGINE_LAB="$HOME/Projects/learning/inference-lab/engine-lab"
-export WORKBOOK="$HOME/inference-learning-workbook"
 export PY49="$ENGINE_LAB/.venv-metal313/bin/python"
 export BASE49="http://127.0.0.1:8010"
 export RUN49="$(mktemp -d "$ENGINE_LAB/evidence/phase49-XXXXXX")"

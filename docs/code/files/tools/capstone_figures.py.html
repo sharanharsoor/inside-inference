@@ -389,11 +389,67 @@ def incident(out):
     p.write(out, "end-close")
 
 
+def accounting(out):
+    p = Plate(
+        403,
+        "Two lines, one event",
+        "An earlier total of 15 survives in a line reader. A reader of the whole event gets the final 20.",
+    )
+    p.label(24, 32, "FIRST RECEIPT", SOFT)
+    p.text(576, 32, "12 in  +  3 out  =  15", 19, INK, "end", MONO)
+    p.path("M24 48H576", RULE)
+    p.label(24, 80, "LAST RECEIPT", SOFT)
+    p.text(576, 80, "12 in  +  8 out  =  20", 19, INK, "end", MONO)
+    p.rect(24, 94, 552, 114, GOLD, RULE)
+    for y, value in [(127, '{"usage":{"prompt_tokens":12,'), (158, '"completion_tokens":8,"total_tokens":20}}')]:
+        p.text(43, y, "data:", 17, RUST, "start", MONO, True)
+        p.text(104, y, value, 17, INK, "start", MONO)
+    p.path("M44 186H300", SOFT, 1, "4 4")
+    p.text(553, 191, "Blank line ends the event", 17, SOFT, "end")
+    for x, tone, bg, heading, amount, note in [
+        (157, TEAL, MINT, "Join the data fields", "20", "The new count replaces 15."),
+        (443, RUST, ROSE, "Read each line alone", "15", "Neither half parses alone."),
+    ]:
+        p.down(x, 209, 243, tone)
+        p.rect(x - 133, 250, 266, 129, bg, tone)
+        p.text(x, 279, heading, 18, tone, bold=True)
+        p.text(x, 329, amount, 40, tone, font=MONO, bold=True)
+        p.text(x, 360, note, 17, INK)
+    p.write(out, "end-event")
+
+    p = Plate(
+        375,
+        "Two ways to report 182",
+        "In one fixture 157 tokens have no explanation. A separate control explicitly includes 157 reasoning tokens in the 168 output tokens.",
+    )
+    p.label(24, 34, "FIRST FIXTURE", RUST)
+    p.text(576, 34, "Reported total  182", 18, INK, "end")
+    p.text(24, 70, "14 input  +  11 output  =  25", 20, INK, "start", MONO)
+    for y, fill, color, wording in [
+        (87, ROSE, RUST, "157 unexplained"),
+        (253, MINT, TEAL, "157 reasoning tokens"),
+    ]:
+        p.rect(24, y, 42, 52, SOFT, PAPER, 2)
+        p.rect(66, y, 34, 52, INK, PAPER, 2)
+        p.rect(100, y, 476, 52, fill, color, 2)
+        p.text(45, y + 33, "14", 17, PAPER, font=MONO)
+        p.text(83, y + 33, "11", 17, PAPER, font=MONO)
+        p.text(338, y + 33, wording, 19, color, bold=True)
+    p.path("M24 166 H576", RULE)
+    p.label(24, 199, "SEPARATE CONTROL", TEAL)
+    p.text(576, 199, "Reported total  182", 18, INK, "end")
+    p.text(24, 236, "14 input  +  168 output  =  182", 20, INK, "start", MONO)
+    p.path("M67 314v10h508v-10 M321 324v8", TEAL)
+    p.text(321, 355, "11 + 157 are already inside the 168", 18, TEAL, bold=True)
+    p.write(out, "end-totals")
+
+
 def draw_capstone_figures(folder):
     first(folder)
     control(folder)
     replicas(folder)
     incident(folder)
+    accounting(folder)
 
 
 if __name__ == "__main__":

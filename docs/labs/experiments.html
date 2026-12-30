@@ -10,7 +10,7 @@
 <div class="actions"><button data-search title="Search (⌘ K or Ctrl K)" aria-label="Search articles and labs" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg></button><a href="https://github.com/sharanharsoor/inside-inference" aria-label="GitHub repository" title="GitHub"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.45 11.45 0 0 0-3.62 22.31c.57.1.78-.25.78-.55v-2.12c-3.19.69-3.86-1.34-3.86-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.25.73-1.54-2.54-.28-5.22-1.27-5.22-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.15 1.17a11.2 11.2 0 0 1 5.73 0c2.18-1.48 3.14-1.17 3.14-1.17.63 1.58.24 2.74.12 3.03.73.8 1.18 1.82 1.18 3.07 0 4.4-2.68 5.37-5.23 5.65.41.35.78 1.06.78 2.14v3.11c0 .3.2.66.79.55A11.45 11.45 0 0 0 12 .8Z"/></svg></a></div></header>
 <main id="main"><article class="reading">
     <header class="intro"><div class="eyebrow">Lab notebook</div><h1>The experiment index</h1><div class="lede"></div>
-    <div class="by">Sharan Harsoor &nbsp; · &nbsp; 8 min read</div><details class="toc"><summary>In this article</summary><a href="#follow-a-single-question">Follow a single question</a><a href="#four-kinds-of-reuse">Four kinds of reuse</a><a href="#read-these-numbers-together">Read these numbers together</a><a href="#failure-matrix">Failure matrix</a><a href="#isolated-router-replay">Isolated router replay</a><a href="#evidence-boundaries">Evidence boundaries</a></details></header>
+    <div class="by">Sharan Harsoor &nbsp; · &nbsp; 10 min read</div><details class="toc"><summary>In this article</summary><a href="#follow-a-single-question">Follow a single question</a><a href="#four-kinds-of-reuse">Four kinds of reuse</a><a href="#read-these-numbers-together">Read these numbers together</a><a href="#failure-matrix">Failure matrix</a><a href="#isolated-router-replay">Isolated router replay</a><a href="#evidence-boundaries">Evidence boundaries</a><a href="#open-the-files-behind-a-result">Open the files behind a result</a></details></header>
     <div class="prose"><p><strong>Local course, 29 December 2026.</strong> Start here after a break. This is a record of experiments and their interpretation. The checkboxes in the chapters are personal comprehension checks. Executing a test does not certify anyone's understanding.</p>
 <p>For a quick offline check run <code>python3 -B check_results.py</code> from this folder. The <a href="../code/files/lab/inference-learning-workbook/check_results.py.html">checker</a> reads the adjacent saved evidence and runs no models or services. For an independent calculation, run <code>python3 -B rebuild_traces.py</code> with Python 3.10 or newer. It <a href="../code/files/lab/inference-learning-workbook/rebuild_traces.py.html">rebuilds the reports</a> for SGLang scheduling, pressure and distributed routing using temporary copies. The <a href="../lab/inference-learning-workbook/assets/visuals/index.html">lab diagrams</a> include source files for reuse.</p>
 <h2 id="follow-a-single-question">Follow a single question<a aria-label="Link to Follow a single question" class="anchor" href="#follow-a-single-question">#</a></h2>
@@ -212,6 +212,45 @@ lab_router_start() {
 <p>The early Mac traces are historical measurements. Additional tests ran locally on 29 December 2026. Apple GPU access was unavailable to the automated rerun. vLLM used its Linux ARM64 CPU image, SGLang used a pinned macOS CPU compatibility patch, and the SmolLM2 experiments used CPU PyTorch. Several processes shared the machine. These are controlled mechanism tests and illustrative timings, not a hardware leaderboard.</p>
 <p>The hardware extensions remain open. GPU-specific kernels, real multi-GPU sharding, LMCache serving integration, GPU prefill/decode transfer, and an integrated Kubernetes InferencePool with a real GPU pool require their own environments. The HPA experiment used a small metrics adapter and simulated inference. The live CPU capstone used static file discovery. No paid cluster was provisioned and no upstream issue or pull request was filed.</p>
 <p>For future writing, start with the wrong invoice, the 62 repeated positions or the picker outage. Show the expected observation first. Then show the trace that distinguishes two plausible explanations. Keep the machine, model, measurement boundary and negative control beside every result.</p>
+<h2 id="open-the-files-behind-a-result">Open the files behind a result<a aria-label="Link to Open the files behind a result" class="anchor" href="#open-the-files-behind-a-result">#</a></h2>
+<p>These are small places to start when your result differs. Read the program first, then compare the inputs and the saved observation. Some helpers expect to run inside a particular container or virtual environment.</p>
+<ul>
+<li><strong>Was a model involved?</strong> Read the <a href="../code/files/lab/inference-learning-workbook/assets/phase-01/fixture_backend.py.html">single-backend fixture</a> and the <a href="../code/files/lab/inference-learning-workbook/assets/phase-01/test_redis_lab_offline.py.html">offline Redis tests</a>. Compare them with the <a href="../lab/inference-learning-workbook/assets/phase-01/staging.html">live staging record</a>. An offline test can't tell you whether a local service is up.</li>
+<li><strong>Is the classifier ready?</strong> The <a href="../code/files/lab/inference-learning-workbook/assets/phase-02/inspect_classifier_support.py.html">container inspector</a> checks schema and files. Follow it with the model-ready event and the observed routing decision in <a href="model-selection.html">the routing lab</a>.</li>
+<li><strong>Which Python environment am I using?</strong> Compare <a href="../code/files/lab/inference-learning-workbook/assets/engine-labs/inspect_runtime.py.html">installed packages</a> with <a href="../code/files/lab/inference-learning-workbook/assets/engine-labs/check_metal_runtime.py.html">a small Metal operation</a>. Neither requires a model download. Only the second exercises the device.</li>
+<li><strong>What did each server actually answer?</strong> Look at the first exchange from <a href="../code/files/lab/inference-results/phase06/mac3-control/first.json.html">the Mac control</a> and <a href="../code/files/lab/inference-results/phase06/vllm-cpu/first.json.html">the CPU control</a>. Check model identity and environment before comparing latency.</li>
+<li><strong>Is this a hardware measurement?</strong> Read the <a href="../code/files/lab/inference-learning-workbook/assets/distributed-labs/optimization_models.py.html">precision, speculation and transfer calculations</a> and <a href="../code/files/lab/inference-results/phase08/routing-arithmetic.json.html">routing arithmetic</a> as predictions. The live observations in the chapters state which equipment they used.</li>
+<li><strong>Did the worksheet survive an edit?</strong> The <a href="../code/files/lab/inference-learning-workbook/validate_workbook.py.html">workbook validator</a> checks the material on disk. The <a href="../lab/SHA256SUMS">manifest</a> lets you verify the lab copy before changing it.</li>
+</ul>
+<h3 id="which-cache-experiment-did-i-open">Which cache experiment did I open?<a aria-label="Link to Which cache experiment did I open?" class="anchor" href="#which-cache-experiment-did-i-open">#</a></h3>
+<p>A reply that looks familiar might be a fresh call. Start at the launch record for your policy, read the reply IDs, then open the events. The file names distinguish the short controls from the longer invoice trials.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Policy</th>
+<th>Launch</th>
+<th>Short control</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Off</td>
+<td><a href="../lab/inference-results/phase02/off-start.txt">Startup</a></td>
+<td><a href="../code/files/lab/inference-results/phase02/off.json.html">Replies</a> and <a href="../code/files/lab/inference-results/phase02/off-events.jsonl.html">events</a></td>
+</tr>
+<tr>
+<td>Exact</td>
+<td><a href="../lab/inference-results/phase02/exact-start.txt">Startup</a></td>
+<td><a href="../code/files/lab/inference-results/phase02/exact.json.html">Replies</a> and <a href="../code/files/lab/inference-results/phase02/exact-events.jsonl.html">events</a></td>
+</tr>
+<tr>
+<td>Semantic</td>
+<td><a href="../lab/inference-results/phase02/semantic-start.txt">First startup</a> and <a href="../lab/inference-results/phase02/relaxed-start.txt">relaxed startup</a></td>
+<td><a href="../code/files/lab/inference-results/phase02/semantic-full.json.html">Name and negation trials</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>For the invoice series, compare <a href="../lab/inference-results/phase02/billoff17-start.txt">off</a>, <a href="../lab/inference-results/phase02/billexact17-start.txt">exact</a>, <a href="../lab/inference-results/phase02/billsemantic17-start.txt">semantic with 17 first</a> and <a href="../lab/inference-results/phase02/billsemantic18-start.txt">semantic with 18 first</a>. Check the first prompt before interpreting which amount returned.</p>
 </div>
     <div class="feedback"><a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/EXPERIMENTS.md">Read the Markdown ↗</a><a href="https://github.com/sharanharsoor/inside-inference/edit/main/lab/inference-learning-workbook/EXPERIMENTS.md">Suggest an edit ↗</a></div>
     <nav class="pagepair" aria-label="Continue reading"></nav></article></main>

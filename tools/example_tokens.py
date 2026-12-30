@@ -57,6 +57,13 @@ checkpoints = [
         MEASURE,
     ),
     (
+        "Compare the first and last five decode calls",
+        READ,
+        SRC + "time_prefill_decode.py",
+        DATA + "prefill-decode-timing.json",
+        MEASURE,
+    ),
+    (
         "Replay the two sampling experiments",
         READ,
         SRC + "inspect_sampling.py",
@@ -74,26 +81,26 @@ for i, (title, *files) in enumerate(checkpoints):
     MAP[3][2 * i + 2] = ("Offline output", *files)
 TITLES[3].update(
     {
-        17: "Create the CPU environment",
-        18: "Download and verify the tokenizer",
-        19: "Download the weights and run one pass",
-        20: "Compare decoders and inspect call 13",
-        21: "Reuse 33 positions for invoice 18",
-        22: "Measure latency and sample new answers",
+        19: "Create the CPU environment",
+        20: "Download and verify the tokenizer",
+        21: "Download the weights and run one pass",
+        22: "Compare decoders and inspect call 13",
+        23: "Reuse 33 positions for invoice 18",
+        24: "Measure latency and sample new answers",
     }
 )
 MAP[3].update(
     {
-        17: ("Setup", SRC + "requirements-macos-cpu.txt", FIRST),
-        18: (
+        19: ("Setup", SRC + "requirements-macos-cpu.txt", FIRST),
+        20: (
             "Setup",
             SRC + "download_tokenizer.py",
             SRC + "inspect_tokenization.py",
             DATA + "tokenization.json",
             FIRST,
         ),
-        19: ("Live lab", SRC + "first_forward.py", DATA + "first-forward.json", FIRST),
-        20: (
+        21: ("Live lab", SRC + "first_forward.py", DATA + "first-forward.json", FIRST),
+        22: (
             "Live lab",
             SRC + "greedy_decode.py",
             SRC + "compare_kv_decode.py",
@@ -102,8 +109,8 @@ MAP[3].update(
             EX + "attention.json",
             FIRST,
         ),
-        21: ("Live lab", PREFIX, EX + "invoices.json", FIRST),
-        22: (
+        23: ("Live lab", PREFIX, EX + "invoices.json", FIRST),
+        24: (
             "Live lab",
             SRC + "time_prefill_decode.py",
             SRC + "inspect_sampling.py",

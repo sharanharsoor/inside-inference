@@ -777,7 +777,7 @@ grep -rnE 'response_cache|cache_hit|StoreResponse|persistResponseObject' "$PHASE
 find "$PHASE2/source/src" -type f -name '*test*' | grep -E 'keyword|decision|cache|status|config_apply'
 ```
 
-Use `rg` results from the pinned tree rather than memorizing a current-main path. Open the function and its callers in an editor. Annotate this sequence in your own notes: CLI loads/normalizes source, CLI creates runtime containers, Envoy sends external-processing messages, Router decodes, signal matches, decision chooses a model, Envoy forwards, Router processes the response, optional cache lookup/store changes later requests.
+Follow the `grep` matches in the pinned checkout. Open each function and its callers in an editor. Start at `serve` and find where the CLI hands work to Docker. Follow a chat through Envoy's external processing stream, the matching signal, the selected decision and the actual POST to A. Trace the return path too. Where could a cached answer have saved that POST? Compare your notes with the [worked example in Chapter 2](https://sharanharsoor.github.io/inside-inference/chapters/model-selection.html#who-actually-sent-the-invoice-to-a).
 
 For the earlier fixes, inspect the changes introduced by PR [#5652](https://github.com/vllm-project/semantic-router/pull/5652) and [#5846](https://github.com/vllm-project/semantic-router/pull/5846), plus their regression tests. Those fixes may postdate the `v0.4.0` source tag. Do not claim to reproduce a test by only reading it. In a separate checkout, a genuine reproduction requires the regression to fail on the relevant original revision and pass on the fix under the same test environment.
 

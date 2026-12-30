@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>optimization_models.py · Inside Inference</title><meta name="description" content="optimization_models.py · Code and data from Inside Inference"><meta name="author" content="Sharan Harsoor">
+<link rel="canonical" href="https://sharanharsoor.github.io/inside-inference/code/files/lab/inference-learning-workbook/assets/distributed-labs/optimization_models.py.html"><meta property="og:title" content="optimization_models.py · Inside Inference"><meta property="og:type" content="article"><meta property="og:description" content="optimization_models.py · Code and data from Inside Inference">
+<link rel="icon" href="../../../../../../theme/mark.svg"><link rel="preload" href="../../../../../../theme/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../../../theme/reader.css"><link rel="stylesheet" href="../../../../../../theme/code.css">
+<script defer src="../../../../../../theme/read.js"></script></head><body data-root="../../../../../../">
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast wide"><a class="brand" href="../../../../../../index.html"><img width="32" height="32" alt="" src="../../../../../../theme/mark.svg">Inside Inference</a><nav aria-label="Main"><a  href="../../../../../../index.html#chapters">Chapters</a><a  href="../../../../../../field-notes.html">Field notes</a><a  href="../../../../../../laboratory.html">Labs</a><a  href="../../../../../../about.html">About</a></nav>
+<div class="actions"><button data-search title="Search (⌘ K or Ctrl K)" aria-label="Search articles and labs" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg></button><a href="https://github.com/sharanharsoor/inside-inference" aria-label="GitHub repository" title="GitHub"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.45 11.45 0 0 0-3.62 22.31c.57.1.78-.25.78-.55v-2.12c-3.19.69-3.86-1.34-3.86-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.25.73-1.54-2.54-.28-5.22-1.27-5.22-5.66 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.15 1.17a11.2 11.2 0 0 1 5.73 0c2.18-1.48 3.14-1.17 3.14-1.17.63 1.58.24 2.74.12 3.03.73.8 1.18 1.82 1.18 3.07 0 4.4-2.68 5.37-5.23 5.65.41.35.78 1.06.78 2.14v3.11c0 .3.2.66.79.55A11.45 11.45 0 0 0 12 .8Z"/></svg></a></div></header>
+<main id="main"><article class="source-page"><nav><a href="../../../../../../labs/experiments.html">← The experiment index</a></nav><div class="eyebrow">Complete file</div><h1>optimization_models.py</h1>
+            <p>lab/inference-learning-workbook/assets/distributed-labs/optimization_models.py · <a href="https://github.com/sharanharsoor/inside-inference/blob/main/lab/inference-learning-workbook/assets/distributed-labs/optimization_models.py">GitHub ↗</a></p><div class="snippet"><div><span>optimization_models.py</span><a href="../../../../../../lab/inference-learning-workbook/assets/distributed-labs/optimization_models.py" download="optimization_models.py">Download</a><button type="button" data-copy hidden>Copy</button></div><pre tabindex="0"><code>"""Small arithmetic models for Phase 7. These do not run an inference engine."""
+
+import argparse
+import json
+import math
+
+
+def quantization():
+    weights = [-1.0, -0.73, -0.11, 0.0, 0.08, 0.39, 0.66, 1.0]
+    rows = []
+    for bits in (4, 8):
+        maximum = 2 ** (bits - 1) - 1
+        scale = max(abs(x) for x in weights) / maximum
+        integers = [max(-maximum, min(maximum, round(x / scale))) for x in weights]
+        restored = [x * scale for x in integers]
+        rows.append({
+            "bits": bits,
+            "packed_payload_bytes": math.ceil(len(weights) * bits / 8),
+            "scale": scale,
+            "integers": integers,
+            "restored": restored,
+            "mean_squared_error": sum((a - b) ** 2 for a, b in zip(weights, restored)) / len(weights),
+        })
+    return {
+        "kind": "arithmetic teaching model, not model quality or kernel speed",
+        "assumptions": "one symmetric scale; excludes scales, zero points, packing and alignment overhead",
+        "original": weights,
+        "rows": rows,
+    }
+
+
+def speculation():
+    proposed = 4
+    verification_cost = 1.3
+    rows = []
+    for acceptance in (0.1, 0.4, 0.7, 0.9):
+        # A correction token or bonus token is committed in addition to the
+        # accepted prefix. Independent, constant acceptance is a toy assumption.
+        expected_tokens = sum(acceptance ** i for i in range(proposed + 1))
+        for draft_cost in (0.05, 0.2):
+            total_cost = verification_cost + proposed * draft_cost
+            rows.append({
+                "acceptance_probability": acceptance,
+                "draft_cost_per_token": draft_cost,
+                "expected_committed_tokens": round(expected_tokens, 6),
+                "iteration_cost_in_target_token_units": total_cost,
+                "modeled_speed_ratio": round(expected_tokens / total_cost, 6),
+            })
+    return {
+        "kind": "expected-value model, not a measured speculative decoder",
+        "assumptions": {
+            "proposed_tokens": proposed,
+            "verification_cost_in_target_token_units": verification_cost,
+            "independent_constant_acceptance": True,
+            "excludes": "queueing, draft/target overlap, device memory pressure and batch effects",
+        },
+        "rows": rows,
+    }
+
+
+def transfer():
+    layers, kv_heads, head_dim, bytes_per_element, tokens = 24, 8, 128, 2, 8192
+    payload = 2 * layers * kv_heads * head_dim * bytes_per_element * tokens
+    gib = payload / 2 ** 30
+    return {
+        "kind": "full-attention uncompressed KV payload estimate, not a transfer benchmark",
+        "assumptions": {
+            "layers": layers, "kv_heads": kv_heads, "head_dim": head_dim,
+            "bytes_per_element": bytes_per_element, "tokens": tokens,
+            "excludes": "padding, transport headers, coordination, copies, queuing and topology",
+        },
+        "bytes": payload,
+        "gib": gib,
+        "ideal_transfer_seconds": [
+            {"effective_gib_per_second": rate, "seconds": gib / rate}
+            for rate in (1, 10, 50)
+        ],
+    }
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("model", choices=("quantization", "speculation", "transfer"))
+    arguments = parser.parse_args()
+    print(json.dumps(globals()[arguments.model](), indent=2))
+</code></pre></div>
+            <h2 id="uses">Where this file is used</h2><ul><li><a href="../../../../../../labs/experiments.html">The experiment index</a></li></ul><p><a href="../../../../../../inside-inference-code.zip">Download all chapters’ code and data (ZIP)</a></p></article></main>
+<footer class="wide"><a class="brand" href="../../../../../../index.html"><img width="32" height="32" alt="" src="../../../../../../theme/mark.svg">Inside Inference</a><span>Written by <a href="https://github.com/sharanharsoor">Sharan Harsoor</a></span><a href="https://github.com/sharanharsoor/inside-inference/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="#main">Back to top ↑</a></footer>
+<dialog aria-label="Search"><form method="dialog"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg><input type="search" placeholder="Search chapters, notes and labs" aria-label="Search chapters, notes and labs" autocomplete="off"><button aria-label="Close search">Esc</button></form><div id="matches" aria-live="polite"></div></dialog>
+</body></html>

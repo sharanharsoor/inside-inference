@@ -109,3 +109,47 @@ Start with [three checks](../art/end-answers.svg), [three names for one model](.
 Trace [one small reply](../chapters/09.md#who-answered-blue) through [the original sketch](../art/sketches/end-pool.mmd). Which engine was busier [while we waited](../art/end-window.svg)? Which one finished a request? [Match the IDs](../art/end-join.svg) and [repeat with a fresh start](../art/end-repeat.svg).
 
 Work back from [three failures](../art/end-fault.svg) to [two checkouts](../art/end-fixtures.svg). Read [the field that came back](../chapters/09.md#the-field-that-came-back) alongside [the two letters](../art/end-envelope.svg). The [last picture](../art/end-close.svg) asks the same question as [the first page](../chapters/00.md). The [drawing program](../tools/capstone_figures.py) and the [original two-engine experiment](../lab/inference-learning-workbook/assets/phase-09/real-pool.md) let you check how we got there.
+
+## Which drawing belongs beside the experiment?
+
+Use the first column to find the explanation. Use the second when you want the diagram on its own. The last column opens the drawing program. The programs share the small drawing helpers in [the opening chapter](../tools/opening_figures.py).
+
+| Question | Open a drawing | Drawing program |
+| --- | --- | --- |
+| [How many Pods do I need?](../chapters/00.md#so-how-many-pods-would-we-need) | [Separate services or shared Pod](../art/first-pods.svg) | [Opening](../tools/opening_figures.py) |
+| [Which port changed?](../chapters/01.md#the-next-assertion-failed) | [From plan to restart](../art/order-staging.svg) | [Opening](../tools/opening_figures.py) |
+| [Who sent the invoice?](../chapters/02.md#who-actually-sent-the-invoice-to-a) | [Four exchanges](../art/billing-stream.svg) | [Routing](../tools/routing_figures.py) |
+| [Which edits fooled the cache?](../chapters/02.md#was-the-word-not-enough) | [Three stamps](../art/billing-stamps.svg) | [Routing](../tools/routing_figures.py) |
+| [Do later tokens arrive faster?](../chapters/03.md#does-the-thirtieth-token-come-any-faster) | [Two windows of five](../art/token-edges.svg) | [Tokens](../tools/token_figures.py) |
+| [What did the median hide?](../chapters/04.md#the-student-the-median-missed) | [Eight waits](../art/engine-waits.svg) | [Engine](../tools/engine_figures.py) |
+| [Can a block be present and unusable?](../chapters/05.md) | [Two stranded blocks](../art/kv-shelf.svg) | [KV memory](../tools/kv_figures.py) |
+| [Is batching the same as overlap?](../chapters/06.md#can-two-readers-share-a-step-with-overlap-turned-off) | [Two timelines](../art/sg-batching.svg) | [SGLang](../tools/sglang_figures.py) |
+| [Who gets the question?](../chapters/07.md#who-gets-a-token-and-who-gets-the-question) | [Tokens and experts](../art/draft-experts.svg) | [Execution](../tools/draft_figures.py) |
+| [Did discovery reach the picker?](../chapters/08.md#did-the-picker-see-the-new-pod) | [Two separate runs](../art/dist-proof.svg) | [Distribution](../tools/distributed_figures.py) |
+| [Where did five tokens go?](../chapters/09.md#who-counted-the-last-five-tokens) | [Two readers](../art/end-event.svg) and [two totals](../art/end-totals.svg) | [Return path](../tools/capstone_figures.py) |
+
+## The original sketches
+
+I still use the small sketches to quiz myself. Cover the arrow leaving the router. Where should it point? In the first sketch the host ports include an offset. Keep the port numbers with that run.
+
+| Follow the arrows | Editable Mermaid |
+| --- | --- |
+| [Who calls 9199, 8380 and 50051?](../docs/figures/773cad4bd5f4e4.svg) | [two-networks](../art/sketches/two-networks.mmd) |
+| [Read a saved turn or ask a new question](../docs/figures/44f579fbb2bfa8.svg) | [retrieve-and-continue](../art/sketches/retrieve-and-continue.mmd) |
+| [Subject labels and two tutors](../docs/figures/c8f23c56a58493.svg) | [two-tutors](../art/sketches/two-tutors.mmd) |
+| [Ordered positions in scattered blocks](../docs/figures/82ac1aa74d82fb.svg) | [kv-pages](../art/sketches/kv-pages.mmd) |
+| [One common path and two branches](../docs/figures/69e2d53fcc2ef9.svg) | [sg-radix](../art/sketches/sg-radix.mmd) |
+| [Keep a position and release the guesses](../docs/figures/7af1d46500f962.svg) | [draft-repair](../art/sketches/draft-repair.mmd) |
+| [Ask the picker and forward to B](../docs/figures/b83945d1e69fa9.svg) | [dist-picker](../art/sketches/dist-picker.mmd) |
+| [Which model, which replica, which request?](../docs/figures/2304acf3e19340.svg) | [end-pool](../art/sketches/end-pool.mmd) |
+
+The four original full-page drawings also have print copies. The [drawing program](../lab/inference-learning-workbook/assets/images/build_diagrams.py) and [story builder](../lab/inference-learning-workbook/assets/story/build_story_figures.py) are available alongside the files.
+
+| Drawing | Print | Source |
+| --- | --- | --- |
+| [Follow a request](../lab/inference-learning-workbook/assets/images/request-sequence.svg) | [PNG](../lab/inference-learning-workbook/assets/images/request-sequence.png) | [Mermaid](../lab/inference-learning-workbook/assets/images/request-sequence.mmd) |
+| [Find Redis](../lab/inference-learning-workbook/assets/images/architecture-with-storage.svg) | [PNG](../lab/inference-learning-workbook/assets/images/architecture-with-storage.png) | [Mermaid](../lab/inference-learning-workbook/assets/images/architecture-with-storage.mmd) |
+| [Change a port](../lab/inference-learning-workbook/assets/images/configuration-lifecycle.svg) | [PNG](../lab/inference-learning-workbook/assets/images/configuration-lifecycle.png) | [Mermaid](../lab/inference-learning-workbook/assets/images/configuration-lifecycle.mmd) |
+| [Follow the restart](../lab/inference-learning-workbook/assets/images/configuration-lifecycle-detailed.svg) | [PNG](../lab/inference-learning-workbook/assets/images/configuration-lifecycle-detailed.png) | [Mermaid](../lab/inference-learning-workbook/assets/images/configuration-lifecycle-detailed.mmd) |
+
+For the overview drawings, edit [the learning path](../lab/inference-learning-workbook/assets/story/learning-story.mmd), [the evidence ladder](../lab/inference-learning-workbook/assets/story/evidence-ladder.mmd), [the three paths](../lab/inference-learning-workbook/assets/story/three-question-paths.mmd) or [the learned domain route](../lab/inference-learning-workbook/assets/phase-02/learned-domain-routing.mmd).

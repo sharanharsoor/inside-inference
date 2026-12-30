@@ -694,6 +694,31 @@ def comparison():
             )
 
 
+def batches():
+    """Count admissions of the repeated prompt independently of client concurrency."""
+    folder = SERVICES["SGLang"]
+    clients = [r for _, rows in workload(folder).values() for r in rows]
+    lengths = {(r["prompt"], r["cached"]) for r in clients}
+    check(len(lengths) == 1, "The repeat must have uniform prompt and hit lengths.")
+    prompt, hits = lengths.pop()
+    counts = Counter()
+    log = (DATA / folder / "server.log").read_text(encoding="utf-8")
+    for line in log.splitlines():
+        match = PREFILL.search(line)
+        if not match:
+            continue
+        size, fresh, reused, pending = map(int, match.groups())
+        if size and fresh + reused == size * prompt and pending == 0:
+            check(reused == size * hits, "The repeated prompt hit count changed.")
+            counts[size, fresh, reused] += 1
+    requests = sum(row[0] * count for row, count in counts.items())
+    check(requests == len(clients), "Client and prefill totals differ.")
+    print("sequences   fresh   cached   batches   requests")
+    for (size, fresh, reused), count in sorted(counts.items()):
+        print(f"{size:9} {fresh:7} {reused:8} {count:9} {size * count:10}")
+    print(f"{sum(counts.values())} prefill batches, {requests} requests")
+
+
 def grade_streams(trials, batch, first, full):
     """Grade the first standalone red or blue, only for the box question."""
     cases = []
@@ -789,6 +814,7 @@ if __name__ == "__main__":
             prefix,
             attention,
             comparison,
+            batches,
             schema,
             pressure,
             capacity,

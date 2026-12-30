@@ -179,7 +179,9 @@ MAP = {
             ORDERS + "restored.json",
             ORDERS + "post-restart.json",
         ),
-        35: ("Example input", LEDGER, ROUTES + "billsemantic17.json"),
+        35: ("Offline check", FIRST, ORDERS + "live-staging.json", ORDER + "staging.md"),
+        36: ("Offline output", FIRST, ORDERS + "live-staging.json", ORDERS + "regression.json"),
+        37: ("Example input", LEDGER, ROUTES + "billsemantic17.json"),
     },
     2: {
         # The invoice clerk and the two stamped replies are separate fixtures.
@@ -353,7 +355,8 @@ TITLES = {
         30: "Restart with the new management port",
         32: "Restore the port and stop services",
         33: "Compare the saved restart checks",
-        35: "Compare invoices 17 and 18",
+        35: "Compare the saved port with the active listener",
+        37: "Compare invoices 17 and 18",
     },
     2: {
         1: "Two questions one digit apart",

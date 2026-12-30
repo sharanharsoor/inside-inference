@@ -47,6 +47,15 @@ REPLAY = [
         LAB + "47b-compare-client-concurrency",
     ),
     (
+        "Look behind the single-client median",
+        READ,
+        SRC + "compare_concurrency.py",
+        SRC + "http_probe.py",
+        EX + "concurrency-clients.json",
+        DATA + "concurrency.json",
+        LAB + "47b-compare-client-concurrency",
+    ),
+    (
         "Measure the pauses during a long prompt",
         READ,
         SRC + "chunked_prefill.py",
@@ -101,6 +110,16 @@ LIVE = [
         MAC + "qwen05-mlx-model.json",
         EX + "positions.json",
         FIRST,
+    ),
+    (
+        "Find the workbook and prepare the Mac",
+        "Setup",
+        SRC + "model_snapshot.py",
+        SRC + "inspect_runtime.py",
+        SRC + "check_metal_runtime.py",
+        LAB + "41-prepare-a-separate-workspace-and-inventory",
+        LAB + "42-clone-and-pin-the-source-you-will-study",
+        LAB + "44-pin-and-download-a-small-model",
     ),
     (
         "Check port 8010 on the Mac",

@@ -246,11 +246,14 @@ def process(p):
         key = "src" if a.name == "img" else "href"
         link = a[key]
         u = urlsplit(link)
+        if u.path.startswith("../docs/figures/") and not (u.scheme or u.netloc):
+            a[key] = rel(u.path.removeprefix("../docs/"))
+            continue
         if u.scheme or not u.path or u.netloc or "figures/" in link:
             continue
         dest = Path(os.path.normpath(p.parent / unquote(u.path)))
-        if dest == Path("docs") / BUNDLE:
-            a[key] = rel(BUNDLE)
+        if dest in (Path("docs") / BUNDLE, Path("docs/inference-lab.zip")):
+            a[key] = rel(dest.name)
             continue
         if (
             key == "href"

@@ -169,6 +169,33 @@ def restart():
     print("These are separate checks. They cannot show continuous uptime.")
 
 
+def staging():
+    """Compare what two CLI builds saved with the ports that answered."""
+    evidence = read("phase01/live-staging.json")
+    rows = evidence["rows"]
+    stages = ["initial", "parent", "fixed", "fixed", "activated"]
+    check([row["stage"] for row in rows] == stages, "Unexpected order of events.")
+    check(len({row["image"] for row in rows}) == 1, "The router image changed.")
+    check(rows[1]["remote_guidance"] and rows[2]["pending_guidance"],
+          "Check how each CLI handled the local stack.")
+    check(rows[3]["unchanged"], "Expected the same candidate on the second apply.")
+    print("CLI builds | " + "  ".join(
+        f"{name} {rev[:8]}" for name, rev in evidence["versions"].items()
+    ))
+    print("Step           Exit   Saved   Pending   HTTP 200 on Mac")
+    names = ("Start", "Parent apply", "Fixed apply", "Apply again", "Serve")
+    for name, row in zip(names, rows):
+        (host,) = [port for port, status in row["health"].items() if status == 200]
+        check(row["health"].get("8470" if host == "8471" else "8471")
+              == "ConnectionRefusedError", "The other port also answered.")
+        (binding,) = row["ports"][f"{int(host) - 390}/tcp"]
+        check(binding["HostPort"] == host and binding["HostIp"] == "127.0.0.1",
+              "Health and the recorded publication disagree.")
+        pending = "yes" if row["pending"] else "no"
+        print(f"{name:<15}{row.get('exit_code', '-')!s:<7}{row['stored_port']:<8}"
+              f"{pending:<10}{host}")
+
+
 def outage():
     """Compare management and chat during an outage."""
     (event,) = read("phase09/down.json")
@@ -186,7 +213,7 @@ def outage():
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(required=True)
-    for command in (ports, chat, memory, restart, outage):
+    for command in (ports, chat, memory, restart, staging, outage):
         subparser = commands.add_parser(command.__name__, help=command.__doc__)
         subparser.set_defaults(run=command)
     parser.parse_args().run()

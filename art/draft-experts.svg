@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="500" viewBox="0 0 600 500" role="img" aria-labelledby="title desc">
+<title id="title">Four choices for a single request</title>
+<desc id="desc">In this hypothetical deployment the gateway selects Tutor, the picker chooses its second replica and the scheduler combines the new prompt with a decode. Tokens within the new prompt visit different experts.</desc>
+<rect width="600" height="500" fill="#fffefa"/>
+<text x="22" y="30" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">DESIGN EXAMPLE  /  ONE PYTHON QUESTION</text>
+<text x="22" y="72" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="start">Gateway policy</text>
+<text x="22" y="96" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" text-anchor="start">Which model?</text>
+<path d="M208 78 H260" fill="none" stroke="#1c302f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M250 72 L260 78 l-10 6" fill="none" stroke="#1c302f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<rect x="271" y="49" width="306" height="58" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="424.0" y="85.0" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">Tutor</text>
+<path d="M424 108 V127 m-6 -10 l6 10 l6 -10" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<text x="22" y="154" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="start">Endpoint picker</text>
+<text x="22" y="178" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" text-anchor="start">Which copy?</text>
+<path d="M208 160 H260" fill="none" stroke="#1c302f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M250 154 L260 160 l-10 6" fill="none" stroke="#1c302f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<rect x="271" y="131" width="306" height="58" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="424.0" y="167.0" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">Replica 2</text>
+<path d="M424 190 V209 m-6 -10 l6 10 l6 -10" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<text x="22" y="236" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="start">Scheduler</text>
+<text x="22" y="260" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" text-anchor="start">Which work fits?</text>
+<path d="M208 242 H260" fill="none" stroke="#1c302f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M250 236 L260 242 l-10 6" fill="none" stroke="#1c302f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<rect x="271" y="213" width="306" height="58" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="424.0" y="249.0" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">Our prompt + a decode</text>
+<path d="M16 296 H584" fill="none" stroke="#c6cdc7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"/>
+<text x="22" y="326" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">INSIDE ONE SPARSE LAYER  /  OUR PROMPT</text>
+<text x="22" y="370" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="start">Position 17</text>
+<text x="180" y="370" fill="#495956" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="17" text-anchor="middle">(-1, -1)</text>
+<path d="M236 363 H273" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M263 357 L273 363 l-10 6" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<rect x="283" y="341" width="122" height="44" rx="7" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="344.0" y="370.0" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">Expert 3</text>
+<path d="M413 363 H446" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M436 357 L446 363 l-10 6" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<text x="461" y="370" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="19" text-anchor="start">New vector</text>
+<text x="22" y="432" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="start">Position 18</text>
+<text x="180" y="432" fill="#495956" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="17" text-anchor="middle">(2, 0)</text>
+<path d="M236 425 H273" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M263 419 L273 425 l-10 6" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<rect x="283" y="403" width="122" height="44" rx="7" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="344.0" y="432.0" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">Expert 1</text>
+<path d="M413 425 H446" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M436 419 L446 425 l-10 6" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<text x="461" y="432" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="19" text-anchor="start">New vector</text>
+<text x="300" y="482" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" text-anchor="middle">Both vectors continue through Tutor.</text>
+</svg>

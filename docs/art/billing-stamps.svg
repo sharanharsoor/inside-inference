@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="364" viewBox="0 0 600 364" role="img" aria-labelledby="title desc">
+<title id="title">Which answer did Bob get?</title>
+<desc id="desc">At threshold 0.90 Alice gets a new answer and the next two requests reuse it. At 0.65 even Alice gets a reused answer from invoice 17.</desc>
+<rect width="600" height="364" fill="#fffefa"/>
+<text x="16" y="28" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">LAST THREE REQUESTS  /  INVOICE 1234</text>
+<text x="16" y="77" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="start">Instruction</text>
+<text x="16" y="137" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="19" text-anchor="start">Show it for Alice</text>
+<text x="16" y="198" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="19" text-anchor="start">Show it for Bob</text>
+<text x="16" y="259" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="19" text-anchor="start">Do not show it for Bob</text>
+<text x="317" y="77" fill="#495956" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="19" text-anchor="middle">0.90</text>
+<rect x="237" y="107" width="160" height="46" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="317" y="137" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">New #9</text>
+<rect x="237" y="168" width="160" height="46" rx="7" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="317" y="198" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">Reused #9</text>
+<rect x="237" y="229" width="160" height="46" rx="7" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="317" y="259" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">Reused #9</text>
+<text x="317" y="335" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">Alice</text>
+<text x="496" y="77" fill="#495956" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="19" text-anchor="middle">0.65</text>
+<rect x="416" y="107" width="160" height="46" rx="7" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="496" y="137" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">Reused #7</text>
+<rect x="416" y="168" width="160" height="46" rx="7" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="496" y="198" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">Reused #7</text>
+<rect x="416" y="229" width="160" height="46" rx="7" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="496" y="259" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">Reused #7</text>
+<text x="496" y="335" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">Invoice 17</text>
+<path d="M16 94 H584" fill="none" stroke="#c6cdc7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"/>
+<path d="M16 295 H584" fill="none" stroke="#c6cdc7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"/>
+<text x="16" y="335" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" text-anchor="start">Stamp first issued for</text>
+</svg>

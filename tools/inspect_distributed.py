@@ -448,6 +448,30 @@ def missing():
     )
 
 
+def evidence():
+    """Read two different discovery paths and keep their observations separate."""
+    files = load("live-membership")
+    checked = check_epp.check(files)
+    assert "file discovery" in files["scope"]
+    print("Picker with file discovery")
+    for row in checked["probes"]:
+        candidates = "".join(row["eligible"]).upper()
+        winner = row["destination"].upper()
+        print(f"  {row['phase']:9} candidates {candidates:2}   reply {winner}")
+
+    run = load("kind-2")
+    names = {pod["name"] for pod in run["pool"]}
+    assert len(names) == 2 and run["pause_seconds"] == 5
+    print("Kind Service, second run")
+    for key, when in (("pair", "immediate"), ("settled", "after 5 s")):
+        calls = run[key]
+        served = {row["pod"] for row in calls}
+        assert len(calls) == len({row["id"] for row in calls}) == 10
+        assert served <= names
+        assert all(row["status"] == 200 and row["echo"] for row in calls)
+        print(f"  {when:9} replies {len(calls)}      distinct Pods {len(served)}")
+
+
 VIEWS = (
     placement,
     eviction,
@@ -463,6 +487,7 @@ VIEWS = (
     scale,
     clients,
     missing,
+    evidence,
 )
 
 

@@ -103,3 +103,26 @@ The early Mac traces are historical measurements. Additional tests ran locally o
 The hardware extensions remain open. GPU-specific kernels, real multi-GPU sharding, LMCache serving integration, GPU prefill/decode transfer, and an integrated Kubernetes InferencePool with a real GPU pool require their own environments. The HPA experiment used a small metrics adapter and simulated inference. The live CPU capstone used static file discovery. No paid cluster was provisioned and no upstream issue or pull request was filed.
 
 For future writing, start with the wrong invoice, the 62 repeated positions or the picker outage. Show the expected observation first. Then show the trace that distinguishes two plausible explanations. Keep the machine, model, measurement boundary and negative control beside every result.
+
+## Open the files behind a result
+
+These are small places to start when your result differs. Read the program first, then compare the inputs and the saved observation. Some helpers expect to run inside a particular container or virtual environment.
+
+- **Was a model involved?** Read the [single-backend fixture](assets/phase-01/fixture_backend.py) and the [offline Redis tests](assets/phase-01/test_redis_lab_offline.py). Compare them with the [live staging record](assets/phase-01/staging.md). An offline test can't tell you whether a local service is up.
+- **Is the classifier ready?** The [container inspector](assets/phase-02/inspect_classifier_support.py) checks schema and files. Follow it with the model-ready event and the observed routing decision in [the routing lab](phase-02-semantic-router-internals.md).
+- **Which Python environment am I using?** Compare [installed packages](assets/engine-labs/inspect_runtime.py) with [a small Metal operation](assets/engine-labs/check_metal_runtime.py). Neither requires a model download. Only the second exercises the device.
+- **What did each server actually answer?** Look at the first exchange from [the Mac control](../inference-results/phase06/mac3-control/first.json) and [the CPU control](../inference-results/phase06/vllm-cpu/first.json). Check model identity and environment before comparing latency.
+- **Is this a hardware measurement?** Read the [precision, speculation and transfer calculations](assets/distributed-labs/optimization_models.py) and [routing arithmetic](../inference-results/phase08/routing-arithmetic.json) as predictions. The live observations in the chapters state which equipment they used.
+- **Did the worksheet survive an edit?** The [workbook validator](validate_workbook.py) checks the material on disk. The [manifest](../SHA256SUMS) lets you verify the lab copy before changing it.
+
+### Which cache experiment did I open?
+
+A reply that looks familiar might be a fresh call. Start at the launch record for your policy, read the reply IDs, then open the events. The file names distinguish the short controls from the longer invoice trials.
+
+| Policy | Launch | Short control |
+| --- | --- | --- |
+| Off | [Startup](../inference-results/phase02/off-start.txt) | [Replies](../inference-results/phase02/off.json) and [events](../inference-results/phase02/off-events.jsonl) |
+| Exact | [Startup](../inference-results/phase02/exact-start.txt) | [Replies](../inference-results/phase02/exact.json) and [events](../inference-results/phase02/exact-events.jsonl) |
+| Semantic | [First startup](../inference-results/phase02/semantic-start.txt) and [relaxed startup](../inference-results/phase02/relaxed-start.txt) | [Name and negation trials](../inference-results/phase02/semantic-full.json) |
+
+For the invoice series, compare [off](../inference-results/phase02/billoff17-start.txt), [exact](../inference-results/phase02/billexact17-start.txt), [semantic with 17 first](../inference-results/phase02/billsemantic17-start.txt) and [semantic with 18 first](../inference-results/phase02/billsemantic18-start.txt). Check the first prompt before interpreting which amount returned.

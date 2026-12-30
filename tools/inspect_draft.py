@@ -318,6 +318,29 @@ def shards():
         )
 
 
+def experts():
+    """Contrast the measured request destination with a hand-built top-one gate."""
+    routes = read("subject", ROOT / "examples/routing")
+    (mixed,) = (r for r in routes["rows"] if r["label"] == "mixed")
+    headers = mixed["headers"]
+    check(
+        mixed["status"] == 200
+        and mixed["visits"] == [1, 0]
+        and headers["x-vsr-selected-model"] == "fixture-a",
+        "Check the mixed question and its fixture counters",
+    )
+    a, b = mixed["visits"]
+    print(f"Recorded   {headers['x-vsr-selected-decision']}   A +{a}   B +{b}")
+    print("Toy gate   input       scores       expert")
+    # The three rows of this toy router matrix give x, y and -x-y.
+    matrix = ((1, 0), (0, 1), (-1, -1))
+    for position, state in [(17, (-1, -1)), (18, (2, 0))]:
+        scores = tuple(a * state[0] + b * state[1] for a, b in matrix)
+        check(scores.count(max(scores)) == 1, "Toy scores must have a unique winner")
+        winner = scores.index(max(scores)) + 1
+        print(f"{position:8}   {str(state):11} {str(scores):15} {winner}")
+
+
 VIEWS = {
     "answers": answers,
     "copy": lambda: forecast(0),
@@ -332,6 +355,7 @@ VIEWS = {
     "storage": storage,
     "tiles": tiles,
     "shards": shards,
+    "experts": experts,
 }
 
 if __name__ == "__main__":

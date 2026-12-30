@@ -475,7 +475,43 @@ def move(folder, model):
     p.write(folder, "draft-move")
 
 
+def experts(folder):
+    p = Plate(
+        500,
+        "Four choices for a single request",
+        "In this hypothetical deployment the gateway selects Tutor, the picker "
+        "chooses its second replica and the scheduler combines the new prompt "
+        "with a decode. Tokens within the new prompt visit different experts.",
+    )
+    p.label(22, 30, "DESIGN EXAMPLE  /  ONE PYTHON QUESTION")
+    choices = (
+        ("Gateway policy", "Which model?", "Tutor"),
+        ("Endpoint picker", "Which copy?", "Replica 2"),
+        ("Scheduler", "Which work fits?", "Our prompt + a decode"),
+    )
+    for i, (title, label, result) in enumerate(choices):
+        y = 49 + 82 * i
+        p.text(22, y + 23, title, 21, INK, "start", bold=True)
+        p.text(22, y + 47, label, 18, SOFT, "start")
+        p.arrow(208, y + 29, 260)
+        p.node(271, y, 306, 58, result, "", MINT, TEAL)
+        if i &lt; 2:
+            p.down(424, y + 59, y + 78, TEAL)
+    p.rule(296)
+    p.label(22, 326, "INSIDE ONE SPARSE LAYER  /  OUR PROMPT", RUST)
+    for y, pos, expert, vector in ((341, 17, 3, "(-1, -1)"), (403, 18, 1, "(2, 0)")):
+        p.text(22, y + 29, f"Position {pos}", 19, INK, "start", bold=True)
+        p.text(180, y + 29, vector, 17, SOFT, font=MONO)
+        p.arrow(236, y + 22, 273, RUST)
+        p.node(283, y, 122, 44, f"Expert {expert}", "", ROSE, RUST)
+        p.arrow(413, y + 22, 446, RUST)
+        p.text(461, y + 29, "New vector", 19, INK, "start")
+    p.text(300, 482, "Both vectors continue through Tutor.", 18, SOFT)
+    p.write(folder, "draft-experts")
+
+
 def draw_draft_figures(folder):
+    experts(folder)
     model = recording(DATA, "model-lab")
     pencil(folder, model)
     repair(folder)

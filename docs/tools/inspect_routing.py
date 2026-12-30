@@ -103,7 +103,10 @@ def similarity():
     """Compare two thresholds in longer cache runs."""
     print("Synthetic replies | phase02/*-full.json and *-events.jsonl")
     print("Cutoff  Request          Source     Calls  Reply  Similarity")
-    examples = ("original", "paraphrase", "punctuation", "invoice17", "invoice18")
+    examples = (
+        "original", "paraphrase", "punctuation", "negated", "invoice17",
+        "invoice18", "scope1", "scope2", "negation2",
+    )
     prompts = None
     for name in ("semantic", "relaxed"):
         cutoff, rows, scores = cache_run(name)
@@ -120,7 +123,7 @@ def similarity():
                 )
     print()
     for label, payload in prompts:
-        if label in ("original", "paraphrase"):
+        if label in ("original", "paraphrase", "negated", "scope1", "scope2", "negation2"):
             print(f"{label.capitalize():<13}{payload['messages'][-1]['content']}")
     print("\nReply numbers identify synthetic answers within each run.")
     print("Scores are aligned by event order. A dash means no score was logged.")

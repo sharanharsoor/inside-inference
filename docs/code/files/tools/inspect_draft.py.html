@@ -329,6 +329,29 @@ def shards():
         )
 
 
+def experts():
+    """Contrast the measured request destination with a hand-built top-one gate."""
+    routes = read("subject", ROOT / "examples/routing")
+    (mixed,) = (r for r in routes["rows"] if r["label"] == "mixed")
+    headers = mixed["headers"]
+    check(
+        mixed["status"] == 200
+        and mixed["visits"] == [1, 0]
+        and headers["x-vsr-selected-model"] == "fixture-a",
+        "Check the mixed question and its fixture counters",
+    )
+    a, b = mixed["visits"]
+    print(f"Recorded   {headers['x-vsr-selected-decision']}   A +{a}   B +{b}")
+    print("Toy gate   input       scores       expert")
+    # The three rows of this toy router matrix give x, y and -x-y.
+    matrix = ((1, 0), (0, 1), (-1, -1))
+    for position, state in [(17, (-1, -1)), (18, (2, 0))]:
+        scores = tuple(a * state[0] + b * state[1] for a, b in matrix)
+        check(scores.count(max(scores)) == 1, "Toy scores must have a unique winner")
+        winner = scores.index(max(scores)) + 1
+        print(f"{position:8}   {str(state):11} {str(scores):15} {winner}")
+
+
 VIEWS = {
     "answers": answers,
     "copy": lambda: forecast(0),
@@ -343,6 +366,7 @@ VIEWS = {
     "storage": storage,
     "tiles": tiles,
     "shards": shards,
+    "experts": experts,
 }
 
 if __name__ == "__main__":
@@ -353,7 +377,7 @@ if __name__ == "__main__":
         if args.view in (name, "all"):
             show()
 </code></pre></div>
-            <h2 id="uses">Where this file is used</h2><ul><li><a href="../../07/01.html">Compare the two answers one ID at a time</a></li><li><a href="../../07/03.html">Verify each guess in the copied sentence</a></li><li><a href="../../07/05.html">Find the first mismatch and the later acceptance</a></li><li><a href="../../07/07.html">Rebuild the cache one forward pass at a time</a></li><li><a href="../../07/11.html">Count the calls and the positions thrown away</a></li><li><a href="../../07/13.html">Compare both sets of six timing pairs</a></li><li><a href="../../07/15.html">Locate the time spent on the explanation</a></li><li><a href="../../07/19.html">Balance the probability of each possible output</a></li><li><a href="../../07/21.html">Account for the bytes in the four-bit checkpoint</a></li><li><a href="../../07/23.html">Measure the first prediction after rounding</a></li><li><a href="../../07/25.html">Grade the answers after restoring three cache formats</a></li><li><a href="../../07/27.html">Trace the running maximum through five tiles</a></li><li><a href="../../07/29.html">Recombine a projection and price a cache transfer</a></li></ul><p><a href="../../../inside-inference-code.zip">Download all chapters’ code and data (ZIP)</a></p></article></main>
+            <h2 id="uses">Where this file is used</h2><ul><li><a href="../../07/01.html">Compare the two answers one ID at a time</a></li><li><a href="../../07/03.html">Verify each guess in the copied sentence</a></li><li><a href="../../07/05.html">Find the first mismatch and the later acceptance</a></li><li><a href="../../07/07.html">Rebuild the cache one forward pass at a time</a></li><li><a href="../../07/11.html">Count the calls and the positions thrown away</a></li><li><a href="../../07/13.html">Compare both sets of six timing pairs</a></li><li><a href="../../07/15.html">Locate the time spent on the explanation</a></li><li><a href="../../07/19.html">Balance the probability of each possible output</a></li><li><a href="../../07/21.html">Account for the bytes in the four-bit checkpoint</a></li><li><a href="../../07/23.html">Measure the first prediction after rounding</a></li><li><a href="../../07/25.html">Grade the answers after restoring three cache formats</a></li><li><a href="../../07/27.html">Trace the running maximum through five tiles</a></li><li><a href="../../07/29.html">Recombine a projection and price a cache transfer</a></li><li><a href="../../07/30a.html">Compare one recorded route with a two-position toy gate</a></li></ul><p><a href="../../../inside-inference-code.zip">Download all chapters’ code and data (ZIP)</a></p></article></main>
 <footer class="wide"><a class="brand" href="../../../index.html"><img width="32" height="32" alt="" src="../../../theme/mark.svg">Inside Inference</a><span>Written by <a href="https://github.com/sharanharsoor">Sharan Harsoor</a></span><a href="https://github.com/sharanharsoor/inside-inference/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="#main">Back to top ↑</a></footer>
 <dialog aria-label="Search"><form method="dialog"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg><input type="search" placeholder="Search chapters, notes and labs" aria-label="Search chapters, notes and labs" autocomplete="off"><button aria-label="Close search">Esc</button></form><div id="matches" aria-live="polite"></div></dialog>
 </body></html>

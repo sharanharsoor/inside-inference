@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="492" viewBox="0 0 600 492" role="img" aria-labelledby="title desc">
+<title id="title">Who&#x27;s in a batch? What can run at the same time?</title>
+<desc id="desc">The captured prefill holds two sequences. An example of continuous batching adds a new reader while the first is decoding. Two schematic timelines show result processing before or during the next compute step.</desc>
+<rect width="600" height="492" fill="#fffefa"/>
+<text x="22" y="28" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">ONE RECORDED PREFILL BATCH</text>
+<rect x="22" y="44" width="268" height="68" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="156.0" y="75.0" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">Reader 1</text>
+<text x="156.0" y="99.0" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">1,032 hits + 1 fresh</text>
+<rect x="310" y="44" width="268" height="68" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="444.0" y="75.0" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">Reader 2</text>
+<text x="444.0" y="99.0" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">1,032 hits + 1 fresh</text>
+<path d="M16 134 H584" fill="none" stroke="#c6cdc7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"/>
+<text x="22" y="163" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">CHANGING MEMBERSHIP  /  CHAPTER 4</text>
+<rect x="22" y="180" width="235" height="69" rx="7" fill="#fffefa" stroke="#1c302f" stroke-width="1.5"/>
+<text x="139.5" y="211.5" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">Step 4</text>
+<text x="139.5" y="235.5" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">A decodes</text>
+<path d="M263 214 H330" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M320 208 L330 214 l-10 6" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<rect x="339" y="180" width="239" height="69" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="458.5" y="211.5" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">Step 5</text>
+<text x="458.5" y="235.5" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">A decodes, B joins</text>
+<path d="M16 270 H584" fill="none" stroke="#c6cdc7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"/>
+<text x="22" y="298" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">SCHEDULING EXAMPLE  /  TIME MOVES RIGHT</text>
+<text x="22" y="345" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="start">Ordinary</text>
+<text x="22" y="412" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="start">Overlap</text>
+<rect x="137" y="319" width="141" height="39" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="207.5" y="345" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="middle">Compute 1</text>
+<rect x="433" y="319" width="141" height="39" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="503.5" y="345" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="middle">Compute 2</text>
+<rect x="285" y="319" width="141" height="39" rx="7" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="355.5" y="345" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">Read result 1</text>
+<rect x="137" y="386" width="141" height="39" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="207.5" y="412" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="middle">Compute 1</text>
+<rect x="285" y="386" width="141" height="39" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="355.5" y="412" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="middle">Compute 2</text>
+<rect x="285" y="431" width="141" height="39" rx="7" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="355.5" y="457" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">Read result 1</text>
+</svg>

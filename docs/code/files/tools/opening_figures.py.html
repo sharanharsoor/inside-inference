@@ -11,6 +11,7 @@
 <main id="main"><article class="source-page"><nav><a href="#uses">Jump to examples using this file ↓</a></nav><div class="eyebrow">Complete file</div><h1>opening_figures.py</h1>
             <p>tools/opening_figures.py · <a href="https://github.com/sharanharsoor/inside-inference/blob/main/tools/opening_figures.py">GitHub ↗</a></p><div class="snippet"><div><span>opening_figures.py</span><a href="../../../tools/opening_figures.py" download="opening_figures.py">Download</a><button type="button" data-copy hidden>Copy</button></div><pre tabindex="0"><code>"""Original inline illustrations for the opening chapters. Run with Python 3."""
 
+import json
 from html import escape
 from pathlib import Path
 
@@ -522,15 +523,89 @@ def draw_orders(folder):
     p.write(folder, "order-restart")
 
 
+def draw_pods(folder):
+    p = Plate(
+        511,
+        "Where does Envoy find the router?",
+        "One design puts two Envoy Pods and two router Pods behind separate "
+        "Services. Another puts both containers in each of two Pods. "
+        "Only the second design lets Envoy reach its router over localhost.",
+    )
+    p.label(16, 28, "FOUR PODS  /  SCALE EACH ROLE SEPARATELY")
+    for x, service, role, fill, color in (
+        (16, "Gateway Service", "Envoy", MINT, TEAL),
+        (384, "Router Service", "Router", ROSE, RUST),
+    ):
+        p.rect(x, 48, 200, 168, PAPER, color)
+        p.text(x + 100, 78, service, 19, color, bold=True)
+        for n, y in enumerate((94, 151), 1):
+            p.rect(x + 13, y, 174, 46, fill, color, 5)
+            p.text(x + 100, y + 30, f"{role} Pod {n}", 19, color)
+    p.text(300, 83, "One call", 17, SOFT)
+    p.arrow(207, 117, 379)
+    p.text(299, 147, "gRPC", 17, SOFT)
+    p.text(299, 171, "50051", 18, INK, font=MONO)
+    p.rule(245)
+    p.label(16, 278, "TWO PODS  /  SCALE EACH PAIR TOGETHER")
+    p.rect(16, 299, 568, 191, PAPER, TEAL)
+    p.text(300, 329, "Gateway Service", 19, TEAL, bold=True)
+    for n, y in enumerate((344, 415), 1):
+        p.rect(30, y, 540, 61, PAPER, RULE)
+        p.text(45, y + 37, f"Pod {n}", 17, SOFT, "start", bold=True)
+        for x, role, fill, color in (
+            (109, "Envoy", MINT, TEAL), (428, "Router", ROSE, RUST)
+        ):
+            p.rect(x, y + 10, 128, 41, fill, color, 5)
+            p.text(x + 64, y + 37, role, 19, color)
+        p.arrow(247, y + 40, 417)
+        p.text(332, y + 27, "localhost:50051", 17, INK, font=MONO)
+    p.write(folder, "first-pods")
+
+
+def draw_staging(folder):
+    filename = Path(__file__).resolve().parents[1] / "lab/inference-results/phase01/live-staging.json"
+    stages = json.loads(filename.read_text(encoding="utf-8"))["rows"]
+    assert [s["stage"] for s in stages] == ["initial", "parent", "fixed", "fixed", "activated"]
+    p = Plate(
+        343,
+        "Which change can a monitor see?",
+        "The fixed CLI saves internal port 8080 on the first apply. "
+        "Docker keeps publishing 8471 during both applies. The next serve "
+        "activates the change, and health moves to 8470.",
+    )
+    p.label(16, 29, "SAME ROUTER IMAGE  /  HOST OFFSET +390")
+    p.rect(301, 48, 190, 247, GOLD, "none")
+    p.label(396, 74, "Restart pending", INK, "middle")
+    for y, detail in ((157, "Saved inside"), (234, "Live inside"), (287, "Mac health")):
+        p.text(16, y, detail, 17, SOFT, "start")
+    for i, (stage, label) in enumerate(zip(
+        stages, ("Start", "Parent", "Fix", "Repeat", "Serve")
+    )):
+        x = 156 + i * 96
+        p.text(x, 110, label, 17, INK, bold=True)
+        assert stage["pending"] == (i in (2, 3))
+        (host,) = [port for port, status in stage["health"].items() if status == 200]
+        for y, value in ((150, stage["stored_port"]), (227, int(host) - 390)):
+            fill, color = (ROSE, RUST) if value == 8081 else (MINT, TEAL)
+            p.rect(x - 38, y - 20, 76, 40, fill, color)
+            p.text(x, y + 7, value, 19, color, font=MONO, bold=True)
+        p.text(x, 287, host, 18, INK, font=MONO)
+    p.rule(303)
+    p.text(300, 330, "Only the last step moves the listener.", 18, SOFT)
+    p.write(folder, "order-staging")
+
+
 def draw_opening_figures(folder):
     draw_requests(folder)
+    draw_pods(folder)
     draw_orders(folder)
+    draw_staging(folder)
 
 
 if __name__ == "__main__":
     draw_opening_figures(Path(__file__).resolve().parents[1] / "art")
 </code></pre></div>
-            <h2 id="uses">Where this file is used</h2><ul><li><a href="../../../chapters/the-request.html">Who answered on localhost?</a></li><li><a href="../../../chapters/semantic-router.html">Who remembered the order number?</a></li></ul><p><a href="../../../inside-inference-code.zip">Download all chapters’ code and data (ZIP)</a></p></article></main>
+            <h2 id="uses">Where this file is used</h2><ul><li><a href="../../../chapters/the-request.html">Who answered on localhost?</a></li><li><a href="../../../chapters/semantic-router.html">Who remembered the order number?</a></li><li><a href="../../../notes/atlas.html">A visual index of one request</a></li></ul><p><a href="../../../inside-inference-code.zip">Download all chapters’ code and data (ZIP)</a></p></article></main>
 <footer class="wide"><a class="brand" href="../../../index.html"><img width="32" height="32" alt="" src="../../../theme/mark.svg">Inside Inference</a><span>Written by <a href="https://github.com/sharanharsoor">Sharan Harsoor</a></span><a href="https://github.com/sharanharsoor/inside-inference/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="#main">Back to top ↑</a></footer>
 <dialog aria-label="Search"><form method="dialog"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg><input type="search" placeholder="Search chapters, notes and labs" aria-label="Search chapters, notes and labs" autocomplete="off"><button aria-label="Close search">Esc</button></form><div id="matches" aria-live="polite"></div></dialog>
 </body></html>

@@ -2,6 +2,7 @@
 
 import json
 from pathlib import Path
+from statistics import median
 
 from opening_figures import (
     GOLD,
@@ -291,8 +292,48 @@ def clocks():
     return p
 
 
+def edges():
+    p = Plate(
+        377,
+        "Do later calls get faster?",
+        "The middle of three CPU measurements at each of 31 decode steps. The two curves fluctuate with no sustained fall. Shading marks the two five-call windows.",
+    )
+    rows = json.loads((DATA / "prefill-decode-timing.json").read_text())["trials"]
+    p.label(25, 33, "DECODE  /  MILLISECONDS")
+    for x, length, color in ((298, 64, TEAL), (440, 256, RUST)):
+        p.circle(x, 27, 6, color)
+        p.text(x + 14, 33, f"{length} tokens", 18, color, "start", MONO)
+
+    def x(i):
+        return 83 + i * 15.6
+
+    def y(ms):
+        return 294 - (ms - 9) * 32
+
+    for i, label in ((0, "First 5"), (26, "Last 5")):
+        p.rect(x(i) - 8, 80, 78, 215, "#efede6", "none", 2)
+        p.text(x(i + 2), 70, label, 17, SOFT)
+    for ms in range(9, 16):
+        p.path(f"M66 {y(ms)}H571", RULE, 1)
+        p.text(53, y(ms) + 6, ms, 16, SOFT, "end", MONO)
+    for i in (0, 4, 9, 14, 19, 24, 26, 30):
+        p.text(x(i), 321, i + 1, 16, SOFT, font=MONO)
+    for n, color in ((256, RUST), (64, TEAL)):
+        times = [
+            r["decode_forward_ms"]
+            for r in rows
+            if r["prompt_tokens"] == n and r["output_tokens"] == 32
+        ]
+        points = [(x(i), y(median(t))) for i, t in enumerate(zip(*times))]
+        p.path("M" + " L".join(f"{a:.2f} {b:.2f}" for a, b in points), color, 2)
+        for a, b in points:
+            p.circle(round(a, 2), round(b, 2), 3, color)
+    p.text(312, 358, "Decode call after prefill", 18, SOFT)
+    return p
+
+
 def draw_token_figures(folder):
-    for fn in (prompt, logits, ledger, causal, heads, pending, fork, clocks):
+    for fn in (prompt, logits, ledger, causal, heads, pending, fork, clocks, edges):
         fn().write(folder, "token-" + fn.__name__)
 
 

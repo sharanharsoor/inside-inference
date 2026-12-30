@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="403" viewBox="0 0 600 403" role="img" aria-labelledby="title desc">
+<title id="title">Two lines, one event</title>
+<desc id="desc">An earlier total of 15 survives in a line reader. A reader of the whole event gets the final 20.</desc>
+<rect width="600" height="403" fill="#fffefa"/>
+<text x="24" y="32" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">FIRST RECEIPT</text>
+<text x="576" y="32" fill="#1c302f" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="19" text-anchor="end">12 in  +  3 out  =  15</text>
+<path d="M24 48H576" fill="none" stroke="#c6cdc7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<text x="24" y="80" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">LAST RECEIPT</text>
+<text x="576" y="80" fill="#1c302f" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="19" text-anchor="end">12 in  +  8 out  =  20</text>
+<rect x="24" y="94" width="552" height="114" rx="7" fill="#f5ebd6" stroke="#c6cdc7" stroke-width="1.5"/>
+<text x="43" y="127" fill="#a8361b" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="17" text-anchor="start">data:</text>
+<text x="104" y="127" fill="#1c302f" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="17" text-anchor="start">{&quot;usage&quot;:{&quot;prompt_tokens&quot;:12,</text>
+<text x="43" y="158" fill="#a8361b" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="17" text-anchor="start">data:</text>
+<text x="104" y="158" fill="#1c302f" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="17" text-anchor="start">&quot;completion_tokens&quot;:8,&quot;total_tokens&quot;:20}}</text>
+<path d="M44 186H300" fill="none" stroke="#495956" stroke-linecap="round" stroke-linejoin="round" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="553" y="191" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="end">Blank line ends the event</text>
+<path d="M157 209 V243 m-6 -10 l6 10 l6 -10" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<rect x="24" y="250" width="266" height="129" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="157" y="279" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="middle">Join the data fields</text>
+<text x="157" y="329" fill="#09665e" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="40" text-anchor="middle">20</text>
+<text x="157" y="360" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">The new count replaces 15.</text>
+<path d="M443 209 V243 m-6 -10 l6 10 l6 -10" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<rect x="310" y="250" width="266" height="129" rx="7" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="443" y="279" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="middle">Read each line alone</text>
+<text x="443" y="329" fill="#a8361b" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="40" text-anchor="middle">15</text>
+<text x="443" y="360" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">Neither half parses alone.</text>
+</svg>

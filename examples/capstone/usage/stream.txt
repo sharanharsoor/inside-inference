@@ -1,0 +1,6 @@
+single-line: decode_error=<nil> finalize_error=<nil> completed=true parser_usage={PromptTokens:12 CompletionTokens:8 TotalTokens:20 CachedInputTokens:0 CacheWriteTokens:0 Unreported:false} complete=true neutral_total=20
+multiline: decode_error=<nil> finalize_error=<nil> completed=true parser_usage={PromptTokens:0 CompletionTokens:0 TotalTokens:0 CachedInputTokens:0 CacheWriteTokens:0 Unreported:true} complete=false neutral_total=20
+CR-only: decode_error=<nil> finalize_error=<nil> completed=true parser_usage={PromptTokens:0 CompletionTokens:0 TotalTokens:0 CachedInputTokens:0 CacheWriteTokens:0 Unreported:true} complete=false neutral_total=20
+stale-before-multiline: decode_error=<nil> finalize_error=<nil> completed=true parser_usage={PromptTokens:12 CompletionTokens:3 TotalTokens:15 CachedInputTokens:0 CacheWriteTokens:0 Unreported:false} complete=true neutral_total=20
+no-usage: decode_error=<nil> finalize_error=<nil> completed=true parser_usage={PromptTokens:0 CompletionTokens:0 TotalTokens:0 CachedInputTokens:0 CacheWriteTokens:0 Unreported:true} complete=false neutral_total=-1
+reported-zero: decode_error=<nil> finalize_error=<nil> completed=true parser_usage={PromptTokens:0 CompletionTokens:0 TotalTokens:0 CachedInputTokens:0 CacheWriteTokens:0 Unreported:false} complete=false neutral_total=0

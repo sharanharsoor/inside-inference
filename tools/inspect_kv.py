@@ -1,7 +1,7 @@
 """Inspect the saved Chapter 5 KV traces offline. Requires Python 3.9 or later.
 
 These views check the recorded measurements and reconstruct the tables.
-Only the toy view simulates cache decisions. No server or model is needed.
+The toy and shelf views simulate cache decisions. No server or model is needed.
 """
 
 import argparse
@@ -75,7 +75,7 @@ def geometry():
         )
 
 
-def toy():
+def replay_toy():
     """Replay prefix_blocks.py using literal word prefixes as cache keys."""
     rows = [
         json.loads(line)
@@ -118,7 +118,9 @@ def toy():
     width, capacity = 4, 8
     resident = {}  # Insertion order runs from least to most recently used.
 
-    def visit(tenant, words):
+    snapshots = []
+
+    def visit(tenant, words, label, first=1):
         keys = [
             (tenant, tuple(words[:end])) for end in range(width, len(words) + 1, width)
         ]
@@ -127,25 +129,26 @@ def toy():
             if key not in resident:
                 break
             reused += 1
-        for key in keys:
+        for number, key in enumerate(keys, first):
             resident.pop(key, None)
-            resident[key] = None
+            resident[key] = f"{label}{number}"
             if len(resident) > capacity:
                 del resident[next(iter(resident))]
                 evicted += 1
+        snapshots.append((tuple(resident.values()), evicted))
         return reused, evicted
 
-    print(f"Toy pool holds {capacity} complete blocks of {width} words each.")
-    print("case                     reused  evicted  resident")
+    visits = []
+    removed = 0
     for row, suffix, (label, tenant, stem, reason) in zip(rows, "ABCDE", cases):
         if label == "original-after-pressure":
-            removed = sum(
-                visit("alice", [f"unrelated-{i}-{j}" for j in range(12)])[1]
-                for i in range(4)
-            )
-            print(f"  Four intervening requests evicted {removed} blocks.")
+            for i in range(4):
+                filler = [f"unrelated-{i}-{j}" for j in range(12)]
+                _, lost = visit("alice", filler, "P", i * 3 + 1)
+                removed += lost
         words = stem + ["question-" + suffix]
-        hits, evicted = visit(tenant, words)
+        tag = {"first-token-changed": "X", "other-tenant": "B"}.get(label, "A")
+        hits, evicted = visit(tenant, words, tag)
         check(
             row["case"] == label
             and row["tenant"] == tenant
@@ -157,8 +160,41 @@ def toy():
             and row["resident_blocks"] == len(resident),
             f"Replay disagrees at {label}.",
         )
-        print(f"{label:24} {hits:6}  {evicted:7}  {len(resident):8}")
+        visits.append((label, hits, evicted, len(resident), reason))
+    return visits, snapshots, removed, capacity, width
+
+
+def toy():
+    """Check the five printed rows against the replay."""
+    visits, _, removed, capacity, width = replay_toy()
+    print(f"Toy pool holds {capacity} complete blocks of {width} words each.")
+    print("case                     reused  evicted  resident")
+    for label, hits, evicted, size, reason in visits:
+        if label == "original-after-pressure":
+            print(f"  Four intervening requests evicted {removed} blocks.")
+        print(f"{label:24} {hits:6}  {evicted:7}  {size:8}")
         print(f"  {reason}")
+
+
+def shelf():
+    """Reconstruct the oldest-to-newest order, including all four filler visits."""
+    _, snapshots, _, capacity, _ = replay_toy()
+    names = (
+        "Original",
+        "New ending",
+        "Edited",
+        "Other tenant",
+        *(f"Filler {i}" for i in range(1, 5)),
+        "Original",
+    )
+    check(len(snapshots) == len(names), "Missing a visit.")
+    print("Visit          Oldest to newest             Evicted")
+    for name, (keys, evicted) in zip(names, snapshots):
+        slots = keys + (".",) * (capacity - len(keys))
+        order = " ".join(f"{tag:>3}" for tag in slots)
+        print(f"{name:13}{order}{evicted:7}")
+    evictions = sum(n for _, n in snapshots)
+    print(f"Total evictions across {len(names)} visits = {evictions}")
 
 
 def check_request(row, enabled, expected_hits):
@@ -478,7 +514,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     views = {
         fn.__name__: fn
-        for fn in (geometry, toy, prefix, pressure, preempt, transfer, cost)
+        for fn in (geometry, toy, shelf, prefix, pressure, preempt, transfer, cost)
     }
     views["repeat"] = lambda: cost(BASE.parents[1] / "examples/kv")
     views["handoff"] = lambda: transfer(BASE.parents[1] / "examples/kv")

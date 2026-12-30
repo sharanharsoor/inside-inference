@@ -525,7 +525,38 @@ def answers(out):
     p.write(out, "sg-grammar")
 
 
+def batches(folder):
+    p = Plate(
+        492,
+        "Who's in a batch? What can run at the same time?",
+        "The captured prefill holds two sequences. An example of continuous "
+        "batching adds a new reader while the first is decoding. Two schematic "
+        "timelines show result processing before or during the next compute step.",
+    )
+    p.label(22, 28, "ONE RECORDED PREFILL BATCH", TEAL)
+    for x, reader in ((22, 1), (310, 2)):
+        p.node(x, 44, 268, 68, f"Reader {reader}", "1,032 hits + 1 fresh", MINT, TEAL)
+    p.rule(134)
+    p.label(22, 163, "CHANGING MEMBERSHIP  /  CHAPTER 4", TEAL)
+    p.node(22, 180, 235, 69, "Step 4", "A decodes")
+    p.arrow(263, 214, 330, TEAL)
+    p.node(339, 180, 239, 69, "Step 5", "A decodes, B joins", MINT, TEAL)
+    p.rule(270)
+    p.label(22, 298, "SCHEDULING EXAMPLE  /  TIME MOVES RIGHT")
+    p.text(22, 345, "Ordinary", 18, INK, "start", bold=True)
+    p.text(22, 412, "Overlap", 18, INK, "start", bold=True)
+    for y, x in ((319, 433), (386, 285)):
+        for offset, label in ((137, "Compute 1"), (x, "Compute 2")):
+            p.rect(offset, y, 141, 39, MINT, TEAL)
+            p.text(offset + 70.5, y + 26, label, 18, TEAL, bold=True)
+        result_y = y if y == 319 else y + 45
+        p.rect(285, result_y, 141, 39, ROSE, RUST)
+        p.text(355.5, result_y + 26, "Read result 1", 17, RUST)
+    p.write(folder, "sg-batching")
+
+
 def draw_sglang_figures(folder):
+    batches(folder)
     opening(folder)
     service(folder)
     pressure(folder)

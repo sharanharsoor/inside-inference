@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="554" viewBox="0 0 600 554" role="img" aria-labelledby="title desc">
+<title id="title">One POST to A, four exchanges with the router</title>
+<desc id="desc">Read downward. Envoy sends the request headers and body to the router before contacting A. When A replies, Envoy sends the response headers and body back through the same external processing stream.</desc>
+<rect width="600" height="554" fill="#fffefa"/>
+<text x="16" y="28" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">ONE NON-STREAMING CHAT  /  READ DOWN</text>
+<rect x="16" y="47" width="128" height="68" rx="7" fill="#f5ebd6" stroke="#1c302f" stroke-width="1.5"/>
+<text x="80.0" y="78.0" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">A</text>
+<text x="80.0" y="102.0" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">18001</text>
+<path d="M80 115 V512" fill="none" stroke="#1c302f" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" stroke-dasharray="4 6"/>
+<rect x="166" y="47" width="128" height="68" rx="7" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="230.0" y="78.0" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">Envoy</text>
+<text x="230.0" y="102.0" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">8899</text>
+<path d="M230 115 V512" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" stroke-dasharray="4 6"/>
+<rect x="444" y="47" width="140" height="68" rx="7" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="514.0" y="78.0" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle">Router</text>
+<text x="514.0" y="102.0" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">50051</text>
+<path d="M514 115 V512" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" stroke-dasharray="4 6"/>
+<text x="369" y="75" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">One gRPC</text>
+<text x="369" y="98" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">stream</text>
+<circle cx="260" cy="146" r="14" fill="#09665e" stroke="none" stroke-width="2"/>
+<text x="260" y="152" fill="#fffefa" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17" text-anchor="middle">1</text>
+<text x="384" y="152" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">Request headers</text>
+<path d="M230 164 H514" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M504 158 L514 164 l-10 6" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M514 181 H230" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" stroke-dasharray="7 6"/>
+<path d="M240 175 L230 181 l10 6" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<circle cx="260" cy="214" r="14" fill="#09665e" stroke="none" stroke-width="2"/>
+<text x="260" y="220" fill="#fffefa" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17" text-anchor="middle">2</text>
+<text x="384" y="220" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">Request body</text>
+<path d="M230 232 H514" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M504 226 L514 232 l-10 6" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M514 249 H230" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" stroke-dasharray="7 6"/>
+<path d="M240 243 L230 249 l10 6" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<circle cx="260" cy="396" r="14" fill="#09665e" stroke="none" stroke-width="2"/>
+<text x="260" y="402" fill="#fffefa" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17" text-anchor="middle">3</text>
+<text x="384" y="402" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">Response headers</text>
+<path d="M230 414 H514" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M504 408 L514 414 l-10 6" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M514 431 H230" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" stroke-dasharray="7 6"/>
+<path d="M240 425 L230 431 l10 6" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<circle cx="260" cy="464" r="14" fill="#09665e" stroke="none" stroke-width="2"/>
+<text x="260" y="470" fill="#fffefa" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17" text-anchor="middle">4</text>
+<text x="384" y="470" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">Response body</text>
+<path d="M230 482 H514" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M504 476 L514 482 l-10 6" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M514 499 H230" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" stroke-dasharray="7 6"/>
+<path d="M240 493 L230 499 l10 6" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<rect x="33" y="269" width="230" height="96" rx="7" fill="#f5ebd6" stroke="#1c302f" stroke-width="1.5"/>
+<text x="153" y="294" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="middle">POST to A</text>
+<path d="M230 305 H80" fill="none" stroke="#1c302f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M90 299 L80 305 l10 6" fill="none" stroke="#1c302f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<text x="153" y="334" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" text-anchor="middle">Reply from A</text>
+<path d="M80 346 H230" fill="none" stroke="#1c302f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M220 340 L230 346 l-10 6" fill="none" stroke="#1c302f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<text x="283" y="309" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="start">Envoy now has</text>
+<text x="283" y="335" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="start">a destination.</text>
+<path d="M28 535 H82" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M72 529 L82 535 l-10 6" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<text x="97" y="541" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="start">Filter message</text>
+<path d="M341 535 H287" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" stroke-dasharray="7 6"/>
+<path d="M297 529 L287 535 l10 6" fill="none" stroke="#a8361b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<text x="356" y="541" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="start">Router instructions</text>
+</svg>

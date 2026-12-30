@@ -221,6 +221,38 @@ def throughput(out):
     p.write(out, "engine-clocks")
 
 
+def waits(out):
+    p = Plate(
+        418,
+        "Where the first reader waited",
+        "Eight sequential 64-token replies. The first took 88 ms to show text. All eight took about 156 ms from first text to completion.",
+    )
+    rows = read(EX, "concurrency-clients")["measured-c1"]
+    p.label(23, 35, "REPLY")
+    for x, label, color in ((118, "Until first text", RUST), (326, "Rest of reply", TEAL)):
+        p.rect(x, 20, 22, 16, color, "none", 2)
+        p.text(x + 32, 35, label, 18, color, "start")
+
+    def x(ms):
+        return round(84 + ms * 1.91, 2)
+
+    for t in range(0, 251, 50):
+        p.path(f"M{x(t)} 55 V335", RULE, 1)
+        p.text(x(t), 360, t, 16, SOFT, font=MONO)
+    for row in rows:
+        i = row["index"]
+        y = 72 + 35 * i
+        change = x(1000 * row["ttfc_s"])
+        finish = x(1000 * row["e2e_s"])
+        p.text(54, y + 6, i + 1, 17, INK, "end", MONO)
+        p.rect(x(0), y - 10, round(change - x(0), 2), 20, RUST, "none", 0)
+        p.rect(change, y - 10, round(finish - change, 2), 20, TEAL, "none", 0)
+        if i == 0:
+            p.text((x(0) + change) / 2, y + 6, "88 ms", 16, PAPER, bold=True)
+    p.text(317, 395, "Milliseconds from sending each request", 18, SOFT)
+    p.write(out, "engine-waits")
+
+
 def chunks(out):
     p = Plate(
         391,
@@ -367,6 +399,7 @@ def draw_engine_figures(out):
         pack,
         slots,
         throughput,
+        waits,
         chunks,
         gaps,
         cancel,

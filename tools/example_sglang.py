@@ -101,6 +101,12 @@ REPLAY = [
         CPU + "cpu_engine.sh",
     ),
     (
+        "Count sequences inside each repeated prefill batch",
+        READER,
+        *records([ONLINE], "server.log", "workload.json", "workload.jsonl"),
+        *ENGINE,
+    ),
+    (
         "Grade the color and deadlines for 144 replies",
         READER,
         AUDIT,

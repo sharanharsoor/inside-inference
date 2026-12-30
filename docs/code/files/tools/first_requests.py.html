@@ -180,6 +180,33 @@ def restart():
     print("These are separate checks. They cannot show continuous uptime.")
 
 
+def staging():
+    """Compare what two CLI builds saved with the ports that answered."""
+    evidence = read("phase01/live-staging.json")
+    rows = evidence["rows"]
+    stages = ["initial", "parent", "fixed", "fixed", "activated"]
+    check([row["stage"] for row in rows] == stages, "Unexpected order of events.")
+    check(len({row["image"] for row in rows}) == 1, "The router image changed.")
+    check(rows[1]["remote_guidance"] and rows[2]["pending_guidance"],
+          "Check how each CLI handled the local stack.")
+    check(rows[3]["unchanged"], "Expected the same candidate on the second apply.")
+    print("CLI builds | " + "  ".join(
+        f"{name} {rev[:8]}" for name, rev in evidence["versions"].items()
+    ))
+    print("Step           Exit   Saved   Pending   HTTP 200 on Mac")
+    names = ("Start", "Parent apply", "Fixed apply", "Apply again", "Serve")
+    for name, row in zip(names, rows):
+        (host,) = [port for port, status in row["health"].items() if status == 200]
+        check(row["health"].get("8470" if host == "8471" else "8471")
+              == "ConnectionRefusedError", "The other port also answered.")
+        (binding,) = row["ports"][f"{int(host) - 390}/tcp"]
+        check(binding["HostPort"] == host and binding["HostIp"] == "127.0.0.1",
+              "Health and the recorded publication disagree.")
+        pending = "yes" if row["pending"] else "no"
+        print(f"{name:&lt;15}{row.get('exit_code', '-')!s:&lt;7}{row['stored_port']:&lt;8}"
+              f"{pending:&lt;10}{host}")
+
+
 def outage():
     """Compare management and chat during an outage."""
     (event,) = read("phase09/down.json")
@@ -197,12 +224,12 @@ def outage():
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(required=True)
-    for command in (ports, chat, memory, restart, outage):
+    for command in (ports, chat, memory, restart, staging, outage):
         subparser = commands.add_parser(command.__name__, help=command.__doc__)
         subparser.set_defaults(run=command)
     parser.parse_args().run()
 </code></pre></div>
-            <h2 id="uses">Where this file is used</h2><ul><li><a href="../../00/05.html">Download the book and labs</a></li><li><a href="../../00/31.html">Review the recorded backend outage</a></li><li><a href="../../01/14.html">Compare the saved Gemini replies</a></li><li><a href="../../01/18.html">Read the recorded Docker port mappings</a></li><li><a href="../../01/23.html">Count backend visits in saved requests</a></li><li><a href="../../01/33.html">Compare the saved restart checks</a></li></ul><p><a href="../../../inside-inference-code.zip">Download all chapters’ code and data (ZIP)</a></p></article></main>
+            <h2 id="uses">Where this file is used</h2><ul><li><a href="../../00/05.html">Download the book and labs</a></li><li><a href="../../00/31.html">Review the recorded backend outage</a></li><li><a href="../../01/14.html">Compare the saved Gemini replies</a></li><li><a href="../../01/18.html">Read the recorded Docker port mappings</a></li><li><a href="../../01/23.html">Count backend visits in saved requests</a></li><li><a href="../../01/33.html">Compare the saved restart checks</a></li><li><a href="../../01/34a.html">Compare the saved port with the active listener</a></li></ul><p><a href="../../../inside-inference-code.zip">Download all chapters’ code and data (ZIP)</a></p></article></main>
 <footer class="wide"><a class="brand" href="../../../index.html"><img width="32" height="32" alt="" src="../../../theme/mark.svg">Inside Inference</a><span>Written by <a href="https://github.com/sharanharsoor">Sharan Harsoor</a></span><a href="https://github.com/sharanharsoor/inside-inference/blob/main/CONTRIBUTING.md">Contribute ↗</a><a href="#main">Back to top ↑</a></footer>
 <dialog aria-label="Search"><form method="dialog"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.4" cy="10.4" r="7"/><path d="m15.8 15.8 5 5"/></svg><input type="search" placeholder="Search chapters, notes and labs" aria-label="Search chapters, notes and labs" autocomplete="off"><button aria-label="Close search">Esc</button></form><div id="matches" aria-live="polite"></div></dialog>
 </body></html>

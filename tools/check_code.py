@@ -6,10 +6,10 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 from markdown_it import MarkdownIt
-from reader_code import MAP, TITLES
+from reader_code import MAP, TITLES, example_id
 
 MARKDOWN = MarkdownIt("commonmark", {"html": False}).enable(["table", "strikethrough"])
-TOKEN_VIEWS = ("pieces", "first", "steps", "heads", "timing", "sampling")
+TOKEN_VIEWS = ("pieces", "first", "steps", "heads", "timing", "edges", "sampling")
 READERS = {
     9: [
         ("inspect_capstone.py", name)
@@ -25,6 +25,9 @@ READERS = {
             "codec",
             "fields",
             "fixtures",
+            "usage",
+            "totals",
+            "contract",
         )
     ],
     8: [
@@ -44,6 +47,7 @@ READERS = {
             "scale",
             "clients",
             "missing",
+            "evidence",
         )
     ],
     7: [
@@ -63,6 +67,7 @@ READERS = {
                 "storage",
                 "tiles",
                 "shards",
+                "experts",
             )
         ),
         ("draft_repair.py", "read"),
@@ -81,6 +86,7 @@ READERS = {
                 "comparison",
                 "streams",
                 "schema",
+                "batches",
             )
         ),
         ("sglang_cuts.py", "read", "examples/sglang/cuts.json"),
@@ -92,6 +98,7 @@ READERS = {
             for name in (
                 "geometry",
                 "toy",
+                "shelf",
                 "prefix",
                 "pressure",
                 "preempt",
@@ -112,6 +119,7 @@ READERS = {
                 "offline",
                 "served",
                 "concurrency",
+                "waits",
                 "chunks",
                 "cancel",
             )
@@ -120,7 +128,7 @@ READERS = {
         ("prompt_positions.py", "read", "examples/engine/positions.json"),
     ],
     0: [("first_requests.py", "outage")],
-    1: [("first_requests.py", name) for name in ("chat", "ports", "memory", "restart")],
+    1: [("first_requests.py", name) for name in ("chat", "ports", "memory", "restart", "staging")],
     3: [
         *(("inspect_tokens.py", name) for name in TOKEN_VIEWS),
         ("attention_probe.py", "read", "examples/tokens/attention.json"),
@@ -187,7 +195,7 @@ def chapter_examples(page, soup, chapter, code_pages, fail):
     if set(entries) != set(examples) or set(titles) != set(examples) - outputs:
         fail("Chapter example metadata differs from fences", page.name)
     blocks = soup.select(".prose a.view-code, .prose div.snippet")
-    if [b.get("id") for b in blocks] != [f"example-{i:02}" for i in examples]:
+    if [b.get("id") for b in blocks] != [f"example-{example_id(chapter, i)}" for i in examples]:
         fail("Missing or reordered chapter examples", page.name)
     if len(soup.select(".prose pre code")) != len(outputs):
         fail("Unexpected inline code block count", page.name)

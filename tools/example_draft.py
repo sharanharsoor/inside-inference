@@ -73,6 +73,12 @@ EXAMPLES = [
     ),
     ("Trace the running maximum through five tiles", *NUMBERS),
     ("Recombine a projection and price a cache transfer", *NUMBERS, HEADER, WEIGHTS),
+    (
+        "Compare one recorded route with a two-position toy gate",
+        *TOOLS,
+        "examples/routing/subject.json",
+        "tools/route_questions.py",
+    ),
 ]
 LIVE = [
     (

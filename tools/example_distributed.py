@@ -94,6 +94,15 @@ REPLAY = [
     ("Read the controller timeline and both queues", *SCALE),
     ("Split verified replies at the first answer from B", *SCALE),
     ("Track missing demand through repair and scale-down", *SCALE),
+    (
+        "Compare file membership and Service traffic in two separate runs",
+        DATA + "live-membership.json",
+        *WATCH,
+        DATA + "kind-2.json",
+        KIND,
+        SRC + "sim.yaml",
+        WORKSHEET + "#optional-upstream-simulator-stack",
+    ),
 ]
 
 LIVE = [

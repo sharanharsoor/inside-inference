@@ -1,5 +1,4 @@
 export ENGINE_LAB="$HOME/Projects/learning/inference-lab/engine-lab"
-export WORKBOOK="$HOME/inference-learning-workbook"
 uv --version
 mkdir -p "$ENGINE_LAB/release-installer" "$ENGINE_LAB/evidence"
 cp "$ENGINE_LAB/src/vllm-metal/install.sh" "$ENGINE_LAB/release-installer/install.sh"

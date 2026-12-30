@@ -254,6 +254,38 @@ def concurrency():
     print(f"{area:.6f} / {elapsed:.6f} = {area / elapsed:.2f}")
 
 
+def waits():
+    """Locate the slowest first text in the eight single-client requests."""
+    rows = sorted(
+        read("concurrency-clients", EXAMPLES)["measured-c1"], key=itemgetter("index")
+    )
+    summary = read("concurrency")["measured"][0]
+    check(
+        summary["label"] == "measured-c1"
+        and [r["index"] for r in rows] == list(range(8))
+        and all(
+            r["completion_tokens"] == 64 and 0 < r["ttfc_s"] <= r["e2e_s"]
+            for r in rows
+        ),
+        "Unexpected single-client run.",
+    )
+    first = [r["ttfc_s"] for r in rows]
+    full = [r["e2e_s"] for r in rows]
+    for field, values in (("ttfc", first), ("e2e", full)):
+        check(
+            isclose(median(values), summary[f"{field}_median_s"])
+            and isclose(max(values), summary[f"{field}_p95_s_nearest_rank"]),
+            f"Unexpected single-client {field} summary.",
+        )
+    print("One client, in send order. All times in ms.")
+    print("Reply   To first text   After first text    Full")
+    for i, (start, end) in enumerate(zip(first, full), 1):
+        remaining = (end - start) * 1000
+        print(f"{i:5} {start * 1000:15.2f} {remaining:18.2f} {end * 1000:7.2f}")
+    print(f"Median first {median(first) * 1000:.2f}   Full {median(full) * 1000:.2f}")
+    print(f"p95    first {max(first) * 1000:.2f}   Full {max(full) * 1000:.2f}")
+
+
 def cancel():
     """Compare client fragments, engine iteration samples and server metrics."""
     d, raw = read("cancel"), read("cancel-streams", EXAMPLES)
@@ -352,7 +384,7 @@ def cancel():
     )
 
 
-COMMANDS = (served, offline, batching, concurrency, chunks, cancel)
+COMMANDS = (served, offline, batching, concurrency, waits, chunks, cancel)
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)

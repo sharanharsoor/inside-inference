@@ -232,6 +232,27 @@ def timing():
     check(not grouped, "Timing summary omitted a workload.")
 
 
+def edges():
+    """Compare the first and last five decode forwards across three repeats."""
+    d = read("prefill-decode-timing")
+    print("32 choices per reply. Median of 15 calls per column, in ms.")
+    print("Prompt   Calls 1-5   Calls 27-31")
+    for length in (64, 256):
+        trials = [
+            r for r in d["trials"]
+            if r["prompt_tokens"] == length and r["output_tokens"] == 32
+        ]
+        series = [t["decode_forward_ms"] for t in trials]
+        check(
+            len({r["repetition"] for r in trials}) == len(trials) == 3
+            and all(len(times) == 31 and min(times) > 0 for times in series),
+            f"Expected three complete runs for {length} prompt tokens.",
+        )
+        first = median(ms for times in series for ms in times[:5])
+        last = median(ms for times in series for ms in times[-5:])
+        print(f"{length:6} {first:11.2f} {last:13.2f}")
+
+
 def sampling():
     """Contrast repeated draws at a fixed position with sampled continuations."""
     d, runs = same_model("sampling-inspection"), same_model("sampled-generations")
@@ -306,7 +327,7 @@ def sampling():
         print(fill(r["generated_text"], width=64))
 
 
-COMMANDS = (pieces, first, steps, heads, timing, sampling)
+COMMANDS = (pieces, first, steps, heads, timing, edges, sampling)
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)

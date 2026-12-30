@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="375" viewBox="0 0 600 375" role="img" aria-labelledby="title desc">
+<title id="title">Two ways to report 182</title>
+<desc id="desc">In one fixture 157 tokens have no explanation. A separate control explicitly includes 157 reasoning tokens in the 168 output tokens.</desc>
+<rect width="600" height="375" fill="#fffefa"/>
+<text x="24" y="34" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">FIRST FIXTURE</text>
+<text x="576" y="34" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" text-anchor="end">Reported total  182</text>
+<text x="24" y="70" fill="#1c302f" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="20" text-anchor="start">14 input  +  11 output  =  25</text>
+<rect x="24" y="87" width="42" height="52" rx="2" fill="#495956" stroke="#fffefa" stroke-width="1.5"/>
+<rect x="66" y="87" width="34" height="52" rx="2" fill="#1c302f" stroke="#fffefa" stroke-width="1.5"/>
+<rect x="100" y="87" width="476" height="52" rx="2" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="45" y="120" fill="#fffefa" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="17" text-anchor="middle">14</text>
+<text x="83" y="120" fill="#fffefa" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="17" text-anchor="middle">11</text>
+<text x="338" y="120" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">157 unexplained</text>
+<rect x="24" y="253" width="42" height="52" rx="2" fill="#495956" stroke="#fffefa" stroke-width="1.5"/>
+<rect x="66" y="253" width="34" height="52" rx="2" fill="#1c302f" stroke="#fffefa" stroke-width="1.5"/>
+<rect x="100" y="253" width="476" height="52" rx="2" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="45" y="286" fill="#fffefa" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="17" text-anchor="middle">14</text>
+<text x="83" y="286" fill="#fffefa" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="17" text-anchor="middle">11</text>
+<text x="338" y="286" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">157 reasoning tokens</text>
+<path d="M24 166 H576" fill="none" stroke="#c6cdc7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<text x="24" y="199" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">SEPARATE CONTROL</text>
+<text x="576" y="199" fill="#1c302f" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" text-anchor="end">Reported total  182</text>
+<text x="24" y="236" fill="#1c302f" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="20" text-anchor="start">14 input  +  168 output  =  182</text>
+<path d="M67 314v10h508v-10 M321 324v8" fill="none" stroke="#09665e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<text x="321" y="355" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" text-anchor="middle">11 + 157 are already inside the 168</text>
+</svg>

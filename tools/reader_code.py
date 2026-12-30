@@ -49,6 +49,34 @@ HINT = {
 }
 
 
+# Each pair gives the number of the preceding published example and the
+# number of additions. Keep existing bookmarks, including output anchors and
+# raw command downloads, when inserting steps into the middle of a chapter.
+INSERTIONS = {
+    1: ((34, 2),),
+    3: ((14, 2),),
+    4: ((10, 2), (21, 1)),
+    5: ((4, 2),),
+    6: ((18, 2),),
+    7: ((30, 2),),
+    8: ((28, 2),),
+    9: ((22, 6), (26, 1)),
+    "labs/vllm.html": ((2, 1),),
+    "labs/llm-d.html": ((24, 1),),
+}
+
+
+def example_id(section, position):
+    """Turn the reading position into a stable link, such as 14, 14a or 15."""
+    for after, count in INSERTIONS.get(section, ()):
+        if position <= after:
+            break
+        if position <= after + count:
+            return f"{after:02}{chr(96 + position - after)}"
+        position -= count
+    return f"{position:02}"
+
+
 def full_page(name):
     return "code/files/" + name + ".html"
 
@@ -78,11 +106,11 @@ class SourceLibrary:
             raise ValueError(f"Missing titles for chapter {chapter}")
 
         def url(k):
-            return f"code/{chapter:02}/{k:02}.html"
+            return f"code/{chapter:02}/{example_id(chapter, k)}.html"
 
         for k, box in zip(ids, snippets):
             label, *resources = entries[k]
-            ident = f"example-{k:02}"
+            ident = f"example-{example_id(chapter, k)}"
             if k not in primary:
                 step = max((i for i in primary if i < k), default=primary[0])
                 box["id"] = ident
@@ -99,7 +127,7 @@ class SourceLibrary:
                 continue
             title = titles[k]
             lang = fences[k - 1].info
-            name = f"commands/{chapter:02}/{k:02}." + EXT.get(lang, "txt")
+            name = f"commands/{chapter:02}/{example_id(chapter, k)}." + EXT.get(lang, "txt")
             self.commands[name] = fences[k - 1].content
             self.entries[url(k)] = (
                 chapter,
@@ -141,7 +169,7 @@ class SourceLibrary:
         ):
             if token.info in ("text", "http", "json"):
                 continue
-            name = f"commands/{here.removesuffix('.html')}/{i:02}." + EXT.get(
+            name = f"commands/{here.removesuffix('.html')}/{example_id(here, i)}." + EXT.get(
                 token.info, token.info or "txt"
             )
             self.commands[name] = token.content
@@ -157,7 +185,7 @@ class SourceLibrary:
             wrap = soup.new_tag("details", attrs={"class": "work-step"})
             box.wrap(wrap)
             title = soup.new_tag("summary")
-            title.string = f"View code · {token.info or 'Text'} · {i:02}"
+            title.string = f"View code · {token.info or 'Text'} · {example_id(here, i)}"
             wrap.insert(0, title)
 
     def save(self):

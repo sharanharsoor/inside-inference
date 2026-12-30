@@ -239,10 +239,27 @@ rewrite. No Python-versus-Rust/Go benchmark was run here. The tiny GPU
 probe checked matrix multiplication. Section 4.5 records the subsequent
 model load and successful chat response.</p>
 <h2 id="41-prepare-a-separate-workspace-and-inventory">4.1 Prepare a separate workspace and inventory<a aria-label="Link to 4.1 Prepare a separate workspace and inventory" class="anchor" href="#41-prepare-a-separate-workspace-and-inventory">#</a></h2>
-<p>Run these yourself. They do not change the Semantic Router stack.</p>
+<p>The scripts travel with the book. The model and installation live in a separate workspace. We need both paths, and a new terminal won't remember the first one's exports.</p>
+<p><strong>Repeat this first block in each new terminal.</strong> Start in the extracted book folder containing <code>lab</code>, the lab folder containing <code>inference-learning-workbook</code>, or the workbook itself. If you already ran this check in the chapter, keep the values it printed.</p>
+<details class="work-step"><summary>View code · bash · 02a</summary><div class="snippet"><div><span>bash</span><a download="vllm-02a.sh" href="../commands/labs/vllm/02a.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>if [ -f "$PWD/lab/inference-learning-workbook/assets/engine-labs/model_snapshot.py" ]; then
+  export WORKBOOK="$PWD/lab/inference-learning-workbook"
+elif [ -f "$PWD/inference-learning-workbook/assets/engine-labs/model_snapshot.py" ]; then
+  export WORKBOOK="$PWD/inference-learning-workbook"
+elif [ -f "$PWD/assets/engine-labs/model_snapshot.py" ]; then
+  export WORKBOOK="$PWD"
+else
+  unset WORKBOOK SR_BOOK
+  printf '%s\n' 'Open the extracted book or lab folder and run this check again.' &gt;&amp;2
+fi
+if [ -n "${WORKBOOK:-}" ]; then
+  export SR_BOOK="$WORKBOOK"
+  ls "$WORKBOOK/assets/engine-labs/model_snapshot.py"
+fi
+</code></pre></div></details>
+<p>Continue once the check prints the path to <code>model_snapshot.py</code>. <code>WORKBOOK</code> and <code>SR_BOOK</code> are two names for that workbook. Keep the directory in place while you work through this chapter.</p>
+<p>Now create the workspace for the engine. These commands leave the router stack alone.</p>
 <details class="work-step"><summary>View code · bash · 03</summary><div class="snippet"><div><span>bash</span><a download="vllm-03.sh" href="../commands/labs/vllm/03.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>export LEARN_ROOT="$HOME/Projects/learning/inference-lab"
 export ENGINE_LAB="$LEARN_ROOT/engine-lab"
-export WORKBOOK=$HOME/inference-learning-workbook
 mkdir -p "$ENGINE_LAB/src" "$ENGINE_LAB/models" "$ENGINE_LAB/evidence"
 uname -m
 sw_vers -productVersion
@@ -292,9 +309,9 @@ copy only install.sh to a standalone directory without scripts/lib.sh.
 The installer fetches its shared helper from upstream main on that branch;
 copying the pinned script does not fully pin that helper or transitive packages.
 We preserve the installer digest and resolved environment as evidence.</p>
+<p>If you arrived here from another page, <a href="#41-prepare-a-separate-workspace-and-inventory">start at section 4.1</a>. Section 4.2 supplies the <code>install.sh</code> file that the next step copies.</p>
 <h3 id="a-prepare-the-environment-and-standalone-installer">A. Prepare the environment and standalone installer<a aria-label="Link to A. Prepare the environment and standalone installer" class="anchor" href="#a-prepare-the-environment-and-standalone-installer">#</a></h3>
 <details class="work-step"><summary>View code · bash · 06</summary><div class="snippet"><div><span>bash</span><a download="vllm-06.sh" href="../commands/labs/vllm/06.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>export ENGINE_LAB="$HOME/Projects/learning/inference-lab/engine-lab"
-export WORKBOOK="$HOME/inference-learning-workbook"
 uv --version
 mkdir -p "$ENGINE_LAB/release-installer" "$ENGINE_LAB/evidence"
 cp "$ENGINE_LAB/src/vllm-metal/install.sh" "$ENGINE_LAB/release-installer/install.sh"
@@ -376,7 +393,7 @@ the GPU. It does not download weights, load a model or start a server.</p>
   "$WORKBOOK/assets/engine-labs/check_metal_runtime.py" \
   --output "$ENGINE_LAB/evidence/metal-device-check.json"
 </code></pre></div></details>
-<p>If WORKBOOK is not set in the terminal, set it to the workbook root first.
+<p>If you switched terminals, repeat the workbook check in section 4.1 first.
 The expected matrix product is [[7,10],[15,22]]. Look for the selected class
 vllm_metal.platform.MetalPlatform and the actual operation result. A passing result establishes platform registration and one GPU operation. Actual model generation is tested separately.</p>
 <p>Observed result at 15:54:51.291306 UTC on 17 December 2026: platform
@@ -395,7 +412,6 @@ The <a href="../lab/inference-learning-workbook/assets/phase-04/first-chat-and-i
 download creates files on disk; only the later serve command loads them into
 the inference runtime. Restore terminal variables without reinstalling:</p>
 <details class="work-step"><summary>View code · bash · 10</summary><div class="snippet"><div><span>bash</span><a download="vllm-10.sh" href="../commands/labs/vllm/10.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>export ENGINE_LAB="$HOME/Projects/learning/inference-lab/engine-lab"
-export WORKBOOK="$HOME/inference-learning-workbook"
 VLLM_PYTHON="$ENGINE_LAB/.venv-metal313/bin/python"
 export MODEL_DIR="$ENGINE_LAB/models/qwen05-mlx"
 mkdir -p "$ENGINE_LAB/models" "$ENGINE_LAB/evidence"
@@ -403,6 +419,7 @@ mkdir -p "$ENGINE_LAB/models" "$ENGINE_LAB/evidence"
 
 "$VLLM_PYTHON" "$WORKBOOK/assets/engine-labs/model_snapshot.py" \
   --repo mlx-community/Qwen2.5-0.5B-Instruct-4bit \
+  --revision a5339a4131f135d0fdc6a5c8b5bbed2753bbe0f3 \
   --output "$MODEL_DIR" \
   --manifest "$ENGINE_LAB/evidence/qwen05-mlx-model.json"
 </code></pre></div></details>
@@ -532,7 +549,6 @@ Offline   Python script       -&gt; LLM.chat  -&gt; EngineCore -&gt; MLX -&gt; Q
 terminal. Wait for the prompt to return so the two model copies do not
 compete for memory. Check the port before starting the script.</p>
 <details class="work-step"><summary>View code · bash · 17</summary><div class="snippet"><div><span>bash</span><a download="vllm-17.sh" href="../commands/labs/vllm/17.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>export ENGINE_LAB="$HOME/Projects/learning/inference-lab/engine-lab"
-export SR_BOOK="$HOME/inference-learning-workbook"
 export VLLM_PYTHON="$ENGINE_LAB/.venv-metal313/bin/python"
 lsof -nP -iTCP:8010 -sTCP:LISTEN
 </code></pre></div></details>
@@ -867,7 +883,6 @@ does not trigger B. The caps are 256 and 24 output tokens. Ignoring the
 end-of-sequence token helps maintain this length difference for the demo.
 Read the schedule, regardless of the quality of the generated text.</p>
 <details class="work-step"><summary>View code · bash · 32</summary><div class="snippet"><div><span>bash</span><a download="vllm-32.sh" href="../commands/labs/vllm/32.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>export ENGINE_LAB="$HOME/Projects/learning/inference-lab/engine-lab"
-export SR_BOOK="$HOME/inference-learning-workbook"
 "$ENGINE_LAB/.venv-metal313/bin/python" \
   "$SR_BOOK/assets/engine-labs/continuous_batching.py" --lab "$ENGINE_LAB"
 </code></pre></div></details>
@@ -978,7 +993,6 @@ through all three measurements and avoid other traffic.</p>
 <p><strong>Terminal 2.</strong> Wait for <code>Application startup complete.</code> The health
 check should report HTTP 200.</p>
 <details class="work-step"><summary>View code · bash · 34</summary><div class="snippet"><div><span>bash</span><a download="vllm-34.sh" href="../commands/labs/vllm/34.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>export ENGINE_LAB="$HOME/Projects/learning/inference-lab/engine-lab"
-export WORKBOOK="$HOME/inference-learning-workbook"
 curl -fsS --max-time 10 -o /dev/null -w 'Health HTTP %{http_code}\n' http://127.0.0.1:8010/health
 </code></pre></div></details>
 <p>Run the <a href="../code/files/lab/inference-learning-workbook/assets/engine-labs/compare_concurrency.py.html">comparison</a> once.
@@ -1208,7 +1222,6 @@ after A's first nonempty text fragment. A generates 128 tokens and B
 generates eight. The output caps and ignored end token keep the experiment
 bounded and repeatable. The text itself is incidental.</p>
 <details class="work-step"><summary>View code · bash · 37</summary><div class="snippet"><div><span>bash</span><a download="vllm-37.sh" href="../commands/labs/vllm/37.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>export ENGINE_LAB="$HOME/Projects/learning/inference-lab/engine-lab"
-export WORKBOOK="$HOME/inference-learning-workbook"
 
 phase48_probe() {
   "$ENGINE_LAB/.venv-metal313/bin/python" \
@@ -1379,7 +1392,7 @@ to a specific kernel or iteration.</p>
 <p><strong>Whose experience changed?</strong> A's median longest pause grew by about 1.06 seconds. B's median first visible text moved earlier by about 34 milliseconds. The B ranges overlap. Three trials, CPU load and client buffering leave that small difference inconclusive. A long pause for an existing reader was the more visible tradeoff here. These are gaps between text fragments and client first-text measurements. They cannot identify GPU kernel duration or prove a generally optimal batch budget.</p>
 <p>For a replay, use the model setup from <a href="kv-cache.html">the Phase 5 CPU branch</a> and two terminals. Keep both budgets on that same backend. Set the same <code>BUDGET</code>, <code>TOOLS</code> and <code>CHUNKS</code> in both terminals. Use a new empty directory for the logs. The server terminal also needs <code>CPU_MODEL</code>.</p>
 <details class="work-step"><summary>View code · bash · 40</summary><div class="snippet"><div><span>bash</span><a download="vllm-40.sh" href="../commands/labs/vllm/40.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>export BUDGET=512
-export TOOLS="$HOME/inference-learning-workbook/assets/engine-labs"
+export TOOLS="$WORKBOOK/assets/engine-labs"
 export CHUNKS="$HOME/Projects/learning/inference-lab/cpu-chunks"
 mkdir -p "$CHUNKS/evidence"
 </code></pre></div></details>
@@ -1413,7 +1426,6 @@ Fresh request   → completed answer on the same server
 the rest of the lab. Keep other clients off this endpoint so the engine
 iteration counts can be attributed to one request at a time.</p>
 <details class="work-step"><summary>View code · bash · 44</summary><div class="snippet"><div><span>bash</span><a download="vllm-44.sh" href="../commands/labs/vllm/44.sh">Download</a><button data-copy="" hidden="" type="button">Copy</button></div><pre tabindex="0"><code>export ENGINE_LAB="$HOME/Projects/learning/inference-lab/engine-lab"
-export WORKBOOK="$HOME/inference-learning-workbook"
 export PY49="$ENGINE_LAB/.venv-metal313/bin/python"
 export BASE49="http://127.0.0.1:8010"
 export RUN49="$(mktemp -d "$ENGINE_LAB/evidence/phase49-XXXXXX")"

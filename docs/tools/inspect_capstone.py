@@ -453,6 +453,108 @@ def fixtures():
         print("PASS", test)
 
 
+def usage():
+    """Compare the common decoder and Looper on identical event bytes."""
+    lines = (EXTRA / "usage/stream.txt").read_text(encoding="utf-8").splitlines()
+    # None means the reader found no count. A zero is an observed count.
+    cases = {
+        "single-line": (20, 20, True),
+        "multiline": (20, None, False),
+        "CR-only": (20, None, False),
+        "stale-before-multiline": (20, 15, True),
+        "no-usage": (None, None, False),
+        "reported-zero": (0, 0, False),
+    }
+    check(len(lines) == len(cases), "missing stream fixture")
+    print("event                    decoder   Looper   complete")
+    for line, (name, expected) in zip(lines, cases.items()):
+        key, _, record = line.partition(": ")
+        check(key == name and record.startswith(
+            "decode_error=<nil> finalize_error=<nil> completed=true "
+        ), f"{name} did not reach completion")
+        # The two probes express absence differently.
+        fields = dict(re.findall(r"(\w+)[=:](-?\d+|true|false)\b", record))
+        decoded = int(fields["neutral_total"])
+        decoded = None if decoded == -1 else decoded
+        counted = None if fields["Unreported"] == "true" else int(fields["TotalTokens"])
+        complete = fields["complete"] == "true"
+        check((decoded, counted, complete) == expected, f"changed accounting in {name}")
+        d = "absent" if decoded is None else str(decoded)
+        c = "absent" if counted is None else str(counted)
+        print(f"{name:<24} {d:>7}   {c:>6}   {'yes' if complete else 'no'}")
+
+
+def totals():
+    """Identify the stage of rejection in the stored Go probe output."""
+    log = (EXTRA / "usage/totals.txt").read_text(encoding="utf-8").splitlines()
+    cases = [
+        ("consistent", "14 + 11", "25", True),
+        ("inconsistent_over", "14 + 11", "182", False),
+        ("undercount", "14 + 11", "24", False),
+        ("usage_absent", "absent", "absent", True),
+        ("total_missing", "14 + 11", "absent", False),
+        ("reasoning_in_completion", "14 + 168", "182", True),
+    ]
+    check(len(log) == 2 * len(cases) + 2, "incomplete totals log")
+    error = "usage_total_mismatch: upstream usage totals are inconsistent"
+    print("input + output    total   raw   buffered   stream")
+    for name, addends, total, passes in cases:
+        expected = "<nil>" if passes else error
+        check(
+            f"{name} raw_codec=<nil> direct_validation={expected} "
+            f"engine={expected} translate={expected}" in log,
+            "unexpected buffered result for " + name,
+        )
+        check(f"{name} stream={expected}" in log, "unexpected stream result for " + name)
+        status = "pass" if passes else "reject"
+        print(f"{addends:<15} {total:>7}   pass  {status:<10} {status}")
+    check("reasoning_only_validation=" + error in log, "reasoning-only change")
+    check("reconciled_validation=<nil>" in log, "reconciled usage")
+    print("Add estimated reasoning alone     reject")
+    print("Also derive the output total      pass")
+
+
+def check_mixed(row):
+    """Assert actual field membership, even for a false or null value."""
+    wanted = {"choices[].example_unknown_probe", "choices.weight_versions"}
+    check(row["case"] == "both", "wrong fixture")
+    for policy, outcome in (("default", "unknown"), ("no_source", "plain"), ("strict", "reject")):
+        result = row[policy]
+        check(classify(result, "body") == outcome, policy + " result")
+        if result["ok"]:
+            member = "example_unknown_probe" in result["body"]["choices"][0]
+            check(member == (policy == "default"), policy + " marker presence")
+    dropped = [d["Field"] for d in row["default"]["diagnostics"] if d["Action"] == "dropped"]
+    check(len(dropped) == 2 and set(dropped) == wanted, "default diagnostics")
+
+
+def contract():
+    """Try three deliberate mistakes in memory, without editing the captured replies."""
+    record = read("fields", EXTRA)
+    check(record["commit"] == LATER, "wrong policy revision")
+    rows = {r["case"]: r for r in record["cases"]}
+    for key, outcome in (("plain", "plain"), ("malformed", "reject")):
+        for policy in ("default", "no_source", "strict"):
+            check(classify(rows[key][policy], "body") == outcome, key + " control")
+    row = rows["both"]
+    check_mixed(row)
+    print("Recorded controls and mixed field case   pass")
+    for label, policy, key, value in [
+        ("Return the version field as null", "default", "weight_versions", None),
+        ("Leave a false marker in the rewrite", "no_source", "example_unknown_probe", False),
+        ("Change the answer by one character", "default", "message", {"role": "assistant", "content": "Blue"}),
+    ]:
+        copy = deepcopy(row)
+        copy[policy]["body"]["choices"][0][key] = value
+        try:
+            check_mixed(copy)
+        except EvidenceError:
+            print(f"{label:<40} caught")
+        else:
+            raise EvidenceError("Missed deliberate change: " + label)
+    check_mixed(row)
+
+
 def main():
     views = (
         three,
@@ -466,6 +568,9 @@ def main():
         codec,
         fields,
         fixtures,
+        usage,
+        totals,
+        contract,
     )
     commands = {view.__name__: view for view in views}
     parser = argparse.ArgumentParser(description=__doc__)

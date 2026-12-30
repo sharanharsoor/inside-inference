@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="511" viewBox="0 0 600 511" role="img" aria-labelledby="title desc">
+<title id="title">Where does Envoy find the router?</title>
+<desc id="desc">One design puts two Envoy Pods and two router Pods behind separate Services. Another puts both containers in each of two Pods. Only the second design lets Envoy reach its router over localhost.</desc>
+<rect width="600" height="511" fill="#fffefa"/>
+<text x="16" y="28" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">FOUR PODS  /  SCALE EACH ROLE SEPARATELY</text>
+<rect x="16" y="48" width="200" height="168" rx="7" fill="#fffefa" stroke="#09665e" stroke-width="1.5"/>
+<text x="116" y="78" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">Gateway Service</text>
+<rect x="29" y="94" width="174" height="46" rx="5" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="116" y="124" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="19" text-anchor="middle">Envoy Pod 1</text>
+<rect x="29" y="151" width="174" height="46" rx="5" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="116" y="181" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="19" text-anchor="middle">Envoy Pod 2</text>
+<rect x="384" y="48" width="200" height="168" rx="7" fill="#fffefa" stroke="#a8361b" stroke-width="1.5"/>
+<text x="484" y="78" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">Router Service</text>
+<rect x="397" y="94" width="174" height="46" rx="5" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="484" y="124" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="19" text-anchor="middle">Router Pod 1</text>
+<rect x="397" y="151" width="174" height="46" rx="5" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="484" y="181" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="19" text-anchor="middle">Router Pod 2</text>
+<text x="300" y="83" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">One call</text>
+<path d="M207 117 H379" fill="none" stroke="#1c302f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M369 111 L379 117 l-10 6" fill="none" stroke="#1c302f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<text x="299" y="147" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" text-anchor="middle">gRPC</text>
+<text x="299" y="171" fill="#1c302f" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="18" text-anchor="middle">50051</text>
+<path d="M16 245 H584" fill="none" stroke="#c6cdc7" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"/>
+<text x="16" y="278" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" text-anchor="start">TWO PODS  /  SCALE EACH PAIR TOGETHER</text>
+<rect x="16" y="299" width="568" height="191" rx="7" fill="#fffefa" stroke="#09665e" stroke-width="1.5"/>
+<text x="300" y="329" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19" text-anchor="middle">Gateway Service</text>
+<rect x="30" y="344" width="540" height="61" rx="7" fill="#fffefa" stroke="#c6cdc7" stroke-width="1.5"/>
+<text x="45" y="381" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17" text-anchor="start">Pod 1</text>
+<rect x="109" y="354" width="128" height="41" rx="5" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="173" y="381" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="19" text-anchor="middle">Envoy</text>
+<rect x="428" y="354" width="128" height="41" rx="5" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="492" y="381" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="19" text-anchor="middle">Router</text>
+<path d="M247 384 H417" fill="none" stroke="#1c302f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M407 378 L417 384 l-10 6" fill="none" stroke="#1c302f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<text x="332" y="371" fill="#1c302f" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="17" text-anchor="middle">localhost:50051</text>
+<rect x="30" y="415" width="540" height="61" rx="7" fill="#fffefa" stroke="#c6cdc7" stroke-width="1.5"/>
+<text x="45" y="452" fill="#495956" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17" text-anchor="start">Pod 2</text>
+<rect x="109" y="425" width="128" height="41" rx="5" fill="#e1f1eb" stroke="#09665e" stroke-width="1.5"/>
+<text x="173" y="452" fill="#09665e" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="19" text-anchor="middle">Envoy</text>
+<rect x="428" y="425" width="128" height="41" rx="5" fill="#fbe9df" stroke="#a8361b" stroke-width="1.5"/>
+<text x="492" y="452" fill="#a8361b" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="19" text-anchor="middle">Router</text>
+<path d="M247 455 H417" fill="none" stroke="#1c302f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M407 449 L417 455 l-10 6" fill="none" stroke="#1c302f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<text x="332" y="442" fill="#1c302f" font-family="Menlo, Consolas, monospace" font-weight="400" font-size="17" text-anchor="middle">localhost:50051</text>
+</svg>

@@ -1,0 +1,14 @@
+consistent raw_codec=<nil> direct_validation=<nil> engine=<nil> translate=<nil>
+consistent stream=<nil>
+inconsistent_over raw_codec=<nil> direct_validation=usage_total_mismatch: upstream usage totals are inconsistent engine=usage_total_mismatch: upstream usage totals are inconsistent translate=usage_total_mismatch: upstream usage totals are inconsistent
+reasoning_only_validation=usage_total_mismatch: upstream usage totals are inconsistent
+reconciled_validation=<nil>
+inconsistent_over stream=usage_total_mismatch: upstream usage totals are inconsistent
+undercount raw_codec=<nil> direct_validation=usage_total_mismatch: upstream usage totals are inconsistent engine=usage_total_mismatch: upstream usage totals are inconsistent translate=usage_total_mismatch: upstream usage totals are inconsistent
+undercount stream=usage_total_mismatch: upstream usage totals are inconsistent
+usage_absent raw_codec=<nil> direct_validation=<nil> engine=<nil> translate=<nil>
+usage_absent stream=<nil>
+total_missing raw_codec=<nil> direct_validation=usage_total_mismatch: upstream usage totals are inconsistent engine=usage_total_mismatch: upstream usage totals are inconsistent translate=usage_total_mismatch: upstream usage totals are inconsistent
+total_missing stream=usage_total_mismatch: upstream usage totals are inconsistent
+reasoning_in_completion raw_codec=<nil> direct_validation=<nil> engine=<nil> translate=<nil>
+reasoning_in_completion stream=<nil>

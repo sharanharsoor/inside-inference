@@ -288,8 +288,86 @@ def tutors(folder):
     p.write(folder, "billing-tutors")
 
 
+def exchanges(folder):
+    p = Plate(
+        554,
+        "One POST to A, four exchanges with the router",
+        "Read downward. Envoy sends the request headers and body to the router "
+        "before contacting A. When A replies, Envoy sends the response headers "
+        "and body back through the same external processing stream.",
+    )
+    p.label(16, 28, "ONE NON-STREAMING CHAT  /  READ DOWN")
+    for x, w, name, port, fill, color in (
+        (16, 128, "A", "18001", GOLD, INK),
+        (166, 128, "Envoy", "8899", MINT, TEAL),
+        (444, 140, "Router", "50051", ROSE, RUST),
+    ):
+        p.node(x, 47, w, 68, name, port, fill, color)
+        mid = x + w // 2
+        p.path(f"M{mid} 115 V512", color, 1.6, "4 6")
+    p.text(369, 75, "One gRPC", 17, SOFT)
+    p.text(369, 98, "stream", 17, SOFT)
+    for n, (y, message) in enumerate((
+        (164, "Request headers"), (232, "Request body"),
+        (414, "Response headers"), (482, "Response body"),
+    ), 1):
+        p.tag(260, y - 18, n, TEAL)
+        p.text(384, y - 12, message, 19, TEAL, bold=True)
+        p.arrow(230, y, 514, TEAL)
+        p.arrow(514, y + 17, 230, RUST, True)
+    p.rect(33, 269, 230, 96, GOLD, INK)
+    p.text(153, 294, "POST to A", 18, INK, bold=True)
+    p.arrow(230, 305, 80)
+    p.text(153, 334, "Reply from A", 18, INK)
+    p.arrow(80, 346, 230)
+    p.text(283, 309, "Envoy now has", 17, SOFT, "start")
+    p.text(283, 335, "a destination.", 17, SOFT, "start")
+    p.arrow(28, 535, 82, TEAL)
+    p.text(97, 541, "Filter message", 17, TEAL, "start")
+    p.arrow(341, 535, 287, RUST, True)
+    p.text(356, 541, "Router instructions", 17, RUST, "start")
+    p.write(folder, "billing-stream")
+
+
+def stamps(folder):
+    p = Plate(
+        364,
+        "Which answer did Bob get?",
+        "At threshold 0.90 Alice gets a new answer and the next two requests "
+        "reuse it. At 0.65 even Alice gets a reused answer from invoice 17.",
+    )
+    p.label(16, 28, "LAST THREE REQUESTS  /  INVOICE 1234")
+    p.text(16, 77, "Instruction", 19, SOFT, "start", bold=True)
+    labels = ("scope1", "scope2", "negation2")
+    for y, sentence in zip((130, 191, 252), (
+        "Show it for Alice", "Show it for Bob", "Do not show it for Bob"
+    )):
+        p.text(16, y + 7, sentence, 19, INK, "start")
+    for x, mode, heading in ((237, "semantic", "0.90"), (416, "relaxed", "0.65")):
+        rows = read(OLD / f"{mode}-full.json")["trials"]
+        assert [r["label"] for r in rows[-3:]] == list(labels)
+        p.text(x + 80, 77, heading, 19, SOFT, font=MONO, bold=True)
+        for y, row in zip((130, 191, 252), rows[-3:]):
+            fresh = row["response_path"] == "upstream"
+            assert row["calls"] == int(fresh)
+            color, fill = (TEAL, MINT) if fresh else (RUST, ROSE)
+            source = "New" if fresh else "Reused"
+            stamp = row["reply"].split()[-1]
+            p.rect(x, y - 23, 160, 46, fill, color)
+            p.text(x + 80, y + 7, f"{source} {stamp}", 19, color, bold=True)
+        first = next(r for r in rows if r["reply"] == rows[-1]["reply"])
+        origin = {"scope1": "Alice", "invoice17": "Invoice 17"}[first["label"]]
+        p.text(x + 80, 335, origin, 19, INK, bold=True)
+    p.rule(94)
+    p.rule(295)
+    p.text(16, 335, "Stamp first issued for", 18, SOFT, "start")
+    p.write(folder, "billing-stamps")
+
+
 def draw_routing_figures(folder):
-    for draw in (slips, route, paths, receipts, scores, correction, subjects, tutors):
+    for draw in (
+        slips, route, exchanges, paths, receipts, scores, stamps, correction, subjects, tutors,
+    ):
         draw(folder)
 
 

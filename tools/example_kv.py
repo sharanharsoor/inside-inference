@@ -44,11 +44,18 @@ REPLAY = [
         LAB + "how-the-measured-run-reached-five-blocks",
     ),
     (
-        "Account for all five visits to the toy cache",
+        "Read the five saved visits to the toy cache",
         READ,
         SRC + "prefix_blocks.py",
         DATA + "toy-prefix-blocks.jsonl",
         START,
+    ),
+    (
+        "Rebuild the shelf after all nine visits",
+        READ,
+        SRC + "prefix_blocks.py",
+        DATA + "toy-prefix-blocks.jsonl",
+        LAB + "how-a-full-cache-lost-a-reusable-prefix",
     ),
     ("Move one edit and check the iteration log", *BOUNDARY, START),
     (

@@ -564,6 +564,35 @@ bench_lab run -p "$NS" -l inference-perf -w sanity_random.yaml
 
 Follow one request from gateway to selected simulator. Match its ID to a routing trace and server log, then compare the requested and completed workload counts. Record any failures, incomplete Jobs or missing destination headers. In the rendered policy, identify the data producers, filters, score weights and final picker. Look for measured queue depth and matching-block estimates on each eligible endpoint. These details determine whether the example in section 8.3 applies.
 
+#### Does the picker follow an InferencePool?
+
+This is an **unrun extension**. The [scenario we read](https://github.com/llm-d/llm-d-benchmark/blob/main/config/scenarios/cicd/kind.yaml) asked for one prefill replica and one decode replica. A successful request through those two stages cannot test a choice between two equivalent destinations. Check your saved revision and the rendered resources before drawing a membership diagram.
+
+Use the disposable context above. These reads assume that the cluster serves the [InferencePool API](https://github.com/kubernetes-sigs/gateway-api-inference-extension/blob/main/api/v1/inferencepool_types.go) and the Gateway API, and that the objects are in the test namespace. Check the rendered namespaces if the lists are empty. If the CRDs are absent, stop this extension.
+
+```bash
+pool_read() {
+  test -n "$KUBECONFIG" && test -f "$KUBECONFIG" &&
+    test "$("$LAB_KUBECTL" config current-context)" = "$CTX" &&
+    "$LAB_KUBECTL" --context "$CTX" -n "$NS" get "$@"
+}
+pool_read httproutes.gateway.networking.k8s.io -o yaml
+pool_read inferencepools.inference.networking.k8s.io -o yaml
+pool_read pods -o wide --show-labels
+```
+
+Read the route's parent conditions for the current generation. Confirm acceptance and resolved references, follow its backend reference to the intended pool and match the pool's selector and target ports to the Pods. Identify its picker service and the discovery source that picker actually uses. If the picker follows a file, this is still the earlier file test.
+
+In a separate disposable scenario, configure **two ready simulators with the same role and model** in the selected pool. Keep a dedicated eligibility label separate from the Deployment selector and Pod readiness. For example, include `lab-eligible=true` in the pool selector and both Pod templates, leaving that label out of any controller selector. If the controller would replace a Pod on a label change, fix the setup first.
+
+| Change in the lab namespace | Evidence to save before the next change |
+|---|---|
+| Start with A and B eligible | Both Pod UIDs, addresses, picker candidate list and picker identity |
+| Remove only B's eligibility label on the running Pod | A alone in discovery, B still ready with the same UID and reachable directly |
+| Restore the label on that Pod | Both candidates again with the picker still running and no file edit |
+
+At each stage send a fresh probe through the accepted route. Correlate its request ID in the gateway record, the picker decision and the simulator's received request and reply. Record the time you changed the label and the first time you observed the new candidates, including the polling interval. Bound the wait and report any timeout. A missing decision trace or an uncorrelated response leaves that step unverified. A healthy B can lose to A, so a series of replies from A alone cannot settle membership.
+
 Before testing scaling, establish what the deployment actually installed. A list of API resources establishes which object types are available. Look for a configured autoscaler and its target in the workload namespace. An empty list of autoscalers cannot demonstrate scaling.
 
 ```bash

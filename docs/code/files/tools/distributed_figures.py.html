@@ -473,7 +473,39 @@ def discovery(folder):
     p.write(folder, "dist-silence")
 
 
+def proof(folder):
+    p = Plate(
+        446,
+        "Two observed request paths and one connection still to test",
+        "A changing file supplied the picker. Separately, an in-cluster "
+        "client reached a Kubernetes Service and both Pods. Linking cluster "
+        "membership to a picker decision still needs a separate experiment.",
+    )
+    rows = (
+        ("OBSERVED  /  FILE DISCOVERY", ("Address file", "AB, A, AB"),
+         ("Picker", "two reloads"), ("Replies", "B, A, B")),
+        ("OBSERVED  /  KUBERNETES SERVICE", ("Two bursts", "10 calls each"),
+         ("Service", "port 8000"), ("Responders", "1 Pod, then 2")),
+        ("OPEN TEST  /  FOLLOW ONE REQUEST ID", ("InferencePool", "Pod selector"),
+         ("Picker", "candidates?"), ("Pod reply", "which copy?")),
+    )
+    for i, (title, *steps) in enumerate(rows):
+        y = 30 + 139 * i
+        color, fill = (RUST, ROSE) if i == 2 else (TEAL, MINT)
+        p.label(20, y, title, color)
+        for j, (name, detail) in enumerate(steps):
+            x = 20 + 200 * j
+            p.node(x, y + 17, 160, 68, name, detail, fill, color)
+            if j &lt; 2:
+                p.arrow(x + 165, y + 51, x + 194, color, dashed=i == 2)
+        if i &lt; 2:
+            p.rule(y + 106)
+    p.text(300, 427, "Can the picker follow a change in cluster membership?", 18, SOFT)
+    p.write(folder, "dist-proof")
+
+
 def draw_distributed_figures(folder):
+    proof(folder)
     tutors(folder)
     path_and_memory(folder)
     scores(folder)

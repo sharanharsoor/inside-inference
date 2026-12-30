@@ -504,11 +504,43 @@ def birds(out):
     p.write(out, "kv-birds")
 
 
+def shelf(out):
+    from inspect_kv import replay_toy
+
+    p = Plate(
+        340,
+        "The missing first block",
+        "Three blocks from another tenant take two empty slots and evict A1. A2 and A3 remain in the eight-slot pool but a prefix lookup must start at A1.",
+    )
+    _, states, _, capacity, _ = replay_toy()
+    p.label(26, 34, "OLDEST")
+    p.arrow(119, 28, 470, SOFT)
+    p.label(574, 34, "NEWEST", SOFT, "end")
+    for i, name in ((2, "Before the second tenant arrives"), (3, "After three new blocks arrive")):
+        y = 70 + 100 * (i - 2)
+        p.text(25, y, name, 19, INK, "start", bold=True)
+        keys, _ = states[i]
+        for j in range(capacity):
+            x = 24 + 70 * j
+            key = keys[j] if j &lt; len(keys) else ""
+            line, tint = {
+                "A": (TEAL, MINT), "X": (SOFT, PAPER),
+                "B": (RUST, ROSE), "": (RULE, PAPER),
+            }[key[:1]]
+            p.rect(x, y + 13, 60, 44, tint, line, 5)
+            p.text(x + 30, y + 42, key, 19, line, font=MONO, bold=True)
+    p.path("M25 236 v8 h128 v-8", TEAL)
+    p.text(25, 274, "Two pieces of A still have a place.", 19, TEAL, "start", bold=True)
+    p.text(25, 308, "Without A1 the lookup stops before it can use either.", 18, INK, "start")
+    p.write(out, "kv-shelf")
+
+
 def draw_kv_figures(folder):
     for draw in (
         opening,
         geometry,
         prefix,
+        shelf,
         inventory,
         birds,
         pressure,
